@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Euclid Primorial Machine</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: #d1d3d4;
+      color: #181a1d;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+    main {
+      width: 100%;
+    }
+    .diagram-stage {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 16px 0;
+    }
+    #logic-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+    .node-hit {
+      fill: transparent;
+      stroke: transparent;
+      stroke-width: 2.2;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .node-hit:hover {
+      fill: rgba(24, 26, 29, 0.08);
+      stroke: rgba(24, 26, 29, 0.55);
+    }
+    .node-hit.selected {
+      fill: rgba(217, 119, 6, 0.14);
+      stroke: #b45309;
+      stroke-width: 2.8;
+    }
+
+    /* Single clean Markdown reading column with generous margins */
+    article.md-frame {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 36px 48px 112px;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    @media (max-width: 640px) {
+      article.md-frame {
+        padding: 24px 24px 84px;
+        font-size: 15px;
+      }
+    }
+    .md-frame hr {
+      border: 0;
+      border-top: 1px solid rgba(24, 26, 29, 0.18);
+      margin: 0 0 28px;
+    }
+    .md-frame h1 {
+      font-size: 28px;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin: 0 0 14px;
+      color: #111315;
+    }
+    .md-frame blockquote {
+      margin: 0 0 20px;
+      padding: 2px 0 2px 16px;
+      border-left: 3px solid rgba(24, 26, 29, 0.35);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14px;
+      color: #1f2328;
+    }
+    .md-frame p {
+      margin: 0 0 24px;
+      color: #24282e;
+    }
+    .md-frame h3 {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #3d434c;
+      margin: 26px 0 8px;
+    }
+    .md-frame pre {
+      margin: 0 0 18px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.42);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #111315;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* Hover / tap value log chart popover (t = 2..11 -> P = 2310) */
+    #log-popover {
+      position: fixed;
+      z-index: 40;
+      width: 320px;
+      max-width: calc(100vw - 24px);
+      background: #1b1f24;
+      color: #eef0f3;
+      padding: 11px 12px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      line-height: 1.38;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+    #log-popover.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .pop-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      color: #f8fafc;
+      font-weight: 700;
+      font-size: 11.5px;
+    }
+    .pop-sub {
+      font-weight: 400;
+      color: #9ca3af;
+      font-size: 10.5px;
+    }
+    .pop-chart {
+      display: block;
+      width: 100%;
+      height: 62px;
+      margin-bottom: 7px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .pop-rows {
+      display: grid;
+      grid-template-columns: 32px 46px 1fr;
+      gap: 1px 8px;
+    }
+    .pop-t {
+      color: #9ca3af;
+    }
+    .pop-tag-p {
+      color: #fbbf24;
+    }
+    .pop-tag-c {
+      color: #6b7280;
+    }
+    .pop-val {
+      color: #f3f4f6;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .pop-val.dim {
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="diagram-stage">
+      <svg id="logic-svg" width="100%" viewBox="0 0 842 596" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;">
+    <g transform="matrix(1.093229,0,0,1.082969,-76.284968,56.677971)">
+        <path d="M566.031,56.846C613.469,56.846 651.984,95.725 651.984,143.614L651.984,244.462C651.984,292.35 613.469,331.229 566.031,331.229L378.547,331.229C331.109,331.229 292.594,292.35 292.594,244.462L292.594,143.614C292.594,95.725 331.109,56.846 378.547,56.846L566.031,56.846Z" style="fill:rgb(56,189,248);fill-opacity:0.35;"/>
+    </g>
+    <g transform="matrix(1.553452,0,0,0.965651,-178.903036,8.23051)">
+        <g transform="matrix(0.643728,-0,-0,1.035571,115.164829,-8.523279)">
+            <use xlink:href="#_Image1" x="397.513" y="239.612" width="216px" height="60px"/>
+        </g>
+    </g>
+    <g transform="matrix(1.12838,0,0,1.077975,-85.153647,53.443439)">
+        <path d="M705.295,169.867C726.791,169.867 744.244,188.135 744.244,210.637L744.244,292.176C744.244,314.677 726.791,332.946 705.295,332.946L577.948,332.946C556.452,332.946 538.999,314.677 538.999,292.176L538.999,210.637C538.999,188.135 556.452,169.867 577.948,169.867L705.295,169.867Z" style="fill:rgb(218,138,151);fill-opacity:0.5;"/>
+    </g>
+    <g transform="matrix(1.389012,0,0,1.345501,-212.138528,-149.448344)">
+        <g transform="matrix(0.719936,-0,-0,0.743218,152.726241,111.072673)">
+            <path d="M571.415,193.338L580.828,196.894L578.025,187.23L577.774,193.589L571.415,193.338Z" style="fill:rgb(73,74,73);"/>
+            <path d="M577.774,193.589C537.048,153.198 370.722,110.464 314.144,198.876" style="fill:none;stroke:rgb(73,74,73);stroke-width:1.5px;"/>
+        </g>
+    </g>
+    <g transform="matrix(1.082969,0,0,1.082969,-49.84763,52.595001)">
+        <g transform="matrix(0.391574,0,0,0.379308,527.551151,178.292465)">
+            <g transform="matrix(0.659649,0,0,1,36.757858,0)">
+                <path d="M136.198,22C166.996,22 192,39.027 192,60C192,80.973 166.996,98 136.198,98L79.802,98C49.004,98 24,80.973 24,60C24,39.027 49.004,22 79.802,22L136.198,22Z" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:4.93px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;"/>
+            </g>
+            <g transform="matrix(1,0,0,1,108,39)">
+                <text kerning="0" x="-18.756px" y="0px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:12.5px;font-kerning:none;fill:rgb(219,219,219);">Shade</text>
+            </g>
+            <g transform="matrix(1,0,0,1,108,64)">
+                <text kerning="0" x="-36px" y="0px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:12px;font-kerning:none;fill:rgb(148,163,184);">Sol *= 1 − 1/t</text>
+            </g>
+            <g transform="matrix(1,0,0,1,108,89)">
+                <text kerning="0" x="-10.837px" y="0px" style="font-family:'Menlo-Regular', 'Menlo', monospace;font-size:12px;font-kerning:none;fill:rgb(148,163,184);fill-opacity:0.45;">S08</text>
+            </g>
+        </g>
+        <g transform="matrix(0.290159,0.580641,-0.437626,0.474078,637.299713,-288.94041)">
+            <path d="M699.84,374.379L719.337,349.862" style="fill:none;stroke:black;stroke-width:1.23px;stroke-dasharray:0.613,2.452,0,0,0,0;"/>
+        </g>
+        <g transform="matrix(-0.559619,0.156072,-0.539062,-0.162023,1312.329466,226.86589)">
+            <path d="M662.565,432.937L721.905,371.48" style="fill:none;"/>
+            <g transform="matrix(-0.855876,-0.824437,2.847553,-2.956141,324.339759,2012.373503)">
+                <path d="M718.562,337.311L717.074,334.305L715.562,337.299L717.068,335.805L718.562,337.311Z"/>
+                <path d="M717.068,335.805C717.048,340.581 716.989,355.119 716.989,355.119" style="fill:none;stroke:black;stroke-width:1px;stroke-dasharray:0.5,2,0,0,0,0;"/>
+            </g>
+        </g>
+        <g transform="matrix(0.391574,0,0,0.379308,364.329817,173.54081)">
+            <circle cx="742" cy="58" r="36" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:4.15px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;"/>
+            <g transform="matrix(1,0,0,1,742,45)">
+                <text kerning="0" x="-23.26px" y="0px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:12.5px;font-kerning:none;fill:rgb(219,219,219);">Append</text>
+            </g>
+            <g transform="matrix(1,0,0,1,742,62)">
+                <text kerning="0" x="-1.667px" y="0px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:12px;font-kerning:none;fill:rgb(148,163,184);">t</text>
+            </g>
+            <g transform="matrix(1,0,0,1,742,79)">
+                <text kerning="0" x="-10.837px" y="0px" style="font-family:'Menlo-Regular', 'Menlo', monospace;font-size:12px;font-kerning:none;fill:rgb(148,163,184);fill-opacity:0.45;">N03</text>
+            </g>
+        </g>
+        <g transform="matrix(0.597669,0,0,0.578946,331.217263,55.043058)">
+            <g transform="matrix(0.503943,0,0,0.503943,257.35018,204.202627)">
+                <path d="M742,186.047L808.313,242L742,297.953L675.687,242L742,186.047Z" style="fill:rgb(19,26,43);fill-rule:nonzero;stroke:rgb(51,65,85);stroke-width:2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;"/>
+                <g transform="matrix(1,0,0,1,745.923098,250.454376)">
+                    <text kerning="0" x="-37.88px" y="0px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:13.5px;font-kerning:none;fill:rgb(226,232,240);">composite?</text>
+                </g>
+                <g transform="matrix(1,0,0,1,743.219982,232.826751)">
+                    <text kerning="0" x="-15.875px" y="0px" style="font-family:'AppleColorEmoji', 'Apple Color Emoji';font-size:31.75px;font-kerning:none;fill:rgb(226,232,240);">🔍</text>
+                </g>
+                <g transform="matrix(1,0,0,1,742.642777,273.258437)">
+                    <text kerning="0" x="-10.837px" y="0px" style="font-family:'Menlo-Regular', 'Menlo', monospace;font-size:12px;font-kerning:none;fill:rgb(148,163,184);fill-opacity:0.45;">C01</text>
+                </g>
+            </g>
+        </g>
+        <g transform="matrix(0.391574,0,0,0.379308,365.834701,88.821062)">
+            <circle cx="742" cy="406" r="38" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:4.15px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;"/>
+            <g transform="matrix(1,0,0,1,742,392)">
+                <text kerning="0" x="-26.053px" y="0px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:12.5px;font-kerning:none;fill:rgb(219,219,219);">Advance</text>
+            </g>
+            <g transform="matrix(1,0,0,1,742,409)">
+                <text kerning="0" x="-22.843px" y="0px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:12px;font-kerning:none;fill:rgb(148,163,184);">t → t + 1</text>
+            </g>
+            <g transform="matrix(1,0,0,1,742,427)">
+                <text kerning="0" x="-10.837px" y="0px" style="font-family:'Menlo-Regular', 'Menlo', monospace;font-size:12px;font-kerning:none;fill:rgb(148,163,184);fill-opacity:0.45;">A02</text>
+            </g>
+        </g>
+        <g transform="matrix(0.391574,0,0,0.379308,456.372354,141.946359)">
+            <path d="M533.702,362C549.32,362 562,375.09 562,391.213L562,420.787C562,436.91 549.32,450 533.702,450L474.298,450C458.68,450 446,436.91 446,420.787L446,391.213C446,375.09 458.68,362 474.298,362L533.702,362Z" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:4.15px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;"/>
+            <g transform="matrix(1,0,0,1,504,397)">
+                <text kerning="0" x="-4.995px" y="0px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:30px;font-kerning:none;fill:rgb(219,219,219);">t</text>
+            </g>
+            <g transform="matrix(1,0,0,1,504,419)">
+                <text kerning="0" x="-20.681px" y="0px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:12px;font-kerning:none;fill:rgb(148,163,184);">position</text>
+            </g>
+            <g transform="matrix(1,0,0,1,504,439)">
+                <text kerning="0" x="-10.837px" y="0px" style="font-family:'Menlo-Regular', 'Menlo', monospace;font-size:12px;font-kerning:none;fill:rgb(148,163,184);fill-opacity:0.45;">T00</text>
+            </g>
+        </g>
+        <g transform="matrix(0.391574,0,0,0.379308,468.380604,173.118702)">
+            <circle cx="612" cy="318" r="38" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:4.15px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;"/>
+            <g transform="matrix(1,0,0,1,612,307)">
+                <text kerning="0" x="-27.674px" y="0px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:12px;font-kerning:none;fill:rgb(219,219,219);">Harmonic</text>
+            </g>
+            <g transform="matrix(1,0,0,1,612,322)">
+                <text kerning="0" x="-21.674px" y="0px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:12px;font-kerning:none;fill:rgb(219,219,219);">Factory</text>
+            </g>
+            <g transform="matrix(1,0,0,1,612,338)">
+                <text kerning="0" x="-10.837px" y="0px" style="font-family:'Menlo-Regular', 'Menlo', monospace;font-size:12px;font-kerning:none;fill:rgb(148,163,184);fill-opacity:0.45;">H17</text>
+            </g>
+        </g>
+    </g>
+    <g transform="matrix(0.841489,0,0,0.81513,71.691174,67.618912)">
+        <g transform="matrix(-0.271775,-0.379984,0.283312,-0.365184,825.728114,708.307981)">
+            <g transform="matrix(-2.097482,2.182487,-1.679863,-1.611457,2691.269818,-633.587284)">
+                <path d="M686.705,321.26L677.712,316.747L686.719,312.26C684.465,314.507 684.459,319.007 686.705,321.26Z" style="fill:rgb(236,73,103);"/>
+                <path d="M695.736,316.774C695.736,316.774 689.932,316.765 684.912,316.757" style="fill:none;stroke:rgb(236,73,103);stroke-width:1.5px;"/>
+            </g>
+        </g>
+        <g transform="matrix(-0.72235,0.345381,-0.691505,-0.368002,1464.61183,220.639027)">
+            <g transform="matrix(-0.86657,-0.813301,1.681011,-1.755994,714.137192,1495.216864)">
+                <path d="M663.035,350.149L660.757,354.634L658.535,350.12C659.653,351.252 661.903,351.267 663.035,350.149Z" style="fill:rgb(236,73,103);"/>
+                <path d="M660.899,332.192C660.899,332.192 660.82,344.692 660.78,351.035" style="fill:none;stroke:rgb(236,73,103);stroke-width:1.5px;"/>
+            </g>
+        </g>
+        <g transform="matrix(0.955683,0.064409,0.027641,0.984801,40.993152,-60.211033)">
+            <g transform="matrix(1.245833,-0.081482,-0.036098,1.248094,-131.621423,-14.486315)">
+                <path d="M702.456,327.85L707.228,326.257L705.64,331.031C705.639,329.44 704.047,327.849 702.456,327.85Z" style="fill:rgb(236,73,103);"/>
+                <path d="M677.704,355.811C677.704,355.811 697.521,335.974 704.684,328.804" style="fill:none;stroke:rgb(236,73,103);stroke-width:1.5px;"/>
+            </g>
+        </g>
+        <g transform="matrix(-0.006283,-1.024815,1.020035,0.038917,375.300034,997.99561)">
+            <g transform="matrix(0.044252,1.1653,-1.197373,-0.007375,1037.875246,-445.057824)">
+                <path d="M676.779,291.334L671.223,275.51L687.215,280.56C681.913,280.644 676.694,286.031 676.779,291.334Z" style="fill:rgb(236,73,103);"/>
+                <path d="M705.15,308.374C705.15,308.374 689.894,293.596 679.842,283.859" style="fill:none;stroke:rgb(236,73,103);stroke-width:2.5px;"/>
+            </g>
+        </g>
+        <g transform="matrix(-0.981015,-0.054105,-0.415484,-0.784508,1397.830882,596.999197)">
+            <g transform="matrix(-1.247815,0.086058,0.682227,-1.610833,1179.087292,785.408824)">
+                <path d="M520.739,273.005L518.012,271.651L520.732,270.282C520.053,270.965 520.056,272.326 520.739,273.005Z"/>
+                <path d="M542.837,271.587C542.837,271.587 526.246,271.63 520.191,271.645" style="fill:none;stroke:black;stroke-width:1px;stroke-dasharray:0.2,2,0,0,0,0;"/>
+            </g>
+        </g>
+        <g transform="matrix(-0.113523,-1.132055,1.137097,0.155979,317.654079,958.268019)">
+            <g transform="matrix(0.146005,1.059667,-1.098807,-0.1097,883.097312,-266.114397)">
+                <path d="M605.268,227.029L602.166,221.081L608.785,222.168C606.691,222.504 604.932,224.934 605.268,227.029Z"/>
+                <path d="M646.243,252.98C646.243,252.98 616.823,231.688 606.054,223.895" style="fill:none;stroke:black;stroke-width:1px;stroke-dasharray:0.5,2,0,0,0,0;stroke-dashoffset:50;"/>
+            </g>
+        </g>
+        <g transform="matrix(-1.249674,0.116321,0.174951,-1.137549,1492.421116,599.59445)">
+            <g transform="matrix(-0.964754,-0.098652,-0.153174,-1.094121,1365.978016,739.697285)">
+                <path d="M610.014,276.599L591.769,268.107L609.51,258.606C605.138,263.23 605.39,272.227 610.014,276.599Z" style="fill:rgb(236,73,103);"/>
+                <path d="M642.229,266.692C642.229,266.692 621.078,267.285 606.163,267.703" style="fill:none;stroke:rgb(236,73,103);stroke-width:3px;"/>
+            </g>
+        </g>
+    </g>
+    <g transform="matrix(0.528422,0,0,0.511869,224.529593,115.823357)">
+        <g>
+            <g transform="matrix(1,0,0,1.846208,0,-69.389073)">
+                <path d="M395.076,20C405.52,20 414,24.742 414,30.582L414,71.418C414,77.258 405.52,82 395.076,82L308.924,82C298.48,82 290,77.258 290,71.418L290,30.582C290,24.742 298.48,20 308.924,20L395.076,20Z" style="fill:rgb(19,26,43);stroke:rgb(245,158,11);stroke-width:5.77px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;"/>
+            </g>
+            <g transform="matrix(1.892427,0,0,1.953625,-429.253731,-228.025449)">
+                <text kerning="0" x="404.406px" y="124.792px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:24px;font-kerning:none;fill:rgb(245,158,11);">P</text>
+            </g>
+            <g transform="matrix(1,0,0,1,352,42)">
+                <text kerning="0" x="-11.473px" y="0px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:16px;font-kerning:none;fill:rgb(245,158,11);">∏p</text>
+            </g>
+            <g transform="matrix(1,0,0,1,352,59)">
+                <g transform="matrix(12,0,0,12,-44.478,0)">
+                    <path d="M1.83,-1.588C1.83,-1.536 1.811,-1.476 1.774,-1.409C1.736,-1.341 1.681,-1.27 1.609,-1.195C1.536,-1.12 1.448,-1.043 1.343,-0.964C1.238,-0.885 1.118,-0.807 0.985,-0.733C0.938,-0.647 0.897,-0.57 0.861,-0.501C0.825,-0.432 0.791,-0.359 0.758,-0.283C0.754,-0.274 0.753,-0.27 0.755,-0.269C0.757,-0.268 0.76,-0.27 0.765,-0.275C0.807,-0.325 0.856,-0.376 0.912,-0.429C0.969,-0.481 1.027,-0.521 1.085,-0.547C1.095,-0.551 1.103,-0.552 1.107,-0.552C1.121,-0.552 1.131,-0.547 1.139,-0.535C1.146,-0.523 1.15,-0.514 1.15,-0.508C1.15,-0.501 1.146,-0.486 1.137,-0.463C1.129,-0.439 1.118,-0.413 1.105,-0.383C1.092,-0.353 1.077,-0.32 1.061,-0.286C1.045,-0.252 1.03,-0.22 1.015,-0.19C1,-0.162 0.983,-0.129 0.963,-0.091C0.943,-0.054 0.922,-0.016 0.9,0.021C0.878,0.059 0.857,0.095 0.836,0.129C0.815,0.163 0.796,0.193 0.777,0.217C0.706,0.318 0.633,0.398 0.559,0.459C0.485,0.52 0.406,0.564 0.323,0.593C0.246,0.619 0.173,0.633 0.103,0.633C0.056,0.633 0.01,0.627 -0.034,0.616C-0.078,0.605 -0.118,0.588 -0.155,0.565C-0.167,0.557 -0.174,0.548 -0.176,0.539C-0.179,0.53 -0.181,0.518 -0.182,0.505C-0.182,0.498 -0.183,0.489 -0.185,0.476C-0.187,0.464 -0.188,0.451 -0.19,0.439C-0.192,0.426 -0.193,0.414 -0.195,0.403C-0.197,0.391 -0.198,0.383 -0.198,0.378C-0.198,0.362 -0.191,0.357 -0.177,0.36C-0.177,0.378 -0.173,0.401 -0.164,0.427C-0.155,0.454 -0.138,0.481 -0.114,0.508C-0.09,0.534 -0.057,0.557 -0.016,0.575C0.025,0.593 0.076,0.603 0.138,0.603C0.189,0.603 0.248,0.593 0.315,0.573C0.397,0.549 0.47,0.505 0.535,0.44C0.6,0.375 0.663,0.298 0.723,0.208C0.753,0.163 0.783,0.112 0.812,0.056C0.842,0 0.87,-0.054 0.895,-0.107C0.92,-0.161 0.941,-0.209 0.959,-0.251C0.976,-0.294 0.987,-0.323 0.993,-0.34C1.004,-0.373 1.012,-0.399 1.015,-0.416C1.018,-0.434 1.02,-0.447 1.02,-0.455C1.02,-0.467 1.016,-0.472 1.008,-0.473C1.001,-0.472 0.981,-0.46 0.949,-0.434C0.916,-0.408 0.882,-0.376 0.846,-0.339C0.81,-0.301 0.778,-0.26 0.75,-0.216C0.722,-0.172 0.708,-0.131 0.708,-0.092C0.708,-0.079 0.708,-0.067 0.71,-0.058C0.712,-0.048 0.713,-0.041 0.713,-0.037C0.713,-0.029 0.7,-0.022 0.676,-0.015C0.652,-0.008 0.628,0.002 0.605,0.015C0.598,0.015 0.595,0.008 0.595,-0.005L0.595,-0.052C0.595,-0.066 0.597,-0.081 0.601,-0.099C0.605,-0.116 0.613,-0.137 0.624,-0.163C0.635,-0.188 0.652,-0.222 0.675,-0.266C0.698,-0.31 0.728,-0.367 0.765,-0.436C0.802,-0.505 0.848,-0.591 0.902,-0.693C0.834,-0.658 0.76,-0.625 0.68,-0.595C0.6,-0.565 0.515,-0.54 0.425,-0.52C0.41,-0.495 0.392,-0.464 0.37,-0.426C0.348,-0.389 0.328,-0.35 0.309,-0.309C0.29,-0.268 0.273,-0.228 0.26,-0.188C0.247,-0.147 0.24,-0.113 0.24,-0.083C0.24,-0.054 0.243,-0.033 0.25,-0.02C0.257,-0.007 0.271,-0 0.292,-0C0.316,-0 0.34,-0.005 0.364,-0.015C0.388,-0.025 0.419,-0.041 0.458,-0.062C0.463,-0.066 0.467,-0.065 0.47,-0.061C0.473,-0.057 0.473,-0.052 0.47,-0.048C0.36,0.019 0.272,0.052 0.205,0.052C0.185,0.052 0.168,0.047 0.152,0.037C0.137,0.027 0.13,0 0.13,-0.045C0.13,-0.065 0.137,-0.093 0.151,-0.129C0.165,-0.165 0.183,-0.204 0.204,-0.247C0.225,-0.291 0.247,-0.335 0.27,-0.381C0.293,-0.427 0.314,-0.47 0.333,-0.51C0.298,-0.502 0.254,-0.495 0.203,-0.491C0.151,-0.487 0.104,-0.484 0.062,-0.482C0.056,-0.482 0.052,-0.485 0.052,-0.49C0.052,-0.5 0.062,-0.505 0.083,-0.505C0.101,-0.505 0.123,-0.505 0.15,-0.506C0.177,-0.507 0.203,-0.509 0.229,-0.511C0.255,-0.514 0.279,-0.517 0.301,-0.52C0.324,-0.523 0.338,-0.527 0.345,-0.53C0.36,-0.553 0.377,-0.579 0.395,-0.608C0.413,-0.636 0.432,-0.664 0.45,-0.691C0.468,-0.719 0.485,-0.743 0.501,-0.765C0.517,-0.787 0.529,-0.801 0.537,-0.807C0.551,-0.816 0.57,-0.824 0.596,-0.831C0.622,-0.839 0.646,-0.846 0.667,-0.853C0.676,-0.853 0.679,-0.85 0.677,-0.845C0.676,-0.84 0.672,-0.836 0.667,-0.833C0.656,-0.829 0.643,-0.823 0.629,-0.814C0.615,-0.805 0.603,-0.794 0.595,-0.782C0.575,-0.757 0.552,-0.725 0.526,-0.686C0.5,-0.647 0.471,-0.599 0.438,-0.542C0.507,-0.556 0.584,-0.578 0.666,-0.608C0.749,-0.638 0.831,-0.674 0.912,-0.718C0.936,-0.759 0.962,-0.807 0.99,-0.86C1.018,-0.913 1.048,-0.967 1.079,-1.022C1.11,-1.077 1.14,-1.131 1.169,-1.183C1.198,-1.234 1.225,-1.278 1.25,-1.315C1.285,-1.368 1.323,-1.418 1.363,-1.465C1.403,-1.512 1.444,-1.552 1.486,-1.586C1.529,-1.62 1.571,-1.647 1.614,-1.667C1.656,-1.688 1.698,-1.698 1.738,-1.698C1.759,-1.698 1.78,-1.692 1.8,-1.681C1.82,-1.67 1.83,-1.64 1.83,-1.59L1.83,-1.588ZM1.762,-1.562C1.762,-1.584 1.759,-1.601 1.752,-1.613C1.746,-1.624 1.737,-1.633 1.726,-1.639C1.715,-1.645 1.704,-1.648 1.691,-1.65C1.679,-1.652 1.667,-1.653 1.655,-1.653C1.64,-1.653 1.622,-1.648 1.6,-1.64C1.578,-1.632 1.553,-1.615 1.522,-1.589C1.492,-1.563 1.457,-1.526 1.416,-1.478C1.375,-1.429 1.329,-1.365 1.278,-1.285C1.263,-1.26 1.244,-1.228 1.222,-1.188C1.201,-1.147 1.177,-1.104 1.153,-1.056C1.128,-1.009 1.102,-0.959 1.075,-0.907C1.048,-0.856 1.022,-0.806 0.998,-0.758C1.073,-0.797 1.154,-0.848 1.242,-0.909C1.331,-0.97 1.414,-1.036 1.491,-1.107C1.569,-1.179 1.633,-1.254 1.685,-1.333C1.737,-1.411 1.762,-1.488 1.762,-1.562Z" style="fill:rgb(148,163,184);fill-rule:nonzero;"/>
+                </g>
+                <g transform="matrix(12,0,0,12,-44.478,0)">
+                </g>
+                <g transform="matrix(12,0,0,12,-38.781233,0)">
+                </g>
+                <text kerning="0" x="-31.128px" y="0px" style="font-family:'Zapfino', cursive;font-style:italic;font-size:12px;font-kerning:none;fill:rgb(148,163,184);"><tspan x="-31.128px " y="0px ">e</tspan></text>
+                <text kerning="0" x="-16.062px" y="0px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:12px;font-kerning:none;fill:rgb(148,163,184);">pr<tspan style="letter-spacing:0.08px">i</tspan>morial P</text>
+            </g>
+            <g transform="matrix(1,0,0,1,352,75)">
+                <text kerning="0" x="-10.837px" y="0px" style="font-family:'Menlo-Regular', 'Menlo', monospace;font-size:12px;font-kerning:none;fill:rgb(148,163,184);fill-opacity:0.45;">M05</text>
+            </g>
+        </g>
+    </g>
+    <g transform="matrix(0.528422,0,0,0.511869,232.52549,117.703387)">
+        <g>
+            <path d="M583.128,20C602.374,20 618,36.131 618,56C618,75.869 602.374,92 583.128,92L482.872,92C463.626,92 448,75.869 448,56C448,36.131 463.626,20 482.872,20L583.128,20Z" style="fill:rgb(19,26,43);stroke:rgb(245,158,11);stroke-width:3.33px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;"/>
+            <g transform="matrix(1,0,0,1,533,36)">
+                <text kerning="0" x="-23.608px" y="0px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:12.5px;font-kerning:none;fill:rgb(245,158,11);">Multiply</text>
+            </g>
+            <g transform="matrix(1,0,0,1,533,53)">
+                <text kerning="0" x="-14.068px" y="0px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:12px;font-kerning:none;fill:rgb(148,163,184);"><tspan style="letter-spacing:-0.22px">P</tspan> = 1</text>
+            </g>
+            <g transform="matrix(1,0,0,1,533,69)">
+                <text kerning="0" x="-44.943px" y="0px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:12px;font-kerning:none;fill:rgb(148,163,184);">p</text>
+                <text kerning="0" x="-34.935px" y="0px" style="font-family:'AppleSDGothicNeo-Regular', 'Apple SD Gothic Neo';font-size:12px;font-kerning:none;fill:rgb(148,163,184);">∈</text>
+                <text kerning="0" x="-21.221px" y="0px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:12px;font-kerning:none;fill:rgb(148,163,184);">{p} → <tspan style="letter-spacing:-0.22px">P</tspan> *= p</text>
+            </g>
+            <g transform="matrix(1,0,0,1,533,85)">
+                <text kerning="0" x="-10.837px" y="0px" style="font-family:'Menlo-Regular', 'Menlo', monospace;font-size:12px;font-kerning:none;fill:rgb(148,163,184);fill-opacity:0.45;">W15</text>
+            </g>
+        </g>
+    </g>
+    <g transform="matrix(0.528422,0,0,0.511869,291.978517,114.425986)">
+        <g>
+            <g transform="matrix(1,0,0,1,-11.906102,15.874803)">
+                <path d="M591.076,128C601.52,128 610,136.754 610,147.536L610,174.464C610,185.246 601.52,194 591.076,194L474.924,194C464.48,194 456,185.246 456,174.464L456,147.536C456,136.754 464.48,128 474.924,128L591.076,128Z" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;"/>
+            </g>
+            <g transform="matrix(1,0,0,1,-5.953051,7.937402)">
+                <path d="M591.076,128C601.52,128 610,136.754 610,147.536L610,174.464C610,185.246 601.52,194 591.076,194L474.924,194C464.48,194 456,185.246 456,174.464L456,147.536C456,136.754 464.48,128 474.924,128L591.076,128Z" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;"/>
+            </g>
+            <path d="M591.076,128C601.52,128 610,136.754 610,147.536L610,174.464C610,185.246 601.52,194 591.076,194L474.924,194C464.48,194 456,185.246 456,174.464L456,147.536C456,136.754 464.48,128 474.924,128L591.076,128Z" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;"/>
+            <g transform="matrix(1,0,0,1,533,150)">
+                <text kerning="0" x="-10.419px" y="0px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:15px;font-kerning:none;fill:rgb(219,219,219);">{p}</text>
+            </g>
+            <g transform="matrix(1,0,0,1,533,168)">
+                <text kerning="0" x="-42.97px" y="0px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:12px;font-kerning:none;fill:rgb(148,163,184);">prime factors ≤ t</text>
+            </g>
+            <g transform="matrix(1,0,0,1,533,186)">
+                <text kerning="0" x="-10.837px" y="0px" style="font-family:'Menlo-Regular', 'Menlo', monospace;font-size:12px;font-kerning:none;fill:rgb(148,163,184);fill-opacity:0.45;">P04</text>
+            </g>
+        </g>
+    </g>
+    <g transform="matrix(0.528422,0,0,0.511869,145.288989,101.406704)">
+        <g>
+            <path d="M384.846,100C399.281,100 411,112.098 411,127C411,141.902 399.281,154 384.846,154L319.154,154C304.719,154 293,141.902 293,127C293,112.098 304.719,100 319.154,100L384.846,100Z" style="fill:rgb(19,26,43);stroke:rgb(245,158,11);stroke-width:3.84px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;"/>
+            <g transform="matrix(1,0,0,1,352,118)">
+                <text kerning="0" x="-32.303px" y="0px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:12.5px;font-kerning:none;fill:rgb(245,158,11);">Enumerate</text>
+            </g>
+            <g transform="matrix(1,0,0,1.032338,352,133.278917)">
+                <text kerning="0" x="-35.191px" y="0px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:12px;font-kerning:none;fill:rgb(148,163,184);">0..index..P−1</text>
+            </g>
+            <g transform="matrix(1,0,0,1,352,148)">
+                <text kerning="0" x="-10.837px" y="0px" style="font-family:'Menlo-Regular', 'Menlo', monospace;font-size:12px;font-kerning:none;fill:rgb(148,163,184);fill-opacity:0.45;">Z16</text>
+            </g>
+        </g>
+    </g>
+    <g transform="matrix(0.424063,0,0,0.410779,449.309864,207.182471)">
+        <path d="M131.702,115C147.32,115 160,128.09 160,144.213L160,169.787C160,185.91 147.32,199 131.702,199L52.298,199C36.68,199 24,185.91 24,169.787L24,144.213C24,128.09 36.68,115 52.298,115L131.702,115Z" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:4.15px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;"/>
+        <path d="M98,122L86,134L98,139L86,151" style="fill:none;fill-rule:nonzero;stroke:rgb(244,63,94);stroke-width:3.2px;stroke-miterlimit:4;"/>
+        <g transform="matrix(1,0,0,1,92,165)">
+            <text kerning="0" x="-46.02px" y="0px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:12px;font-kerning:none;fill:rgb(148,163,184);">Sol: Prime Signal</text>
+        </g>
+        <g transform="matrix(1,0,0,1,92,180)">
+            <text kerning="0" x="-20.892px" y="0px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:12px;font-kerning:none;fill:rgb(244,63,94);">φ(P) / P</text>
+        </g>
+        <g transform="matrix(1,0,0,1,92,194)">
+            <text kerning="0" x="-10.837px" y="0px" style="font-family:'Menlo-Regular', 'Menlo', monospace;font-size:12px;font-kerning:none;fill:rgb(148,163,184);fill-opacity:0.45;">E06</text>
+        </g>
+    </g>
+    <g transform="matrix(1.082969,0,0,1.082969,-174.598121,45.816144)">
+        <text kerning="0" x="503.936px" y="442.927px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:12px;font-kerning:none;fill:rgb(3,57,81);">this is Euclid&apos;s</text>
+        <g transform="matrix(12,0,0,12,516.163634,457.027119)">
+        </g>
+        <g transform="matrix(12,0,0,12,520.915634,457.027119)">
+        </g>
+        <text kerning="0" x="506.372px" y="457.027px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:12px;font-kerning:none;fill:rgb(3,57,81);"><tspan style="letter-spacing:0.08px">i</tspan><tspan style="letter-spacing:-0.26px">n</tspan><tspan style="letter-spacing:-7.64px">ﬁ</tspan><tspan x="523.886px " y="457.027px ">n</tspan>i<tspan style="letter-spacing:-0.16px">t</tspan><tspan style="letter-spacing:-0.08px">e</tspan> pr<tspan style="letter-spacing:0.08px">i</tspan>m<tspan style="letter-spacing:-0.08px">e</tspan></text>
+    </g>
+    <g transform="matrix(0.676733,0,0,0.676733,62.34741,-33.198852)">
+        <text kerning="0" x="517.79px" y="442.927px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:12px;font-kerning:none;fill:rgb(244,63,94);">s<tspan style="letter-spacing:0.08px">i</tspan>ng<tspan style="letter-spacing:-0.3px">l</tspan><tspan style="letter-spacing:0.12px">e</tspan><tspan style="letter-spacing:-0.18px">-</tspan>tw<tspan style="letter-spacing:0.08px">i</tspan>n</text>
+        <text kerning="0" x="533.414px" y="457.027px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:12px;font-kerning:none;fill:rgb(244,63,94);">pr<tspan style="letter-spacing:0.08px">i</tspan>mo<tspan style="letter-spacing:0.08px">i</tspan><tspan style="letter-spacing:-0.1px">r</tspan>e</text>
+    </g>
+    <g transform="matrix(1.082969,0,0,1.082969,-372.677718,-383.66707)">
+        <g transform="matrix(12,0,0,12,495.883605,442.927119)">
+        </g>
+        <g transform="matrix(12,0,0,12,500.635605,442.927119)">
+        </g>
+        <text kerning="0" x="495.806px" y="442.927px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:12px;font-kerning:none;fill:rgb(245,158,11);"><tspan style="letter-spacing:-7.64px">ﬁ</tspan><tspan x="503.606px " y="442.927px ">n</tspan>d a<tspan style="letter-spacing:-0.18px">l</tspan>l n<tspan style="letter-spacing:0.08px">u</tspan>mbers</text>
+        <text kerning="0" x="495.806px" y="457.027px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:12px;font-kerning:none;fill:rgb(245,158,11);">th<tspan style="letter-spacing:-0.26px">a</tspan>t<tspan style="letter-spacing:-0.16px"> </tspan>d<tspan style="letter-spacing:-0.08px">o</tspan> n<tspan style="letter-spacing:-0.28px">o</tspan>t</text>
+        <text kerning="0" x="495.806px" y="471.127px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:12px;font-kerning:none;fill:rgb(245,158,11);"><tspan style="letter-spacing:0.08px">i</tspan><tspan style="letter-spacing:-0.26px">n</tspan><tspan style="letter-spacing:-0.16px">t</tspan>erse<tspan style="letter-spacing:-0.28px">c</tspan>t <tspan style="letter-spacing:-0.26px">a</tspan>t th<tspan style="letter-spacing:-0.08px">e</tspan></text>
+        <text kerning="0" x="495.806px" y="485.227px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:12px;font-kerning:none;fill:rgb(245,158,11);"><tspan style="letter-spacing:-0.08px">f</tspan>o<tspan style="letter-spacing:-0.3px">l</tspan>ded g<tspan style="letter-spacing:-0.1px">r</tspan>o<tspan style="letter-spacing:0.08px">u</tspan><tspan style="letter-spacing:-0.08px">p</tspan></text>
+        <text kerning="0" x="495.806px" y="499.327px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:12px;font-kerning:none;fill:rgb(245,158,11);">end node</text>
+        <text kerning="0" x="495.806px" y="513.427px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:12px;font-kerning:none;fill:rgb(245,158,11);">&quot;P&quot;</text>
+    </g>
+    <g transform="matrix(1.082969,0,0,1.082969,-194.94193,-442.806082)">
+        <text kerning="0" x="495.806px" y="442.927px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:12px;font-kerning:none;fill:rgb(245,158,11);">Th<tspan style="letter-spacing:-0.08px">e </tspan>who<tspan style="letter-spacing:-0.3px">l</tspan><tspan style="letter-spacing:-0.08px">e</tspan><tspan style="letter-spacing:-0.16px"> </tspan><tspan style="letter-spacing:-0.24px">o</tspan>f <tspan style="letter-spacing:-0.08px">E</tspan>u<tspan style="letter-spacing:-0.08px">c</tspan><tspan style="letter-spacing:-0.06px">l</tspan>i<tspan style="letter-spacing:-0.1px">d</tspan><tspan style="letter-spacing:-0.89px">&apos;</tspan>s</text>
+        <text kerning="0" x="495.806px" y="457.027px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:12px;font-kerning:none;fill:rgb(245,158,11);">p<tspan style="letter-spacing:-0.1px">r</tspan>o<tspan style="letter-spacing:-0.24px">o</tspan>f <tspan style="letter-spacing:-0.28px">k</tspan><tspan style="letter-spacing:-0.08px">e</tspan><tspan style="letter-spacing:-0.12px">y</tspan>s <tspan style="letter-spacing:-0.16px">t</tspan><tspan style="letter-spacing:-0.08px">o</tspan> th<tspan style="letter-spacing:-0.08px">e</tspan> <tspan style="letter-spacing:0.08px">i</tspan>nput</text>
+        <text kerning="0" x="495.806px" y="471.127px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:12px;font-kerning:none;fill:rgb(245,158,11);">set&apos;s primorial group</text>
+    </g>
+    <g transform="matrix(0.790797,0,0,1.790051,90.542315,-330.522222)">
+        <g transform="matrix(1.264547,-0,-0,0.558643,-114.494999,184.644049)">
+            <path d="M495.156,407.604L490.665,398.6L486.156,407.596L490.66,403.1L495.156,407.604Z" style="fill:rgb(56,189,248);"/>
+            <path d="M490.66,403.1C490.576,438.339 488.935,519.748 458.267,522.778" style="fill:none;stroke:rgb(56,189,248);stroke-width:1.5px;stroke-dasharray:0.75,3,0,0,0,0;stroke-dashoffset:75;"/>
+        </g>
+    </g>
+    <g transform="matrix(1.082969,0,0,1.082969,-102.770262,33.652768)">
+        <g transform="matrix(0.923387,-0,-0,0.923387,94.896743,-31.074534)">
+            <path d="M283.693,183.054L285.061,193.699L275.724,188.406L282.385,189.714L283.693,183.054Z" style="fill:rgb(245,158,11);"/>
+            <path d="M227.829,154.932C268.874,154.654 271.305,172.093 282.385,189.714" style="fill:none;stroke:rgb(245,158,11);stroke-width:1.6px;stroke-dasharray:0.8,3.2,0,0,0,0;stroke-dashoffset:80;"/>
+        </g>
+    </g>
+    <g transform="matrix(1.082969,0,0,1.082969,-136.964204,175.882405)">
+        <g transform="matrix(0.923387,-0,-0,0.923387,126.47099,-162.407558)">
+            <path d="M238.821,286.858L249.304,289.162L241.171,296.166L244.65,290.337L238.821,286.858Z" style="fill:rgb(245,158,11);"/>
+            <path d="M193.635,297.161C233.415,296.892 232.217,293.863 244.65,290.337" style="fill:none;stroke:rgb(245,158,11);stroke-width:1.6px;stroke-dasharray:0.8,3.2,0,0,0,0;stroke-dashoffset:80;"/>
+        </g>
+    </g>
+    <g transform="matrix(1.389012,0,0,1.345501,-212.138528,-149.448344)">
+        <g transform="matrix(0.754907,0,0,0.754907,124.606974,178.676291)">
+            <g transform="matrix(0.503943,0,0,0.503943,357.459749,147.965076)">
+                <g>
+                    <path d="M107.076,232C117.52,232 126,240.754 126,251.536L126,270.464C126,281.246 117.52,290 107.076,290L48.924,290C38.48,290 30,281.246 30,270.464L30,251.536C30,240.754 38.48,232 48.924,232L107.076,232Z" style="fill:rgb(19,26,43);stroke:rgb(56,189,248);stroke-width:2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;"/>
+                </g>
+            </g>
+            <g transform="matrix(0.503943,0,0,0.503943,359.599182,144.781236)">
+                <g>
+                    <path d="M107.076,232C117.52,232 126,240.754 126,251.536L126,270.464C126,281.246 117.52,290 107.076,290L48.924,290C38.48,290 30,281.246 30,270.464L30,251.536C30,240.754 38.48,232 48.924,232L107.076,232Z" style="fill:rgb(19,26,43);stroke:rgb(56,189,248);stroke-width:2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;"/>
+                </g>
+            </g>
+            <g transform="matrix(0.503943,0,0,0.503943,362.071661,141.493207)">
+                <g>
+                    <path d="M107.076,232C117.52,232 126,240.754 126,251.536L126,270.464C126,281.246 117.52,290 107.076,290L48.924,290C38.48,290 30,281.246 30,270.464L30,251.536C30,240.754 38.48,232 48.924,232L107.076,232Z" style="fill:rgb(19,26,43);stroke:rgb(56,189,248);stroke-width:2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;"/>
+                    <g transform="matrix(1,0,0,1,78,252)">
+                        <text kerning="0" x="-22.508px" y="0px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:13.5px;font-kerning:none;fill:rgb(226,232,240);">factors</text>
+                    </g>
+                    <g transform="matrix(1,0,0,1,78,268)">
+                        <text kerning="0" x="-24.404px" y="0px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:12px;font-kerning:none;fill:rgb(148,163,184);">d | r + 2P</text>
+                    </g>
+                    <g transform="matrix(1,0,0,1,78,284)">
+                        <text kerning="0" x="-10.837px" y="0px" style="font-family:'Menlo-Regular', 'Menlo', monospace;font-size:12px;font-kerning:none;fill:rgb(148,163,184);fill-opacity:0.45;">V12</text>
+                    </g>
+                </g>
+            </g>
+        </g>
+        <g transform="matrix(0.38043,0,0,0.38043,207.997081,203.127971)">
+            <path d="M389.076,302C399.52,302 408,310.754 408,321.536L408,330.464C408,341.246 399.52,350 389.076,350L350.924,350C340.48,350 332,341.246 332,330.464L332,321.536C332,310.754 340.48,302 350.924,302L389.076,302Z" style="fill:rgb(19,26,43);stroke:rgb(245,158,11);stroke-width:3.33px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;"/>
+            <g transform="matrix(1,0,0,1,370,321)">
+                <text kerning="0" x="-3.502px" y="0px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:18px;font-kerning:none;fill:rgb(245,158,11);">r</text>
+            </g>
+            <g transform="matrix(1,0,0,1,370,335)">
+                <text kerning="0" x="-12.838px" y="0px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:12px;font-kerning:none;fill:rgb(148,163,184);">r &lt; P</text>
+            </g>
+            <g transform="matrix(1,0,0,1,370,346)">
+                <text kerning="0" x="-10.837px" y="0px" style="font-family:'Menlo-Regular', 'Menlo', monospace;font-size:12px;font-kerning:none;fill:rgb(148,163,184);fill-opacity:0.45;">R10</text>
+            </g>
+        </g>
+        <g transform="matrix(0.38043,0,0,0.38043,286.524172,251.489763)">
+            <path d="M267.19,264C287.506,264 304,281.027 304,302C304,322.973 287.506,340 267.19,340L182.81,340C162.494,340 146,322.973 146,302C146,281.027 162.494,264 182.81,264L267.19,264Z" style="fill:rgb(19,26,43);stroke:rgb(56,189,248);stroke-width:2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;"/>
+            <g transform="matrix(1,0,0,1,225,281)">
+                <text kerning="0" x="-19.101px" y="0px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:12.5px;font-kerning:none;fill:rgb(226,232,240);">Factor</text>
+            </g>
+            <g transform="matrix(1,0,0,1,225,298)">
+                <text kerning="0" x="-26.35px" y="0px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:12px;font-kerning:none;fill:rgb(148,163,184);">n = r + 2P</text>
+            </g>
+            <g transform="matrix(1,0,0,1,225,315)">
+                <text kerning="0" x="-51.759px" y="0px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:12px;font-kerning:none;fill:rgb(148,163,184);">2..d..n+1 | n !mod d</text>
+            </g>
+            <g transform="matrix(1,0,0,1,225,332)">
+                <text kerning="0" x="-10.837px" y="0px" style="font-family:'Menlo-Regular', 'Menlo', monospace;font-size:12px;font-kerning:none;fill:rgb(148,163,184);fill-opacity:0.45;">D11</text>
+            </g>
+        </g>
+        <g transform="matrix(0.754907,0,0,0.754907,429.536295,262.455316)">
+            <g transform="matrix(0.503943,0,0,0.503943,11.905362,3.193347)">
+                <circle cx="78" cy="330" r="20" style="fill:rgb(19,26,43);stroke:rgb(56,189,248);stroke-width:3.33px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;"/>
+            </g>
+            <g transform="matrix(0.503943,0,0,0.503943,51.212936,168.486733)">
+                <text kerning="0" x="-11.111px" y="0px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:12.5px;font-kerning:none;fill:rgb(226,232,240);">min</text>
+            </g>
+            <g transform="matrix(0.503943,0,0,0.503943,51.212936,176.045882)">
+                <text kerning="0" x="-10.837px" y="0px" style="font-family:'Menlo-Regular', 'Menlo', monospace;font-size:12px;font-kerning:none;fill:rgb(148,163,184);fill-opacity:0.45;">K13</text>
+            </g>
+        </g>
+        <g transform="matrix(0.38043,0,0,0.38043,475.71791,236.322536)">
+            <g transform="matrix(0.695995,0,0,1.12012,24.624401,-48.768721)">
+                <path d="M106.81,374C121.816,374 134,381.815 134,391.441L134,420.559C134,430.185 121.816,438 106.81,438L55.19,438C40.184,438 28,430.185 28,420.559L28,391.441C28,381.815 40.184,374 55.19,374L106.81,374Z" style="fill:rgb(19,26,43);stroke:rgb(56,189,248);stroke-width:3.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;"/>
+            </g>
+            <g transform="matrix(1,0,0,1,81,399)">
+                <text kerning="0" x="-6.108px" y="0px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:20px;font-kerning:none;fill:rgb(226,232,240);">q</text>
+            </g>
+            <g transform="matrix(1,0,0,1,81,416)">
+                <text kerning="0" x="-19.206px" y="0px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:12px;font-kerning:none;fill:rgb(148,163,184);">q</text>
+                <text kerning="0" x="-9.198px" y="0px" style="font-family:'AppleSDGothicNeo-Regular', 'Apple SD Gothic Neo';font-size:12px;font-kerning:none;fill:rgb(148,163,184);">∉</text>
+                <text kerning="0" x="4.516px" y="0px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:12px;font-kerning:none;fill:rgb(148,163,184);">{p}</text>
+            </g>
+            <g transform="matrix(1,0,0,1,81,431)">
+                <text kerning="0" x="-10.837px" y="0px" style="font-family:'Menlo-Regular', 'Menlo', monospace;font-size:12px;font-kerning:none;fill:rgb(148,163,184);fill-opacity:0.45;">F07</text>
+            </g>
+        </g>
+    </g>
+    <g transform="matrix(0.528422,0,0,0.511869,96.219579,116.164869)">
+        <circle cx="352" cy="268" r="19" style="fill:rgb(19,26,43);stroke:rgb(245,158,11);stroke-width:3.33px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;"/>
+        <g transform="matrix(1,0,0,1,352,266)">
+            <text kerning="0" x="-11.111px" y="0px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:12.5px;font-kerning:none;fill:rgb(226,232,240);">min</text>
+        </g>
+        <g transform="matrix(1,0,0,1,352,281)">
+            <text kerning="0" x="-10.837px" y="0px" style="font-family:'Menlo-Regular', 'Menlo', monospace;font-size:12px;font-kerning:none;fill:rgb(148,163,184);fill-opacity:0.45;">K09</text>
+        </g>
+    </g>
+    <g transform="matrix(0.528422,0,0,0.511869,129.912641,107.262232)">
+        <g>
+            <g transform="matrix(1,0,0,1,-10.84061,14.650334)">
+                <path d="M405.076,176C415.52,176 424,184.754 424,195.536L424,214.464C424,225.246 415.52,234 405.076,234L298.924,234C288.48,234 280,225.246 280,214.464L280,195.536C280,184.754 288.48,176 298.924,176L405.076,176Z" style="fill:rgb(19,26,43);stroke:rgb(245,158,11);stroke-width:3.33px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;"/>
+            </g>
+            <g transform="matrix(1,0,0,1,-5.953051,7.937402)">
+                <path d="M405.076,176C415.52,176 424,184.754 424,195.536L424,214.464C424,225.246 415.52,234 405.076,234L298.924,234C288.48,234 280,225.246 280,214.464L280,195.536C280,184.754 288.48,176 298.924,176L405.076,176Z" style="fill:rgb(19,26,43);stroke:rgb(245,158,11);stroke-width:3.33px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;"/>
+            </g>
+            <g transform="matrix(1,0,0,1,-1.449737,-0.048934)">
+                <path d="M405.076,176C415.52,176 424,184.754 424,195.536L424,214.464C424,225.246 415.52,234 405.076,234L298.924,234C288.48,234 280,225.246 280,214.464L280,195.536C280,184.754 288.48,176 298.924,176L405.076,176Z" style="fill:rgb(19,26,43);stroke:rgb(245,158,11);stroke-width:3.33px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;"/>
+            </g>
+            <g transform="matrix(1,0,0,1,350.550263,195.951066)">
+                <text kerning="0" x="-31.124px" y="0px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:14px;font-kerning:none;fill:rgb(245,158,11);">coprimes</text>
+            </g>
+            <g transform="matrix(1,0,0,1,350.550263,211.951066)">
+                <text kerning="0" x="-45.524px" y="0px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:12px;font-kerning:none;fill:rgb(148,163,184);">gcd(index, P) = 1</text>
+            </g>
+            <g transform="matrix(1,0,0,1,350.550263,227.951066)">
+                <text kerning="0" x="-10.837px" y="0px" style="font-family:'Menlo-Regular', 'Menlo', monospace;font-size:12px;font-kerning:none;fill:rgb(148,163,184);fill-opacity:0.45;">G09</text>
+            </g>
+        </g>
+    </g>
+    <g transform="matrix(1.082969,0,0,1.082969,-102.770262,33.652768)">
+        <path d="M454.964,116.561L422.459,165.425" style="fill:none;"/>
+        <g transform="matrix(0.923387,-0,-0,0.923387,94.896743,-31.074534)">
+            <path d="M360.561,209.469L354.74,212.803L355.566,206.146L356.402,210.305L360.561,209.469Z" style="fill:rgb(73,74,73);"/>
+            <path d="M389.942,159.885C389.942,159.885 363.378,199.818 356.402,210.305" style="fill:none;stroke:rgb(73,74,73);stroke-width:1px;stroke-dasharray:0.5,2,0,0,0,0;stroke-dashoffset:50;"/>
+        </g>
+    </g>
+    <g transform="matrix(1.082969,0,0,1.082969,-102.770262,33.652768)">
+        <g opacity="0.33">
+            <path d="M445.362,114.914L365.163,232.451" style="fill:none;"/>
+            <g transform="matrix(0.923387,-0,-0,0.923387,94.896743,-31.074534)">
+                <path d="M298.55,282.125L292.69,285.39L293.594,278.743L294.381,282.912L298.55,282.125Z" style="fill:rgb(73,74,73);"/>
+                <path d="M379.543,158.102C379.543,158.102 306.49,265.166 294.381,282.912" style="fill:none;stroke:rgb(73,74,73);stroke-width:1px;stroke-dasharray:0.5,2,0,0,0,0;stroke-dashoffset:50;"/>
+            </g>
+        </g>
+    </g>
+    <g transform="matrix(1.082969,0,0,1.082969,-102.770262,33.652768)">
+        <g opacity="0.33">
+            <path d="M467.479,116.819L369.123,267.182" style="fill:none;"/>
+            <g transform="matrix(0.923387,-0,-0,0.923387,94.896743,-31.074534)">
+                <path d="M302.774,319.624L296.979,323.003L297.753,316.339L298.621,320.492L302.774,319.624Z" style="fill:rgb(73,74,73);"/>
+                <path d="M403.495,160.164C403.495,160.164 312.064,299.941 298.621,320.492" style="fill:none;stroke:rgb(73,74,73);stroke-width:1px;stroke-dasharray:0.5,2,0,0,0,0;stroke-dashoffset:50;"/>
+            </g>
+        </g>
+    </g>
+    <g transform="matrix(1.082969,0,0,1.082969,-149.219803,32.269772)">
+        <path d="M430.317,136.95L420.544,150.983" style="fill:none;"/>
+        <g transform="matrix(0.923387,-0,-0,0.923387,137.787653,-29.797493)">
+            <path d="M312.107,192.57L306.216,195.779L307.183,189.141L307.931,193.318L312.107,192.57Z" style="fill:rgb(73,74,73);"/>
+            <path d="M316.8,180.582C316.8,180.582 310.927,189.015 307.931,193.318" style="fill:none;stroke:rgb(73,74,73);stroke-width:1px;stroke-dasharray:0.5,2,0,0,0,0;stroke-dashoffset:50;"/>
+        </g>
+    </g>
+    <g transform="matrix(0.919673,0.434626,-0.217665,0.916889,-66.627133,-76.241734)">
+        <path d="M430.04,134.517L419.219,149.841" style="fill:none;"/>
+        <g transform="matrix(0.977659,-0.463432,0.232091,0.980628,82.833688,43.88761)">
+            <path d="M292.935,242.351L286.302,243.35L289.483,237.444L288.756,241.623L292.935,242.351Z" style="fill:rgb(73,74,73);"/>
+            <path d="M299.59,234.002C299.59,234.002 292.595,238.922 288.756,241.623" style="fill:none;stroke:rgb(73,74,73);stroke-width:1px;stroke-dasharray:0.5,2,0,0,0,0;stroke-dashoffset:50;"/>
+        </g>
+    </g>
+    <g transform="matrix(0.919673,0.434626,-0.217665,0.916889,-66.627133,-76.241734)">
+        <path d="M423.515,137.874L419.248,149.588" style="fill:none;"/>
+        <g transform="matrix(0.977659,-0.463432,0.232091,0.980628,82.833688,43.88761)">
+            <path d="M292.341,240.047L286.384,243.13L287.492,236.514L288.15,240.705L292.341,240.047Z" style="fill:rgb(73,74,73);"/>
+            <path d="M292.858,234.244C292.858,234.244 290.067,238.074 288.15,240.705" style="fill:none;stroke:rgb(73,74,73);stroke-width:1px;stroke-dasharray:0.5,2,0,0,0,0;stroke-dashoffset:50;"/>
+        </g>
+    </g>
+    <g transform="matrix(1.198364,-0.165687,-0.165687,1.320868,-185.237896,125.885272)">
+        <path d="M433.545,136.076L413.11,140.734" style="fill:none;"/>
+        <g transform="matrix(0.849199,0.106522,0.106522,0.77044,143.894325,-77.255166)">
+            <path d="M293.173,244.017L286.5,243.329L291.054,238.403L289.307,242.27L293.173,244.017Z" style="fill:rgb(73,74,73);"/>
+            <path d="M311.761,233.791C311.761,233.791 295.888,239.785 289.307,242.27" style="fill:none;stroke:rgb(73,74,73);stroke-width:1px;stroke-dasharray:0.5,2,0,0,0,0;stroke-dashoffset:50;"/>
+        </g>
+    </g>
+    <g transform="matrix(1.082969,0,0,1.082969,-126.477447,32.269772)">
+        <path d="M430.317,136.95L420.544,150.983" style="fill:none;"/>
+        <g transform="matrix(0.923387,-0,-0,0.923387,116.787653,-29.797493)">
+            <path d="M334.849,192.57L328.959,195.779L329.926,189.141L330.673,193.318L334.849,192.57Z" style="fill:rgb(73,74,73);"/>
+            <path d="M339.543,180.582C339.543,180.582 333.669,189.015 330.673,193.318" style="fill:none;stroke:rgb(73,74,73);stroke-width:1px;stroke-dasharray:0.5,2,0,0,0,0;stroke-dashoffset:50;"/>
+        </g>
+    </g>
+    <g transform="matrix(1.082969,0,0,1.082969,-115.647753,32.269772)">
+        <path d="M430.317,136.95L420.544,150.983" style="fill:none;"/>
+        <g transform="matrix(0.923387,-0,-0,0.923387,106.787653,-29.797493)">
+            <path d="M345.679,192.57L339.788,195.779L340.756,189.141L341.503,193.318L345.679,192.57Z" style="fill:rgb(73,74,73);"/>
+            <path d="M350.373,180.582C350.373,180.582 344.499,189.015 341.503,193.318" style="fill:none;stroke:rgb(73,74,73);stroke-width:1px;stroke-dasharray:0.5,2,0,0,0,0;stroke-dashoffset:50;"/>
+        </g>
+    </g>
+    <g>
+        <path d="M512.842,165.595L506.000,165.800L510.543,170.920L510.040,167.544L512.842,165.595Z" style="fill:rgb(73,74,73);"/>
+        <path d="M537.500,179.400L510.040,167.544" style="fill:none;stroke:rgb(73,74,73);stroke-width:1px;stroke-dasharray:0.5,2,0,0,0,0;stroke-dashoffset:50;"/>
+    </g>
+    <g>
+        <path d="M522.842,165.595L516.000,165.800L520.543,170.920L520.040,167.544L522.842,165.595Z" style="fill:rgb(73,74,73);"/>
+        <path d="M547.500,179.400L520.040,167.544" style="fill:none;stroke:rgb(73,74,73);stroke-width:1px;stroke-dasharray:0.5,2,0,0,0,0;stroke-dashoffset:50;"/>
+    </g>
+    <g>
+        <path d="M552.344,164.900L545.500,165.000L549.964,170.189L549.512,166.806L552.344,164.900Z" style="fill:rgb(73,74,73);"/>
+        <path d="M577.500,179.400L549.512,166.806" style="fill:none;stroke:rgb(73,74,73);stroke-width:1px;stroke-dasharray:0.5,2,0,0,0,0;stroke-dashoffset:50;"/>
+    </g>
+    <g>
+        <path d="M561.020,160.785L554.200,160.200L558.123,165.809L558.012,162.398L561.020,160.785Z" style="fill:rgb(73,74,73);"/>
+        <path d="M587.500,179.400L558.012,162.398" style="fill:none;stroke:rgb(73,74,73);stroke-width:1px;stroke-dasharray:0.5,2,0,0,0,0;stroke-dashoffset:50;"/>
+    </g>
+    <g transform="matrix(1.082969,0,0,1.082969,-158.966527,32.269772)">
+        <path d="M430.317,136.95L420.544,150.983" style="fill:none;"/>
+        <g transform="matrix(0.923387,-0,-0,0.923387,146.787653,-29.797493)">
+            <path d="M302.36,192.57L296.469,195.779L297.437,189.141L298.184,193.318L302.36,192.57Z" style="fill:rgb(73,74,73);"/>
+            <path d="M307.054,180.582C307.054,180.582 301.18,189.015 298.184,193.318" style="fill:none;stroke:rgb(73,74,73);stroke-width:1px;stroke-dasharray:0.5,2,0,0,0,0;stroke-dashoffset:50;"/>
+        </g>
+    </g>
+    <g transform="matrix(0.682297,-0.176269,-0.176269,1.005423,114.170506,136.179969)">
+        <g transform="matrix(1.53517,0.269143,0.269143,1.041792,-211.922931,-172.599296)">
+            <path d="M363.275,347.728L367.559,352.89L360.859,353.22L364.813,351.682L363.275,347.728Z" style="fill:rgb(73,74,73);"/>
+            <path d="M347.703,344.155C347.703,344.155 359.363,349.284 364.813,351.682" style="fill:none;stroke:rgb(73,74,73);stroke-width:1px;stroke-dasharray:0.5,2,0,0,0,0;stroke-dashoffset:50;"/>
+        </g>
+    </g>
+    <g transform="matrix(0.523525,-0.246117,-0.246117,0.974694,197.681995,181.334589)">
+        <g transform="matrix(2.167418,0.547289,0.547289,1.164157,-527.701785,-319.291015)">
+            <path d="M355.232,352.604L359.515,357.766L352.815,358.096L356.769,356.558L355.232,352.604Z" style="fill:rgb(73,74,73);"/>
+            <path d="M345.882,351.768C345.882,351.768 352.788,354.807 356.769,356.558" style="fill:none;stroke:rgb(73,74,73);stroke-width:1px;stroke-dasharray:0.5,2,0,0,0,0;stroke-dashoffset:50;"/>
+        </g>
+    </g>
+    <g transform="matrix(0.669904,-0.18172,-0.18172,1.003025,105.456135,157.470382)">
+        <g transform="matrix(1.569904,0.284423,0.284423,1.048514,-210.344231,-195.104086)">
+            <path d="M347.414,365.874L351.698,371.036L344.998,371.366L348.952,369.828L347.414,365.874Z" style="fill:rgb(73,74,73);"/>
+            <path d="M332.328,362.515C332.328,362.515 343.608,367.477 348.952,369.828" style="fill:none;stroke:rgb(73,74,73);stroke-width:1px;stroke-dasharray:0.5,2,0,0,0,0;stroke-dashoffset:50;"/>
+        </g>
+    </g>
+    <g transform="matrix(1.14928,0.029051,0.029051,1.095697,-166.924008,46.170818)">
+        <g transform="matrix(0.870694,-0.023086,-0.023086,0.913273,146.40557,-46.02011)">
+            <path d="M347.49,374.32L351.782,379.475L345.083,379.815L349.034,378.271L347.49,374.32Z" style="fill:rgb(73,74,73);"/>
+            <path d="M317.558,364.481C317.558,364.481 340.909,374.711 349.034,378.271" style="fill:none;stroke:rgb(73,74,73);stroke-width:1px;stroke-dasharray:0.5,2,0,0,0,0;stroke-dashoffset:50;"/>
+        </g>
+    </g>
+    <g transform="matrix(1.082969,0,0,1.082969,-196.945963,243.489708)">
+        <text kerning="0" x="762.687px" y="175.368px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:12px;font-kerning:none;fill:rgb(244,63,94);">This is<tspan style="letter-spacing:-0.16px"> </tspan>o<tspan style="letter-spacing:0.08px">u</tspan><tspan x="814.215px " y="175.368px ">r</tspan> n<tspan style="letter-spacing:-0.08px">e</tspan>w</text>
+        <text kerning="0" x="764.601px" y="189.468px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:12px;font-kerning:none;fill:rgb(244,63,94);"><tspan style="letter-spacing:-0.2px">g</tspan>ene<tspan style="letter-spacing:-0.22px">r</tspan><tspan style="letter-spacing:-0.26px">a</tspan><tspan style="letter-spacing:-0.16px">t</tspan>or and</text>
+        <text kerning="0" x="762.414px" y="203.568px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:12px;font-kerning:none;fill:rgb(244,63,94);">ana<tspan style="letter-spacing:-0.24px">l</tspan><tspan style="letter-spacing:-0.12px">y</tspan>sis<tspan style="letter-spacing:-0.16px"> </tspan>on th<tspan style="letter-spacing:-0.08px">e</tspan></text>
+        <text kerning="0" x="791.535px" y="217.668px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:12px;font-kerning:none;fill:rgb(244,63,94);">dual</text>
+    </g>
+    <g transform="matrix(1.082969,0,0,1.082969,-132.78677,-4.874255)">
+        <text kerning="0" x="234px" y="229.664px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:8.31px;font-kerning:none;fill:rgb(245,158,11);">store the lowest</text>
+        <text kerning="0" x="233px" y="239.429px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:8.31px;font-kerning:none;fill:rgb(245,158,11);">number coprime</text>
+        <text kerning="0" x="233px" y="249.193px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:8.31px;font-kerning:none;fill:rgb(245,158,11);">to (gcd = 1) P</text>
+        <text kerning="0" x="248.327px" y="280.723px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:8.31px;font-kerning:none;fill:rgb(245,158,11);">the smallest</text>
+        <text kerning="0" x="228.273px" y="290.488px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:8.31px;font-kerning:none;fill:rgb(245,158,11);">&quot;locally irregular&quot;</text>
+        <text kerning="0" x="225.818px" y="300.253px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:8.31px;font-kerning:none;fill:rgb(245,158,11);">number within the</text>
+        <text kerning="0" x="235px" y="310.018px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:8.31px;font-kerning:none;fill:rgb(245,158,11);">primorial&apos;s span</text>
+    </g>
+    <g transform="matrix(0.624328,0,0,0.624328,257.590849,89.144898)">
+        <text kerning="0" x="635.754px" y="28px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:12px;font-kerning:none;fill:rgb(236,73,103);">Euclid needed only 3 arbitrary</text>
+        <text kerning="0" x="635.754px" y="42px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:12px;font-kerning:none;fill:rgb(236,73,103);">primes; this generator is</text>
+        <text kerning="0" x="635.754px" y="56px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:12px;font-kerning:none;fill:rgb(236,73,103);">exhaustive through t.</text>
+        <text kerning="0" x="635.754px" y="80px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:12px;font-kerning:none;fill:rgb(236,73,103);">That restriction is what buys</text>
+        <text kerning="0" x="635.754px" y="94px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:12px;font-kerning:none;fill:rgb(236,73,103);">N &lt; q and moiré crystallization</text>
+        <text kerning="0" x="635.754px" y="108px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:12px;font-kerning:none;fill:rgb(236,73,103);">below p<tspan dy="2" style="font-size:8.5px;">next</tspan><tspan dy="-2">²</tspan> for twin bounds.</text>
+    </g>
+    <g transform="matrix(-1.051588,0.094817,0.147219,-0.92725,1347.715751,464.157489)">
+        <g transform="matrix(-0.964754,-0.098652,-0.153174,-1.094121,1371.311237,640.799509)">
+            <path d="M622.581,174.52L611.937,175.898L617.221,166.556C616.57,169.887 619.25,173.869 622.581,174.52Z" style="fill:rgb(236,73,103);"/>
+            <path d="M645.408,153.372C645.408,153.372 628.019,165.075 618.308,171.61" style="fill:none;stroke:rgb(236,73,103);stroke-width:1.6px;"/>
+        </g>
+    </g>
+    <g transform="matrix(1,0,0,1,3.636171,-29.686704)">
+        <g transform="matrix(0.948025,0,0,0.772116,-6.817365,75.523347)">
+            <path d="M296.496,503.097L296.496,631.292C296.496,634.816 295.356,638.195 293.326,640.687C291.297,643.179 288.544,644.579 285.674,644.579C261.901,644.579 205.314,644.579 181.109,644.579C174.868,644.579 169.809,638.368 169.809,630.705C169.809,595.069 169.809,503.097 169.809,503.097L296.496,503.097Z" style="fill:rgb(230,232,233);"/>
+        </g>
+        <g transform="matrix(0.67739,0,0,0.67739,-170.238774,196.53367)">
+            <text kerning="0" x="495.806px" y="440.872px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:9.234px;font-kerning:none;">build `n = r + 2P` using the</text>
+            <text kerning="0" x="495.806px" y="452.954px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:9.234px;font-kerning:none;">lowest &quot;local-irregular&quot;</text>
+            <text kerning="0" x="600px" y="452.954px" style="font-family:'JetBrainsMono-Regular', 'JetBrains Mono', monospace;font-size:9.153px;font-kerning:none;">`r`</text>
+            <text kerning="0" x="495.806px" y="474.653px" style="font-family:'PublicSans-Bold', 'Public Sans';font-weight:700;font-size:9.234px;font-kerning:none;">Wide search.</text>
+            <text kerning="0" x="556px" y="474.653px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:9.234px;font-kerning:none;">test `d` from `2`</text>
+            <text kerning="0" x="495.806px" y="485.503px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:9.234px;font-kerning:none;">up to `n` (just past `2P`)</text>
+            <text kerning="0" x="495.806px" y="507.203px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:9.234px;font-kerning:none;">find zero remainder into `n`</text>
+            <text kerning="0" x="495.806px" y="528.902px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:9.234px;font-kerning:none;">and take the lowest</text>
+        </g>
+        <g transform="matrix(1,0,0,1.496606,-15.643172,-276.097369)">
+            <path d="M277.255,487.54C284.726,487.54 290.782,491.586 290.782,496.578L290.782,506.161L170.394,506.161L170.394,494.89C170.394,490.831 175.32,487.54 181.396,487.54L277.255,487.54Z" style="fill:rgb(107,140,154);"/>
+        </g>
+        <g transform="matrix(0.833701,0,0,0.833701,-251.139734,102.159575)">
+            <text kerning="0" x="505.432px" y="442.927px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:12px;font-kerning:none;fill:white;">th<tspan style="letter-spacing:-0.08px">e </tspan>w<tspan style="letter-spacing:0.08px">i</tspan>nn<tspan style="letter-spacing:0.08px">i</tspan>ng s<tspan style="letter-spacing:-0.08px">e</tspan>a<tspan style="letter-spacing:-0.1px">r</tspan><tspan style="letter-spacing:-0.08px">c</tspan>h</text>
+        </g>
+    </g>
+    <path d="M455.394,154.485L444.073,147.285L456.625,142.548L450.041,147.9L455.394,154.485Z" style="fill:rgb(3,57,81);"/>
+    <path d="M468.742,149.83C468.742,149.83 457.342,148.654 450.041,147.9" style="fill:none;stroke:rgb(3,57,81);stroke-width:2px;stroke-dasharray:1,4,0,0,0,0;stroke-dashoffset:100;"/>
+    <g transform="matrix(1,0,0,1,-83.955983,7.536932)">
+        <g transform="matrix(1,-0,-0,1,83.955983,-7.536932)">
+            <path d="M374.897,160.855L361.525,159.762L370.423,149.72L367.092,157.525L374.897,160.855Z" style="fill:rgb(3,57,81);"/>
+            <path d="M377.452,153.362C377.452,153.362 371.686,155.679 367.092,157.525" style="fill:none;stroke:rgb(3,57,81);stroke-width:2px;stroke-dasharray:1,4,0,0,0,0;stroke-dashoffset:100;"/>
+        </g>
+    </g>
+    <g transform="matrix(1,0,0,1,-83.955983,7.536932)">
+        <g transform="matrix(1,-0,-0,1,83.955983,-7.536932)">
+            <path d="M292.865,310.28L294.046,323.644L282.646,316.57L290.901,318.534L292.865,310.28Z" style="fill:rgb(3,57,81);"/>
+            <path d="M282.424,304.763C282.424,304.763 287.459,312.943 290.901,318.534" style="fill:none;stroke:rgb(3,57,81);stroke-width:2px;stroke-dasharray:1,4,0,0,0,0;stroke-dashoffset:100;"/>
+        </g>
+    </g>
+    <g transform="matrix(1,0,0,1,-83.955983,7.536932)">
+        <g transform="matrix(1,-0,-0,1,83.955983,-7.536932)">
+            <path d="M416.362,370.407L427.47,377.932L414.786,382.303L421.522,377.143L416.362,370.407Z" style="fill:rgb(3,57,81);"/>
+            <path d="M407.073,375.229C407.073,375.229 415.501,376.345 421.522,377.143" style="fill:none;stroke:rgb(3,57,81);stroke-width:2px;stroke-dasharray:1,4,0,0,0,0;stroke-dashoffset:100;"/>
+        </g>
+    </g>
+    <g transform="matrix(1,0,0,1,-83.955983,7.536932)">
+        <g transform="matrix(1,-0,-0,1,83.955983,-7.536932)">
+            <path d="M458.975,373.312L470.857,379.542L458.744,385.309L464.858,379.426L458.975,373.312Z" style="fill:rgb(3,57,81);"/>
+            <path d="M449.636,379.133C449.636,379.133 458.583,379.305 464.858,379.426" style="fill:none;stroke:rgb(3,57,81);stroke-width:2px;stroke-dasharray:1,4,0,0,0,0;stroke-dashoffset:100;"/>
+        </g>
+    </g>
+    <g transform="matrix(0.970501,0,0,0.904628,7.211946,39.727825)">
+        <path d="M445.587,302.128C450.96,302.128 456.113,304.418 459.912,308.494C463.711,312.57 465.846,318.098 465.846,323.862C465.846,345.034 465.846,376.915 465.846,397.226C465.846,402.353 463.948,407.27 460.568,410.895C457.189,414.52 452.606,416.556 447.828,416.556C423.081,416.556 376.84,416.556 334.7,416.556C310.774,416.556 287.827,406.36 270.908,388.209C253.99,370.058 244.485,345.441 244.485,319.772C244.485,319.771 244.485,319.77 244.485,319.769C244.485,310.026 251.847,302.128 260.928,302.128C300.723,302.128 402.139,302.128 445.587,302.128Z" style="fill:none;stroke:rgb(3,57,81);stroke-width:2.13px;stroke-dasharray:1.066,4.264,0,0,0,0;stroke-dashoffset:106.594;"/>
+    </g>
+    <g transform="matrix(1.046551,0,0,1.02163,-10.837317,-10.848165)">
+        <path d="M266.373,425.685C272.186,425.685 276.906,430.52 276.906,436.474L276.906,532.842C276.906,538.797 272.186,543.631 266.373,543.631L171.188,543.631C165.375,543.631 160.656,538.797 160.656,532.842L160.656,436.474C160.656,430.52 165.375,425.685 171.188,425.685L266.373,425.685Z" style="fill:none;stroke:rgb(3,57,81);stroke-width:1.93px;stroke-dasharray:0.967,3.868,0,0,0,0;stroke-dashoffset:96.696;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,-124.905306,-416.494891)">
+        <g transform="matrix(0.948025,0,0,0.772116,-6.817365,75.523347)">
+            <path d="M296.496,503.097L296.496,631.292C296.496,634.816 295.356,638.195 293.326,640.687C291.297,643.179 288.544,644.579 285.674,644.579C261.901,644.579 205.314,644.579 181.109,644.579C174.868,644.579 169.809,638.368 169.809,630.705C169.809,595.069 169.809,503.097 169.809,503.097L296.496,503.097Z" style="fill:rgb(230,232,233);"/>
+        </g>
+        <g transform="matrix(0.67739,0,0,0.67739,-170.238774,196.53367)">
+            <text kerning="0" x="495.806px" y="440.872px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:9.234px;font-kerning:none;">`object`&apos;s period in Dialytika&apos;s</text>
+            <text kerning="0" x="495.806px" y="451.722px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:9.234px;font-kerning:none;">sequential fold is `P` (∏p).</text>
+            <text kerning="0" x="495.806px" y="470.500px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:9.234px;font-kerning:none;">`r` is an open residue (`gcd=1`),</text>
+            <text kerning="0" x="495.806px" y="481.500px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:9.234px;font-kerning:none;">dual to Dialytika&apos;s `decompose`</text>
+            <text kerning="0" x="495.806px" y="492.500px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:9.234px;font-kerning:none;">algorithm (`gcd &gt; 1` overlap).</text>
+            <text kerning="0" x="495.806px" y="511.500px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:9.234px;font-kerning:none;">`Factor` (D11) runs the divisor</text>
+            <text kerning="0" x="495.806px" y="522.500px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:9.234px;font-kerning:none;">search on `n = r + 2P`.</text>
+        </g>
+        <g transform="matrix(1,0,0,1.496606,-15.643172,-276.097369)">
+            <path d="M277.255,487.54C284.726,487.54 290.782,491.586 290.782,496.578L290.782,506.161L170.394,506.161L170.394,494.89C170.394,490.831 175.32,487.54 181.396,487.54L277.255,487.54Z" style="fill:rgb(107,140,154);"/>
+        </g>
+        <g transform="matrix(0.67739,0,0,0.67739,-170.025584,166.496436)">
+            <text kerning="0" x="524.039px" y="452.47px" style="font-family:'PublicSans-Regular', 'Public Sans';font-size:16.239px;font-kerning:none;fill:white;">De<tspan style="letter-spacing:-0.06px">c</tspan>omp<tspan style="letter-spacing:-0.06px">o</tspan>se</text>
+        </g>
+    </g>
+    <g transform="matrix(1.046551,0,0,1.02163,-139.378793,-397.656352)">
+        <path d="M266.373,425.685C272.186,425.685 276.906,430.52 276.906,436.474L276.906,532.842C276.906,538.797 272.186,543.631 266.373,543.631L171.188,543.631C165.375,543.631 160.656,538.797 160.656,532.842L160.656,436.474C160.656,430.52 165.375,425.685 171.188,425.685L266.373,425.685Z" style="fill:none;stroke:rgb(3,57,81);stroke-width:1.93px;stroke-dasharray:0.967,3.868,0,0,0,0;stroke-dashoffset:96.696;"/>
+    </g>
+    <g transform="matrix(0.970089,0,0,1,9.466914,0)">
+        <path d="M152.367,450.613L302.014,450.613L316.504,414.83" style="fill:none;stroke:black;stroke-width:1.32px;"/>
+    </g>
+    <defs>
+        <image id="_Image1" width="216px" height="60px" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANgAAAA8CAYAAAAE9XR5AAAACXBIWXMAAA7EAAAOxAGVKw4bAAADYUlEQVR4nO3bXU8bRxiG4Wdm1rvGGAMmTUtDo/TjqP3/J/0pVaREaUNKQhzAxPZ6P94eJLWwbAJCHlZr3ZfEwa5l6T25tePZwf35b6W7mWXllXrlSFk9UajnSmwu2X2+C7SXyanymSrXURF6miRDTcO+5Ly7z/eTb33oVNlg/k6D/FTeys1MDLSIkympZ0o0U1aN1Z+fqXZB153v7TJ7ptp1vhnarYH1ig82zF8r1MXmpwZazFulQXGqfvFeF9lPNk6Pb41sJTCz2ob5Gw3mp3GnBNroRkpepYb5K2XV2M67v61dNi4FZlbb0+lf6pWj+IMCbWSrt3aLcyV1rrPe72YuLEXmb14M8zfEBTxAVo11NHu5cn8RWK/4YCwLgQdy0m75Ufvzt0vPOP/ls8qG+etG5gJa78aicD//R97mi8i8JA3m79gtBDbAqdJh/vfi2ktmg5ylIfAgazbo+8V7eStMknxWXvESGdgo0055IUny7BoCm/d/Vz6rJw2PAmyftPosSUpCPW94FKDF1rx4lqRguSTJJ0ZgwKY5mbwV5vmXEyAOZ9XyUSkAm0VgQEQEBkREYEBEBAZERGBARAQGRERgQEQEBkREYEBEBAZERGBARAQGRERgQEQEBkREYEBEBAZERGBARAQGRERgQEQEBkREYEBEBAZERGBARAQGRERgQEQEBkREYEBEBAZE5M13mp4B2Eq168iXSpqeA2gvt/7PXJC54Hzl0kbnA7ZR5b905WfJoOFRgO0zC3uSJD9JDhseBdg+k2QoSfJF6LvSdxseB9gepqBpOJD0dZv+Ij1pdCCgtWz11mX6THLeSV8Du+48URl2H3cwYAtVLtVVery49pLknHfn3V9kco0NBrTWjafYx+xnmQuLkBYnOfKw50Y7vz7uYMC2MOkifa5p52jpKbV0VOq689R9yp4/7mDAFhinP+gyO1lZAq4c47jKTlzpu/bd7KVk9eNMB7SJW74YZS80To/X/r5ae05q0nniTkPPhtNX6laXMUYE2sskOWnu+xp1XygPg1s3L249iFj4njvb/UPd8sL287faqccynmiA8rCnq+xHTZKjO3cF7zzpO0sO3Cw5kLfSuuUnZfVnJVbI17m8rXkJAGwRc16l66hyqYqwo0lyqNql995u/w+80QAzCYplAQAAAABJRU5ErkJggg=="/>
+    </defs>
+
+    <g id="interactive-hotspots">
+      <rect class="node-hit" data-node="T00" x="629.5" y="351.0" width="57.2" height="44.2" rx="10" tabindex="0" role="button" aria-label="Inspect T00" />
+      <rect class="node-hit" data-node="H17" x="696.8" y="350.6" width="40.2" height="40.2" rx="20" tabindex="0" role="button" aria-label="Inspect H17" />
+      <rect class="node-hit" data-node="C01" x="691.8" y="295.0" width="51.3" height="43.4" rx="8" tabindex="0" role="button" aria-label="Inspect C01" />
+      <rect class="node-hit" data-node="A02" x="640.9" y="295.5" width="40.2" height="40.2" rx="20" tabindex="0" role="button" aria-label="Inspect A02" />
+      <rect class="node-hit" data-node="N03" x="640.1" y="245.1" width="38.6" height="38.6" rx="19" tabindex="0" role="button" aria-label="Inspect N03" />
+      <rect class="node-hit" data-node="P04" x="528.9" y="175.9" width="89.4" height="41.8" rx="10" tabindex="0" role="button" aria-label="Inspect P04" />
+      <rect class="node-hit" data-node="W15" x="465.3" y="123.9" width="97.8" height="44.9" rx="22" tabindex="0" role="button" aria-label="Inspect W15" />
+      <rect class="node-hit" data-node="M05" x="373.8" y="95.2" width="73.5" height="66.6" rx="12" tabindex="0" role="button" aria-label="Inspect M05" />
+      <rect class="node-hit" data-node="S08" x="539.8" y="250.7" width="55.0" height="39.2" rx="18" tabindex="0" role="button" aria-label="Inspect S08" />
+      <rect class="node-hit" data-node="E06" x="455.5" y="250.4" width="65.7" height="42.5" rx="10" tabindex="0" role="button" aria-label="Inspect E06" />
+      <rect class="node-hit" data-node="Z16" x="296.1" y="148.6" width="70.4" height="35.6" rx="18" tabindex="0" role="button" aria-label="Inspect Z16" />
+      <rect class="node-hit" data-node="G09" x="273.1" y="193.3" width="84.1" height="37.7" rx="10" tabindex="0" role="button" aria-label="Inspect G09" />
+      <rect class="node-hit" data-node="R10" x="248.2" y="274.4" width="48.2" height="32.6" rx="8" tabindex="0" role="button" aria-label="Inspect R10" />
+      <rect class="node-hit" data-node="D11" x="259.0" y="320.1" width="91.5" height="46.9" rx="23" tabindex="0" role="button" aria-label="Inspect D11" />
+      <rect class="node-hit" data-node="V12" x="352.5" y="349.4" width="58.7" height="37.7" rx="10" tabindex="0" role="button" aria-label="Inspect V12" />
+      <rect class="node-hit" data-node="F07" x="467.9" y="354.0" width="47.0" height="44.7" rx="10" tabindex="0" role="button" aria-label="Inspect F07" />
+    </g>
+</svg>
+    </div>
+
+    <article class="md-frame" id="md-frame">
+      <hr />
+      <h1 id="md-title"></h1>
+      <blockquote id="md-eq"></blockquote>
+      <p id="md-semantic"></p>
+
+      <h3>Tempo</h3>
+      <pre id="code-tempo"></pre>
+
+      <h3>Python</h3>
+      <pre id="code-python"></pre>
+
+      <h3>Rust</h3>
+      <pre id="code-rust"></pre>
+
+      <h3>Lean 4</h3>
+      <pre id="code-lean"></pre>
+    </article>
+  </main>
+
+  <div id="log-popover" role="tooltip" aria-hidden="true">
+    <div class="pop-head">
+      <span id="pop-title"></span>
+      <span class="pop-sub">t = 2..11 (P → 2310)</span>
+    </div>
+    <svg class="pop-chart" id="pop-chart" viewBox="0 0 296 62" preserveAspectRatio="none"></svg>
+    <div class="pop-rows" id="pop-rows"></div>
+  </div>
+
+  <script>
+    const NODE_DATA = {"T00": {"slug": "T00", "title": "t — Position Register", "equation": "t ∈ ℕ,   t₀ = 2   (Lean: destination = state.t + 1)", "semantic": "Current integer tested along the number line. Unlike a jump-back loop, t advances sequentially by +1 on every step so {p} exhaustively captures all primes ≤ t, buying strict growth N < q and moiré crystallization below p_next².", "tempo": "plex euclid-state {\n  * T00: current position (starts at 2)\n  t, natural\n  primes, naturals\n  primorial, natural\n  sol, real\n}", "python": "t = 2  # T00: current position on the number line", "rust": "#[derive(Clone, Debug)]\nstruct EuclidState {\n    t: u64, // T00: position\n}", "lean": "structure MarkovState where\n  t : ℕ          -- T00: position\n  supply : ℚ\n  period : ℕ"}, "H17": {"slug": "H17", "title": "Harmonic Factory", "equation": "HarmonicFactory(t) = { d ∈ ℕ | 2 ≤ d ≤ t ∧ d ∣ t }", "semantic": "Queries position t (T00) for its nontrivial divisors ≥ 2. In the moiré framework, each d ≥ 2 is a periodic wave striking multiples of d; t is hit by an earlier wave iff some 2 ≤ d < t divides t.", "tempo": "function harmonic-factory\n  from t, natural\n-> naturals\n{\n  math.divisors of t\n}", "python": "def harmonic_factory(t: int) -> list[int]:  # H17\n    return [d for d in range(2, t + 1) if t % d == 0]", "rust": "// H17: nontrivial divisors >= 2 of t\nfn harmonic_factory(t: u64) -> Vec<u64> {\n    (2..=t).filter(|&d| t % d == 0).collect()\n}", "lean": "def observe\n  (state : MarkovState) :\n  Core.Beat × ℚ :=\n  let next_position := state.t + 1\n  if Nat.Prime next_position then\n    (\n      Core.Beat.primeNode,\n      (1 : ℚ) / (next_position : ℚ)\n    )\n  else\n    (\n      Core.Beat.composite,\n      0\n    )"}, "C01": {"slug": "C01", "title": "composite?", "equation": "composite?(t) ⇔ ∃ d ∈ [2, t) : d ∣ t ⇔ |HarmonicFactory(t)| > 1", "semantic": "The single boolean branch in the control loop. True routes clockwise to Advance (A02) leaving P and Sol invariant; false means t is prime and routes up to Append (N03) to fold t into the tile.", "tempo": "function is-composite\n  from divisors, naturals\n-> boolean\n{\n  divisors.length > 1\n}", "python": "def is_composite(divisors: list[int]) -> bool:  # C01\n    return len(divisors) > 1", "rust": "// C01: true when a proper divisor >= 2 exists\nfn is_composite(divisors: &[u64]) -> bool {\n    divisors.len() > 1\n}", "lean": "-- C01: branch on Nat.Prime next_position\nmatch observed with\n| .composite =>\n  { state with\n    t := next_position }\n| .primeNode =>\n  ... -- fold t into period & supply"}, "A02": {"slug": "A02", "title": "Advance", "equation": "t' = t + 1,   P' = P,   Sol' = Sol", "semantic": "Clockwise composite bypass. Increments t by 1 without modifying {p}, P, or Sol. In Ostinato terms (decomposeRightPair), composites already share factors with object P, giving subdivisions = 1 and zero new gaps (composite inertia).", "tempo": "function advance\n  from state, euclid-state\n-> euclid-state\n{\n  new euclid-state from state\n    t: state.t + 1\n}", "python": "def advance(t: int) -> int:  # A02\n    return t + 1", "rust": "// A02: clockwise composite bypass\nfn advance(t: u64) -> u64 {\n    t + 1\n}", "lean": "| .composite =>\n  {\n    state with\n    t := next_position\n  }"}, "N03": {"slug": "N03", "title": "Append", "equation": "{p}' = {p} ∪ {t}   (when t is prime, t ∤ P)", "semantic": "Fires when composite? (C01) is false. Adjoins the new prime t into {p} (P04) and triggers Shade (S08) to scale Sol by 1 − 1/t, initiating the moiré fold Tₓ ↦ Tₜ.", "tempo": "function append-prime\n  from t, natural\n  and-to primes, naturals\n-> naturals\n{\n  primes.with t\n}", "python": "def append_prime(t: int, primes: list[int]) -> list[int]:  # N03\n    return [*primes, t]", "rust": "// N03: append newly observed prime t to {p}\nfn append_prime(t: u64, primes: &mut Vec<u64>) {\n    primes.push(t);\n}", "lean": "| .primeNode =>\n  {\n    t := next_position,\n    supply := (1 - shadow) * state.supply,\n    period := next_position * state.period\n  }"}, "P04": {"slug": "P04", "title": "primes ({p})", "equation": "{p} = { p ∈ ℙ | p ≤ t }   |   Euclid only needs any finite {p}", "semantic": "The stacked set of primes driving Multiply (W15). Classical Euclid needs only 3 arbitrary primes to get q ∉ {p}; the +1 generator builds {p} exhaustively through t, buying N < q and moiré crystallization below p_next².", "tempo": "* P04: stacked deck of primes <= t\nprimes, naturals", "python": "primes: list[int] = []  # P04: {p}, prime factors <= t", "rust": "let primes: Vec<u64> = Vec::new(); // P04: {p}", "lean": "-- P04 invariant in Euclid/Infinitude.lean\n∀ p,\n  Nat.Prime p →\n  p ≤ step.t →\n  p ∣ step.period"}, "W15": {"slug": "W15", "title": "Multiply", "equation": "P = 1;   ∀ p ∈ {p},  P ← P · p", "semantic": "Folds the finite deck {p} (P04) by multiplication into the scalar primorial P (M05). Equivalent to folding a new prime factor across subdivisions = p in Ostinato.foldLeft (span = lcm(P, p) = p · P).", "tempo": "function multiply\n  from primes, naturals\n-> natural\n{\n  fold primes by natural.mul from 1\n}", "python": "def multiply(primes: list[int]) -> int:  # W15\n    P = 1\n    for p in primes:\n        P *= p\n    return P", "rust": "// W15: fold {p} by multiplication\nfn multiply(primes: &[u64]) -> u128 {\n    primes.iter().fold(1u128, |acc, &p| acc * p as u128)\n}", "lean": "-- W15: multiplicative step update\nperiod :=\n  next_position\n  * state.period"}, "M05": {"slug": "M05", "title": "Product Series (∏p)", "equation": "P = ∏_{p ∈ {p}} p = t#", "semantic": "The primorial modulus P — the repeating tile width |Tₓ| in Moiré and object.period (l) in Dialytika's sequential fold. Every step in the Euclid witness pipeline keys to P.", "tempo": "* M05: primorial P = prod(primes)\nprimorial, natural", "python": "P: int = multiply(primes)  # M05: primorial P", "rust": "let primorial: u128 = multiply(&primes); // M05", "lean": "/-- Length of the accumulated cycle -/\nperiod : ℕ  -- M05: P = prod {p}"}, "S08": {"slug": "S08", "title": "Shade", "equation": "Sol' = Sol · (1 − 1/t)     [odd twin Dialytika: 1 − 2/t]", "semantic": "Applies the incoming prime's spectral shadow 1/t each time Append (N03) fires. Because t ≥ 2, 1 − 1/t > 0 preserves strict positivity of Sol (E06) across every finite step.", "tempo": "function shade\n  from sol, real\n  and-prime t, natural\n-> real\n{\n  sol * (1.0 - 1.0 / real t)\n}", "python": "from fractions import Fraction\n\ndef shade(sol: Fraction, t: int) -> Fraction:  # S08\n    return sol * (1 - Fraction(1, t))", "rust": "// S08: scale surviving spectral transmittance on prime t >= 2\nfn shade(sol: f64, t: u64) -> f64 {\n    sol * (1.0 - 1.0 / (t as f64))\n}", "lean": "-- S08: shadow = 1 / next_position\nsupply :=\n  (1 - shadow)\n  * state.supply"}, "E06": {"slug": "E06", "title": "Sol: Prime Signal", "equation": "Sol = ∏_{p ∈ {p}} (1 − 1/p) = φ(P) / P > 0", "semantic": "Surviving spectral transmittance (hole fraction of tile P). Lean's totient_conservation (Sol · P = φ(P)) plus 0 < Sol statically certifies 0 < φ(P), guaranteeing coprimes (G09) cannot empty without querying Sol at runtime.", "tempo": "* E06: Prime Signal = phi(P) / P\nsol, real", "python": "sol: Fraction = Fraction(1, 1)  # E06: Sol = phi(P) / P", "rust": "let sol: f64 = 1.0; // E06: surviving hole density phi(P) / P", "lean": "∧ 0 < step.supply\n∧ step.supply\n  * (step.period : ℚ)\n  = ((step.period.totient : ℕ) : ℚ)"}, "Z16": {"slug": "Z16", "title": "Enumerate", "equation": "Enumerate(P) = [0, 1, ..., P − 1]", "semantic": "Expands the scalar primorial P (M05) into residue indices over one tile span [0, P), creating the explicit 1 → many fan-out feeding coprimes (G09).", "tempo": "function enumerate-range\n  to p, natural\n-> naturals\n{\n  math.range from 0 to p\n}", "python": "def enumerate_range(P: int) -> range:  # Z16\n    return range(0, P)", "rust": "// Z16: enumerate residue indices across one tile [0, P)\nfn enumerate_range(p: u64) -> std::ops::Range<u64> {\n    0..p\n}", "lean": "-- Z16 in Euclid/Infinitude.lean\nFinset.range\n  (actuate N).period"}, "G09": {"slug": "G09", "title": "coprimes", "equation": "coprimes(P) = { index ∈ [0, P) | gcd(index, P) = 1 },   |coprimes(P)| = φ(P)", "semantic": "Holes of tile P — every residue sharing no prime factor with folded group node P. In PrimeDialytika, the two-flank counterpart is openCenters P where both k − 1 and k + 1 are coprime to P.", "tempo": "function select-coprimes\n  from stream, naturals\n  and-primorial p, natural\n-> naturals\n{\n  filter stream where math.gcd from item and p == 1\n}", "python": "import math\n\ndef select_coprimes(stream: range, P: int) -> list[int]:  # G09\n    return [index for index in stream if math.gcd(index, P) == 1]", "rust": "// G09: filter indices coprime to P\nfn select_coprimes(stream: std::ops::Range<u64>, p: u64) -> Vec<u64> {\n    stream.filter(|&idx| gcd(idx, p) == 1).collect()\n}", "lean": "-- G09 via Nat.totient_eq_card_coprime\nFinset.filter\n  (Nat.Coprime (actuate N).period)\n  (Finset.range (actuate N).period)"}, "R10": {"slug": "R10", "title": "r — Coprime Residue", "equation": "r = min { k ∈ [0, P) | gcd(k, P) = 1 } < P", "semantic": "Lowest coprime residue within P's span (r = 1 for P > 1; r = 0 for P = 1). Corresponds to Lean's open witness residue, not object's period (P) and not decompose (gcd > 1).", "tempo": "* R10: lowest coprime residue r < P\nr, natural", "python": "r: int = min(coprimes)  # R10: r < P with gcd(r, P) == 1", "rust": "let r: u64 = *coprimes.iter().min().expect(\"nonempty by Sol > 0\"); // R10", "lean": "-- R10: witness unpacked from 0 < φ(P)\nrcases totient_pos with ⟨\n  residue,\n  in_coprimes\n⟩"}, "D11": {"slug": "D11", "title": "Factor", "equation": "n = r + 2P,   Factor(r, P) = { d ∈ ℕ | 2 ≤ d < n + 1 ∧ n mod d = 0 }", "semantic": "Forms n = r + 2P (two tiles past r, ensuring n ≥ 2) and scans all divisors 2 ≤ d ≤ n with zero remainder. Mirrors decomposeRight's divisor scan, except gcd(n, P) = 1 guarantees zero overlap with P.", "tempo": "function factor\n  from r, natural\n  and-primorial p, natural\n-> naturals\n{\n  store r + 2 * p into n.\n  math.range from 2 to n + 1 into candidates.\n  filter candidates where n mod item == 0\n}", "python": "def factor(r: int, P: int) -> list[int]:  # D11\n    n = r + 2 * P\n    return [d for d in range(2, n + 1) if n % d == 0]", "rust": "// D11: divisors d in [2, n] of n = r + 2P\nfn factor(r: u64, p: u64) -> Vec<u64> {\n    let n = r + 2 * p;\n    (2..=n).filter(|&d| n % d == 0).collect()\n}", "lean": "have hcop :\n  (actuate N).period.Coprime\n    (residue + 2 * (actuate N).period) :=\n  (\n    Nat.coprime_add_mul_right_right\n      (actuate N).period\n      residue\n      2\n  ).mpr in_coprimes.2"}, "V12": {"slug": "V12", "title": "factors", "equation": "factors(n) = { d ≥ 2 | d ∣ (r + 2P) }", "semantic": "Stacked set of divisors of n = r + 2P produced by Factor (D11). Always non-empty because n ≥ 2 divides itself; its smallest element q cannot lie in {p}.", "tempo": "* V12: stacked deck of divisors d | r + 2P\nfactors, naturals", "python": "factors: list[int] = factor(r, P)  # V12: divisors d | r + 2P", "rust": "let factors: Vec<u64> = factor(r, primorial); // V12", "lean": "-- V12: divisor witness via minFac_dvd\nNat.minFac_dvd\n  (residue + 2 * (actuate N).period)"}, "F07": {"slug": "F07", "title": "q — Euclid's New Prime", "equation": "q = min { d ≥ 2 | d ∣ (r + 2P) }  ⇒  q prime ∧ q ∉ {p}  (N < q under +1 sweep)", "semantic": "Euclid's new prime witness. As the least divisor ≥ 2 of n = r + 2P, q is necessarily prime; because gcd(n, P) = 1, q cannot belong to {p}. Under the exhaustive +1 sweep, q > N strictly.", "tempo": "* F07: least divisor of r + 2P -> new prime q not in {p}\nmin-value from next-factors into next-q.", "python": "q: int = min(factors)  # F07: q is prime and q not in primes", "rust": "let q: u64 = *factors.iter().min().expect(\"n >= 2 has least divisor\"); // F07", "lean": "set factor :=\n  (residue + 2 * (actuate N).period).minFac\n\nhave factor_prime :\n  Nat.Prime factor :=\n  Nat.minFac_prime (by omega)\n\nhave factor_gt :\n  N < factor := by\n  ..."}};
+
+    // Precompute exact sweep log across t = 2..11 reaching P = 2310 = 2*3*5*7*11
+    function gcd(a, b) {
+      a = Math.abs(a); b = Math.abs(b);
+      while (b !== 0) { const tmp = a % b; a = b; b = tmp; }
+      return a;
+    }
+
+    function divisorsFrom2(t) {
+      const out = [];
+      for (let d = 2; d <= t; d++) if (t % d === 0) out.push(d);
+      return out;
+    }
+
+    function divisorsOfN(n) {
+      const low = [];
+      const high = [];
+      for (let d = 2; d * d <= n; d++) {
+        if (n % d === 0) {
+          low.push(d);
+          if (d * d !== n) high.unshift(n / d);
+        }
+      }
+      const all = [...low, ...high];
+      if (!all.includes(n)) all.push(n);
+      return all;
+    }
+
+    function buildLogTo2310() {
+      const log = [];
+      let primes = [];
+      let P = 1;
+      let solNum = 1;
+      let solDen = 1;
+      let r = 0;
+      let n = 2;
+      let factors = [2];
+      let q = 2;
+
+      for (let t = 2; t <= 11; t++) {
+        const divs = divisorsFrom2(t);
+        const isComp = divs.length > 1;
+        if (!isComp) {
+          primes = [...primes, t];
+          P *= t;
+          solNum *= (t - 1);
+          solDen *= t;
+          const g = gcd(solNum, solDen);
+          solNum /= g;
+          solDen /= g;
+          r = 1;
+          n = r + 2 * P;
+          factors = divisorsOfN(n);
+          q = factors[0];
+        }
+        const phiP = Math.round((P * solNum) / solDen);
+        log.push({
+          t,
+          divs,
+          isComp,
+          nextT: t + 1,
+          primes: [...primes],
+          P,
+          solNum,
+          solDen,
+          solVal: solNum / solDen,
+          phiP,
+          r,
+          n,
+          factors,
+          q
+        });
+      }
+      return log;
+    }
+
+    const LOG = buildLogTo2310();
+
+    function stepMetricFor(slug, row) {
+      // Returns { chartVal, text, dim, branchLabel } for hover sparkchart + log rows
+      const branchLabel = row.isComp ? "comp" : "prime";
+      switch (slug) {
+        case "T00":
+          return { chartVal: row.t, text: `t = ${row.t}`, dim: false, branchLabel };
+        case "H17":
+          return { chartVal: row.divs.length, text: `[${row.divs.join(",")}]`, dim: false, branchLabel };
+        case "C01":
+          return {
+            chartVal: row.isComp ? 1 : 0.2,
+            text: row.isComp ? "true → A02" : "false → N03",
+            dim: false,
+            branchLabel
+          };
+        case "A02":
+          return {
+            chartVal: row.isComp ? row.nextT : 0,
+            text: row.isComp ? `${row.t} → ${row.nextT}` : "— (prime)",
+            dim: !row.isComp,
+            branchLabel
+          };
+        case "N03":
+          return {
+            chartVal: row.isComp ? 0 : row.t,
+            text: row.isComp ? "— (bypass)" : `append ${row.t}`,
+            dim: row.isComp,
+            branchLabel
+          };
+        case "P04":
+          return {
+            chartVal: row.primes.length,
+            text: `{${row.primes.join(",")}}`,
+            dim: row.isComp,
+            branchLabel
+          };
+        case "W15":
+          return {
+            chartVal: Math.log10(row.P),
+            text: row.isComp ? `(hold ${row.P})` : `*= ${row.t} → ${row.P}`,
+            dim: row.isComp,
+            branchLabel
+          };
+        case "M05":
+          return {
+            chartVal: Math.log10(row.P),
+            text: `P = ${row.P}`,
+            dim: row.isComp,
+            branchLabel
+          };
+        case "S08":
+          return {
+            chartVal: row.isComp ? 0 : 1 - 1 / row.t,
+            text: row.isComp ? "— (hold Sol)" : `× ${row.t - 1}/${row.t} → ${row.solNum}/${row.solDen}`,
+            dim: row.isComp,
+            branchLabel
+          };
+        case "E06":
+          return {
+            chartVal: row.solVal,
+            text: `${row.solNum}/${row.solDen} (${row.solVal.toFixed(3)})`,
+            dim: row.isComp,
+            branchLabel
+          };
+        case "Z16":
+          return {
+            chartVal: Math.log10(row.P),
+            text: `0..${row.P - 1} (${row.P})`,
+            dim: row.isComp,
+            branchLabel
+          };
+        case "G09":
+          return {
+            chartVal: Math.log10(row.phiP + 1),
+            text: `φ(${row.P}) = ${row.phiP}`,
+            dim: row.isComp,
+            branchLabel
+          };
+        case "R10":
+          return {
+            chartVal: row.r,
+            text: `r = ${row.r} (< ${row.P})`,
+            dim: row.isComp,
+            branchLabel
+          };
+        case "D11":
+          return {
+            chartVal: Math.log10(row.n),
+            text: `n = ${row.n} (scan 2..${row.n})`,
+            dim: row.isComp,
+            branchLabel
+          };
+        case "V12":
+          return {
+            chartVal: row.factors.length,
+            text: `[${row.factors.slice(0, 4).join(",")}${row.factors.length > 4 ? ",…" : ""}]`,
+            dim: row.isComp,
+            branchLabel
+          };
+        case "F07":
+          return {
+            chartVal: Math.log10(row.q),
+            text: `q = ${row.q} (∉ {p})`,
+            dim: row.isComp,
+            branchLabel
+          };
+        default:
+          return { chartVal: 0, text: "", dim: false, branchLabel };
+      }
+    }
+
+    let selectedSlug = "D11";
+    let hoveredSlug = null;
+
+    function renderMarkdown(slug) {
+      const node = NODE_DATA[slug];
+      if (!node) return;
+      selectedSlug = slug;
+      document.getElementById("md-title").textContent = `${node.slug} — ${node.title}`;
+      document.getElementById("md-eq").textContent = node.equation;
+      document.getElementById("md-semantic").textContent = node.semantic;
+      document.getElementById("code-tempo").textContent = node.tempo;
+      document.getElementById("code-python").textContent = node.python;
+      document.getElementById("code-rust").textContent = node.rust;
+      document.getElementById("code-lean").textContent = node.lean;
+
+      document.querySelectorAll(".node-hit").forEach(el => {
+        el.classList.toggle("selected", el.dataset.node === selectedSlug);
+      });
+    }
+
+    function renderPopoverContent(slug) {
+      const node = NODE_DATA[slug];
+      if (!node) return;
+      document.getElementById("pop-title").textContent = `${node.slug} · ${node.title}`;
+
+      const points = LOG.map(row => ({ row, ...stepMetricFor(slug, row) }));
+      const maxVal = Math.max(1e-6, ...points.map(p => p.chartVal));
+
+      // Draw crisp 10-bar sparkchart (W=296, H=62)
+      const svgChart = document.getElementById("pop-chart");
+      const barW = 22;
+      const gap = 6.5;
+      const padL = 7;
+      const baseH = 48;
+      let bars = "";
+      points.forEach((p, idx) => {
+        const x = padL + idx * (barW + gap);
+        const norm = Math.max(0, p.chartVal / maxVal);
+        const h = p.chartVal > 0 ? Math.max(3, Math.round(norm * (baseH - 6))) : 2;
+        const y = baseH - h;
+        const fill = p.dim
+          ? "rgba(156, 163, 175, 0.35)"
+          : p.row.isComp
+          ? "#38bdf8"
+          : "#fbbf24";
+        bars += `<rect x="${x.toFixed(1)}" y="${y}" width="${barW}" height="${h}" fill="${fill}" />`;
+        bars += `<text x="${(x + barW / 2).toFixed(1)}" y="59" text-anchor="middle" fill="#9ca3af" font-size="8.5" font-family="ui-monospace, Menlo, monospace">${p.row.t}</text>`;
+      });
+      svgChart.innerHTML = bars;
+
+      const rowsEl = document.getElementById("pop-rows");
+      rowsEl.innerHTML = points
+        .map(p => {
+          const tagCls = p.row.isComp ? "pop-tag-c" : "pop-tag-p";
+          const valCls = p.dim ? "pop-val dim" : "pop-val";
+          return `<span class="pop-t">t=${p.row.t}</span><span class="${tagCls}">${p.branchLabel}</span><span class="${valCls}">${p.text}</span>`;
+        })
+        .join("");
+    }
+
+    const popover = document.getElementById("log-popover");
+
+    function positionPopoverForElement(el) {
+      const rect = el.getBoundingClientRect();
+      const popW = 320;
+      const popH = popover.offsetHeight || 260;
+      let left = rect.right + 12;
+      if (left + popW > window.innerWidth - 12) {
+        left = rect.left - popW - 12;
+      }
+      if (left < 12) {
+        left = Math.max(12, Math.min(window.innerWidth - popW - 12, rect.left));
+      }
+      let top = rect.top - 12;
+      if (top + popH > window.innerHeight - 12) {
+        top = Math.max(12, window.innerHeight - popH - 12);
+      }
+      if (top < 12) top = 12;
+      popover.style.left = `${Math.round(left)}px`;
+      popover.style.top = `${Math.round(top)}px`;
+    }
+
+    function showPopover(slug, el) {
+      hoveredSlug = slug;
+      renderPopoverContent(slug);
+      popover.classList.add("visible");
+      popover.setAttribute("aria-hidden", "false");
+      positionPopoverForElement(el);
+    }
+
+    function hidePopover() {
+      hoveredSlug = null;
+      popover.classList.remove("visible");
+      popover.setAttribute("aria-hidden", "true");
+    }
+
+    document.querySelectorAll(".node-hit").forEach(el => {
+      const slug = el.dataset.node;
+      el.addEventListener("mouseenter", () => showPopover(slug, el));
+      el.addEventListener("mouseleave", () => hidePopover());
+      el.addEventListener("focus", () => showPopover(slug, el));
+      el.addEventListener("blur", () => hidePopover());
+      el.addEventListener("click", e => {
+        e.stopPropagation();
+        const same = hoveredSlug === slug && popover.classList.contains("visible");
+        renderMarkdown(slug);
+        if (window.matchMedia("(hover: none)").matches) {
+          if (same) hidePopover();
+          else showPopover(slug, el);
+        }
+      });
+      el.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          renderMarkdown(slug);
+        }
+      });
+    });
+
+    document.addEventListener("click", e => {
+      if (!e.target.closest(".node-hit")) hidePopover();
+    });
+
+    renderMarkdown("D11");
+  </script>
+</body>
+</html>
