@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Prime Moiré — Ostinato Subdivision</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: #d1d3d4;
+      color: #181a1d;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+    main {
+      width: 100%;
+    }
+
+    /* Sparse header */
+    header.page-head {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 22px 20px 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 18px;
+    }
+    header.page-head h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #111315;
+    }
+    .cal-strip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      color: #374151;
+    }
+    .cal-strip strong { color: #065f46; font-weight: 700; }
+    .cal-strip .open-tag { color: #9f1239; font-weight: 700; }
+
+    /* Score sheet: Ostinato Subdivision Staff */
+    section.score-stage {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 16px 6px;
+    }
+    .score-sheet {
+      background: #f5f4f0;
+      border: 1px solid rgba(17, 24, 39, 0.14);
+      border-radius: 10px;
+      padding: 16px 18px 14px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+    .score-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(17, 24, 39, 0.10);
+    }
+    .step-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+    .step-pill {
+      appearance: none;
+      border: 1px solid rgba(17, 24, 39, 0.18);
+      background: rgba(255, 255, 255, 0.65);
+      color: #1f2937;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1;
+      padding: 6px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+    .step-pill:hover {
+      background: #ffffff;
+      border-color: rgba(17, 24, 39, 0.45);
+    }
+    .step-pill.is-comp {
+      color: #6b7280;
+      border-style: dashed;
+    }
+    .step-pill.active {
+      background: #131a2b;
+      border-color: #131a2b;
+      color: #f8fafc;
+      font-weight: 700;
+    }
+    .step-pill.active.is-prime {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 1px #f59e0b inset;
+    }
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .play-btn {
+      appearance: none;
+      border: 1px solid #131a2b;
+      background: transparent;
+      color: #131a2b;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    .play-btn:hover {
+      background: #131a2b;
+      color: #f8fafc;
+    }
+    .play-btn.playing {
+      background: #be123c;
+      border-color: #be123c;
+      color: #ffffff;
+    }
+
+    .score-readout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 16px;
+      margin-bottom: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.8px;
+      color: #1f2937;
+    }
+    .score-readout .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+    }
+    .score-readout .m-key { color: #6b7280; }
+    .score-readout .m-val { font-weight: 700; color: #111827; }
+    .score-readout .m-twin-true { color: #047857; font-weight: 700; }
+    .score-readout .m-twin-false { color: #6b7280; font-weight: 600; }
+    .score-readout .m-fold { color: #b45309; font-weight: 700; }
+    .score-readout .m-comp { color: #6b7280; font-style: italic; }
+
+    /* Optional parent-center picker shown only at t = 11 (P = 2310) */
+    .parent-picker {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 6px;
+      margin: 0 0 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10.5px;
+      color: #4b5563;
+    }
+    .parent-picker.visible { display: flex; }
+    .parent-chip {
+      appearance: none;
+      border: 1px solid rgba(17, 24, 39, 0.16);
+      background: rgba(255, 255, 255, 0.55);
+      color: #374151;
+      font-family: inherit;
+      font-size: 10.5px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .parent-chip:hover { background: #fff; border-color: #131a2b; }
+    .parent-chip.active {
+      background: #047857;
+      border-color: #047857;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    #staff-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    #staff-svg {
+      display: block;
+      width: 100%;
+      min-width: 620px;
+      height: auto;
+      user-select: none;
+    }
+
+    /* Proportional Sol density cascade */
+    .sol-strip {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(17, 24, 39, 0.10);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px 14px;
+      align-items: center;
+    }
+    .sol-strip-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10.5px;
+      color: #4b5563;
+      white-space: nowrap;
+    }
+    .sol-bars {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 6px;
+      align-items: end;
+    }
+    .sol-cell {
+      cursor: pointer;
+      padding: 2px 3px;
+      border-radius: 4px;
+      transition: background 0.12s ease;
+    }
+    .sol-cell:hover { background: rgba(17, 24, 39, 0.05); }
+    .sol-cell.active { background: rgba(245, 158, 11, 0.16); }
+    .sol-track {
+      position: relative;
+      height: 8px;
+      background: rgba(17, 24, 39, 0.10);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .sol-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      background: #047857;
+      border-radius: 2px;
+      min-width: 2px;
+    }
+    .sol-cell.active .sol-fill { background: #b45309; }
+    .sol-meta {
+      margin-top: 3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10px;
+      color: #374151;
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .sol-meta .f-val { font-weight: 700; color: #111827; }
+
+    .score-legend {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      font-size: 11px;
+      color: #4b5563;
+    }
+    .leg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .leg-note {
+      width: 11px;
+      height: 8px;
+      border: 1.7px solid #131a2b;
+      border-radius: 50%;
+      background: #f5f4f0;
+      transform: rotate(-16deg);
+      display: inline-block;
+    }
+    .leg-seam {
+      border-color: #047857;
+    }
+    .leg-strike {
+      color: #be123c;
+      font-weight: 800;
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 12px;
+      line-height: 1;
+    }
+    .leg-overlap {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: 1.2px solid #9ca3af;
+      display: inline-block;
+    }
+    .leg-rest {
+      width: 9px;
+      height: 3px;
+      background: #9ca3af;
+      border-radius: 1px;
+      display: inline-block;
+    }
+
+    /* Loop Diagram (embedded lean/moire.svg) */
+    .diagram-stage {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 16px 0;
+    }
+    .section-kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #4b5563;
+      margin: 0 0 6px 4px;
+    }
+    #moire-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+    .node-hit {
+      fill: transparent;
+      stroke: transparent;
+      stroke-width: 2.2;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .node-hit:hover {
+      fill: rgba(24, 26, 29, 0.07);
+      stroke: rgba(24, 26, 29, 0.5);
+    }
+    .node-hit.selected {
+      fill: rgba(245, 158, 11, 0.14);
+      stroke: #b45309;
+      stroke-width: 2.8;
+    }
+
+    /* Clean Markdown reading column matching tools/euclid-9.20.html */
+    article.md-frame {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 30px 48px 96px;
+      font-size: 15.5px;
+      line-height: 1.62;
+    }
+    @media (max-width: 640px) {
+      article.md-frame {
+        padding: 22px 20px 72px;
+        font-size: 14.5px;
+      }
+      .sol-bars {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    .md-frame hr {
+      border: 0;
+      border-top: 1px solid rgba(24, 26, 29, 0.18);
+      margin: 0 0 24px;
+    }
+    .md-frame h2 {
+      font-size: 24px;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin: 0 0 12px;
+      color: #111315;
+    }
+    .md-frame blockquote {
+      margin: 0 0 18px;
+      padding: 2px 0 2px 16px;
+      border-left: 3px solid rgba(24, 26, 29, 0.35);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      color: #1f2328;
+    }
+    .md-frame p {
+      margin: 0 0 18px;
+      color: #24282e;
+    }
+    .md-frame h3 {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #3d434c;
+      margin: 22px 0 8px;
+    }
+    .md-frame pre {
+      margin: 0 0 16px;
+      padding: 13px 15px;
+      background: rgba(255, 255, 255, 0.46);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.48;
+      color: #111315;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .code-tabs {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0 8px;
+    }
+    .code-tab {
+      appearance: none;
+      border: 1px solid rgba(24, 26, 29, 0.2);
+      background: transparent;
+      color: #3d434c;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .code-tab.active {
+      background: #131a2b;
+      border-color: #131a2b;
+      color: #f8fafc;
+    }
+
+    /* Compact hover popover matching tools/euclid-9.20.html */
+    #trace-popover {
+      position: fixed;
+      z-index: 40;
+      width: 332px;
+      max-width: calc(100vw - 24px);
+      background: #1b1f24;
+      color: #eef0f3;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      line-height: 1.38;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+      border-radius: 4px;
+    }
+    #trace-popover.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .pop-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      color: #f8fafc;
+      font-weight: 700;
+      font-size: 11.5px;
+    }
+    .pop-sub {
+      font-weight: 400;
+      color: #9ca3af;
+      font-size: 10px;
+    }
+    .pop-rows {
+      display: grid;
+      grid-template-columns: 44px 54px 1fr;
+      gap: 2px 8px;
+    }
+    .pop-t { color: #9ca3af; }
+    .pop-twin { color: #34d399; }
+    .pop-no { color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="page-head">
+      <h1>Prime Moiré — Ostinato Subdivision</h1>
+      <div class="cal-strip">
+        <strong>Proven:</strong> 0 &lt; |openCenters(P)| for all finite folds &middot;
+        <span class="open-tag">Open:</span> twin prime infinitude (AND infinitely often)
+      </div>
+    </header>
+
+    <!-- Primary view: sparse musical staff subdivision -->
+    <section class="score-stage" aria-label="Ostinato subdivision staff">
+      <div class="score-sheet">
+        <div class="score-toolbar">
+          <div class="step-pills" id="step-pills" role="tablist" aria-label="Markov step t"></div>
+          <div class="toolbar-right">
+            <button type="button" class="play-btn" id="play-btn" aria-pressed="false">&#9654; Play</button>
+          </div>
+        </div>
+
+        <div class="score-readout" id="score-readout"></div>
+        <div class="parent-picker" id="parent-picker" aria-label="Select parent open center from T7"></div>
+
+        <div id="staff-wrap">
+          <svg id="staff-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sparse musical staff showing ostinato subdivision and prime shadows"></svg>
+        </div>
+
+        <div class="sol-strip">
+          <div class="sol-strip-label">Sol = open / P</div>
+          <div class="sol-bars" id="sol-bars"></div>
+        </div>
+
+        <div class="score-legend">
+          <span class="leg-item"><span class="leg-note leg-seam"></span>seam open center (k = 0)</span>
+          <span class="leg-item"><span class="leg-note"></span>open center (k &plusmn; 1 coprime to P)</span>
+          <span class="leg-item"><span class="leg-strike">&times;</span>fresh shadow strike (&minus;1/2 or &minus;2/p)</span>
+          <span class="leg-item"><span class="leg-overlap"></span>overlap hit (already struck)</span>
+          <span class="leg-item"><span class="leg-rest"></span>carried rest</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture diagram: embedded lean/moire.svg -->
+    <section class="diagram-stage" aria-label="Prime Moiré Markov loop diagram">
+      <p class="section-kicker">Markov Loop &amp; &plusmn;1 Dual Test (lean/moire.svg)</p>
+      <svg id="moire-svg" width="100%" viewBox="0 0 920 620" version="1.1" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;">
+        <defs>
+          <marker id="arr-dark" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgb(73,74,73)" />
+          </marker>
+          <marker id="arr-blue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgb(3,57,81)" />
+          </marker>
+          <marker id="arr-white" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#ffffff" />
+          </marker>
+          <marker id="arr-rose" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgb(236,73,103)" />
+          </marker>
+          <marker id="arr-emerald" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgb(16,185,129)" />
+          </marker>
+        </defs>
+
+        <!-- Zone Backdrops -->
+        <rect x="28" y="28" width="640" height="562" rx="44" style="fill:rgb(56,189,248);fill-opacity:0.34;" />
+        <rect x="498" y="182" width="160" height="314" rx="28" style="fill:rgb(250,204,21);fill-opacity:0.26;" />
+        <rect x="688" y="182" width="210" height="328" rx="34" style="fill:rgb(218,138,151);fill-opacity:0.50;" />
+
+        <!-- Zone Headings -->
+        <text x="150" y="54" text-anchor="middle" style="font-family:'PublicSans-Regular','Arial',sans-serif;font-size:12.5px;font-weight:700;fill:rgb(245,158,11);">Prime Moire &plusmn;1 Dual Test</text>
+        <text x="578" y="170" text-anchor="middle" style="font-family:'PublicSans-Regular','Arial',sans-serif;font-size:11px;font-weight:700;fill:rgb(180,83,9);">open-square signal</text>
+        <text x="793" y="534" text-anchor="middle" style="font-family:'PublicSans-Regular','Arial',sans-serif;font-size:12px;font-weight:700;fill:rgb(225,29,72);">Markov Loop: t = 2 &rarr; &infin;</text>
+
+        <!-- Non-exhaustion Proof Note -->
+        <rect x="52" y="502" width="270" height="72" rx="12" style="fill:rgb(230,232,233);stroke:rgb(3,57,81);stroke-width:1.6px;stroke-dasharray:2,5;" />
+        <text x="64" y="520" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-size:9.5px;font-weight:700;fill:#111827;">Ostinato Non-Exhaustion (t = 2 &rarr; &infin;):</text>
+        <text x="64" y="534" style="font-family:'ArialMT','Arial',sans-serif;font-size:8.8px;fill:#1f2937;">Each prime removes &le; 2/p shadow (0 &lt; 1 &minus; 2/p),</text>
+        <text x="64" y="547" style="font-family:'ArialMT','Arial',sans-serif;font-size:8.8px;fill:#1f2937;">so Sol &middot; P = |openCenters P| &gt; 0 at every step.</text>
+        <text x="64" y="560" style="font-family:'ArialMT','Arial',sans-serif;font-size:8.8px;fill:#1f2937;">Open squares cannot all be covered (twin inf. OPEN).</text>
+
+        <!-- EDGES -->
+        <path d="M 544 72 L 498 72" style="fill:none;stroke:rgb(3,57,81);stroke-width:2px;stroke-dasharray:1.5,4;" marker-end="url(#arr-blue)" />
+        <path d="M 544 65 L 498 65" style="fill:none;stroke:rgb(3,57,81);stroke-width:1.4px;stroke-dasharray:1.5,4;opacity:0.45;" marker-end="url(#arr-blue)" />
+        <path d="M 544 79 L 498 79" style="fill:none;stroke:rgb(3,57,81);stroke-width:1.4px;stroke-dasharray:1.5,4;opacity:0.45;" marker-end="url(#arr-blue)" />
+        <path d="M 390 72 L 348 72" style="fill:none;stroke:rgb(3,57,81);stroke-width:2.2px;stroke-dasharray:1.5,4;" marker-end="url(#arr-blue)" />
+        <path d="M 272 106 L 184 146" style="fill:none;stroke:rgb(3,57,81);stroke-width:2px;stroke-dasharray:1.5,4;" marker-end="url(#arr-blue)" />
+        <path d="M 320 106 L 398 146" style="fill:none;stroke:rgb(3,57,81);stroke-width:2px;stroke-dasharray:1.5,4;" marker-end="url(#arr-blue)" />
+        <path d="M 184 192 L 184 212" style="fill:none;stroke:#ffffff;stroke-width:2.5px;" marker-end="url(#arr-white)" />
+        <path d="M 398 192 L 398 212" style="fill:none;stroke:#ffffff;stroke-width:2.5px;" marker-end="url(#arr-white)" />
+        <path d="M 184 282 L 184 334" style="fill:none;stroke:#ffffff;stroke-width:2.5px;" marker-end="url(#arr-white)" />
+        <path d="M 366 266 L 236 336" style="fill:none;stroke:#ffffff;stroke-width:2.2px;" marker-end="url(#arr-white)" />
+        <text x="152" y="312" text-anchor="end" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-size:9.5px;font-weight:700;fill:#111827;">both prime</text>
+        <path d="M 218 266 L 352 338" style="fill:none;stroke:rgb(236,73,103);stroke-width:2px;stroke-dasharray:2,3;" marker-end="url(#arr-rose)" />
+        <path d="M 398 282 L 398 334" style="fill:none;stroke:rgb(236,73,103);stroke-width:2.3px;" marker-end="url(#arr-rose)" />
+        <text x="424" y="312" text-anchor="start" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-size:9.5px;font-weight:700;fill:rgb(190,18,60);">either</text>
+        <path d="M 184 388 L 184 418" style="fill:none;stroke:rgb(16,185,129);stroke-width:2.6px;" marker-end="url(#arr-emerald)" />
+        <path d="M 454 362 L 516 248" style="fill:none;stroke:rgb(236,73,103);stroke-width:2.4px;" marker-end="url(#arr-rose)" />
+        <text x="478" y="294" text-anchor="middle" transform="rotate(-58 478 294)" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-size:9.5px;font-weight:700;fill:rgb(190,18,60);">remove shadow</text>
+        <path d="M 578 260 L 578 308" style="fill:none;stroke:rgb(73,74,73);stroke-width:1.6px;stroke-dasharray:1.5,4;" marker-end="url(#arr-dark)" />
+        <path d="M 578 370 L 578 536 L 478 536" style="fill:none;stroke:rgb(73,74,73);stroke-width:1.6px;stroke-dasharray:1.5,4;" marker-end="url(#arr-dark)" />
+        <text x="586" y="458" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-size:9.5px;font-weight:700;fill:rgb(180,83,9);">0 &lt; Sol &middot; P</text>
+        <path d="M 296 112 L 296 496 L 348 522" style="fill:none;stroke:rgb(73,74,73);stroke-width:1.2px;stroke-dasharray:1.5,4;opacity:0.45;" marker-end="url(#arr-dark)" />
+        <path d="M 786 436 L 814 436" style="fill:none;stroke:rgb(73,74,73);stroke-width:1.5px;stroke-dasharray:1.5,4;" marker-end="url(#arr-dark)" />
+        <path d="M 852 402 L 852 362" style="fill:none;stroke:rgb(73,74,73);stroke-width:1.5px;stroke-dasharray:1.5,4;" marker-end="url(#arr-dark)" />
+        <path d="M 762 408 L 824 346" style="fill:none;stroke:#ffffff;stroke-width:2.3px;" marker-end="url(#arr-white)" />
+        <path d="M 812 332 L 774 332" style="fill:none;stroke:#ffffff;stroke-width:2.3px;" marker-end="url(#arr-white)" />
+        <text x="794" y="324" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-size:9px;font-weight:700;fill:#111827;">comp</text>
+        <path d="M 744 362 L 744 404" style="fill:none;stroke:#ffffff;stroke-width:2.3px;stroke-dasharray:3,3;" marker-end="url(#arr-white)" />
+        <path d="M 840 302 L 774 234" style="fill:none;stroke:rgb(236,73,103);stroke-width:2.3px;" marker-end="url(#arr-rose)" />
+        <text x="820" y="264" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-size:9px;font-weight:700;fill:rgb(190,18,60);">prime</text>
+        <path d="M 744 196 L 656 96" style="fill:none;stroke:rgb(73,74,73);stroke-width:1.6px;stroke-dasharray:1.5,4;" marker-end="url(#arr-dark)" />
+        <path d="M 712 224 L 642 224" style="fill:none;stroke:rgb(236,73,103);stroke-width:2.4px;" marker-end="url(#arr-rose)" />
+        <path d="M 718 242 L 702 242 L 702 436 L 714 436" style="fill:none;stroke:#ffffff;stroke-width:2px;stroke-dasharray:3,3;" marker-end="url(#arr-white)" />
+
+        <!-- NODES -->
+        <g transform="translate(248,42)">
+          <rect x="0" y="0" width="96" height="68" rx="14" style="fill:rgb(19,26,43);stroke:rgb(245,158,11);stroke-width:3px;" />
+          <text x="48" y="25" text-anchor="middle" style="font-family:'PublicSans-Regular','Arial',sans-serif;font-weight:700;font-size:21px;fill:rgb(245,158,11);">P</text>
+          <text x="48" y="40" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:11px;fill:rgb(245,158,11);">&#8719;p</text>
+          <text x="48" y="53" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:8.8px;fill:rgb(148,163,184);">ostinato period</text>
+          <text x="48" y="64" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8.5px;fill:rgb(148,163,184);fill-opacity:0.45;">M05</text>
+        </g>
+        <g transform="translate(390,48)">
+          <rect x="0" y="0" width="104" height="50" rx="25" style="fill:rgb(19,26,43);stroke:rgb(245,158,11);stroke-width:2.2px;" />
+          <text x="52" y="15" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:11px;fill:rgb(245,158,11);">Multiply</text>
+          <text x="52" y="27" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:8.8px;fill:rgb(148,163,184);">P = 1; P *= p forall {p}</text>
+          <text x="52" y="42" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8.5px;fill:rgb(148,163,184);fill-opacity:0.45;">W15</text>
+        </g>
+        <g transform="translate(546,50)">
+          <rect x="-8" y="8" width="106" height="44" rx="12" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:1.6px;" />
+          <rect x="-4" y="4" width="106" height="44" rx="12" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:1.6px;" />
+          <rect x="0" y="0" width="106" height="44" rx="12" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:2px;" />
+          <text x="53" y="16" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:12px;fill:rgb(219,219,219);">{p}</text>
+          <text x="53" y="29" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:9.5px;fill:rgb(148,163,184);">primes &le; t</text>
+          <text x="53" y="40" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8.5px;fill:rgb(148,163,184);fill-opacity:0.45;">P04</text>
+        </g>
+        <g transform="translate(128,148)">
+          <rect x="0" y="0" width="112" height="44" rx="22" style="fill:rgb(19,26,43);stroke:rgb(56,189,248);stroke-width:2px;" />
+          <text x="56" y="15" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:10.5px;fill:rgb(56,189,248);">Add Unity</text>
+          <text x="56" y="28" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:9.5px;fill:rgb(148,163,184);">n&plus; = P + 1</text>
+          <text x="56" y="39" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8.5px;fill:rgb(148,163,184);fill-opacity:0.45;">U04+</text>
+        </g>
+        <g transform="translate(342,148)">
+          <rect x="0" y="0" width="112" height="44" rx="22" style="fill:rgb(19,26,43);stroke:rgb(56,189,248);stroke-width:2px;" />
+          <text x="56" y="15" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:10.5px;fill:rgb(56,189,248);">Subtract Unity</text>
+          <text x="56" y="28" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:9.5px;fill:rgb(148,163,184);">n&minus; = P &minus; 1</text>
+          <text x="56" y="39" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8.5px;fill:rgb(148,163,184);fill-opacity:0.45;">U04-</text>
+        </g>
+        <g transform="translate(184,248)">
+          <polygon points="0,-32 48,0 0,32 -48,0" style="fill:rgb(19,26,43);stroke:rgb(148,163,184);stroke-width:2px;" />
+          <circle cx="-2" cy="-14" r="4.5" style="fill:none;stroke:rgb(226,232,240);stroke-width:1.6px;" />
+          <line x1="1.5" y1="-10.5" x2="5.5" y2="-6.5" style="stroke:rgb(226,232,240);stroke-width:1.8px;" />
+          <text x="0" y="6" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:10px;fill:rgb(226,232,240);">n&plus; prime?</text>
+          <text x="0" y="20" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8px;fill:rgb(148,163,184);fill-opacity:0.45;">B05+</text>
+        </g>
+        <g transform="translate(398,248)">
+          <polygon points="0,-32 48,0 0,32 -48,0" style="fill:rgb(19,26,43);stroke:rgb(148,163,184);stroke-width:2px;" />
+          <circle cx="-2" cy="-14" r="4.5" style="fill:none;stroke:rgb(226,232,240);stroke-width:1.6px;" />
+          <line x1="1.5" y1="-10.5" x2="5.5" y2="-6.5" style="stroke:rgb(226,232,240);stroke-width:1.8px;" />
+          <text x="0" y="6" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:10px;fill:rgb(226,232,240);">n&minus; prime?</text>
+          <text x="0" y="20" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8px;fill:rgb(148,163,184);fill-opacity:0.45;">B05-</text>
+        </g>
+        <g transform="translate(128,336)">
+          <rect x="0" y="0" width="112" height="50" rx="14" style="fill:rgb(19,26,43);stroke:rgb(16,185,129);stroke-width:2.2px;" />
+          <text x="56" y="16" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:11px;fill:rgb(52,211,153);">AND (&and;)</text>
+          <text x="56" y="30" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:9px;fill:rgb(226,232,240);">n&plus; prime &and; n&minus; prime</text>
+          <text x="56" y="43" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8px;fill:rgb(148,163,184);fill-opacity:0.45;">J_AND</text>
+        </g>
+        <g transform="translate(342,336)">
+          <rect x="0" y="0" width="112" height="50" rx="14" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:2.2px;" />
+          <text x="56" y="16" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:11px;fill:rgb(244,63,94);">OR (&or;)</text>
+          <text x="56" y="30" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:9px;fill:rgb(226,232,240);">n&plus; prime &or; n&minus; prime</text>
+          <text x="56" y="43" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8px;fill:rgb(148,163,184);fill-opacity:0.45;">J_OR</text>
+        </g>
+        <g transform="translate(120,422)">
+          <rect x="0" y="0" width="128" height="52" rx="14" style="fill:rgb(19,26,43);stroke:rgb(52,211,153);stroke-width:2.6px;" />
+          <text x="64" y="18" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:12px;fill:rgb(52,211,153);">Twin Prime</text>
+          <text x="64" y="32" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:9.2px;fill:rgb(226,232,240);">(P &minus; 1, P + 1) &middot; .primeTwin</text>
+          <text x="64" y="45" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8.5px;fill:rgb(148,163,184);fill-opacity:0.45;">TW01</text>
+        </g>
+        <g transform="translate(516,196)">
+          <rect x="0" y="0" width="124" height="62" rx="28" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:2.2px;" />
+          <text x="62" y="16" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:11px;fill:rgb(219,219,219);">Shade</text>
+          <text x="62" y="29" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:8.8px;fill:rgb(148,163,184);">remove shadow (2/p)</text>
+          <text x="62" y="42" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:9.2px;fill:rgb(244,63,94);">Sol *= 1 &minus; shadow</text>
+          <text x="62" y="55" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8.5px;fill:rgb(148,163,184);fill-opacity:0.45;">S08</text>
+        </g>
+        <g transform="translate(516,310)">
+          <rect x="0" y="0" width="124" height="64" rx="14" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:2.2px;" />
+          <path d="M 67 6 L 57 15 L 67 19 L 57 27" style="fill:none;stroke:rgb(244,63,94);stroke-width:2.3px;" />
+          <text x="62" y="39" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:10.5px;fill:rgb(219,219,219);">Sol: Moir&eacute; Signal</text>
+          <text x="62" y="51" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:9px;fill:rgb(244,63,94);">open / P &nbsp;&gt;&nbsp; 0</text>
+          <text x="62" y="60" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8px;fill:rgb(148,163,184);fill-opacity:0.45;">E06</text>
+        </g>
+        <g transform="translate(348,502)">
+          <rect x="-8" y="8" width="126" height="58" rx="12" style="fill:rgb(19,26,43);stroke:rgb(245,158,11);stroke-width:1.6px;" />
+          <rect x="-4" y="4" width="126" height="58" rx="12" style="fill:rgb(19,26,43);stroke:rgb(245,158,11);stroke-width:1.6px;" />
+          <rect x="0" y="0" width="126" height="58" rx="12" style="fill:rgb(19,26,43);stroke:rgb(245,158,11);stroke-width:2px;" />
+          <text x="63" y="16" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:11px;fill:rgb(245,158,11);">openCenters(P)</text>
+          <text x="63" y="29" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:8.8px;fill:rgb(148,163,184);">k &plusmn; 1 coprime to P</text>
+          <text x="63" y="42" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:8.8px;fill:rgb(52,211,153);">0 &lt; |openCenters P|</text>
+          <text x="63" y="53" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8px;fill:rgb(148,163,184);fill-opacity:0.45;">G09</text>
+        </g>
+        <g transform="translate(716,408)">
+          <rect x="0" y="0" width="68" height="56" rx="16" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:2px;" />
+          <text x="34" y="24" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:18px;fill:rgb(219,219,219);">t</text>
+          <text x="34" y="38" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:9px;fill:rgb(148,163,184);">t = 2..&infin;</text>
+          <text x="34" y="50" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8px;fill:rgb(148,163,184);fill-opacity:0.45;">T00</text>
+        </g>
+        <g transform="translate(852,436)">
+          <circle cx="0" cy="0" r="32" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:2px;" />
+          <text x="0" y="-4" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:9.5px;fill:rgb(219,219,219);">Harmonic</text>
+          <text x="0" y="8" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:9.5px;fill:rgb(219,219,219);">Factory</text>
+          <text x="0" y="21" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8px;fill:rgb(148,163,184);fill-opacity:0.45;">H17</text>
+        </g>
+        <g transform="translate(852,332)">
+          <polygon points="0,-28 38,0 0,28 -38,0" style="fill:rgb(19,26,43);stroke:rgb(148,163,184);stroke-width:1.8px;" />
+          <text x="0" y="4" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:9.5px;fill:rgb(226,232,240);">comp?</text>
+          <text x="0" y="18" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8px;fill:rgb(148,163,184);fill-opacity:0.45;">C01</text>
+        </g>
+        <g transform="translate(744,332)">
+          <circle cx="0" cy="0" r="28" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:2px;" />
+          <text x="0" y="-4" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:9.5px;fill:rgb(219,219,219);">Advance</text>
+          <text x="0" y="8" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:8.8px;fill:rgb(148,163,184);">t &rarr; t+1</text>
+          <text x="0" y="20" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8px;fill:rgb(148,163,184);fill-opacity:0.45;">A02</text>
+        </g>
+        <g transform="translate(744,224)">
+          <circle cx="0" cy="0" r="28" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:2px;" />
+          <text x="0" y="-4" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:9.5px;fill:rgb(219,219,219);">Append</text>
+          <text x="0" y="8" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:9px;fill:rgb(148,163,184);">prime t</text>
+          <text x="0" y="20" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8px;fill:rgb(148,163,184);fill-opacity:0.45;">N03</text>
+        </g>
+
+        <!-- Interactive hit targets -->
+        <g id="hit-targets">
+          <rect class="node-hit" data-node="M05" x="246" y="40" width="100" height="72" rx="14" tabindex="0" aria-label="M05 ostinato period P" />
+          <rect class="node-hit" data-node="S08" x="514" y="194" width="128" height="66" rx="28" tabindex="0" aria-label="S08 remove shadow" />
+          <rect class="node-hit" data-node="E06" x="514" y="308" width="128" height="68" rx="14" tabindex="0" aria-label="E06 Sol Moire Signal" />
+          <rect class="node-hit" data-node="G09" x="338" y="500" width="138" height="68" rx="12" tabindex="0" aria-label="G09 openCenters(P)" />
+          <rect class="node-hit" data-node="J_AND" x="126" y="334" width="116" height="54" rx="14" tabindex="0" aria-label="J_AND twin join" />
+          <rect class="node-hit" data-node="J_OR" x="340" y="334" width="116" height="54" rx="14" tabindex="0" aria-label="J_OR either prime" />
+          <rect class="node-hit" data-node="TW01" x="118" y="420" width="132" height="56" rx="14" tabindex="0" aria-label="TW01 twin prime output" />
+          <rect class="node-hit" data-node="U04+" x="126" y="146" width="116" height="48" rx="22" tabindex="0" aria-label="U04+ add unity" />
+          <rect class="node-hit" data-node="U04-" x="340" y="146" width="116" height="48" rx="22" tabindex="0" aria-label="U04- subtract unity" />
+          <rect class="node-hit" data-node="T00" x="714" y="406" width="72" height="60" rx="16" tabindex="0" aria-label="T00 Markov step t" />
+        </g>
+      </svg>
+    </section>
+
+    <!-- Single clean reading column matching tools/euclid-9.20.html -->
+    <article class="md-frame" id="md-frame">
+      <hr />
+      <h2 id="md-title"></h2>
+      <blockquote id="md-quote"></blockquote>
+      <p id="md-prose"></p>
+      <div class="code-tabs" role="tablist" aria-label="Implementation language">
+        <button type="button" class="code-tab active" data-lang="lean">Lean 4</button>
+        <button type="button" class="code-tab" data-lang="tempo">Tempo</button>
+        <button type="button" class="code-tab" data-lang="python">Python</button>
+        <button type="button" class="code-tab" data-lang="rust">Rust</button>
+      </div>
+      <pre id="md-code"></pre>
+    </article>
+  </main>
+
+  <div id="trace-popover" role="tooltip" aria-hidden="true">
+    <div class="pop-head">
+      <span id="pop-title"></span>
+      <span class="pop-sub">t = 2..11</span>
+    </div>
+    <div class="pop-rows" id="pop-rows"></div>
+  </div>
+
+  <script>
+    const SVG_NS = "http://www.w3.org/2000/svg";
+
+    function el(tag, attrs = {}, parent = null) {
+      const node = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        node.setAttribute(k, String(v));
+      }
+      if (parent) parent.appendChild(node);
+      return node;
+    }
+
+    function gcd(a, b) {
+      a = Math.abs(a);
+      b = Math.abs(b);
+      while (b) {
+        const t = a % b;
+        a = b;
+        b = t;
+      }
+      return a;
+    }
+
+    function isPrime(n) {
+      if (n < 2) return false;
+      for (let d = 2; d * d <= n; d++) {
+        if (n % d === 0) return false;
+      }
+      return true;
+    }
+
+    function fracMul(a, b) {
+      const n = a[0] * b[0];
+      const d = a[1] * b[1];
+      const g = gcd(n, d);
+      return [n / g, d / g];
+    }
+
+    function openCenters(P) {
+      const out = [];
+      for (let k = 0; k < P; k++) {
+        if (gcd(k + P - 1, P) === 1 && gcd(k + 1, P) === 1) out.push(k);
+      }
+      return out;
+    }
+
+    function shadowHit(k, P, p) {
+      const hitL = (k + P - 1) % p === 0;
+      const hitR = (k + 1) % p === 0;
+      if (hitL && hitR) return "±1";
+      if (hitL) return "−1";
+      if (hitR) return "+1";
+      return null;
+    }
+
+    // Verified steps matching `tools/prime-moire-loop.md` trace (`t = 1..11`)
+    const STEPS = [
+      { id: "1", label: "t=1", t: 1, foldPrime: null, primes: [], P: 1, prevP: 1, sol: [1, 1], open: 1, isComp: false },
+      { id: "2", label: "2", t: 2, foldPrime: 2, primes: [2], P: 2, prevP: 1, sol: [1, 2], open: 1, isComp: false },
+      { id: "3", label: "3", t: 3, foldPrime: 3, primes: [2, 3], P: 6, prevP: 2, sol: [1, 6], open: 1, isComp: false },
+      { id: "4", label: "4", t: 4, foldPrime: null, primes: [2, 3], P: 6, prevP: 6, sol: [1, 6], open: 1, isComp: true },
+      { id: "5", label: "5", t: 5, foldPrime: 5, primes: [2, 3, 5], P: 30, prevP: 6, sol: [1, 10], open: 3, isComp: false },
+      { id: "6", label: "6", t: 6, foldPrime: null, primes: [2, 3, 5], P: 30, prevP: 30, sol: [1, 10], open: 3, isComp: true },
+      { id: "7", label: "7", t: 7, foldPrime: 7, primes: [2, 3, 5, 7], P: 210, prevP: 30, sol: [1, 14], open: 15, isComp: false },
+      { id: "8-10", label: "8–10", t: 8, foldPrime: null, primes: [2, 3, 5, 7], P: 210, prevP: 210, sol: [1, 14], open: 15, isComp: true },
+      { id: "11", label: "11", t: 11, foldPrime: 11, primes: [2, 3, 5, 7, 11], P: 2310, prevP: 210, sol: [9, 154], open: 135, isComp: false },
+    ];
+
+    const CASCADE_IDS = ["1", "2", "3", "5", "7", "11"];
+    const OC_30 = openCenters(30);   // [0, 12, 18]
+    const OC_210 = openCenters(210); // 15 centers
+
+    let currentStepId = "5";
+    let selectedParentR = 0; // used when viewing t=11
+    let playTimer = null;
+    let audioCtx = null;
+    let currentBeatHighlight = -1;
+
+    function getStep(id) {
+      return STEPS.find(s => s.id === id) || STEPS[4];
+    }
+
+    function stopAudio() {
+      if (playTimer !== null) {
+        clearInterval(playTimer);
+        playTimer = null;
+      }
+      currentBeatHighlight = -1;
+      const btn = document.getElementById("play-btn");
+      btn.classList.remove("playing");
+      btn.setAttribute("aria-pressed", "false");
+      btn.innerHTML = "&#9654; Play";
+      document.querySelectorAll(".playhead-col").forEach(n => n.setAttribute("opacity", "0"));
+    }
+
+    function ping(freq, dur, gainPeak, type = "sine") {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    }
+
+    function togglePlay() {
+      if (playTimer !== null) {
+        stopAudio();
+        return;
+      }
+      const AudioCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtor) return;
+      if (!audioCtx) audioCtx = new AudioCtor();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      const step = getStep(currentStepId);
+      const btn = document.getElementById("play-btn");
+      btn.classList.add("playing");
+      btn.setAttribute("aria-pressed", "true");
+      btn.innerHTML = "&#9632; Stop";
+
+      // Build playback frames matching the active staff columns
+      let totalCols = 0;
+      let frameMs = 260;
+      let frames = [];
+
+      if (step.P <= 30) {
+        totalCols = step.P;
+        const ocSet = new Set(openCenters(step.P));
+        frameMs = step.P === 1 ? 650 : step.P === 2 ? 420 : step.P === 6 ? 300 : 175;
+        for (let k = 0; k < step.P; k++) {
+          const isBar = step.prevP > 1 && k % step.prevP === 0;
+          const isOpen = ocSet.has(k);
+          frames.push({ col: k, isBar, tones: isOpen ? [k === 0 ? 261.63 : 392.0] : [] });
+        }
+      } else if (step.P === 210) {
+        totalCols = 7;
+        frameMs = 460;
+        for (let m = 0; m < 7; m++) {
+          const tones = [];
+          OC_30.forEach((r, idx) => {
+            const x = r + m * 30;
+            if (!shadowHit(x, 210, 7)) {
+              tones.push(idx === 0 ? 261.63 : idx === 1 ? 329.63 : 392.0);
+            }
+          });
+          frames.push({ col: m, isBar: true, tones });
+        }
+      } else {
+        totalCols = 11;
+        frameMs = 340;
+        for (let m = 0; m < 11; m++) {
+          const x = selectedParentR + m * 210;
+          const isOpen = !shadowHit(x, 2310, 11);
+          frames.push({ col: m, isBar: true, tones: isOpen ? [m === 0 ? 261.63 : 392.0] : [] });
+        }
+      }
+
+      let idx = 0;
+      const fire = () => {
+        const f = frames[idx];
+        document.querySelectorAll(".playhead-col").forEach(n => {
+          n.setAttribute("opacity", Number(n.dataset.col) === f.col ? "1" : "0");
+        });
+        if (f.isBar) ping(920, 0.03, 0.02, "triangle");
+        f.tones.forEach((hz, i) => ping(hz, 0.24, 0.06 / Math.max(1, f.tones.length * 0.7), i === 0 ? "sine" : "triangle"));
+        idx = (idx + 1) % frames.length;
+      };
+      fire();
+      playTimer = setInterval(fire, frameMs);
+    }
+
+    function drawNotehead(parent, cx, cy, isSeam, radiusX = 5.4, radiusY = 3.7, withStem = false) {
+      const stroke = isSeam ? "#047857" : "#131a2b";
+      el("ellipse", {
+        cx, cy, rx: radiusX, ry: radiusY,
+        transform: `rotate(-18 ${cx} ${cy})`,
+        fill: "#f5f4f0",
+        stroke,
+        "stroke-width": isSeam ? 2.1 : 1.75
+      }, parent);
+      if (withStem) {
+        el("line", {
+          x1: cx + radiusX - 0.6,
+          y1: cy - 1,
+          x2: cx + radiusX - 0.6,
+          y2: cy - 22,
+          stroke,
+          "stroke-width": 1.35
+        }, parent);
+      }
+    }
+
+    function drawStrikeX(parent, cx, cy, size = 4.2, color = "#be123c") {
+      el("line", { x1: cx - size, y1: cy - size, x2: cx + size, y2: cy + size, stroke: color, "stroke-width": 2, "stroke-linecap": "round" }, parent);
+      el("line", { x1: cx - size, y1: cy + size, x2: cx + size, y2: cy - size, stroke: color, "stroke-width": 2, "stroke-linecap": "round" }, parent);
+    }
+
+    function renderReadout(step) {
+      const nm = step.P - 1;
+      const np = step.P + 1;
+      const twin = isPrime(nm) && isPrime(np);
+      const orp = isPrime(nm) || isPrime(np);
+      const stateTag = step.foldPrime
+        ? `<span class="m-fold">fold &times;${step.foldPrime} (&delta;=${step.foldPrime === 2 ? "1/2" : "2/" + step.foldPrime})</span>`
+        : step.isComp
+          ? `<span class="m-comp">composite hold (no new shadow)</span>`
+          : `<span class="m-fold">unit begin</span>`;
+      const twinTag = twin
+        ? `<span class="m-twin-true">AND: true (twin)</span>`
+        : `<span class="m-twin-false">AND: false</span>`;
+      document.getElementById("score-readout").innerHTML = `
+        <div class="metrics">
+          <span><span class="m-key">P = </span><span class="m-val">${step.P}</span></span>
+          <span><span class="m-key">Sol = </span><span class="m-val">${step.sol[0]}/${step.sol[1]}</span></span>
+          <span><span class="m-key">|open| = </span><span class="m-val">${step.open}</span></span>
+          <span><span class="m-key">flanks </span><span class="m-val">(${nm}, ${np})</span></span>
+          <span>${twinTag} &middot; <span class="m-key">OR:</span> ${orp}</span>
+        </div>
+        <div>${stateTag}</div>
+      `;
+    }
+
+    function renderParentPicker(step) {
+      const box = document.getElementById("parent-picker");
+      if (step.P !== 2310) {
+        box.classList.remove("visible");
+        box.innerHTML = "";
+        return;
+      }
+      box.classList.add("visible");
+      box.innerHTML = `<span>T<sub>7</sub> center r &isin; openCenters(210):</span>` +
+        OC_210.map(r => `<button type="button" class="parent-chip${r === selectedParentR ? " active" : ""}" data-r="${r}">${r}</button>`).join("");
+      box.querySelectorAll(".parent-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedParentR = Number(btn.dataset.r);
+          renderParentPicker(step);
+          renderStaff(step);
+        });
+      });
+    }
+
+    function renderStaff(step) {
+      const svg = document.getElementById("staff-svg");
+      svg.innerHTML = "";
+
+      const W = 900;
+      const leftPad = 128;
+      const rightPad = 24;
+      const innerW = W - leftPad - rightPad;
+
+      if (step.P <= 30) {
+        renderFullMeasureStaff(svg, step, W, leftPad, rightPad, innerW);
+      } else if (step.P === 210) {
+        renderLiftedT7Staff(svg, step, W, leftPad, rightPad, innerW);
+      } else {
+        renderLiftedT11Staff(svg, step, W, leftPad, rightPad, innerW);
+      }
+    }
+
+    function renderFullMeasureStaff(svg, step, W, leftPad, rightPad, innerW) {
+      const P = step.P;
+      const primes = step.primes;
+      const voiceCount = primes.length;
+      const topStaffY = 48;
+      const lineGap = 7;
+      const voiceStartY = 114;
+      const voiceGap = 36;
+      const bottomY = voiceStartY + Math.max(0, voiceCount - 1) * voiceGap + 30;
+      const H = Math.max(152, bottomY + 14);
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+      const colW = innerW / P;
+      const xOf = k => leftPad + (k + 0.5) * colW;
+      const xEdge = k => leftPad + k * colW;
+
+      // Subtle playhead highlight rectangles
+      for (let k = 0; k < P; k++) {
+        el("rect", {
+          class: "playhead-col",
+          "data-col": k,
+          x: xEdge(k),
+          y: topStaffY - 12,
+          width: colW,
+          height: H - topStaffY + 2,
+          fill: "rgba(245, 158, 11, 0.16)",
+          opacity: 0
+        }, svg);
+      }
+
+      // Twin seam bracket around k = 0 when (P-1, P+1) both prime
+      const twin = isPrime(P - 1) && isPrime(P + 1);
+      if (twin) {
+        const bx = xOf(0);
+        el("path", {
+          d: `M ${bx - Math.min(18, colW * 0.4)} ${topStaffY - 14} L ${bx - Math.min(18, colW * 0.4)} ${topStaffY - 22} L ${bx + Math.min(18, colW * 0.4)} ${topStaffY - 22} L ${bx + Math.min(18, colW * 0.4)} ${topStaffY - 14}`,
+          fill: "none", stroke: "#047857", "stroke-width": 1.6
+        }, svg);
+        el("text", {
+          x: bx, y: topStaffY - 26, "text-anchor": "middle",
+          "font-family": "ui-monospace, Menlo, monospace", "font-size": 9.5, "font-weight": 700, fill: "#047857"
+        }, svg).textContent = `twin (${P - 1}, ${P + 1})`;
+      }
+
+      // Composite hold tie banner
+      if (step.isComp) {
+        el("text", {
+          x: leftPad + innerW - 2, y: topStaffY - 18, "text-anchor": "end",
+          "font-family": "ui-monospace, Menlo, monospace", "font-size": 9.5, "font-style": "italic", fill: "#6b7280"
+        }, svg).textContent = `t=${step.t} composite · held ostinato (no subdivision)`;
+      }
+
+      // Top label + minimal fractional time signature (open / P)
+      el("text", {
+        x: 10, y: topStaffY + 11,
+        "font-family": "-apple-system, Arial, sans-serif", "font-size": 11.5, "font-weight": 700, fill: "#131a2b"
+      }, svg).textContent = `T${primes.length ? primes[primes.length - 1] : 1}`;
+      el("text", {
+        x: 10, y: topStaffY + 25,
+        "font-family": "ui-monospace, Menlo, monospace", "font-size": 9.5, fill: "#4b5563"
+      }, svg).textContent = `open / P`;
+
+      el("text", {
+        x: leftPad - 24, y: topStaffY + 10, "text-anchor": "middle",
+        "font-family": "Georgia, serif", "font-size": 15, "font-weight": 700, fill: "#131a2b"
+      }, svg).textContent = step.open;
+      el("line", { x1: leftPad - 34, y1: topStaffY + 14, x2: leftPad - 14, y2: topStaffY + 14, stroke: "#131a2b", "stroke-width": 1.1 }, svg);
+      el("text", {
+        x: leftPad - 24, y: topStaffY + 27, "text-anchor": "middle",
+        "font-family": "Georgia, serif", "font-size": 15, "font-weight": 700, fill: "#131a2b"
+      }, svg).textContent = P;
+
+      // 5-line sparse musical staff for the resulting ostinato
+      for (let i = 0; i < 5; i++) {
+        const y = topStaffY + i * lineGap;
+        el("line", { x1: leftPad, y1: y, x2: W - rightPad, y2: y, stroke: "rgba(19, 26, 43, 0.22)", "stroke-width": 1 }, svg);
+      }
+
+      // Opening and closing double barlines
+      const barTop = topStaffY;
+      const barBot = voiceCount > 0 ? voiceStartY + (voiceCount - 1) * voiceGap + 12 : topStaffY + 4 * lineGap;
+      el("line", { x1: leftPad, y1: barTop, x2: leftPad, y2: barBot, stroke: "#131a2b", "stroke-width": 1.8 }, svg);
+      el("line", { x1: W - rightPad, y1: barTop, x2: W - rightPad, y2: barBot, stroke: "#131a2b", "stroke-width": 2.4 }, svg);
+      el("line", { x1: W - rightPad - 4, y1: barTop, x2: W - rightPad - 4, y2: barBot, stroke: "#131a2b", "stroke-width": 0.9 }, svg);
+
+      // Measure barlines partitioning the fold into `foldPrime` copies of `prevP`
+      const groupSize = step.prevP;
+      if (groupSize > 0 && groupSize < P) {
+        const copies = P / groupSize;
+        for (let m = 1; m < copies; m++) {
+          const bx = xEdge(m * groupSize);
+          el("line", {
+            x1: bx, y1: barTop, x2: bx, y2: barBot,
+            stroke: "rgba(180, 83, 9, 0.45)", "stroke-width": 1.25
+          }, svg);
+        }
+        // Subtle fold copy labels above each measure
+        for (let m = 0; m < copies; m++) {
+          const mx = leftPad + (m + 0.5) * groupSize * colW;
+          el("text", {
+            x: mx, y: topStaffY - 6, "text-anchor": "middle",
+            "font-family": "ui-monospace, Menlo, monospace", "font-size": 8.5, fill: "#b45309"
+          }, svg).textContent = `copy ${m + 1}`;
+        }
+      }
+
+      // Tick labels beneath top staff (all indices if P <= 6, sparse/every beat cleanly sized if P = 30)
+      const ocSet = new Set(openCenters(P));
+      const midStaffY = topStaffY + 2 * lineGap;
+      const noteY = topStaffY + 2 * lineGap;
+      for (let k = 0; k < P; k++) {
+        const cx = xOf(k);
+        if (ocSet.has(k)) {
+          drawNotehead(svg, cx, noteY, k === 0, P <= 6 ? 6.2 : 5.0, P <= 6 ? 4.2 : 3.5, P <= 6);
+        } else {
+          // Sparse rest dash on middle line
+          const rw = P <= 6 ? 9 : 5;
+          el("rect", { x: cx - rw / 2, y: midStaffY - 1.3, width: rw, height: 2.6, rx: 1, fill: "rgba(100, 116, 139, 0.42)" }, svg);
+        }
+        const showIdx = P <= 6 || k % 6 === 0 || ocSet.has(k) || k === P - 1;
+        if (showIdx) {
+          el("text", {
+            x: cx, y: topStaffY + 4 * lineGap + 13, "text-anchor": "middle",
+            "font-family": "ui-monospace, Menlo, monospace",
+            "font-size": P <= 6 ? 9.5 : 8,
+            "font-weight": ocSet.has(k) ? 700 : 400,
+            fill: ocSet.has(k) ? (k === 0 ? "#047857" : "#111827") : "#6b7280"
+          }, svg).textContent = k;
+        }
+      }
+
+      // Per-prime single-line shadow voices (showing exact fresh kills vs overlaps)
+      const priorDead = new Set();
+      primes.forEach((p, idx) => {
+        const vy = voiceStartY + idx * voiceGap;
+        const isCurrentFold = step.foldPrime === p;
+
+        // Voice label on left
+        el("text", {
+          x: 10, y: vy + 1,
+          "font-family": "ui-monospace, Menlo, monospace", "font-size": 11, "font-weight": 700,
+          fill: isCurrentFold ? "#be123c" : "#374151"
+        }, svg).textContent = `÷${p} fold`;
+        el("text", {
+          x: 10, y: vy + 13,
+          "font-family": "ui-monospace, Menlo, monospace", "font-size": 9,
+          fill: isCurrentFold ? "#be123c" : "#6b7280"
+        }, svg).textContent = p === 2 ? "shadow −1/2" : `shadow −2/${p}`;
+
+        // Single clean horizontal percussion/rhythm staff line
+        el("line", {
+          x1: leftPad, y1: vy, x2: W - rightPad, y2: vy,
+          stroke: isCurrentFold ? "rgba(190, 18, 60, 0.35)" : "rgba(19, 26, 43, 0.20)",
+          "stroke-width": isCurrentFold ? 1.3 : 1
+        }, svg);
+
+        const newlyDead = [];
+        for (let k = 0; k < P; k++) {
+          const cx = xOf(k);
+          const hit = shadowHit(k, P, p);
+          const already = priorDead.has(k);
+
+          if (hit && !already) {
+            // Fresh strike on a surviving position
+            drawStrikeX(svg, cx, vy, P <= 6 ? 4.8 : 3.9, "#be123c");
+            const showTag = P <= 6 || (P === 30 && isCurrentFold);
+            if (showTag) {
+              el("text", {
+                x: cx, y: vy + 15, "text-anchor": "middle",
+                "font-family": "ui-monospace, Menlo, monospace", "font-size": 8, "font-weight": 700, fill: "#be123c"
+              }, svg).textContent = hit;
+            }
+            newlyDead.push(k);
+          } else if (hit && already) {
+            // Overlap credit: struck again by p
+            el("circle", { cx, cy: vy, r: P <= 6 ? 3.5 : 2.6, fill: "#f5f4f0", stroke: "#9ca3af", "stroke-width": 1.2 }, svg);
+          } else if (!already) {
+            // Still open after prime p
+            drawNotehead(svg, cx, vy, k === 0, P <= 6 ? 4.4 : 3.6, P <= 6 ? 3.0 : 2.5, false);
+          } else {
+            // Quiet carried rest
+            el("circle", { cx, cy: vy, r: 1.5, fill: "rgba(100,116,139,0.4)" }, svg);
+          }
+        }
+        newlyDead.forEach(k => priorDead.add(k));
+      });
+    }
+
+    // T7 (P = 210): 7 measures × 3 lifted voices from T5 = 30 ([0, 12, 18])
+    function renderLiftedT7Staff(svg, step, W, leftPad, rightPad, innerW) {
+      const H = 224;
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+      const copies = 7;
+      const colW = innerW / copies;
+      const rowY = [78, 122, 166];
+      const topY = 48;
+      const botY = 186;
+
+      // Playhead columns
+      for (let m = 0; m < copies; m++) {
+        el("rect", {
+          class: "playhead-col", "data-col": m,
+          x: leftPad + m * colW, y: topY - 10, width: colW, height: botY - topY + 20,
+          fill: "rgba(245, 158, 11, 0.16)", opacity: 0
+        }, svg);
+      }
+
+      // Header explanation inside the score (sparse)
+      el("text", {
+        x: leftPad, y: 26,
+        "font-family": "ui-monospace, Menlo, monospace", "font-size": 10, fill: "#4b5563"
+      }, svg).textContent = `3 open centers from T₅ lifted across 7 copies of 30 → 21 slots · ÷7 strikes 6 (−2/7) · 15 open`;
+
+      // Time signature badge
+      el("text", { x: 10, y: 92, "font-family": "-apple-system, Arial, sans-serif", "font-size": 11.5, "font-weight": 700, fill: "#131a2b" }, svg).textContent = "T₇ (lifted)";
+      el("text", { x: 10, y: 106, "font-family": "ui-monospace, Menlo, monospace", "font-size": 9.5, fill: "#6b7280" }, svg).textContent = "r + 30·m";
+      el("text", { x: 10, y: 120, "font-family": "ui-monospace, Menlo, monospace", "font-size": 9, fill: "#be123c" }, svg).textContent = "p = 7 (−2/7)";
+
+      // Outer barlines + 7 measure dividers
+      el("line", { x1: leftPad, y1: topY, x2: leftPad, y2: botY, stroke: "#131a2b", "stroke-width": 1.8 }, svg);
+      el("line", { x1: W - rightPad, y1: topY, x2: W - rightPad, y2: botY, stroke: "#131a2b", "stroke-width": 2.4 }, svg);
+      el("line", { x1: W - rightPad - 4, y1: topY, x2: W - rightPad - 4, y2: botY, stroke: "#131a2b", "stroke-width": 0.9 }, svg);
+      for (let m = 1; m < copies; m++) {
+        const bx = leftPad + m * colW;
+        el("line", { x1: bx, y1: topY, x2: bx, y2: botY, stroke: "rgba(180, 83, 9, 0.38)", "stroke-width": 1.15 }, svg);
+      }
+
+      // Measure headings
+      for (let m = 0; m < copies; m++) {
+        const cx = leftPad + (m + 0.5) * colW;
+        el("text", {
+          x: cx, y: topY - 6, "text-anchor": "middle",
+          "font-family": "ui-monospace, Menlo, monospace", "font-size": 9, fill: "#b45309"
+        }, svg).textContent = `m=${m} (${m * 30}..${m * 30 + 29})`;
+      }
+
+      // 3 residue staff lines
+      OC_30.forEach((r, idx) => {
+        const y = rowY[idx];
+        el("line", { x1: leftPad, y1: y, x2: W - rightPad, y2: y, stroke: "rgba(19, 26, 43, 0.24)", "stroke-width": 1 }, svg);
+        el("text", {
+          x: leftPad - 12, y: y + 4, "text-anchor": "end",
+          "font-family": "ui-monospace, Menlo, monospace", "font-size": 10.5, "font-weight": 700,
+          fill: r === 0 ? "#047857" : "#1f2937"
+        }, svg).textContent = `r=${r}`;
+
+        for (let m = 0; m < copies; m++) {
+          const cx = leftPad + (m + 0.5) * colW;
+          const x = r + m * 30;
+          const hit = shadowHit(x, 210, 7);
+          if (hit) {
+            drawStrikeX(svg, cx, y, 4.8, "#be123c");
+            el("text", {
+              x: cx, y: y + 17, "text-anchor": "middle",
+              "font-family": "ui-monospace, Menlo, monospace", "font-size": 8.2, "font-weight": 700, fill: "#be123c"
+            }, svg).textContent = `${x} (${hit})`;
+          } else {
+            drawNotehead(svg, cx, y, x === 0, 5.8, 4.0, true);
+            el("text", {
+              x: cx, y: y + 17, "text-anchor": "middle",
+              "font-family": "ui-monospace, Menlo, monospace", "font-size": 8.2, fill: x === 0 ? "#047857" : "#374151"
+            }, svg).textContent = x;
+          }
+        }
+      });
+
+      if (step.isComp) {
+        el("text", {
+          x: W - rightPad, y: 206, "text-anchor": "end",
+          "font-family": "ui-monospace, Menlo, monospace", "font-size": 9.5, "font-style": "italic", fill: "#6b7280"
+        }, svg).textContent = `t = 8, 9, 10 composite · ostinato held at P = 210`;
+      } else {
+        el("text", {
+          x: W - rightPad, y: 206, "text-anchor": "end",
+          "font-family": "ui-monospace, Menlo, monospace", "font-size": 9.5, fill: "#4b5563"
+        }, svg).textContent = `flanks (209 = 11·19, 211) → AND: false · OR: true`;
+      }
+    }
+
+    // T11 (P = 2310): 11 beats lifted from selected parent center r ∈ openCenters(210)
+    function renderLiftedT11Staff(svg, step, W, leftPad, rightPad, innerW) {
+      const H = 178;
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+      const copies = 11;
+      const colW = innerW / copies;
+      const staffTop = 64;
+      const lineGap = 7;
+      const midY = staffTop + 2 * lineGap;
+      const botY = staffTop + 4 * lineGap;
+
+      for (let m = 0; m < copies; m++) {
+        el("rect", {
+          class: "playhead-col", "data-col": m,
+          x: leftPad + m * colW, y: staffTop - 16, width: colW, height: botY - staffTop + 46,
+          fill: "rgba(245, 158, 11, 0.16)", opacity: 0
+        }, svg);
+      }
+
+      // Twin banner
+      el("text", {
+        x: leftPad, y: 28,
+        "font-family": "ui-monospace, Menlo, monospace", "font-size": 10, fill: "#4b5563"
+      }, svg).textContent = `15 centers from T₇ × 11 copies of 210 → ÷11 strikes 2 per center (−2/11) → 15 × 9 = 135 open`;
+      el("text", {
+        x: W - rightPad, y: 28, "text-anchor": "end",
+        "font-family": "ui-monospace, Menlo, monospace", "font-size": 10, "font-weight": 700, fill: "#047857"
+      }, svg).textContent = `twin flanks (2309, 2311) · AND: true`;
+
+      // Left voice label + fraction 9 / 11
+      el("text", { x: 10, y: staffTop + 11, "font-family": "-apple-system, Arial, sans-serif", "font-size": 11.5, "font-weight": 700, fill: "#131a2b" }, svg).textContent = `T₁₁ · r=${selectedParentR}`;
+      el("text", { x: 10, y: staffTop + 25, "font-family": "ui-monospace, Menlo, monospace", "font-size": 9.5, fill: "#6b7280" }, svg).textContent = `r + 210·m`;
+      el("text", { x: leftPad - 24, y: staffTop + 10, "text-anchor": "middle", "font-family": "Georgia, serif", "font-size": 15, "font-weight": 700, fill: "#131a2b" }, svg).textContent = "9";
+      el("line", { x1: leftPad - 34, y1: staffTop + 14, x2: leftPad - 14, y2: staffTop + 14, stroke: "#131a2b", "stroke-width": 1.1 }, svg);
+      el("text", { x: leftPad - 24, y: staffTop + 27, "text-anchor": "middle", "font-family": "Georgia, serif", "font-size": 15, "font-weight": 700, fill: "#131a2b" }, svg).textContent = "11";
+
+      // 5-line sparse staff
+      for (let i = 0; i < 5; i++) {
+        const y = staffTop + i * lineGap;
+        el("line", { x1: leftPad, y1: y, x2: W - rightPad, y2: y, stroke: "rgba(19, 26, 43, 0.22)", "stroke-width": 1 }, svg);
+      }
+      el("line", { x1: leftPad, y1: staffTop, x2: leftPad, y2: botY, stroke: "#131a2b", "stroke-width": 1.8 }, svg);
+      el("line", { x1: W - rightPad, y1: staffTop, x2: W - rightPad, y2: botY, stroke: "#131a2b", "stroke-width": 2.4 }, svg);
+      el("line", { x1: W - rightPad - 4, y1: staffTop, x2: W - rightPad - 4, y2: botY, stroke: "#131a2b", "stroke-width": 0.9 }, svg);
+
+      for (let m = 0; m < copies; m++) {
+        if (m > 0) {
+          el("line", { x1: leftPad + m * colW, y1: staffTop, x2: leftPad + m * colW, y2: botY, stroke: "rgba(180, 83, 9, 0.35)", "stroke-width": 1 }, svg);
+        }
+        const cx = leftPad + (m + 0.5) * colW;
+        const x = selectedParentR + m * 210;
+        const hit = shadowHit(x, 2310, 11);
+        el("text", {
+          x: cx, y: staffTop - 7, "text-anchor": "middle",
+          "font-family": "ui-monospace, Menlo, monospace", "font-size": 8.5, fill: "#b45309"
+        }, svg).textContent = `m=${m}`;
+        if (hit) {
+          drawStrikeX(svg, cx, midY, 5.2, "#be123c");
+          el("text", {
+            x: cx, y: botY + 16, "text-anchor": "middle",
+            "font-family": "ui-monospace, Menlo, monospace", "font-size": 8.5, "font-weight": 700, fill: "#be123c"
+          }, svg).textContent = `${x} (${hit})`;
+        } else {
+          drawNotehead(svg, cx, midY, x === 0, 5.8, 4.0, true);
+          el("text", {
+            x: cx, y: botY + 16, "text-anchor": "middle",
+            "font-family": "ui-monospace, Menlo, monospace", "font-size": 8.5, fill: x === 0 ? "#047857" : "#374151"
+          }, svg).textContent = x;
+        }
+      }
+
+      el("text", {
+        x: leftPad, y: 152,
+        "font-family": "ui-monospace, Menlo, monospace", "font-size": 9.5, fill: "#4b5563"
+      }, svg).textContent = `Every prime p ≥ 3 removes exactly 2 of p lifted copies → 1 − 2/p > 0 always preserves open centers.`;
+    }
+
+    function renderSolStrip() {
+      const box = document.getElementById("sol-bars");
+      box.innerHTML = CASCADE_IDS.map(id => {
+        const s = getStep(id);
+        const pct = (s.sol[0] / s.sol[1]) * 100;
+        const active = (id === currentStepId) || (currentStepId === "4" && id === "3") || (currentStepId === "6" && id === "5") || (currentStepId === "8-10" && id === "7");
+        const label = s.P === 1 ? "P=1" : `÷${s.foldPrime} (${s.P})`;
+        return `
+          <div class="sol-cell${active ? " active" : ""}" data-id="${id}" title="Jump to ${s.label}">
+            <div class="sol-track"><div class="sol-fill" style="width:${pct.toFixed(2)}%"></div></div>
+            <div class="sol-meta"><span>${label}</span><span class="f-val">${s.sol[0]}/${s.sol[1]}</span></div>
+          </div>
+        `;
+      }).join("");
+      box.querySelectorAll(".sol-cell").forEach(cell => {
+        cell.addEventListener("click", () => selectStep(cell.dataset.id));
+      });
+    }
+
+    function renderStepPills() {
+      const box = document.getElementById("step-pills");
+      box.innerHTML = STEPS.map(s => {
+        const cls = ["step-pill"];
+        if (s.id === currentStepId) cls.push("active");
+        if (s.foldPrime) cls.push("is-prime");
+        if (s.isComp) cls.push("is-comp");
+        return `<button type="button" class="${cls.join(" ")}" role="tab" aria-selected="${s.id === currentStepId}" data-id="${s.id}">${s.label}</button>`;
+      }).join("");
+      box.querySelectorAll(".step-pill").forEach(btn => {
+        btn.addEventListener("click", () => selectStep(btn.dataset.id));
+      });
+    }
+
+    function selectStep(id) {
+      stopAudio();
+      currentStepId = id;
+      const step = getStep(id);
+      renderStepPills();
+      renderReadout(step);
+      renderParentPicker(step);
+      renderStaff(step);
+      renderSolStrip();
+    }
+
+    // Node reading column data drawn strictly from tools/prime-moire-loop.md & PrimeMoireLoop.lean
+    const NODES = {
+      M05: {
+        slug: "M05", title: "P — Ostinato Period",
+        quote: "P = ∏_{p ≤ t} p   (1 → 2 → 6 → 30 → 210 → 2310 …)",
+        prose: "The primorial period P is the length of one repeating bar of the ostinato. Each new prime p subdivides the bar into p copies of the previous period; composite t leaves P unchanged.",
+        lean: `def actuate : ℕ → MarkovState\n  | 0 => begin\n  | iteration + 1 =>\n    let state := actuate iteration\n    let (beat, rightBeat, shadow) := observe state\n    advance state beat rightBeat shadow`,
+        tempo: `* M05: ostinato period P\nperiod: next-t * state.period`,
+        python: `if is_prime(t):\n    P *= t\n    sol = remove_shadow(sol, t)`,
+        rust: `if is_prime(t) {\n    P *= t as u128;\n    (s_n, s_d) = remove_shadow(s_n, s_d, t);\n}`
+      },
+      S08: {
+        slug: "S08", title: "Shade — Remove Shadow",
+        quote: "Sol' = Sol · (1 − δ_p),   δ_2 = 1/2,   δ_p = 2/p (p ≥ 3)",
+        prose: "At p = 2, +1 ≡ −1 (mod 2) so half the bar is struck. At every odd prime p ≥ 3, each surviving open center lifts into p copies and p strikes exactly two (−1 and +1 mod p), leaving (p − 2)/p > 0 open.",
+        lean: `def prime_shadow (p : ℕ) : ℚ :=\n  if p == 2 then (1 : ℚ) / 2\n  else (2 : ℚ) / (p : ℚ)\n\ndef remove_shadow (sol : ℚ) (p : ℕ) : ℚ :=\n  (1 - prime_shadow p) * sol`,
+        tempo: `function remove-shadow from sol, real and-prime p, natural -> real {\n  store (if p == 2 then 0.5 else 2.0 / real p) into shadow.\n  (1.0 - shadow) * sol\n}`,
+        python: `def remove_shadow(sol: Fraction, p: int) -> Fraction:  # S08\n    shadow = Fraction(1, 2) if p == 2 else Fraction(2, p)\n    return (1 - shadow) * sol`,
+        rust: `fn remove_shadow(sol_num: u128, sol_den: u128, p: u64) -> (u128, u128) {\n    let (mul_n, mul_d) = if p == 2 { (1, 2) } else { ((p - 2) as u128, p as u128) };\n    (sol_num * mul_n, sol_den * mul_d)\n}`
+      },
+      E06: {
+        slug: "E06", title: "Sol — Open-Square Signal",
+        quote: "Sol · P = |openCenters(P)| > 0   (proven for every finite fold)",
+        prose: "Sol tracks the exact surviving density of open centers across the ostinato. Because 0 < 1 − δ_p for every prime p ≥ 2, Sol stays strictly positive at every step of the t = 2 → ∞ loop.",
+        lean: `theorem markov_loop_invariant (step : ℕ) :\n  let state := Core.PrimeDialytika.actuate step\n  state.t = step + 1\n    ∧ 0 < state.supply\n    ∧ 0 < state.period\n    ∧ state.supply * (state.period : ℚ)\n      = ((Core.PrimeDialytika.openCenters state.period).card : ℚ)`,
+        tempo: `* E06: open-square supply > 0\nsol, real`,
+        python: `assert sol > 0 and sol * P == len(open_centers(P)) > 0`,
+        rust: `assert!(s_n > 0); // open squares never covered: s_n / s_d > 0`
+      },
+      G09: {
+        slug: "G09", title: "openCenters(P) — Non-Exhaustion",
+        quote: "openCenters(P) = { k ∈ [0, P) | gcd(k − 1, P) = 1 ∧ gcd(k + 1, P) = 1 }",
+        prose: "Non-exhaustion (proven): no finite fold can cover all open centers of the ostinato. This guarantees arbitrarily large centers whose flanks have least prime divisors > N, but does NOT by itself prove twin primality.",
+        lean: `theorem ostinato_open_squares_never_covered (step : ℕ) :\n  0 < (Core.PrimeDialytika.openCenters\n    (Core.PrimeDialytika.actuate step).period).card`,
+        tempo: `* proven via Sol · P = |openCenters(P)| > 0`,
+        python: `def open_centers(P: int) -> list[int]:  # G09\n    return [k for k in range(P) if math.gcd(k - 1, P) == 1 and math.gcd(k + 1, P) == 1]`,
+        rust: `// k with gcd(k + P - 1, P) == 1 && gcd(k + 1, P) == 1`
+      },
+      J_AND: {
+        slug: "J_AND", title: "AND (∧) — Twin Join",
+        quote: "Twin(P) ⟺ Prime(P + 1) ∧ Prime(P − 1)   (infinitude OPEN)",
+        prose: "Fires at P = 6 (5, 7), P = 30 (29, 31), and P = 2310 (2309, 2311), and fails at P = 210 (209 = 11·19, 211). Whether this AND join fires infinitely often remains OPEN.",
+        lean: `def twin_join (period : ℕ) : Prop :=\n  Nat.Prime (add_unity period)\n  ∧ Nat.Prime (sub_unity period)`,
+        tempo: `function twin-join from p, natural -> boolean {\n  math.is-prime (add-unity p) and math.is-prime (sub-unity p)\n}`,
+        python: `def twin_join(P: int) -> bool:  # AND\n    return is_prime(add_unity(P)) and is_prime(sub_unity(P))`,
+        rust: `fn twin_join(p: u64) -> bool { // AND\n    is_prime(add_unity(p)) && is_prime(sub_unity(p))\n}`
+      },
+      J_OR: {
+        slug: "J_OR", title: "OR (∨) — Either Flank Prime",
+        quote: "OR(P) ⟺ Prime(P + 1) ∨ Prime(P − 1)",
+        prose: "Weak flank condition implied by every AND twin. Holds for all traced steps t = 2..11 (including P = 210 where 211 is prime even though 209 = 11·19).",
+        lean: `def either_prime_or (period : ℕ) : Prop :=\n  Nat.Prime (add_unity period)\n  ∨ Nat.Prime (sub_unity period)`,
+        tempo: `* satisfied whenever either P + 1 or P - 1 is prime`,
+        python: `def either_or(P: int) -> bool:  # OR\n    return is_prime(add_unity(P)) or is_prime(sub_unity(P))`,
+        rust: `fn either_or(p: u64) -> bool { // OR\n    is_prime(add_unity(p)) || is_prime(sub_unity(p))\n}`
+      },
+      TW01: {
+        slug: "TW01", title: "Twin Prime Output",
+        quote: "(P − 1, P + 1) · .primeTwin",
+        prose: "Certified twin pair centered on the seam k = 0 (at P = 6, 30, 2310 in the trace). In BeatDialytika, .primeTwin is the closed-closed dipole 0b10.",
+        lean: `| .primeNode, .primeNode => .primeTwin  -- 0b10#2`,
+        tempo: `* twin pair emitted when twin-join P is true`,
+        python: `# P=6 -> (5, 7); P=30 -> (29, 31); P=2310 -> (2309, 2311)`,
+        rust: `// twin pair (p - 1, p + 1) when both flanks are prime`
+      },
+      "U04+": {
+        slug: "U04+", title: "Add Unity (n⁺ = P + 1)",
+        quote: "add_unity(P) = P + 1",
+        prose: "Right flank candidate adjacent to the ostinato seam P (congruent to +1 mod every prime p ≤ t).",
+        lean: `def add_unity (period : ℕ) : ℕ :=\n  period + 1`,
+        tempo: `function add-unity from p, natural -> natural { p + 1 }`,
+        python: `def add_unity(P: int) -> int:  # U04+\n    return P + 1`,
+        rust: `fn add_unity(p: u64) -> u64 { p + 1 } // U04+`
+      },
+      "U04-": {
+        slug: "U04-", title: "Subtract Unity (n⁻ = P − 1)",
+        quote: "sub_unity(P) = P − 1",
+        prose: "Left flank candidate adjacent to the ostinato seam P (congruent to −1 mod every prime p ≤ t).",
+        lean: `def sub_unity (period : ℕ) : ℕ :=\n  period - 1`,
+        tempo: `function sub-unity from p, natural -> natural { p - 1 }`,
+        python: `def sub_unity(P: int) -> int:  # U04-\n    return P - 1`,
+        rust: `fn sub_unity(p: u64) -> u64 { p - 1 } // U04-`
+      },
+      T00: {
+        slug: "T00", title: "t — Markov Position (2 → ∞)",
+        quote: "t = 1 (begin) → 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, …",
+        prose: "Advances by +1 per step. Prime t folds a new subdivision onto the ostinato and removes its shadow; composite t holds the current period and supply.",
+        lean: `theorem unbounded_coprime_open_squares (N : ℕ) :\n  ∃ t : ℕ, N < t + 1\n    ∧ Nat.Prime (t - 1).minFac ∧ N < (t - 1).minFac\n    ∧ Nat.Prime (t + 1).minFac ∧ N < (t + 1).minFac`,
+        tempo: `store state.t + 1 into next-t.`,
+        python: `for t in range(2, max_t + 1):\n    if is_prime(t): P *= t; sol = remove_shadow(sol, t)`,
+        rust: `for t in 2..=t_limit {\n    if is_prime(t) { P *= t as u128; (s_n, s_d) = remove_shadow(s_n, s_d, t); }\n}`
+      }
+    };
+
+    const TRACE_ROWS = [
+      { t: "2", P: "2", tw: false, info: "Sol 1/2 · open 1 · (1,3)" },
+      { t: "3", P: "6", tw: true, info: "Sol 1/6 · open 1 · (5,7)" },
+      { t: "4", P: "6", tw: true, info: "hold · open 1" },
+      { t: "5", P: "30", tw: true, info: "Sol 1/10 · open 3 · (29,31)" },
+      { t: "6", P: "30", tw: true, info: "hold · open 3" },
+      { t: "7", P: "210", tw: false, info: "Sol 1/14 · open 15 · 209=11·19" },
+      { t: "8–10", P: "210", tw: false, info: "hold · open 15" },
+      { t: "11", P: "2310", tw: true, info: "Sol 9/154 · open 135 · (2309,2311)" }
+    ];
+
+    let selectedNode = "S08";
+    let selectedLang = "lean";
+
+    function renderNodeDoc() {
+      const n = NODES[selectedNode];
+      if (!n) return;
+      document.getElementById("md-title").textContent = `${n.slug} — ${n.title}`;
+      document.getElementById("md-quote").textContent = n.quote;
+      document.getElementById("md-prose").textContent = n.prose;
+      document.getElementById("md-code").textContent = n[selectedLang];
+      document.querySelectorAll(".node-hit").forEach(el => {
+        el.classList.toggle("selected", el.dataset.node === selectedNode);
+      });
+      document.querySelectorAll(".code-tab").forEach(tab => {
+        tab.classList.toggle("active", tab.dataset.lang === selectedLang);
+      });
+    }
+
+    const popover = document.getElementById("trace-popover");
+
+    function showPopover(slug, target) {
+      const n = NODES[slug];
+      if (!n) return;
+      document.getElementById("pop-title").textContent = `${n.slug} · ${n.title.split(" — ")[0]}`;
+      document.getElementById("pop-rows").innerHTML = TRACE_ROWS
+        .map(r => `<span class="pop-t">t=${r.t}</span><span class="${r.tw ? "pop-twin" : "pop-no"}">${r.tw ? "twin" : "—"}</span><span>${r.info}</span>`)
+        .join("");
+      popover.classList.add("visible");
+      popover.setAttribute("aria-hidden", "false");
+      const rect = target.getBoundingClientRect();
+      const popW = 332;
+      const popH = popover.offsetHeight || 180;
+      let left = rect.right + 12;
+      if (left + popW > window.innerWidth - 12) left = rect.left - popW - 12;
+      if (left < 12) left = Math.max(12, Math.min(window.innerWidth - popW - 12, rect.left));
+      let top = Math.max(12, Math.min(window.innerHeight - popH - 12, rect.top - 8));
+      popover.style.left = `${Math.round(left)}px`;
+      popover.style.top = `${Math.round(top)}px`;
+    }
+
+    function hidePopover() {
+      popover.classList.remove("visible");
+      popover.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("play-btn").addEventListener("click", togglePlay);
+
+    document.querySelectorAll(".code-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        selectedLang = tab.dataset.lang;
+        renderNodeDoc();
+      });
+    });
+
+    document.querySelectorAll(".node-hit").forEach(hit => {
+      const slug = hit.dataset.node;
+      hit.addEventListener("mouseenter", () => showPopover(slug, hit));
+      hit.addEventListener("mouseleave", hidePopover);
+      hit.addEventListener("focus", () => showPopover(slug, hit));
+      hit.addEventListener("blur", hidePopover);
+      hit.addEventListener("click", e => {
+        e.stopPropagation();
+        selectedNode = slug;
+        renderNodeDoc();
+      });
+      hit.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          selectedNode = slug;
+          renderNodeDoc();
+        }
+      });
+    });
+
+    document.addEventListener("click", e => {
+      if (!e.target.closest(".node-hit")) hidePopover();
+    });
+
+    selectStep("5");
+    renderNodeDoc();
+  </script>
+</body>
+</html>
