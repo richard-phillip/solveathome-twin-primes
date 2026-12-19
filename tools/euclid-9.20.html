@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Euclid Elements 9.20 — Literal Proof</title>
+  <title>Euclid Elements 9.20</title>
   <style>
     * { box-sizing: border-box; }
     html, body {
@@ -21,7 +21,7 @@
     }
     .diagram-stage {
       width: 100%;
-      max-width: 980px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 16px 16px 0;
     }
@@ -31,24 +31,21 @@
       height: auto;
       user-select: none;
     }
-    .node-group {
+    .node-hit {
+      fill: transparent;
+      stroke: transparent;
+      stroke-width: 2.2;
       cursor: pointer;
       touch-action: manipulation;
     }
-    .node-group .node-ring {
-      fill: transparent;
-      stroke: transparent;
-      stroke-width: 2.5;
-      transition: stroke 0.12s ease, fill 0.12s ease;
-    }
-    .node-group:hover .node-ring {
+    .node-hit:hover {
       fill: rgba(24, 26, 29, 0.08);
       stroke: rgba(24, 26, 29, 0.55);
     }
-    .node-group.selected .node-ring {
+    .node-hit.selected {
       fill: rgba(217, 119, 6, 0.14);
       stroke: #b45309;
-      stroke-width: 3;
+      stroke-width: 2.8;
     }
 
     /* Single clean Markdown reading column with generous margins */
@@ -168,7 +165,214 @@
 <body>
   <main>
     <div class="diagram-stage">
-      <svg id="euclid-svg" width="100%" viewBox="0 0 842 520" xmlns="http://www.w3.org/2000/svg"></svg>
+      <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg id="euclid-svg" width="100%" viewBox="0 0 842 596" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgb(73,74,73)" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgb(3,57,81)" />
+    </marker>
+    <marker id="arr-white" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#ffffff" />
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgb(244,63,94)" />
+    </marker>
+  </defs>
+
+  <!-- Main Blue Euclid Machine Zone (TB centered + Case 2 offset right) -->
+  <rect x="136" y="54" width="548" height="492" rx="44" style="fill:rgb(56,189,248);fill-opacity:0.35;" />
+
+  <!-- Top annotation matching logic graph.svg -->
+  <text x="310" y="34" text-anchor="middle" style="font-family:'PublicSans-Regular','Arial',sans-serif;font-size:13px;font-weight:700;fill:rgb(245,158,11);">Elements 9.20 — linear one-shot witness chain</text>
+
+  <!-- Dashed perimeter around Case 2 ("the winning search") -->
+  <rect x="404" y="206" width="260" height="162" rx="22" style="fill:none;stroke:rgb(3,57,81);stroke-width:1.9px;stroke-dasharray:2,5;" />
+
+  <!-- Off-to-the-right callout card: "the winning search" (Case 2 / Prop. 7.31) -->
+  <rect x="698" y="218" width="124" height="128" rx="12" style="fill:rgb(230,232,233);stroke:rgb(3,57,81);stroke-width:1.8px;stroke-dasharray:2,5;" />
+  <path d="M710,218 L810,218 C816.6,218 822,223.4 822,230 L822,243 L698,243 L698,230 C698,223.4 703.4,218 710,218 Z" style="fill:rgb(107,140,154);" />
+  <text x="760" y="235" text-anchor="middle" style="font-family:'PublicSans-Regular','Arial',sans-serif;font-size:11px;font-weight:700;fill:#ffffff;">the winning search</text>
+  <text x="708" y="261" style="font-family:'PublicSans-Regular','Arial',sans-serif;font-size:8.6px;fill:#1f2937;">Case 2 (Prop. 7.31):</text>
+  <text x="708" y="274" style="font-family:'PublicSans-Regular','Arial',sans-serif;font-size:8.6px;fill:#1f2937;">every composite N ≥ 2</text>
+  <text x="708" y="287" style="font-family:'PublicSans-Regular','Arial',sans-serif;font-size:8.6px;fill:#1f2937;">is measured by some</text>
+  <text x="708" y="300" style="font-family:'PublicSans-Regular','Arial',sans-serif;font-size:8.6px;fill:#1f2937;">prime divisor d | M+1.</text>
+  <text x="708" y="319" style="font-family:'PublicSans-Regular','Arial',sans-serif;font-size:8.6px;font-weight:700;fill:#1f2937;">No +1 sweep or Sol:</text>
+  <text x="708" y="332" style="font-family:'PublicSans-Regular','Arial',sans-serif;font-size:8.6px;fill:#1f2937;">take min divisor q.</text>
+  <path d="M 664 286 L 698 286" style="fill:none;stroke:#1f2937;stroke-width:1.4px;" />
+
+  <!-- Bottom-left callout pointing to Witness q -->
+  <text x="192" y="572" text-anchor="middle" style="font-family:'PublicSans-Regular','Arial',sans-serif;font-size:12px;fill:rgb(3,57,81);">this is Euclid&apos;s infinite prime</text>
+  <path d="M 244 562 C 268 552 280 540 288 525" style="fill:none;stroke:rgb(56,189,248);stroke-width:1.6px;stroke-dasharray:2,4;" marker-end="url(#arr-blue)" />
+
+  <!-- Data & Operator Edges -->
+  <!-- P04 -> W15 (arbitrary primes into Multiply) -->
+  <path d="M 558 100 L 502 100" style="fill:none;stroke:rgb(3,57,81);stroke-width:2px;stroke-dasharray:1.5,4;" marker-end="url(#arr-blue)" />
+  <path d="M 558 92 L 502 92" style="fill:none;stroke:rgb(3,57,81);stroke-width:1.5px;stroke-dasharray:1.5,4;opacity:0.45;" marker-end="url(#arr-blue)" />
+  <path d="M 558 108 L 502 108" style="fill:none;stroke:rgb(3,57,81);stroke-width:1.5px;stroke-dasharray:1.5,4;opacity:0.45;" marker-end="url(#arr-blue)" />
+
+  <!-- W15 -> M05 (Multiply into M = ∏p) -->
+  <path d="M 398 100 L 366 100" style="fill:none;stroke:rgb(3,57,81);stroke-width:2.2px;stroke-dasharray:1.5,4;" marker-end="url(#arr-blue)" />
+
+  <!-- M05 -> U04 (M down centered spine into Add Unity) -->
+  <path d="M 310 138 L 310 156" style="fill:none;stroke:rgb(3,57,81);stroke-width:2px;stroke-dasharray:1.5,4;" marker-end="url(#arr-blue)" />
+
+  <!-- White Control Path: U04 -> B05 -> Case 1 / Case 2 -> X09 -> F07 -->
+  <!-- U04 -> B05 -->
+  <path d="M 310 202 L 310 218" style="fill:none;stroke:#ffffff;stroke-width:2.6px;" marker-end="url(#arr-white)" />
+  <!-- B05 -> C06 (Case 1: prime, straight down centered spine) -->
+  <path d="M 310 286 L 310 310" style="fill:none;stroke:#ffffff;stroke-width:2.6px;" marker-end="url(#arr-white)" />
+  <text x="298" y="302" text-anchor="end" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-size:10.5px;font-weight:700;fill:#1f2937;">prime</text>
+  <!-- B05 -> D11 (Case 2: not prime, offset right into Factor) -->
+  <path d="M 358 252 L 420 252" style="fill:none;stroke:#ffffff;stroke-width:2.6px;" marker-end="url(#arr-white)" />
+  <text x="387" y="244" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-size:10.5px;font-weight:700;fill:#1f2937;">not prime</text>
+
+  <!-- Case 2 chain: D11 -> V12 -> K13 -->
+  <path d="M 526 252 L 552 252" style="fill:none;stroke:rgb(3,57,81);stroke-width:2px;stroke-dasharray:1.5,4;" marker-end="url(#arr-blue)" />
+  <path d="M 604 282 L 604 304" style="fill:none;stroke:rgb(3,57,81);stroke-width:2px;stroke-dasharray:1.5,4;" marker-end="url(#arr-blue)" />
+
+  <!-- Case 1 -> X09 (centered down) & Case 2 K13 -> X09 (back left into shared contradiction) -->
+  <path d="M 310 364 L 310 390" style="fill:none;stroke:#ffffff;stroke-width:2.6px;" marker-end="url(#arr-white)" />
+  <path d="M 580 328 L 414 328 L 414 418 L 392 418" style="fill:none;stroke:#ffffff;stroke-width:2.6px;" marker-end="url(#arr-white)" />
+
+  <!-- Data queries into Shared Contradiction X09: M05 -> X09 (left) and P04 -> X09 (clean outer right path) -->
+  <path d="M 262 108 C 154 134 154 418 228 418" style="fill:none;stroke:rgb(73,74,73);stroke-width:1.4px;stroke-dasharray:1.5,4;" marker-end="url(#arr-dark)" />
+  <text x="192" y="268" text-anchor="start" style="font-family:'ArialMT','Arial',sans-serif;font-size:10px;font-weight:700;fill:rgb(73,74,73);">p ∈ {p}</text>
+  <text x="192" y="280" text-anchor="start" style="font-family:'ArialMT','Arial',sans-serif;font-size:10px;font-weight:700;fill:rgb(73,74,73);">⇒ p ∣ M</text>
+
+  <path d="M 632 130 L 632 184 L 674 184 L 674 380 L 376 380 L 376 392" style="fill:none;stroke:rgb(73,74,73);stroke-width:1.4px;stroke-dasharray:1.5,4;" marker-end="url(#arr-dark)" />
+  <text x="546" y="176" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:10px;font-weight:700;fill:rgb(73,74,73);">assume q ∈ {p}</text>
+
+  <!-- X09 -> F07 (terminal witness q) -->
+  <path d="M 310 448 L 310 470" style="fill:none;stroke:#ffffff;stroke-width:2.6px;" marker-end="url(#arr-white)" />
+
+  <!-- F07 -> W11 (Corollaries offset right) -->
+  <path d="M 358 498 L 494 498" style="fill:none;stroke:rgb(73,74,73);stroke-width:1.5px;stroke-dasharray:1.5,4;" marker-end="url(#arr-dark)" />
+
+  <!-- ================= NODES (Logic Graph Visual Language) ================= -->
+
+  <!-- P04: assigned {p} (Stacked rose cards, top right) -->
+  <g transform="translate(556,74)">
+    <rect x="-8" y="8" width="108" height="44" rx="12" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:1.6px;" />
+    <rect x="-4" y="4" width="108" height="44" rx="12" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:1.6px;" />
+    <rect x="0" y="0" width="108" height="44" rx="12" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:2px;" />
+    <text x="54" y="16" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:12px;fill:rgb(219,219,219);">{p}</text>
+    <text x="54" y="29" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:9.5px;fill:rgb(148,163,184);">arbitrary primes</text>
+    <text x="54" y="40" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8.5px;fill:rgb(148,163,184);fill-opacity:0.45;">P04</text>
+  </g>
+
+  <!-- W15: Multiply (gold pill) -->
+  <g transform="translate(398,74)">
+    <rect x="0" y="0" width="104" height="52" rx="26" style="fill:rgb(19,26,43);stroke:rgb(245,158,11);stroke-width:2.2px;" />
+    <text x="52" y="15" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:11px;fill:rgb(245,158,11);">Multiply</text>
+    <text x="52" y="27" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:9px;fill:rgb(148,163,184);">M = 1</text>
+    <text x="52" y="38" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:8.8px;fill:rgb(148,163,184);">p ∈ {p} → M *= p</text>
+    <text x="52" y="48" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8.5px;fill:rgb(148,163,184);fill-opacity:0.45;">W15</text>
+  </g>
+
+  <!-- M05: M (large centered gold register) -->
+  <g transform="translate(262,68)">
+    <rect x="0" y="0" width="96" height="68" rx="14" style="fill:rgb(19,26,43);stroke:rgb(245,158,11);stroke-width:3px;" />
+    <text x="48" y="25" text-anchor="middle" style="font-family:'PublicSans-Regular','Arial',sans-serif;font-weight:700;font-size:21px;fill:rgb(245,158,11);">M</text>
+    <text x="48" y="40" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:11px;fill:rgb(245,158,11);">∏p</text>
+    <text x="48" y="53" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:8.8px;fill:rgb(148,163,184);">least measured</text>
+    <text x="48" y="64" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8.5px;fill:rgb(148,163,184);fill-opacity:0.45;">M05</text>
+  </g>
+
+  <!-- U04: Add Unity (centered cyan pill) -->
+  <g transform="translate(256,158)">
+    <rect x="0" y="0" width="108" height="44" rx="22" style="fill:rgb(19,26,43);stroke:rgb(56,189,248);stroke-width:2px;" />
+    <text x="54" y="15" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:11px;fill:rgb(56,189,248);">Add Unity</text>
+    <text x="54" y="28" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:9.5px;fill:rgb(148,163,184);">N = M + 1 (≥ 2)</text>
+    <text x="54" y="39" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8.5px;fill:rgb(148,163,184);fill-opacity:0.45;">U04</text>
+  </g>
+
+  <!-- B05: N prime? (centered white/slate diamond) -->
+  <g transform="translate(310,252)">
+    <polygon points="0,-32 46,0 0,32 -46,0" style="fill:rgb(19,26,43);stroke:rgb(148,163,184);stroke-width:2px;" />
+    <circle cx="-2" cy="-14" r="5" style="fill:none;stroke:rgb(226,232,240);stroke-width:1.7px;" />
+    <line x1="2" y1="-10" x2="6" y2="-6" style="stroke:rgb(226,232,240);stroke-width:1.9px;" />
+    <text x="0" y="7" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:10.5px;fill:rgb(226,232,240);">N prime?</text>
+    <text x="0" y="21" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8.5px;fill:rgb(148,163,184);fill-opacity:0.45;">B05</text>
+  </g>
+
+  <!-- C06: Case 1 (centered gold card) -->
+  <g transform="translate(256,314)">
+    <rect x="0" y="0" width="108" height="48" rx="12" style="fill:rgb(19,26,43);stroke:rgb(245,158,11);stroke-width:2px;" />
+    <text x="54" y="16" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:11px;fill:rgb(245,158,11);">Case 1: Prime</text>
+    <text x="54" y="30" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:9.5px;fill:rgb(148,163,184);">q := N  (q ∣ N)</text>
+    <text x="54" y="42" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8.5px;fill:rgb(148,163,184);fill-opacity:0.45;">C06</text>
+  </g>
+
+  <!-- D11: Factor / Decompose (offset right inside winning search) -->
+  <g transform="translate(420,224)">
+    <rect x="0" y="0" width="106" height="54" rx="22" style="fill:rgb(19,26,43);stroke:rgb(56,189,248);stroke-width:1.8px;" />
+    <text x="53" y="15" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:11px;fill:rgb(226,232,240);">Factor</text>
+    <text x="53" y="28" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:9px;fill:rgb(148,163,184);">N = M + 1</text>
+    <text x="53" y="39" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:8.5px;fill:rgb(148,163,184);">2..d..N+1 | N !mod d</text>
+    <text x="53" y="49" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8.5px;fill:rgb(148,163,184);fill-opacity:0.45;">D11</text>
+  </g>
+
+  <!-- V12: factors (stacked cyan deck, offset right) -->
+  <g transform="translate(556,228)">
+    <rect x="-6" y="6" width="96" height="44" rx="12" style="fill:rgb(19,26,43);stroke:rgb(56,189,248);stroke-width:1.5px;" />
+    <rect x="-3" y="3" width="96" height="44" rx="12" style="fill:rgb(19,26,43);stroke:rgb(56,189,248);stroke-width:1.5px;" />
+    <rect x="0" y="0" width="96" height="44" rx="12" style="fill:rgb(19,26,43);stroke:rgb(56,189,248);stroke-width:1.8px;" />
+    <text x="48" y="16" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:11px;fill:rgb(226,232,240);">factors</text>
+    <text x="48" y="29" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:9.5px;fill:rgb(148,163,184);">d | M + 1</text>
+    <text x="48" y="40" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8.5px;fill:rgb(148,163,184);fill-opacity:0.45;">V12</text>
+  </g>
+
+  <!-- K13: min (small cyan circle) -->
+  <g transform="translate(604,328)">
+    <circle cx="0" cy="0" r="21" style="fill:rgb(19,26,43);stroke:rgb(56,189,248);stroke-width:2px;" />
+    <text x="0" y="-1" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:10.5px;fill:rgb(226,232,240);">min</text>
+    <text x="0" y="11" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8px;fill:rgb(148,163,184);fill-opacity:0.45;">K13</text>
+  </g>
+
+  <!-- X09: Unit Contradiction (centered rose card) -->
+  <g transform="translate(230,394)">
+    <rect x="0" y="0" width="160" height="52" rx="14" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:2.2px;" />
+    <text x="80" y="16" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:11px;fill:rgb(244,63,94);">Unit Contradiction</text>
+    <text x="80" y="30" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:9.5px;fill:rgb(226,232,240);">q ∣ M ∧ q ∣ N ⇒ q ∣ 1 ⊥</text>
+    <text x="80" y="44" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8.5px;fill:rgb(148,163,184);fill-opacity:0.45;">X09</text>
+  </g>
+
+  <!-- F07: Witness q (centered terminal card) -->
+  <g transform="translate(264,472)">
+    <rect x="0" y="0" width="92" height="54" rx="14" style="fill:rgb(19,26,43);stroke:rgb(56,189,248);stroke-width:2.4px;" />
+    <text x="46" y="21" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:17px;fill:rgb(226,232,240);">q</text>
+    <text x="46" y="35" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:9.5px;fill:rgb(148,163,184);">q ∉ {p}</text>
+    <text x="46" y="48" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8.5px;fill:rgb(148,163,184);fill-opacity:0.45;">F07</text>
+  </g>
+
+  <!-- W11: Corollaries (offset right) -->
+  <g transform="translate(498,474)">
+    <rect x="0" y="0" width="144" height="48" rx="12" style="fill:rgb(19,26,43);stroke:rgb(148,163,184);stroke-width:1.8px;" />
+    <text x="72" y="16" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:11px;fill:rgb(226,232,240);">Corollaries</text>
+    <text x="72" y="30" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:9.2px;fill:rgb(148,163,184);">{A, B, C}  &amp;  ∀ B, q &gt; B</text>
+    <text x="72" y="42" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8.5px;fill:rgb(148,163,184);fill-opacity:0.45;">W11</text>
+  </g>
+
+  <g id="interactive-hotspots">
+    <rect class="node-hit" data-node="P04" x="548" y="74" width="116" height="52" rx="12" tabindex="0" role="button" aria-label="Inspect P04" />
+    <rect class="node-hit" data-node="W15" x="398" y="74" width="104" height="52" rx="26" tabindex="0" role="button" aria-label="Inspect W15" />
+    <rect class="node-hit" data-node="M05" x="262" y="68" width="96" height="68" rx="14" tabindex="0" role="button" aria-label="Inspect M05" />
+    <rect class="node-hit" data-node="U04" x="256" y="158" width="108" height="44" rx="22" tabindex="0" role="button" aria-label="Inspect U04" />
+    <rect class="node-hit" data-node="B05" x="264" y="220" width="92" height="64" rx="12" tabindex="0" role="button" aria-label="Inspect B05" />
+    <rect class="node-hit" data-node="C06" x="256" y="314" width="108" height="48" rx="12" tabindex="0" role="button" aria-label="Inspect C06" />
+    <rect class="node-hit" data-node="D11" x="420" y="224" width="106" height="54" rx="22" tabindex="0" role="button" aria-label="Inspect D11" />
+    <rect class="node-hit" data-node="V12" x="550" y="228" width="102" height="50" rx="12" tabindex="0" role="button" aria-label="Inspect V12" />
+    <rect class="node-hit" data-node="K13" x="583" y="307" width="42" height="42" rx="21" tabindex="0" role="button" aria-label="Inspect K13" />
+    <rect class="node-hit" data-node="X09" x="230" y="394" width="160" height="52" rx="14" tabindex="0" role="button" aria-label="Inspect X09" />
+    <rect class="node-hit" data-node="F07" x="264" y="472" width="92" height="54" rx="14" tabindex="0" role="button" aria-label="Inspect F07" />
+    <rect class="node-hit" data-node="W11" x="498" y="474" width="144" height="48" rx="12" tabindex="0" role="button" aria-label="Inspect W11" />
+  </g>
+</svg>
+
     </div>
 
     <article class="md-frame" id="md-frame">
@@ -192,189 +396,9 @@
   </div>
 
   <script>
-    const SECTIONS = {"E01": {"slug": "E01", "title": "Enunciation (Elements 9.20)", "quote": "\"Prime numbers are more than any assigned multitude of prime numbers.\"   ∀ assigned : Finset ℕ, (∀ p ∈ assigned, Nat.Prime p) → ∃ q, Nat.Prime q ∧ q ∉ assigned", "prose": "Euclid's full theorem statement. Unlike the +1 Markov sweep in Infinitude.lean, no running register t or prime-density invariant Sol is maintained: given any finite set of primes whatsoever, Elements 9.20 constructs one fresh prime q outside it by branching directly on the primality of M + 1.", "lean": "/--\nSection 1 & 7 (Enunciation and Conclusion — Elements 9.20):\nPrime numbers are more than any assigned multitude of prime numbers.\nSplits literally on whether `N = M + 1` is prime or not.\n-/\ntheorem elements_9_20\n  (assigned : Finset ℕ)\n  (all_prime :\n    ∀ p ∈ assigned,\n      Nat.Prime p) :\n  ∃ q : ℕ,\n    Nat.Prime q\n    ∧ q ∉ assigned := by\n  by_cases hN :\n    Nat.Prime (add_unity assigned)\n  · exact\n      witness_when_prime\n        assigned\n        hN\n  · exact\n      witness_when_composite\n        assigned\n        all_prime\n        hN"}, "S02": {"slug": "S02", "title": "Setting-out: Assigned Primes ({p})", "quote": "\"Let A, B, C be the assigned prime numbers.\"   assigned : Finset ℕ,   all_prime : ∀ p ∈ assigned, Nat.Prime p", "prose": "Input deck of distinct prime numbers handed to the construction. In classical prose Euclid names three arbitrary primes A, B, C; in Lean Finset ℕ captures any finite assigned multitude cleanly with distinctness already built into the type.", "lean": "namespace Elements_9_20\n\n/--\nSection 3a (Construction — Common Measure):\nGiven the assigned prime numbers, take the number\nmeasured by all of them: their product `M = ∏ p ∈ assigned, p`.\n-/\ndef least_measured\n  (assigned : Finset ℕ) :\n  ℕ :=\n  ∏ p ∈ assigned,\n    p"}, "M03": {"slug": "M03", "title": "Construction: Common Measure M = ∏ p", "quote": "\"Take the least number M measured by A, B, C.\"   least_measured assigned := ∏ p ∈ assigned, p", "prose": "Forms the common multiple M measured by every prime p ∈ assigned. Because every prime in assigned is ≥ 2, Finset.prod_ne_zero_iff proves 1 ≤ M without case splitting on the empty set, and Finset.dvd_prod_of_mem proves p ∣ M for every assigned prime.", "lean": "/--\nSection 3a (Construction — Common Measure):\nGiven the assigned prime numbers, take the number\nmeasured by all of them: their product `M = ∏ p ∈ assigned, p`.\n-/\ndef least_measured\n  (assigned : Finset ℕ) :\n  ℕ :=\n  ∏ p ∈ assigned,\n    p\n\n/--\nSection 3b (Construction — Each Assigned Prime Measures `M`):\nEvery prime `p` in `assigned` divides `least_measured assigned`.\n-/\ntheorem each_assigned_measures\n  (assigned : Finset ℕ)\n  (p : ℕ)\n  (p_in : p ∈ assigned) :\n  p ∣ least_measured assigned := by\n  exact\n    Finset.dvd_prod_of_mem\n      (fun x => x)\n      p_in\n\n/--\nSection 3c (Construction — Positivity of `M`):\nBecause every member of `assigned` is prime (hence `≥ 2 > 0`),\ntheir product is at least `1`.\n-/\ntheorem one_le_least_measured\n  (assigned : Finset ℕ)\n  (all_prime :\n    ∀ p ∈ assigned,\n      Nat.Prime p) :\n  1 ≤ least_measured assigned := by\n  apply Nat.pos_of_ne_zero\n  unfold least_measured\n  rw [Finset.prod_ne_zero_iff]\n  intro p hp\n  exact\n    (all_prime p hp).ne_zero"}, "U04": {"slug": "U04", "title": "Construction: Add Unity (N = M + 1)", "quote": "\"And let the unit 1 be added to M.\"   add_unity assigned := least_measured assigned + 1   (2 ≤ N)", "prose": "Shifts the common multiple M by +1 to obtain N = M + 1. Adding unity guarantees N ≥ 2 and forces gcd(p, N) = 1 for every p ∈ assigned simultaneously, setting up the primality split.", "lean": "/--\nSection 3d (Construction — Add the Unit `1`):\nLet the unit `1` be added to `M`, producing `N = M + 1`.\n-/\ndef add_unity\n  (assigned : Finset ℕ) :\n  ℕ :=\n  least_measured assigned + 1\n\n/--\nSection 3e (Bound on `N`):\nBecause `1 ≤ M`, we have `2 ≤ N = M + 1`.\n-/\ntheorem two_le_add_unity\n  (assigned : Finset ℕ)\n  (all_prime :\n    ∀ p ∈ assigned,\n      Nat.Prime p) :\n  2 ≤ add_unity assigned := by\n  have hm :\n    1 ≤ least_measured assigned :=\n    one_le_least_measured\n      assigned\n      all_prime\n  unfold add_unity\n  omega"}, "B05": {"slug": "B05", "title": "Primality Split: Is N Prime?", "quote": "\"Then DF (N) is either prime or not.\"   by_cases hN : Nat.Prime (add_unity assigned)", "prose": "The single binary split in Euclid's proof. If N is prime, N itself witnesses the theorem (Case 1). If N is composite, Prop. 7.31 supplies a prime divisor q ∣ N (Case 2). Notice both branches happen on actual primorials: N = 2311 is prime (Case 1), while N = 30031 = 59 × 509 is composite (Case 2).", "lean": "by_cases hN :\n  Nat.Prime (add_unity assigned)\n· exact\n    witness_when_prime\n      assigned\n      hN\n· exact\n    witness_when_composite\n      assigned\n      all_prime\n      hN"}, "C06": {"slug": "C06", "title": "Case 1: N = M + 1 is Prime", "quote": "\"If it is prime, then again what was enjoined has happened; for one of the prime numbers has been found not among A, B, C.\"", "prose": "When Nat.Prime N holds, we exhibit q := N directly. Membership N ∈ assigned is ruled out by prime_divisor_not_assigned since N ∣ N and N ∣ M would force N ∣ 1.", "lean": "/--\nSection 5 (Case 1 — `N = M + 1` is Prime):\nIf `N` itself is prime, then one of the prime numbers\nhas been found not among the assigned ones — namely `N`.\n-/\ntheorem witness_when_prime\n  (assigned : Finset ℕ)\n  (N_prime : Nat.Prime (add_unity assigned)) :\n  ∃ q : ℕ,\n    Nat.Prime q\n    ∧ q ∉ assigned := by\n  refine ⟨\n    add_unity assigned,\n    N_prime,\n    ?_\n  ⟩\n  exact\n    prime_divisor_not_assigned\n      assigned\n      (add_unity assigned)\n      N_prime\n      (dvd_refl (add_unity assigned))"}, "D07": {"slug": "D07", "title": "Case 2: N = M + 1 is Composite", "quote": "\"If N is not prime, then some prime number measures it (Prop. 7.31). Let q measure it.\"   q := (add_unity assigned).minFac", "prose": "Since 2 ≤ N, Nat.minFac produces N's least prime factor q, proving Nat.Prime q and q ∣ N. This mirrors Prop. 7.31 ('any composite number is measured by some prime number'), executed constructively by Nat.minFac_prime.", "lean": "/--\nSection 6 (Case 2 — `N = M + 1` is Not Prime):\nIf `N` is composite, some prime `q` measures it (Prop. 7.31;\nhere its least prime factor `N.minFac`). If `q` were in\n`assigned`, it would measure `M` and `M + 1`, hence unity `1`,\nwhich is impossible.\n-/\ntheorem witness_when_composite\n  (assigned : Finset ℕ)\n  (all_prime :\n    ∀ p ∈ assigned,\n      Nat.Prime p)\n  (_N_not_prime :\n    ¬ Nat.Prime (add_unity assigned)) :\n  ∃ q : ℕ,\n    Nat.Prime q\n    ∧ q ∉ assigned := by\n  let q := (add_unity assigned).minFac\n  have h2 :\n    2 ≤ add_unity assigned :=\n    two_le_add_unity\n      assigned\n      all_prime\n  have q_prime : Nat.Prime q :=\n    Nat.minFac_prime\n      (by omega)\n  have q_dvd_N :\n    q ∣ add_unity assigned :=\n    Nat.minFac_dvd\n      (add_unity assigned)\n  refine ⟨\n    q,\n    q_prime,\n    ?_\n  ⟩\n  exact\n    prime_divisor_not_assigned\n      assigned\n      q\n      q_prime\n      q_dvd_N"}, "K08": {"slug": "K08", "title": "Contradiction Hypothesis: q ∈ assigned", "quote": "\"If q is the same with one of the assigned primes, it will also measure M, while measuring N = M + 1.\"", "prose": "Suppose for contradiction that our prime divisor q of N actually belonged to assigned. Then each_assigned_measures immediately gives q ∣ M alongside q ∣ M + 1.", "lean": "/--\nCore Contradiction (Shared by Case 1 & Case 2):\nNo number `q` that divides `M + 1` and belongs to `assigned`\ncan be prime, for then `q` would measure both `M + 1` and `M`,\nand therefore measure their difference, the unit `1`.\n-/\ntheorem prime_divisor_not_assigned\n  (assigned : Finset ℕ)\n  (q : ℕ)\n  (q_prime : Nat.Prime q)\n  (q_dvd_N : q ∣ add_unity assigned) :\n  q ∉ assigned := by\n  intro q_in\n  have q_dvd_M :\n    q ∣ least_measured assigned :=\n    each_assigned_measures\n      assigned\n      q\n      q_in"}, "X09": {"slug": "X09", "title": "Remainder Contradiction: q ∣ 1", "quote": "\"Measuring the whole N = M + 1 and the part M, q will measure the remainder, the unit 1: which is absurd.\"", "prose": "The heart of Elements 9.20, shared by both Case 1 and Case 2: (Nat.dvd_add_right q_dvd_M).mp q_dvd_N yields q ∣ 1, directly contradicting q_prime.not_dvd_one.", "lean": "/--\nCore Contradiction (Shared by Case 1 & Case 2):\nNo number `q` that divides `M + 1` and belongs to `assigned`\ncan be prime, for then `q` would measure both `M + 1` and `M`,\nand therefore measure their difference, the unit `1`.\n-/\ntheorem prime_divisor_not_assigned\n  (assigned : Finset ℕ)\n  (q : ℕ)\n  (q_prime : Nat.Prime q)\n  (q_dvd_N : q ∣ add_unity assigned) :\n  q ∉ assigned := by\n  intro q_in\n  have q_dvd_M :\n    q ∣ least_measured assigned :=\n    each_assigned_measures\n      assigned\n      q\n      q_in\n  have q_dvd_one : q ∣ 1 := by\n    exact\n      (Nat.dvd_add_right q_dvd_M).mp\n        q_dvd_N\n  exact\n    q_prime.not_dvd_one\n      q_dvd_one"}, "Q10": {"slug": "Q10", "title": "Conclusion: Witness q ∉ assigned", "quote": "\"Therefore q is not the same with any of the assigned primes; and it was supposed prime.\"   ∃ q, Nat.Prime q ∧ q ∉ assigned", "prose": "Both branches discharge the existential goal with a verified prime q outside assigned. Alongside the formal theorem, run_euclid evaluates (M, N, Nat.Prime N, q) directly in Lean.", "lean": "/--\nConcrete witness runner for finite assigned lists:\ncomputes `(M, N, N_is_prime, q)` literally matching the proof branches.\n-/\ndef run_euclid\n  (assigned : List ℕ) :\n  ℕ × ℕ × Bool × ℕ :=\n  let m :=\n    assigned.foldl\n      (· * ·)\n      1\n  let n := m + 1\n  let n_prime :=\n    Nat.Prime n\n  let q :=\n    if n_prime then\n      n\n    else\n      n.minFac\n  (\n    m,\n    n,\n    n_prime,\n    q\n  )\n\n#eval run_euclid [2]\n#eval run_euclid [2, 3]\n#eval run_euclid [2, 3, 5]\n#eval run_euclid [2, 3, 5, 7]\n#eval run_euclid [2, 3, 5, 7, 11]\n#eval run_euclid [2, 3, 5, 7, 11, 13]\n#eval run_euclid [3, 5, 11]"}, "W11": {"slug": "W11", "title": "Corollaries: Three Primes & No Bound B", "quote": "three_primes_archetype (A B C)   &   infinitude_above (B : ℕ)", "prose": "Two direct instantiations of elements_9_20: Euclid's concrete three-prime archetype {A, B, C}, and global unboundedness ∀ B, ∃ q > B by assigning (Finset.range (B + 1)).filter Nat.Prime.", "lean": "/--\nArchetype with Three Assigned Primes `A, B, C` (Euclid's exact wording):\nFor any primes `A, B, C`, there exists a prime distinct from all three.\n-/\ntheorem three_primes_archetype\n  (A B C : ℕ)\n  (hA : Nat.Prime A)\n  (hB : Nat.Prime B)\n  (hC : Nat.Prime C) :\n  ∃ q : ℕ,\n    Nat.Prime q\n    ∧ q ≠ A\n    ∧ q ≠ B\n    ∧ q ≠ C := by\n  let assigned : Finset ℕ :=\n    {A, B, C}\n  have all_prime :\n    ∀ p ∈ assigned,\n      Nat.Prime p := by\n    intro p hp\n    simp only [\n      assigned,\n      Finset.mem_insert,\n      Finset.mem_singleton\n    ] at hp\n    rcases hp with rfl | rfl | rfl\n    · exact hA\n    · exact hB\n    · exact hC\n  rcases\n    elements_9_20\n      assigned\n      all_prime\n  with ⟨\n    q,\n    q_prime,\n    q_not_in\n  ⟩\n  simp only [\n    assigned,\n    Finset.mem_insert,\n    Finset.mem_singleton,\n    not_or\n  ] at q_not_in\n  exact ⟨\n    q,\n    q_prime,\n    q_not_in.1,\n    q_not_in.2.1,\n    q_not_in.2.2\n  ⟩\n\n/--\nUnboundedness Corollary:\nFor every bound `B : ℕ`, assigning all primes `≤ B` yields a prime `q > B`.\n-/\ntheorem infinitude_above\n  (B : ℕ) :\n  ∃ q : ℕ,\n    Nat.Prime q\n    ∧ B < q := by\n  let assigned : Finset ℕ :=\n    (Finset.range (B + 1)).filter\n      Nat.Prime\n  have all_prime :\n    ∀ p ∈ assigned,\n      Nat.Prime p := by\n    intro p hp\n    exact\n      (Finset.mem_filter.mp hp).2\n  rcases\n    elements_9_20\n      assigned\n      all_prime\n  with ⟨\n    q,\n    q_prime,\n    q_not_in\n  ⟩\n  have hgt : B < q := by\n    by_contra hle\n    exact q_not_in (\n      Finset.mem_filter.mpr ⟨\n        Finset.mem_range.mpr\n          (by omega),\n        q_prime\n      ⟩\n    )\n  exact ⟨\n    q,\n    q_prime,\n    hgt\n  ⟩"}};
+    const SECTIONS = {"P04": {"slug": "P04", "title": "primes ({p}) — Assigned Multitude", "quote": "\"Let A, B, C be the assigned prime numbers.\"   assigned : Finset ℕ,   all_prime : ∀ p ∈ assigned, Nat.Prime p", "prose": "Arbitrary finite set of prime numbers handed to Elements 9.20 once (not generated by a +1 sweep). Finset ℕ captures any finite multitude cleanly with distinctness built in.", "lean": "namespace Elements_9_20\n\n/--\nSection 3a (Construction — Common Measure):\nGiven the assigned prime numbers, take the number\nmeasured by all of them: their product `M = ∏ p ∈ assigned, p`.\n-/\ndef least_measured\n  (assigned : Finset ℕ) :\n  ℕ :=\n  ∏ p ∈ assigned,\n    p"}, "W15": {"slug": "W15", "title": "Multiply — Common Product", "quote": "M = 1;   p ∈ {p} → M *= p", "prose": "Folds the assigned prime deck {p} by multiplication into the common measure M. Because every prime is ≥ 2 > 0, Finset.prod_ne_zero_iff proves 1 ≤ M without case splitting.", "lean": "/--\nSection 3b (Construction — Each Assigned Prime Measures `M`):\nEvery prime `p` in `assigned` divides `least_measured assigned`.\n-/\ntheorem each_assigned_measures\n  (assigned : Finset ℕ)\n  (p : ℕ)\n  (p_in : p ∈ assigned) :\n  p ∣ least_measured assigned := by\n  exact\n    Finset.dvd_prod_of_mem\n      (fun x => x)\n      p_in\n\n/--\nSection 3c (Construction — Positivity of `M`):\nBecause every member of `assigned` is prime (hence `≥ 2 > 0`),\ntheir product is at least `1`.\n-/\ntheorem one_le_least_measured\n  (assigned : Finset ℕ)\n  (all_prime :\n    ∀ p ∈ assigned,\n      Nat.Prime p) :\n  1 ≤ least_measured assigned := by\n  apply Nat.pos_of_ne_zero\n  unfold least_measured\n  rw [Finset.prod_ne_zero_iff]\n  intro p hp\n  exact\n    (all_prime p hp).ne_zero"}, "M05": {"slug": "M05", "title": "M (∏p) — Least Measured Number", "quote": "\"Take the least number M measured by A, B, C.\"   least_measured assigned := ∏ p ∈ assigned, p", "prose": "Common multiple measured by every prime p ∈ assigned. For distinct primes, their product equals lcm{p}. Each p ∈ assigned satisfies p ∣ M via Finset.dvd_prod_of_mem.", "lean": "/--\nSection 3a (Construction — Common Measure):\nGiven the assigned prime numbers, take the number\nmeasured by all of them: their product `M = ∏ p ∈ assigned, p`.\n-/\ndef least_measured\n  (assigned : Finset ℕ) :\n  ℕ :=\n  ∏ p ∈ assigned,\n    p\n\n/--\nSection 3b (Construction — Each Assigned Prime Measures `M`):\nEvery prime `p` in `assigned` divides `least_measured assigned`.\n-/\ntheorem each_assigned_measures\n  (assigned : Finset ℕ)\n  (p : ℕ)\n  (p_in : p ∈ assigned) :\n  p ∣ least_measured assigned := by\n  exact\n    Finset.dvd_prod_of_mem\n      (fun x => x)\n      p_in"}, "U04": {"slug": "U04", "title": "Add Unity — N = M + 1", "quote": "\"And let the unit 1 be added to M.\"   add_unity assigned := least_measured assigned + 1   (2 ≤ N)", "prose": "Adds unity 1 directly to M rather than searching for an open coprime residue r and forming r + 2P. Guarantees N ≥ 2 and shifts every assigned prime remainder to +1.", "lean": "/--\nSection 3d (Construction — Add the Unit `1`):\nLet the unit `1` be added to `M`, producing `N = M + 1`.\n-/\ndef add_unity\n  (assigned : Finset ℕ) :\n  ℕ :=\n  least_measured assigned + 1\n\n/--\nSection 3e (Bound on `N`):\nBecause `1 ≤ M`, we have `2 ≤ N = M + 1`.\n-/\ntheorem two_le_add_unity\n  (assigned : Finset ℕ)\n  (all_prime :\n    ∀ p ∈ assigned,\n      Nat.Prime p) :\n  2 ≤ add_unity assigned := by\n  have hm :\n    1 ≤ least_measured assigned :=\n    one_le_least_measured\n      assigned\n      all_prime\n  unfold add_unity\n  omega"}, "B05": {"slug": "B05", "title": "N prime? — Primality Dichotomy", "quote": "\"Then DF (N) is either prime or not.\"   by_cases hN : Nat.Prime (add_unity assigned)", "prose": "The single binary branch in Euclid's linear chain. If N is prime (Case 1), stay centered and return q := N. If N is composite (Case 2), branch right to Factor / Nat.minFac via Prop. 7.31.", "lean": "by_cases hN :\n  Nat.Prime (add_unity assigned)\n· exact\n    witness_when_prime\n      assigned\n      hN\n· exact\n    witness_when_composite\n      assigned\n      all_prime\n      hN"}, "C06": {"slug": "C06", "title": "Case 1 — N = M + 1 is Prime", "quote": "\"If it is prime, then one of the prime numbers has been found not among the assigned ones — namely N.\"", "prose": "When Nat.Prime N holds, N itself is the witness (e.g. M = 2310 gives N = 2311, prime). Membership N ∈ assigned is impossible because N ∣ N and N ∣ M would force N ∣ 1.", "lean": "/--\nSection 5 (Case 1 — `N = M + 1` is Prime):\nIf `N` itself is prime, then one of the prime numbers\nhas been found not among the assigned ones — namely `N`.\n-/\ntheorem witness_when_prime\n  (assigned : Finset ℕ)\n  (N_prime : Nat.Prime (add_unity assigned)) :\n  ∃ q : ℕ,\n    Nat.Prime q\n    ∧ q ∉ assigned := by\n  refine ⟨\n    add_unity assigned,\n    N_prime,\n    ?_\n  ⟩\n  exact\n    prime_divisor_not_assigned\n      assigned\n      (add_unity assigned)\n      N_prime\n      (dvd_refl (add_unity assigned))"}, "D11": {"slug": "D11", "title": "Factor — Case 2 Divisor Search (Prop. 7.31)", "quote": "\"If N is not prime, then some prime number measures it.\"   2..d..N+1 | N !mod d", "prose": "Executes on composite N = M + 1 (such as 30031 = 59 × 509, or 166 = 2 × 83 for {3, 5, 11}). Scans divisors d ≥ 2 of N; its least element is necessarily prime by Prop. 7.31 (Nat.minFac_prime).", "lean": "/--\nSection 6 (Case 2 — `N = M + 1` is Not Prime):\nIf `N` is composite, some prime `q` measures it (Prop. 7.31;\nhere its least prime factor `N.minFac`). If `q` were in\n`assigned`, it would measure `M` and `M + 1`, hence unity `1`,\nwhich is impossible.\n-/\ntheorem witness_when_composite\n  (assigned : Finset ℕ)\n  (all_prime :\n    ∀ p ∈ assigned,\n      Nat.Prime p)\n  (_N_not_prime :\n    ¬ Nat.Prime (add_unity assigned)) :\n  ∃ q : ℕ,\n    Nat.Prime q\n    ∧ q ∉ assigned := by\n  let q := (add_unity assigned).minFac\n  have h2 :\n    2 ≤ add_unity assigned :=\n    two_le_add_unity\n      assigned\n      all_prime\n  have q_prime : Nat.Prime q :=\n    Nat.minFac_prime\n      (by omega)\n  have q_dvd_N :\n    q ∣ add_unity assigned :=\n    Nat.minFac_dvd\n      (add_unity assigned)"}, "V12": {"slug": "V12", "title": "factors — Divisors d ∣ M + 1", "quote": "factors(N) = { d ≥ 2 | d ∣ M + 1 }   (always non-empty since 2 ≤ N)", "prose": "All divisors ≥ 2 dividing N = M + 1. Non-empty because N divides itself; in Lean, Nat.minFac_dvd witnesses that the least prime divisor divides add_unity assigned.", "lean": "have q_dvd_N :\n  q ∣ add_unity assigned :=\n  Nat.minFac_dvd\n    (add_unity assigned)"}, "K13": {"slug": "K13", "title": "min — Least Prime Factor q := N.minFac", "quote": "q = min { d ≥ 2 | d ∣ N } = (add_unity assigned).minFac", "prose": "Selects the smallest divisor ≥ 2 of N = M + 1, which is automatically prime (Nat.minFac_prime). Sends q back into the shared Unit Contradiction check.", "lean": "let q := (add_unity assigned).minFac\nhave q_prime : Nat.Prime q :=\n  Nat.minFac_prime\n    (by omega)"}, "X09": {"slug": "X09", "title": "Unit Contradiction — q ∈ {p} ⇒ q ∣ 1 ⊥", "quote": "\"Measuring both N = M + 1 and M, q would measure their difference, the unit 1: which is absurd.\"", "prose": "Shared proof heart used by both Case 1 and Case 2: assuming q ∈ assigned gives q ∣ M (each_assigned_measures), and combining with q ∣ M + 1 gives q ∣ 1, contradicting q_prime.not_dvd_one.", "lean": "/--\nCore Contradiction (Shared by Case 1 & Case 2):\nNo number `q` that divides `M + 1` and belongs to `assigned`\ncan be prime, for then `q` would measure both `M + 1` and `M`,\nand therefore measure their difference, the unit `1`.\n-/\ntheorem prime_divisor_not_assigned\n  (assigned : Finset ℕ)\n  (q : ℕ)\n  (q_prime : Nat.Prime q)\n  (q_dvd_N : q ∣ add_unity assigned) :\n  q ∉ assigned := by\n  intro q_in\n  have q_dvd_M :\n    q ∣ least_measured assigned :=\n    each_assigned_measures\n      assigned\n      q\n      q_in\n  have q_dvd_one : q ∣ 1 := by\n    exact\n      (Nat.dvd_add_right q_dvd_M).mp\n        q_dvd_N\n  exact\n    q_prime.not_dvd_one\n      q_dvd_one"}, "F07": {"slug": "F07", "title": "q — Euclid's New Prime (q ∉ {p})", "quote": "\"Therefore there is a prime number q not among the assigned ones.\"   ∃ q, Nat.Prime q ∧ q ∉ assigned", "prose": "Discharges elements_9_20 linearly in one pass with no loop back to {p}. Notice run_euclid matches both Case 1 (2311) and Case 2 (59 from 30031; 2 from 166).", "lean": "/--\nSection 1 & 7 (Enunciation and Conclusion — Elements 9.20):\nPrime numbers are more than any assigned multitude of prime numbers.\nSplits literally on whether `N = M + 1` is prime or not.\n-/\ntheorem elements_9_20\n  (assigned : Finset ℕ)\n  (all_prime :\n    ∀ p ∈ assigned,\n      Nat.Prime p) :\n  ∃ q : ℕ,\n    Nat.Prime q\n    ∧ q ∉ assigned := by\n  by_cases hN :\n    Nat.Prime (add_unity assigned)\n  · exact\n      witness_when_prime\n        assigned\n        hN\n  · exact\n      witness_when_composite\n        assigned\n        all_prime\n        hN"}, "W11": {"slug": "W11", "title": "Corollaries — {A, B, C} & Unbounded Primes", "quote": "three_primes_archetype (A B C)   &   infinitude_above (B : ℕ)", "prose": "One-shot instantiations of elements_9_20: Euclid's 3-prime archetype {A, B, C}, and ∀ B, ∃ q > B proved without iteration by passing (Finset.range (B + 1)).filter Nat.Prime once.", "lean": "/--\nArchetype with Three Assigned Primes `A, B, C` (Euclid's exact wording):\nFor any primes `A, B, C`, there exists a prime distinct from all three.\n-/\ntheorem three_primes_archetype\n  (A B C : ℕ)\n  (hA : Nat.Prime A)\n  (hB : Nat.Prime B)\n  (hC : Nat.Prime C) :\n  ∃ q : ℕ,\n    Nat.Prime q\n    ∧ q ≠ A\n    ∧ q ≠ B\n    ∧ q ≠ C := by\n  let assigned : Finset ℕ :=\n    {A, B, C}\n  have all_prime :\n    ∀ p ∈ assigned,\n      Nat.Prime p := by\n    intro p hp\n    simp only [\n      assigned,\n      Finset.mem_insert,\n      Finset.mem_singleton\n    ] at hp\n    rcases hp with rfl | rfl | rfl\n    · exact hA\n    · exact hB\n    · exact hC\n  rcases\n    elements_9_20\n      assigned\n      all_prime\n  with ⟨\n    q,\n    q_prime,\n    q_not_in\n  ⟩\n  simp only [\n    assigned,\n    Finset.mem_insert,\n    Finset.mem_singleton,\n    not_or\n  ] at q_not_in\n  exact ⟨\n    q,\n    q_prime,\n    q_not_in.1,\n    q_not_in.2.1,\n    q_not_in.2.2\n  ⟩\n\n/--\nUnboundedness Corollary:\nFor every bound `B : ℕ`, assigning all primes `≤ B` yields a prime `q > B`.\n-/\ntheorem infinitude_above\n  (B : ℕ) :\n  ∃ q : ℕ,\n    Nat.Prime q\n    ∧ B < q := by\n  let assigned : Finset ℕ :=\n    (Finset.range (B + 1)).filter\n      Nat.Prime\n  have all_prime :\n    ∀ p ∈ assigned,\n      Nat.Prime p := by\n    intro p hp\n    exact\n      (Finset.mem_filter.mp hp).2\n  rcases\n    elements_9_20\n      assigned\n      all_prime\n  with ⟨\n    q,\n    q_prime,\n    q_not_in\n  ⟩\n  have hgt : B < q := by\n    by_contra hle\n    exact q_not_in (\n      Finset.mem_filter.mpr ⟨\n        Finset.mem_range.mpr\n          (by omega),\n        q_prime\n      ⟩\n    )\n  exact ⟨\n    q,\n    q_prime,\n    hgt\n  ⟩"}};
 
-    // Build visual diagram purely via JS DOM / SVG
-    const SVG_NS = "http://www.w3.org/2000/svg";
-
-    function el(tag, attrs = {}, text = null) {
-      const node = document.createElementNS(SVG_NS, tag);
-      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
-      if (text !== null) node.textContent = text;
-      return node;
-    }
-
-    function renderDiagram() {
-      const svg = document.getElementById("euclid-svg");
-      svg.innerHTML = "";
-
-      // Arrowhead markers
-      const defs = el("defs");
-      const markers = [
-        ["arr-ctrl", "#ffffff"],
-        ["arr-data", "#1f2937"],
-        ["arr-gold", "#d97706"],
-        ["arr-blue", "#0284c7"],
-        ["arr-rose", "#e11d48"]
-      ];
-      for (const [id, color] of markers) {
-        const m = el("marker", {
-          id, viewBox: "0 0 10 10", refX: "8.5", refY: "5",
-          markerWidth: "6", markerHeight: "6", orient: "auto-start-reverse"
-        });
-        m.appendChild(el("path", { d: "M 0 1.5 L 9 5 L 0 8.5 z", fill: color }));
-        defs.appendChild(m);
-      }
-      svg.appendChild(defs);
-
-      // Zone backdrops matching logic graph aesthetic
-      svg.appendChild(el("rect", {
-        x: 34, y: 112, width: 322, height: 296, rx: 34,
-        fill: "#38bdf8", "fill-opacity": "0.24"
-      }));
-      svg.appendChild(el("rect", {
-        x: 382, y: 66, width: 424, height: 158, rx: 28,
-        fill: "#f59e0b", "fill-opacity": "0.20"
-      }));
-      svg.appendChild(el("rect", {
-        x: 382, y: 236, width: 424, height: 216, rx: 28,
-        fill: "#f43f5e", "fill-opacity": "0.18"
-      }));
-
-      // Top zone labels
-      svg.appendChild(el("text", {
-        x: 195, y: 98, "text-anchor": "middle",
-        fill: "#b45309", "font-size": "13.5", "font-weight": "700"
-      }, "Construction (Elements 9.20)"));
-
-      svg.appendChild(el("text", {
-        x: 594, y: 54, "text-anchor": "middle",
-        fill: "#b45309", "font-size": "13", "font-weight": "700"
-      }, "Case 1: N = M + 1 is itself prime"));
-
-      svg.appendChild(el("text", {
-        x: 594, y: 472, "text-anchor": "middle",
-        fill: "#be123c", "font-size": "13", "font-weight": "700"
-      }, "Case 2: N composite (Prop. 7.31) & Unit Contradiction q | 1"));
-
-      // Side callout notes
-      const note1 = el("text", {
-        x: 42, y: 446, fill: "#1d4ed8", "font-size": "11.5", "font-weight": "600"
-      }, "No +1 sweep or Sol register: any arbitrary finite {p} works directly.");
-      svg.appendChild(note1);
-
-      // Edges (data & control)
-      function edge(d, color, width, dash = null, marker = "arr-data", label = null, lx = 0, ly = 0) {
-        const attrs = { d, fill: "none", stroke: color, "stroke-width": width, "marker-end": `url(#${marker})` };
-        if (dash) attrs["stroke-dasharray"] = dash;
-        svg.appendChild(el("path", attrs));
-        if (label) {
-          svg.appendChild(el("text", {
-            x: lx, y: ly, fill: color === "#ffffff" ? "#181a1d" : color,
-            "font-size": "10.5", "font-weight": "700", "text-anchor": "middle"
-          }, label));
-        }
-      }
-
-      // E01 -> S02
-      edge("M 150 56 L 150 132", "#1f2937", 1.8, "3 3", "arr-data", "arbitrary {p}", 202, 84);
-      // S02 -> M03
-      edge("M 150 198 L 150 236", "#d97706", 2.2, null, "arr-gold", "∏ p", 172, 220);
-      // M03 -> U04
-      edge("M 150 294 L 150 338", "#0284c7", 2.2, null, "arr-blue", "+ 1", 172, 320);
-      // U04 -> B05
-      edge("M 216 368 L 306 368 L 306 218 L 394 218", "#ffffff", 2.6, null, "arr-ctrl");
-      // B05 -> C06 (true / prime)
-      edge("M 442 182 L 442 132 L 502 132", "#ffffff", 2.6, null, "arr-ctrl", "prime", 464, 122);
-      // B05 -> D07 (false / composite)
-      edge("M 442 254 L 442 281 L 468 281", "#ffffff", 2.6, null, "arr-ctrl", "not prime", 442, 304);
-      // D07 -> K08
-      edge("M 572 281 L 600 281", "#ffffff", 2.4, null, "arr-ctrl");
-      // S02 & M03 -> K08 data query (routed clear below U04 and between D07/X09)
-      edge("M 216 266 L 336 266 L 336 420 L 544 420 L 544 328 L 628 328 L 628 312", "#1f2937", 1.5, "3 3", "arr-data", "q ∈ {p} ⇒ q | M", 440, 435);
-      // K08 -> X09
-      edge("M 680 308 L 680 340", "#e11d48", 2.2, null, "arr-rose");
-      // C06 -> Q10
-      edge("M 616 132 L 642 132 L 642 189 L 668 189", "#ffffff", 2.4, null, "arr-ctrl");
-      // X09 -> Q10
-      edge("M 724 370 L 792 370 L 792 189 L 782 189", "#ffffff", 2.4, null, "arr-ctrl");
-      // Q10 -> W11
-      edge("M 725 162 L 725 128", "#1f2937", 1.5, "3 3", "arr-data");
-
-      // Node definitions
-      const nodes = [
-        { slug: "E01", x: 76,  y: 16,  w: 148, h: 40, rx: 10, stroke: "#4b5563", title: "Elements 9.20", sub: "Enunciation", slugTxt: "E01" },
-        { slug: "S02", x: 84,  y: 136, w: 132, h: 54, rx: 10, stroke: "#f43f5e", title: "assigned {p}", sub: "all primes", slugTxt: "S02", stack: true },
-        { slug: "M03", x: 84,  y: 240, w: 132, h: 54, rx: 12, stroke: "#f59e0b", title: "least_measured", sub: "M = ∏ p", slugTxt: "M03" },
-        { slug: "U04", x: 84,  y: 342, w: 132, h: 52, rx: 12, stroke: "#38bdf8", title: "add_unity", sub: "N = M + 1 ≥ 2", slugTxt: "U04" },
-        { slug: "B05", x: 402, y: 184, w: 80,  h: 68, rx: 12, stroke: "#f8fafc", title: "N prime?", sub: "by_cases", slugTxt: "B05", diamond: true },
-        { slug: "C06", x: 506, y: 104, w: 110, h: 56, rx: 12, stroke: "#f59e0b", title: "Case 1: Prime", sub: "q := N", slugTxt: "C06" },
-        { slug: "D07", x: 472, y: 254, w: 100, h: 54, rx: 12, stroke: "#f43f5e", title: "Case 2: Comp.", sub: "q := N.minFac", slugTxt: "D07" },
-        { slug: "K08", x: 604, y: 254, w: 104, h: 54, rx: 12, stroke: "#f43f5e", title: "Assume q ∈ {p}", sub: "q | M ∧ q | N", slugTxt: "K08" },
-        { slug: "X09", x: 604, y: 344, w: 120, h: 52, rx: 12, stroke: "#e11d48", title: "Unit Contradict.", sub: "q | 1  (absurd!)", slugTxt: "X09" },
-        { slug: "Q10", x: 672, y: 162, w: 106, h: 54, rx: 12, stroke: "#34d399", title: "Witness q", sub: "prime ∧ ∉ {p}", slugTxt: "Q10" },
-        { slug: "W11", x: 663, y: 74,  w: 124, h: 50, rx: 10, stroke: "#60a5fa", title: "Corollaries", sub: "{A,B,C} & q > B", slugTxt: "W11" }
-      ];
-
-      for (const n of nodes) {
-        const g = el("g", {
-          class: "node-group",
-          "data-node": n.slug,
-          tabindex: "0",
-          role: "button",
-          "aria-label": `Inspect ${n.slug}`
-        });
-
-        if (n.stack) {
-          for (let i = 2; i >= 1; i--) {
-            g.appendChild(el("rect", {
-              x: n.x + i * 4, y: n.y + i * 4, width: n.w, height: n.h, rx: n.rx,
-              fill: "#202731", stroke: n.stroke, "stroke-width": 1.6, opacity: 0.72
-            }));
-          }
-        }
-
-        if (n.diamond) {
-          const cx = n.x + n.w / 2;
-          const cy = n.y + n.h / 2;
-          const pts = `${cx},${n.y - 2} ${n.x + n.w + 4},${cy} ${cx},${n.y + n.h + 2} ${n.x - 4},${cy}`;
-          g.appendChild(el("polygon", {
-            points: pts, fill: "#202731", stroke: n.stroke, "stroke-width": 2.2
-          }));
-          g.appendChild(el("polygon", {
-            class: "node-ring", points: pts
-          }));
-        } else {
-          g.appendChild(el("rect", {
-            x: n.x, y: n.y, width: n.w, height: n.h, rx: n.rx,
-            fill: "#202731", stroke: n.stroke, "stroke-width": 2.2
-          }));
-          g.appendChild(el("rect", {
-            class: "node-ring", x: n.x - 2, y: n.y - 2, width: n.w + 4, height: n.h + 4, rx: n.rx + 2
-          }));
-        }
-
-        const cx = n.x + n.w / 2;
-        g.appendChild(el("text", {
-          x: cx, y: n.y + 21, "text-anchor": "middle",
-          fill: "#f8fafc", "font-size": "12", "font-weight": "700"
-        }, n.title));
-        g.appendChild(el("text", {
-          x: cx, y: n.y + 36, "text-anchor": "middle",
-          fill: "#cbd5e1", "font-size": "10",
-          "font-family": "ui-monospace, Menlo, monospace"
-        }, n.sub));
-        g.appendChild(el("text", {
-          x: cx, y: n.y + n.h - 4, "text-anchor": "middle",
-          fill: "#94a3b8", "font-size": "8.5", "font-weight": "700",
-          "font-family": "ui-monospace, Menlo, monospace"
-        }, n.slugTxt));
-
-        svg.appendChild(g);
-      }
-    }
-
-    // Exact Euclidean 9.20 run suite matching #eval run_euclid in Elements_9_20.lean
+    // Exact Euclidean 9.20 test suite matching #eval run_euclid in Elements_9_20.lean
     const SUITES = [
       [2],
       [2, 3],
@@ -391,22 +415,32 @@
       return true;
     }
 
-    function minFac(n) {
-      for (let d = 2; d * d <= n; d++) if (n % d === 0) return d;
-      return n;
+    function divisorsOfN(n) {
+      const out = [];
+      for (let d = 2; d * d <= n; d++) {
+        if (n % d === 0) {
+          out.push(d);
+          if (d * d !== n) out.push(n / d);
+        }
+      }
+      out.sort((a, b) => a - b);
+      out.push(n);
+      return out;
     }
 
     const LOG = SUITES.map(primes => {
       const M = primes.reduce((a, b) => a * b, 1);
       const N = M + 1;
       const nPrime = isPrime(N);
-      const q = nPrime ? N : minFac(N);
+      const factors = divisorsOfN(N);
+      const q = factors[0];
       return {
         primes,
         label: `{${primes.join(",")}}`,
         M,
         N,
         nPrime,
+        factors,
         q,
         cofactor: nPrime ? 1 : N / q
       };
@@ -415,12 +449,11 @@
     function stepMetricFor(slug, row) {
       const tag = row.nPrime ? "Case 1" : "Case 2";
       switch (slug) {
-        case "E01":
-        case "Q10":
-          return { chartVal: Math.log10(row.q + 1), text: `q=${row.q} (∉ {p})`, dim: false, tag };
-        case "S02":
+        case "P04":
           return { chartVal: row.primes.length, text: `${row.primes.length} primes`, dim: false, tag };
-        case "M03":
+        case "W15":
+          return { chartVal: Math.log10(row.M + 1), text: `fold * → ${row.M}`, dim: false, tag };
+        case "M05":
           return { chartVal: Math.log10(row.M + 1), text: `M = ${row.M}`, dim: false, tag };
         case "U04":
           return { chartVal: Math.log10(row.N + 1), text: `N = ${row.N}`, dim: false, tag };
@@ -428,12 +461,16 @@
           return { chartVal: row.nPrime ? 1 : 0.35, text: row.nPrime ? `prime(${row.N})=true` : `${row.N}=${row.q}·${row.cofactor}`, dim: false, tag };
         case "C06":
           return { chartVal: row.nPrime ? Math.log10(row.N + 1) : 0, text: row.nPrime ? `q = N = ${row.N}` : "— (composite)", dim: !row.nPrime, tag };
-        case "D07":
-          return { chartVal: !row.nPrime ? Math.log10(row.q + 1) : 0, text: !row.nPrime ? `minFac(${row.N}) = ${row.q}` : "— (N prime)", dim: row.nPrime, tag };
-        case "K08":
-          return { chartVal: Math.log10(row.q + 1), text: `test ${row.q} ∈ {p}`, dim: false, tag };
+        case "D11":
+          return { chartVal: !row.nPrime ? Math.log10(row.N + 1) : 0, text: !row.nPrime ? `scan 2..${row.N}` : "— (N prime)", dim: row.nPrime, tag };
+        case "V12":
+          return { chartVal: !row.nPrime ? row.factors.length : 0, text: !row.nPrime ? `[${row.factors.slice(0, 3).join(",")}]` : "— (only N)", dim: row.nPrime, tag };
+        case "K13":
+          return { chartVal: !row.nPrime ? Math.log10(row.q + 1) : 0, text: !row.nPrime ? `min = ${row.q}` : "— (N prime)", dim: row.nPrime, tag };
         case "X09":
           return { chartVal: 1, text: `${row.q} ∤ 1 (gcd=1)`, dim: false, tag };
+        case "F07":
+          return { chartVal: Math.log10(row.q + 1), text: `q=${row.q} (∉ {p})`, dim: false, tag };
         case "W11":
           return { chartVal: Math.log10(row.q + 1), text: `max=${Math.max(...row.primes)} → q=${row.q}`, dim: false, tag };
         default:
@@ -441,7 +478,7 @@
       }
     }
 
-    let selectedSlug = "E01";
+    let selectedSlug = "F07";
     let hoveredSlug = null;
 
     function renderMarkdown(slug) {
@@ -453,7 +490,7 @@
       document.getElementById("md-prose").textContent = sec.prose;
       document.getElementById("code-lean").textContent = sec.lean;
 
-      document.querySelectorAll(".node-group").forEach(el => {
+      document.querySelectorAll(".node-hit").forEach(el => {
         el.classList.toggle("selected", el.dataset.node === selectedSlug);
       });
     }
@@ -461,7 +498,7 @@
     function renderPopoverContent(slug) {
       const sec = SECTIONS[slug];
       if (!sec) return;
-      document.getElementById("pop-title").textContent = `${sec.slug} · ${sec.title}`;
+      document.getElementById("pop-title").textContent = `${sec.slug} · ${sec.title.split(" — ")[0]}`;
 
       const points = LOG.map(row => ({ row, ...stepMetricFor(slug, row) }));
       const maxVal = Math.max(1e-6, ...points.map(p => p.chartVal));
@@ -524,9 +561,7 @@
       popover.setAttribute("aria-hidden", "true");
     }
 
-    renderDiagram();
-
-    document.querySelectorAll(".node-group").forEach(el => {
+    document.querySelectorAll(".node-hit").forEach(el => {
       const slug = el.dataset.node;
       el.addEventListener("mouseenter", () => showPopover(slug, el));
       el.addEventListener("mouseleave", () => hidePopover());
@@ -550,10 +585,10 @@
     });
 
     document.addEventListener("click", e => {
-      if (!e.target.closest(".node-group")) hidePopover();
+      if (!e.target.closest(".node-hit")) hidePopover();
     });
 
-    renderMarkdown("E01");
+    renderMarkdown("F07");
   </script>
 </body>
 </html>
