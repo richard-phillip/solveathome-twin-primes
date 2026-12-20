@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 920 620" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgb(73,74,73)" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgb(3,57,81)" />
+    </marker>
+    <marker id="arr-white" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#ffffff" />
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgb(236,73,103)" />
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgb(16,185,129)" />
+    </marker>
+  </defs>
+
+  <!-- Zone Backdrops: Blue Primorial/Twin Test, Yellow Sol/Shade, Rose 2..inf Markov Loop -->
+  <rect x="28" y="28" width="640" height="562" rx="44" style="fill:rgb(56,189,248);fill-opacity:0.34;" />
+  <rect x="498" y="182" width="160" height="314" rx="28" style="fill:rgb(250,204,21);fill-opacity:0.26;" />
+  <rect x="688" y="182" width="210" height="328" rx="34" style="fill:rgb(218,138,151);fill-opacity:0.50;" />
+
+  <!-- Zone Headings -->
+  <text x="150" y="54" text-anchor="middle" style="font-family:'PublicSans-Regular','Arial',sans-serif;font-size:12.5px;font-weight:700;fill:rgb(245,158,11);">Prime Moire ±1 Dual Test</text>
+  <text x="578" y="170" text-anchor="middle" style="font-family:'PublicSans-Regular','Arial',sans-serif;font-size:11px;font-weight:700;fill:rgb(180,83,9);">open-square signal</text>
+  <text x="793" y="534" text-anchor="middle" style="font-family:'PublicSans-Regular','Arial',sans-serif;font-size:12px;font-weight:700;fill:rgb(225,29,72);">Markov Loop: t = 2 → ∞</text>
+
+  <!-- Non-exhaustion Proof Note (bottom-left) -->
+  <rect x="52" y="502" width="270" height="72" rx="12" style="fill:rgb(230,232,233);stroke:rgb(3,57,81);stroke-width:1.6px;stroke-dasharray:2,5;" />
+  <text x="64" y="520" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-size:9.5px;font-weight:700;fill:#111827;">Ostinato Non-Exhaustion (t = 2 → ∞):</text>
+  <text x="64" y="534" style="font-family:'ArialMT','Arial',sans-serif;font-size:8.8px;fill:#1f2937;">Each prime removes ≤ 2/p shadow (0 &lt; 1 − 2/p),</text>
+  <text x="64" y="547" style="font-family:'ArialMT','Arial',sans-serif;font-size:8.8px;fill:#1f2937;">so Sol · P = |openCenters P| &gt; 0 at every step.</text>
+  <text x="64" y="560" style="font-family:'ArialMT','Arial',sans-serif;font-size:8.8px;fill:#1f2937;">Open squares cannot all be covered (twin inf. OPEN).</text>
+
+  <!-- ================= EDGES ================= -->
+
+  <!-- Top Primorial Construction: P04 -> W15 -> M05 -->
+  <path d="M 544 72 L 498 72" style="fill:none;stroke:rgb(3,57,81);stroke-width:2px;stroke-dasharray:1.5,4;" marker-end="url(#arr-blue)" />
+  <path d="M 544 65 L 498 65" style="fill:none;stroke:rgb(3,57,81);stroke-width:1.4px;stroke-dasharray:1.5,4;opacity:0.45;" marker-end="url(#arr-blue)" />
+  <path d="M 544 79 L 498 79" style="fill:none;stroke:rgb(3,57,81);stroke-width:1.4px;stroke-dasharray:1.5,4;opacity:0.45;" marker-end="url(#arr-blue)" />
+  <path d="M 390 72 L 348 72" style="fill:none;stroke:rgb(3,57,81);stroke-width:2.2px;stroke-dasharray:1.5,4;" marker-end="url(#arr-blue)" />
+
+  <!-- M05 -> U04+ (Add Unity) and M05 -> U04- (Subtract Unity) -->
+  <path d="M 272 106 L 184 146" style="fill:none;stroke:rgb(3,57,81);stroke-width:2px;stroke-dasharray:1.5,4;" marker-end="url(#arr-blue)" />
+  <path d="M 320 106 L 398 146" style="fill:none;stroke:rgb(3,57,81);stroke-width:2px;stroke-dasharray:1.5,4;" marker-end="url(#arr-blue)" />
+
+  <!-- U04+ -> B05+ and U04- -> B05- (white control) -->
+  <path d="M 184 192 L 184 212" style="fill:none;stroke:#ffffff;stroke-width:2.5px;" marker-end="url(#arr-white)" />
+  <path d="M 398 192 L 398 212" style="fill:none;stroke:#ffffff;stroke-width:2.5px;" marker-end="url(#arr-white)" />
+
+  <!-- B05+ (n+ prime?) & B05- (n- prime?) -> AND Join (Twin) -->
+  <path d="M 184 282 L 184 334" style="fill:none;stroke:#ffffff;stroke-width:2.5px;" marker-end="url(#arr-white)" />
+  <path d="M 366 266 L 236 336" style="fill:none;stroke:#ffffff;stroke-width:2.2px;" marker-end="url(#arr-white)" />
+  <text x="152" y="312" text-anchor="end" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-size:9.5px;font-weight:700;fill:#111827;">both prime</text>
+
+  <!-- B05+ & B05- -> OR Join (either prime -> remove shadow) -->
+  <path d="M 218 266 L 352 338" style="fill:none;stroke:rgb(236,73,103);stroke-width:2px;stroke-dasharray:2,3;" marker-end="url(#arr-rose)" />
+  <path d="M 398 282 L 398 334" style="fill:none;stroke:rgb(236,73,103);stroke-width:2.3px;" marker-end="url(#arr-rose)" />
+  <text x="424" y="312" text-anchor="start" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-size:9.5px;font-weight:700;fill:rgb(190,18,60);">either</text>
+
+  <!-- AND -> Twin Certified -->
+  <path d="M 184 388 L 184 418" style="fill:none;stroke:rgb(16,185,129);stroke-width:2.6px;" marker-end="url(#arr-emerald)" />
+
+  <!-- OR ("remove shadow") -> S08 Shade -->
+  <path d="M 454 362 L 516 248" style="fill:none;stroke:rgb(236,73,103);stroke-width:2.4px;" marker-end="url(#arr-rose)" />
+  <text x="478" y="294" text-anchor="middle" transform="rotate(-58 478 294)" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-size:9.5px;font-weight:700;fill:rgb(190,18,60);">remove shadow</text>
+
+  <!-- S08 Shade -> E06 Sol -> G09 openCenters -->
+  <path d="M 578 260 L 578 308" style="fill:none;stroke:rgb(73,74,73);stroke-width:1.6px;stroke-dasharray:1.5,4;" marker-end="url(#arr-dark)" />
+  <path d="M 578 370 L 578 536 L 478 536" style="fill:none;stroke:rgb(73,74,73);stroke-width:1.6px;stroke-dasharray:1.5,4;" marker-end="url(#arr-dark)" />
+  <text x="586" y="458" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-size:9.5px;font-weight:700;fill:rgb(180,83,9);">0 &lt; Sol · P</text>
+
+  <!-- M05 -> G09 openCenters reference -->
+  <path d="M 296 112 L 296 496 L 348 522" style="fill:none;stroke:rgb(73,74,73);stroke-width:1.2px;stroke-dasharray:1.5,4;opacity:0.45;" marker-end="url(#arr-dark)" />
+
+  <!-- Right-hand Markov Loop: T00 <-> H17 -> C01 -> A02 / N03 -->
+  <!-- T00 -> H17 -->
+  <path d="M 786 436 L 814 436" style="fill:none;stroke:rgb(73,74,73);stroke-width:1.5px;stroke-dasharray:1.5,4;" marker-end="url(#arr-dark)" />
+  <!-- H17 -> C01 -->
+  <path d="M 852 402 L 852 362" style="fill:none;stroke:rgb(73,74,73);stroke-width:1.5px;stroke-dasharray:1.5,4;" marker-end="url(#arr-dark)" />
+  <!-- T00 -> C01 -->
+  <path d="M 762 408 L 824 346" style="fill:none;stroke:#ffffff;stroke-width:2.3px;" marker-end="url(#arr-white)" />
+  <!-- C01 -> A02 (composite: clockwise bypass) -->
+  <path d="M 812 332 L 774 332" style="fill:none;stroke:#ffffff;stroke-width:2.3px;" marker-end="url(#arr-white)" />
+  <text x="794" y="324" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-size:9px;font-weight:700;fill:#111827;">comp</text>
+  <!-- A02 -> T00 -->
+  <path d="M 744 362 L 744 404" style="fill:none;stroke:#ffffff;stroke-width:2.3px;stroke-dasharray:3,3;" marker-end="url(#arr-white)" />
+  <!-- C01 -> N03 (prime) -->
+  <path d="M 840 302 L 774 234" style="fill:none;stroke:rgb(236,73,103);stroke-width:2.3px;" marker-end="url(#arr-rose)" />
+  <text x="820" y="264" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-size:9px;font-weight:700;fill:rgb(190,18,60);">prime</text>
+  <!-- N03 -> P04 {p} (adjoin prime) -->
+  <path d="M 744 196 L 656 96" style="fill:none;stroke:rgb(73,74,73);stroke-width:1.6px;stroke-dasharray:1.5,4;" marker-end="url(#arr-dark)" />
+  <!-- N03 -> S08 (trigger shadow removal on prime t) -->
+  <path d="M 712 224 L 642 224" style="fill:none;stroke:rgb(236,73,103);stroke-width:2.4px;" marker-end="url(#arr-rose)" />
+  <!-- N03 -> T00 continuation (2 .. infinity never halts) -->
+  <path d="M 718 242 L 702 242 L 702 436 L 714 436" style="fill:none;stroke:#ffffff;stroke-width:2px;stroke-dasharray:3,3;" marker-end="url(#arr-white)" />
+
+  <!-- ================= NODES ================= -->
+
+  <!-- M05: P = prod p -->
+  <g transform="translate(248,42)">
+    <rect x="0" y="0" width="96" height="68" rx="14" style="fill:rgb(19,26,43);stroke:rgb(245,158,11);stroke-width:3px;" />
+    <text x="48" y="25" text-anchor="middle" style="font-family:'PublicSans-Regular','Arial',sans-serif;font-weight:700;font-size:21px;fill:rgb(245,158,11);">P</text>
+    <text x="48" y="40" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:11px;fill:rgb(245,158,11);">∏p</text>
+    <text x="48" y="53" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:8.8px;fill:rgb(148,163,184);">ostinato period</text>
+    <text x="48" y="64" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8.5px;fill:rgb(148,163,184);fill-opacity:0.45;">M05</text>
+  </g>
+
+  <!-- W15: Multiply -->
+  <g transform="translate(390,48)">
+    <rect x="0" y="0" width="104" height="50" rx="25" style="fill:rgb(19,26,43);stroke:rgb(245,158,11);stroke-width:2.2px;" />
+    <text x="52" y="15" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:11px;fill:rgb(245,158,11);">Multiply</text>
+    <text x="52" y="27" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:8.8px;fill:rgb(148,163,184);">P = 1; P *= p forall {p}</text>
+    <text x="52" y="42" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8.5px;fill:rgb(148,163,184);fill-opacity:0.45;">W15</text>
+  </g>
+
+  <!-- P04: {p} -->
+  <g transform="translate(546,50)">
+    <rect x="-8" y="8" width="106" height="44" rx="12" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:1.6px;" />
+    <rect x="-4" y="4" width="106" height="44" rx="12" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:1.6px;" />
+    <rect x="0" y="0" width="106" height="44" rx="12" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:2px;" />
+    <text x="53" y="16" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:12px;fill:rgb(219,219,219);">{p}</text>
+    <text x="53" y="29" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:9.5px;fill:rgb(148,163,184);">primes ≤ t</text>
+    <text x="53" y="40" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8.5px;fill:rgb(148,163,184);fill-opacity:0.45;">P04</text>
+  </g>
+
+  <!-- U04+: Add Unity -->
+  <g transform="translate(128,148)">
+    <rect x="0" y="0" width="112" height="44" rx="22" style="fill:rgb(19,26,43);stroke:rgb(56,189,248);stroke-width:2px;" />
+    <text x="56" y="15" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:10.5px;fill:rgb(56,189,248);">Add Unity</text>
+    <text x="56" y="28" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:9.5px;fill:rgb(148,163,184);">n⁺ = P + 1</text>
+    <text x="56" y="39" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8.5px;fill:rgb(148,163,184);fill-opacity:0.45;">U04+</text>
+  </g>
+
+  <!-- U04-: Subtract Unity -->
+  <g transform="translate(342,148)">
+    <rect x="0" y="0" width="112" height="44" rx="22" style="fill:rgb(19,26,43);stroke:rgb(56,189,248);stroke-width:2px;" />
+    <text x="56" y="15" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:10.5px;fill:rgb(56,189,248);">Subtract Unity</text>
+    <text x="56" y="28" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:9.5px;fill:rgb(148,163,184);">n⁻ = P − 1</text>
+    <text x="56" y="39" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8.5px;fill:rgb(148,163,184);fill-opacity:0.45;">U04-</text>
+  </g>
+
+  <!-- B05+: n+ is prime? -->
+  <g transform="translate(184,248)">
+    <polygon points="0,-32 48,0 0,32 -48,0" style="fill:rgb(19,26,43);stroke:rgb(148,163,184);stroke-width:2px;" />
+    <circle cx="-2" cy="-14" r="4.5" style="fill:none;stroke:rgb(226,232,240);stroke-width:1.6px;" />
+    <line x1="1.5" y1="-10.5" x2="5.5" y2="-6.5" style="stroke:rgb(226,232,240);stroke-width:1.8px;" />
+    <text x="0" y="6" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:10px;fill:rgb(226,232,240);">n⁺ prime?</text>
+    <text x="0" y="20" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8px;fill:rgb(148,163,184);fill-opacity:0.45;">B05+</text>
+  </g>
+
+  <!-- B05-: n- is prime? -->
+  <g transform="translate(398,248)">
+    <polygon points="0,-32 48,0 0,32 -48,0" style="fill:rgb(19,26,43);stroke:rgb(148,163,184);stroke-width:2px;" />
+    <circle cx="-2" cy="-14" r="4.5" style="fill:none;stroke:rgb(226,232,240);stroke-width:1.6px;" />
+    <line x1="1.5" y1="-10.5" x2="5.5" y2="-6.5" style="stroke:rgb(226,232,240);stroke-width:1.8px;" />
+    <text x="0" y="6" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:10px;fill:rgb(226,232,240);">n⁻ prime?</text>
+    <text x="0" y="20" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8px;fill:rgb(148,163,184);fill-opacity:0.45;">B05-</text>
+  </g>
+
+  <!-- AND Join -->
+  <g transform="translate(128,336)">
+    <rect x="0" y="0" width="112" height="50" rx="14" style="fill:rgb(19,26,43);stroke:rgb(16,185,129);stroke-width:2.2px;" />
+    <text x="56" y="16" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:11px;fill:rgb(52,211,153);">AND (∧)</text>
+    <text x="56" y="30" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:9px;fill:rgb(226,232,240);">n⁺ prime ∧ n⁻ prime</text>
+    <text x="56" y="43" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8px;fill:rgb(148,163,184);fill-opacity:0.45;">J_AND</text>
+  </g>
+
+  <!-- OR Join -->
+  <g transform="translate(342,336)">
+    <rect x="0" y="0" width="112" height="50" rx="14" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:2.2px;" />
+    <text x="56" y="16" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:11px;fill:rgb(244,63,94);">OR (∨)</text>
+    <text x="56" y="30" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:9px;fill:rgb(226,232,240);">n⁺ prime ∨ n⁻ prime</text>
+    <text x="56" y="43" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8px;fill:rgb(148,163,184);fill-opacity:0.45;">J_OR</text>
+  </g>
+
+  <!-- TWIN Output -->
+  <g transform="translate(120,422)">
+    <rect x="0" y="0" width="128" height="52" rx="14" style="fill:rgb(19,26,43);stroke:rgb(52,211,153);stroke-width:2.6px;" />
+    <text x="64" y="18" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:12px;fill:rgb(52,211,153);">Twin Prime</text>
+    <text x="64" y="32" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:9.2px;fill:rgb(226,232,240);">(P − 1, P + 1) · .primeTwin</text>
+    <text x="64" y="45" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8.5px;fill:rgb(148,163,184);fill-opacity:0.45;">TW01</text>
+  </g>
+
+  <!-- S08: Shade (Remove Shadow) -->
+  <g transform="translate(516,196)">
+    <rect x="0" y="0" width="124" height="62" rx="28" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:2.2px;" />
+    <text x="62" y="16" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:11px;fill:rgb(219,219,219);">Shade</text>
+    <text x="62" y="29" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:8.8px;fill:rgb(148,163,184);">remove shadow (2/p)</text>
+    <text x="62" y="42" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:9.2px;fill:rgb(244,63,94);">Sol *= 1 − shadow</text>
+    <text x="62" y="55" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8.5px;fill:rgb(148,163,184);fill-opacity:0.45;">S08</text>
+  </g>
+
+  <!-- E06: Sol Prime Moire Signal -->
+  <g transform="translate(516,310)">
+    <rect x="0" y="0" width="124" height="64" rx="14" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:2.2px;" />
+    <path d="M 67 6 L 57 15 L 67 19 L 57 27" style="fill:none;stroke:rgb(244,63,94);stroke-width:2.3px;" />
+    <text x="62" y="39" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:10.5px;fill:rgb(219,219,219);">Sol: Moiré Signal</text>
+    <text x="62" y="51" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:9px;fill:rgb(244,63,94);">open / P  &gt;  0</text>
+    <text x="62" y="60" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8px;fill:rgb(148,163,184);fill-opacity:0.45;">E06</text>
+  </g>
+
+  <!-- G09: openCenters (stacked deck) -->
+  <g transform="translate(348,502)">
+    <rect x="-8" y="8" width="126" height="58" rx="12" style="fill:rgb(19,26,43);stroke:rgb(245,158,11);stroke-width:1.6px;" />
+    <rect x="-4" y="4" width="126" height="58" rx="12" style="fill:rgb(19,26,43);stroke:rgb(245,158,11);stroke-width:1.6px;" />
+    <rect x="0" y="0" width="126" height="58" rx="12" style="fill:rgb(19,26,43);stroke:rgb(245,158,11);stroke-width:2px;" />
+    <text x="63" y="16" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:11px;fill:rgb(245,158,11);">openCenters(P)</text>
+    <text x="63" y="29" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:8.8px;fill:rgb(148,163,184);">k ± 1 coprime to P</text>
+    <text x="63" y="42" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:8.8px;fill:rgb(52,211,153);">0 &lt; |openCenters P|</text>
+    <text x="63" y="53" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8px;fill:rgb(148,163,184);fill-opacity:0.45;">G09</text>
+  </g>
+
+  <!-- Right Markov Loop Nodes: T00, H17, C01, A02, N03 -->
+  <g transform="translate(716,408)">
+    <rect x="0" y="0" width="68" height="56" rx="16" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:2px;" />
+    <text x="34" y="24" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:18px;fill:rgb(219,219,219);">t</text>
+    <text x="34" y="38" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:9px;fill:rgb(148,163,184);">t = 2..∞</text>
+    <text x="34" y="50" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8px;fill:rgb(148,163,184);fill-opacity:0.45;">T00</text>
+  </g>
+
+  <g transform="translate(852,436)">
+    <circle cx="0" cy="0" r="32" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:2px;" />
+    <text x="0" y="-4" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:9.5px;fill:rgb(219,219,219);">Harmonic</text>
+    <text x="0" y="8" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:9.5px;fill:rgb(219,219,219);">Factory</text>
+    <text x="0" y="21" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8px;fill:rgb(148,163,184);fill-opacity:0.45;">H17</text>
+  </g>
+
+  <g transform="translate(852,332)">
+    <polygon points="0,-28 38,0 0,28 -38,0" style="fill:rgb(19,26,43);stroke:rgb(148,163,184);stroke-width:1.8px;" />
+    <text x="0" y="4" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:9.5px;fill:rgb(226,232,240);">comp?</text>
+    <text x="0" y="18" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8px;fill:rgb(148,163,184);fill-opacity:0.45;">C01</text>
+  </g>
+
+  <g transform="translate(744,332)">
+    <circle cx="0" cy="0" r="28" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:2px;" />
+    <text x="0" y="-4" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:9.5px;fill:rgb(219,219,219);">Advance</text>
+    <text x="0" y="8" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:8.8px;fill:rgb(148,163,184);">t → t+1</text>
+    <text x="0" y="20" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8px;fill:rgb(148,163,184);fill-opacity:0.45;">A02</text>
+  </g>
+
+  <g transform="translate(744,224)">
+    <circle cx="0" cy="0" r="28" style="fill:rgb(19,26,43);stroke:rgb(244,63,94);stroke-width:2px;" />
+    <text x="0" y="-4" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:9.5px;fill:rgb(219,219,219);">Append</text>
+    <text x="0" y="8" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:9px;fill:rgb(148,163,184);">prime t</text>
+    <text x="0" y="20" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8px;fill:rgb(148,163,184);fill-opacity:0.45;">N03</text>
+  </g>
+</svg>

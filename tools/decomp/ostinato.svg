@@ -1,0 +1,464 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 1160 790" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;">
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.0" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgb(11,17,32)" />
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.0" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgb(51,65,85)" />
+    </marker>
+    <marker id="arr-hub" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgb(11,17,32)" fill-opacity="0.32" />
+    </marker>
+
+    <!-- Anisotropic & reflective metallic gradients (3-shape semi-photorealistic link) -->
+    <linearGradient id="grad-plate-out" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="rgb(104,116,130)" />
+      <stop offset="28%" stop-color="rgb(180,190,200)" />
+      <stop offset="52%" stop-color="rgb(116,128,142)" />
+      <stop offset="84%" stop-color="rgb(78,90,104)" />
+      <stop offset="100%" stop-color="rgb(98,110,124)" />
+    </linearGradient>
+    <linearGradient id="grad-plate-in" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="rgb(70,80,94)" />
+      <stop offset="32%" stop-color="rgb(122,134,146)" />
+      <stop offset="68%" stop-color="rgb(68,78,92)" />
+      <stop offset="100%" stop-color="rgb(52,62,76)" />
+    </linearGradient>
+    <radialGradient id="grad-roller" cx="35%" cy="30%" r="68%" fx="33%" fy="28%">
+      <stop offset="0%" stop-color="rgb(232,238,244)" />
+      <stop offset="38%" stop-color="rgb(144,156,168)" />
+      <stop offset="76%" stop-color="rgb(72,82,96)" />
+      <stop offset="100%" stop-color="rgb(38,46,58)" />
+    </radialGradient>
+    <radialGradient id="grad-pin" cx="38%" cy="32%" r="62%" fx="36%" fy="30%">
+      <stop offset="0%" stop-color="rgb(196,204,214)" />
+      <stop offset="46%" stop-color="rgb(84,94,108)" />
+      <stop offset="100%" stop-color="rgb(26,34,46)" />
+    </radialGradient>
+  </defs>
+
+  <!-- Opaque neutral backdrop (L* = 84.4, matches logic graph.svg) -->
+  <rect x="0" y="0" width="1160" height="790" style="fill:rgb(209,211,212);" />
+
+  <!-- ================= ISO-LIGHTNESS DRIVETRAIN & ZONE SHAPES ================= -->
+  <!-- Tapered chain-case hull: big front chainring (left) + smaller rear cog (right) -->
+  <path d="M 431.2 87.7 A 276.0 276.0 0 1 0 431.2 632.3 L 882.8 557.3 A 200.0 200.0 0 1 0 882.8 162.7 Z" style="fill:rgb(144,193,221);stroke:rgb(71,85,105);stroke-width:1.1px;stroke-opacity:0.22;" />
+
+  <!-- Upper-chain filter pocket (decomposeRightPair, iso-L* = 75.6) -->
+  <rect x="362" y="122" width="286" height="186" rx="44" style="fill:rgb(198,185,159);stroke:rgb(71,85,105);stroke-width:1.0px;stroke-opacity:0.20;" />
+
+  <!-- Subtle gears & spokes beneath the metallic roller chain -->
+  <g>
+    <path d="M 572.0 360.0 L 571.8 367.8 L 583.5 374.1 L 582.1 387.3 L 569.4 391.0 L 567.9 398.7 L 566.2 406.3 L 576.3 414.8 L 572.2 427.5 L 558.9 428.5 L 555.9 435.7 L 552.6 442.7 L 560.7 453.2 L 554.1 464.7 L 540.9 462.9 L 536.5 469.3 L 531.8 475.5 L 537.5 487.5 L 528.6 497.3 L 516.1 492.9 L 510.5 498.2 L 504.6 503.3 L 507.7 516.2 L 496.9 524.0 L 485.7 517.0 L 479.0 521.1 L 472.2 524.8 L 472.5 538.1 L 460.4 543.5 L 450.8 534.3 L 443.5 536.9 L 436.0 539.1 L 433.6 552.2 L 420.7 554.9 L 413.2 544.0 L 405.4 545.0 L 397.7 545.6 L 392.6 557.9 L 379.4 557.9 L 374.3 545.6 L 366.6 545.0 L 358.8 544.0 L 351.3 554.9 L 338.4 552.2 L 336.0 539.1 L 328.5 536.9 L 321.2 534.3 L 311.6 543.5 L 299.5 538.1 L 299.8 524.8 L 293.0 521.1 L 286.3 517.0 L 275.1 524.0 L 264.3 516.2 L 267.4 503.3 L 261.5 498.2 L 255.9 492.9 L 243.4 497.3 L 234.5 487.5 L 240.2 475.5 L 235.5 469.3 L 231.1 462.9 L 217.9 464.7 L 211.3 453.2 L 219.4 442.7 L 216.1 435.7 L 213.1 428.5 L 199.8 427.5 L 195.7 414.8 L 205.8 406.3 L 204.1 398.7 L 202.6 391.0 L 189.9 387.3 L 188.5 374.1 L 200.2 367.8 L 200.0 360.0 L 200.2 352.2 L 188.5 345.9 L 189.9 332.7 L 202.6 329.0 L 204.1 321.3 L 205.8 313.7 L 195.7 305.2 L 199.8 292.5 L 213.1 291.5 L 216.1 284.3 L 219.4 277.3 L 211.3 266.8 L 217.9 255.3 L 231.1 257.1 L 235.5 250.7 L 240.2 244.5 L 234.5 232.5 L 243.4 222.7 L 255.9 227.1 L 261.5 221.8 L 267.4 216.7 L 264.3 203.8 L 275.1 196.0 L 286.3 203.0 L 293.0 198.9 L 299.8 195.2 L 299.5 181.9 L 311.6 176.5 L 321.2 185.7 L 328.5 183.1 L 336.0 180.9 L 338.4 167.8 L 351.3 165.1 L 358.8 176.0 L 366.6 175.0 L 374.3 174.4 L 379.4 162.1 L 392.6 162.1 L 397.7 174.4 L 405.4 175.0 L 413.2 176.0 L 420.7 165.1 L 433.6 167.8 L 436.0 180.9 L 443.5 183.1 L 450.8 185.7 L 460.4 176.5 L 472.5 181.9 L 472.2 195.2 L 479.0 198.9 L 485.7 203.0 L 496.9 196.0 L 507.7 203.8 L 504.6 216.7 L 510.5 221.8 L 516.1 227.1 L 528.6 222.7 L 537.5 232.5 L 531.8 244.5 L 536.5 250.7 L 540.9 257.1 L 554.1 255.3 L 560.7 266.8 L 552.6 277.3 L 555.9 284.3 L 558.9 291.5 L 572.2 292.5 L 576.3 305.2 L 566.2 313.7 L 567.9 321.3 L 569.4 329.0 L 582.1 332.7 L 583.5 345.9 L 571.8 352.2 Z" style="fill:none;stroke:rgb(11,17,32);stroke-width:1.4px;stroke-opacity:0.13;" />
+    <circle cx="386.0" cy="360.0" r="168" style="fill:none;stroke:rgb(11,17,32);stroke-width:1.8px;stroke-opacity:0.09;" />
+    <line x1="386.0" y1="290.0" x2="386.0" y2="192.0" style="stroke:rgb(11,17,32);stroke-width:6.0px;stroke-opacity:0.075;" /><line x1="452.6" y1="338.4" x2="545.8" y2="308.1" style="stroke:rgb(11,17,32);stroke-width:6.0px;stroke-opacity:0.075;" /><line x1="427.1" y1="416.6" x2="484.7" y2="495.9" style="stroke:rgb(11,17,32);stroke-width:6.0px;stroke-opacity:0.075;" /><line x1="344.9" y1="416.6" x2="287.3" y2="495.9" style="stroke:rgb(11,17,32);stroke-width:6.0px;stroke-opacity:0.075;" /><line x1="319.4" y1="338.4" x2="226.2" y2="308.1" style="stroke:rgb(11,17,32);stroke-width:6.0px;stroke-opacity:0.075;" />
+    <!-- Iso-lightness rose halo underneath circular incoming node (I02 over front axle) -->
+    <circle cx="386.0" cy="360.0" r="68" style="fill:rgb(211,178,188);stroke:rgb(71,85,105);stroke-width:1.0px;stroke-opacity:0.22;" />
+    <path d="M 454.0 318.0 A 80 80 0 0 0 308.0 342.0" style="fill:none;stroke:rgb(11,17,32);stroke-width:1.6px;stroke-opacity:0.24;" marker-end="url(#arr-hub)" />
+    <path d="M 970.0 360.0 L 969.7 368.4 L 979.1 375.4 L 976.6 389.7 L 965.4 393.1 L 962.8 401.0 L 959.6 408.8 L 966.0 418.6 L 958.8 431.2 L 947.1 430.5 L 941.9 437.1 L 936.3 443.4 L 939.0 454.8 L 927.9 464.1 L 917.1 459.5 L 910.0 463.9 L 902.6 467.9 L 901.2 479.5 L 887.6 484.5 L 879.0 476.4 L 870.8 478.2 L 862.5 479.3 L 857.3 489.8 L 842.7 489.8 L 837.5 479.3 L 829.2 478.2 L 821.0 476.4 L 812.4 484.5 L 798.8 479.5 L 797.4 467.9 L 790.0 463.9 L 782.9 459.5 L 772.1 464.1 L 761.0 454.8 L 763.7 443.4 L 758.1 437.1 L 752.9 430.5 L 741.2 431.2 L 734.0 418.6 L 740.4 408.8 L 737.2 401.0 L 734.6 393.1 L 723.4 389.7 L 720.9 375.4 L 730.3 368.4 L 730.0 360.0 L 730.3 351.6 L 720.9 344.6 L 723.4 330.3 L 734.6 326.9 L 737.2 319.0 L 740.4 311.2 L 734.0 301.4 L 741.2 288.8 L 752.9 289.5 L 758.1 282.9 L 763.7 276.6 L 761.0 265.2 L 772.1 255.9 L 782.9 260.5 L 790.0 256.1 L 797.4 252.1 L 798.8 240.5 L 812.4 235.5 L 821.0 243.6 L 829.2 241.8 L 837.5 240.7 L 842.7 230.2 L 857.3 230.2 L 862.5 240.7 L 870.8 241.8 L 879.0 243.6 L 887.6 235.5 L 901.2 240.5 L 902.6 252.1 L 910.0 256.1 L 917.1 260.5 L 927.9 255.9 L 939.0 265.2 L 936.3 276.6 L 941.9 282.9 L 947.1 289.5 L 958.8 288.8 L 966.0 301.4 L 959.6 311.2 L 962.8 319.0 L 965.4 326.9 L 976.6 330.3 L 979.1 344.6 L 969.7 351.6 Z" style="fill:none;stroke:rgb(11,17,32);stroke-width:1.4px;stroke-opacity:0.13;" />
+    <circle cx="850.0" cy="360.0" r="108" style="fill:none;stroke:rgb(11,17,32);stroke-width:1.5px;stroke-opacity:0.09;" />
+    <line x1="866.0" y1="360.0" x2="958.0" y2="360.0" style="stroke:rgb(11,17,32);stroke-width:3.5px;stroke-opacity:0.075;" /><line x1="858.0" y1="373.9" x2="904.0" y2="453.5" style="stroke:rgb(11,17,32);stroke-width:3.5px;stroke-opacity:0.075;" /><line x1="842.0" y1="373.9" x2="796.0" y2="453.5" style="stroke:rgb(11,17,32);stroke-width:3.5px;stroke-opacity:0.075;" /><line x1="834.0" y1="360.0" x2="742.0" y2="360.0" style="stroke:rgb(11,17,32);stroke-width:3.5px;stroke-opacity:0.075;" /><line x1="842.0" y1="346.1" x2="796.0" y2="266.5" style="stroke:rgb(11,17,32);stroke-width:3.5px;stroke-opacity:0.075;" /><line x1="858.0" y1="346.1" x2="904.0" y2="266.5" style="stroke:rgb(11,17,32);stroke-width:3.5px;stroke-opacity:0.075;" />
+    <circle cx="850.0" cy="360.0" r="16" style="fill:rgb(144,193,221);stroke:rgb(11,17,32);stroke-width:1.8px;stroke-opacity:0.18;" />
+    <circle cx="850.0" cy="360.0" r="5.5" style="fill:rgb(11,17,32);fill-opacity:0.20;" />
+  </g>
+
+  <!-- Subdivided 72-link metallic roller chain (3 shapes + gradients per link) -->
+  <g id="chain-links">
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(867.92,235.28) rotate(-171.82) scale(1.0000,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(814.68,227.63) rotate(-171.82) scale(1.0000,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(761.44,219.98) rotate(-171.82) scale(1.0000,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(708.19,212.33) rotate(-171.82) scale(1.0000,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(654.95,204.68) rotate(-171.82) scale(1.0000,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(601.71,197.03) rotate(-171.82) scale(1.0000,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(548.47,189.37) rotate(-171.82) scale(1.0000,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(495.22,181.72) rotate(-171.82) scale(1.0000,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(441.98,174.07) rotate(-171.82) scale(1.0000,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(388.58,168.02) rotate(176.76) scale(0.9992,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(335.39,174.79) rotate(160.70) scale(0.9992,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(286.15,196.00) rotate(144.65) scale(0.9992,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(244.70,230.00) rotate(128.60) scale(0.9992,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(214.27,274.14) rotate(112.55) scale(0.9992,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(197.22,324.98) rotate(96.50) scale(0.9992,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(194.90,378.54) rotate(80.45) scale(0.9992,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(207.47,430.66) rotate(64.39) scale(0.9992,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(233.97,477.27) rotate(48.34) scale(0.9992,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(272.32,514.73) rotate(32.29) scale(0.9992,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(319.54,540.13) rotate(16.24) scale(0.9992,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(371.94,551.48) rotate(0.19) scale(0.9992,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(425.50,548.30) rotate(-8.18) scale(1.0000,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(478.74,540.65) rotate(-8.18) scale(1.0000,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(531.98,532.99) rotate(-8.18) scale(1.0000,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(585.22,525.34) rotate(-8.18) scale(1.0000,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(638.47,517.69) rotate(-8.18) scale(1.0000,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(691.71,510.04) rotate(-8.18) scale(1.0000,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(744.95,502.39) rotate(-8.18) scale(1.0000,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(798.19,494.74) rotate(-8.18) scale(1.0000,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(851.44,487.09) rotate(-9.06) scale(0.9997,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(903.38,474.14) rotate(-31.18) scale(0.9981,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(945.85,441.79) rotate(-55.64) scale(0.9981,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(971.11,394.77) rotate(-80.10) scale(0.9981,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(974.63,341.50) rotate(-104.56) scale(0.9981,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(955.79,291.55) rotate(-129.02) scale(0.9981,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -6.40 C 6.45 -6.40, 6.99 -4.60, 13.45 -4.60 C 19.90 -4.60, 20.44 -6.40, 26.89 -6.40 A 6.40 6.40 0 0 1 26.89 6.40 C 20.44 6.40, 19.90 4.60, 13.45 4.60 C 6.99 4.60, 6.45 6.40, 0 6.40 A 6.40 6.40 0 0 1 0 -6.40 Z" transform="translate(917.95,253.90) rotate(-153.48) scale(0.9981,1)" style="fill:url(#grad-plate-in);stroke:rgb(30,41,59);stroke-width:0.75px;stroke-opacity:0.55;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(841.30,231.46) rotate(-171.82) scale(1.0000,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(788.06,223.80) rotate(-171.82) scale(1.0000,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(734.82,216.15) rotate(-171.82) scale(1.0000,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(681.57,208.50) rotate(-171.82) scale(1.0000,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(628.33,200.85) rotate(-171.82) scale(1.0000,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(575.09,193.20) rotate(-171.82) scale(1.0000,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(521.84,185.55) rotate(-171.82) scale(1.0000,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(468.60,177.90) rotate(-171.82) scale(1.0000,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(415.36,170.25) rotate(-175.24) scale(0.9992,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(361.75,169.54) rotate(168.73) scale(0.9992,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(310.03,183.67) rotate(152.68) scale(0.9992,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(264.24,211.55) rotate(136.63) scale(0.9992,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(227.94,251.01) rotate(120.58) scale(0.9992,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(203.96,298.96) rotate(104.52) scale(0.9992,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(194.18,351.68) rotate(88.47) scale(0.9992,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(199.36,405.04) rotate(72.42) scale(0.9992,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(219.09,454.89) rotate(56.37) scale(0.9992,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(251.83,497.34) rotate(40.32) scale(0.9992,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(295.04,529.09) rotate(24.27) scale(0.9992,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(345.34,547.65) rotate(8.21) scale(0.9992,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(398.81,551.57) rotate(-7.00) scale(0.9997,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(452.12,544.47) rotate(-8.18) scale(1.0000,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(505.36,536.82) rotate(-8.18) scale(1.0000,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(558.60,529.17) rotate(-8.18) scale(1.0000,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(611.84,521.52) rotate(-8.18) scale(1.0000,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(665.09,513.87) rotate(-8.18) scale(1.0000,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(718.33,506.22) rotate(-8.18) scale(1.0000,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(771.57,498.56) rotate(-8.18) scale(1.0000,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(824.82,490.91) rotate(-8.18) scale(1.0000,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(877.99,482.85) rotate(-18.95) scale(0.9981,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(926.34,460.24) rotate(-43.41) scale(0.9981,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(961.00,419.63) rotate(-67.87) scale(0.9981,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(975.72,368.32) rotate(-92.33) scale(0.9981,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(967.89,315.52) rotate(-116.79) scale(0.9981,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(938.89,270.70) rotate(-141.25) scale(0.9981,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <path d="M 0 -7.50 C 6.45 -7.50, 6.99 -5.40, 13.45 -5.40 C 19.90 -5.40, 20.44 -7.50, 26.89 -7.50 A 7.50 7.50 0 0 1 26.89 7.50 C 20.44 7.50, 19.90 5.40, 13.45 5.40 C 6.99 5.40, 6.45 7.50, 0 7.50 A 7.50 7.50 0 0 1 0 -7.50 Z" transform="translate(893.94,241.91) rotate(-165.71) scale(0.9981,1)" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:0.85px;stroke-opacity:0.65;" />
+    <circle cx="867.92" cy="235.28" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="841.30" cy="231.46" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="814.68" cy="227.63" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="788.06" cy="223.80" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="761.44" cy="219.98" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="734.82" cy="216.15" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="708.19" cy="212.33" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="681.57" cy="208.50" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="654.95" cy="204.68" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="628.33" cy="200.85" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="601.71" cy="197.03" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="575.09" cy="193.20" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="548.47" cy="189.37" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="521.84" cy="185.55" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="495.22" cy="181.72" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="468.60" cy="177.90" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="441.98" cy="174.07" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="415.36" cy="170.25" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="388.58" cy="168.02" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="361.75" cy="169.54" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="335.39" cy="174.79" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="310.03" cy="183.67" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="286.15" cy="196.00" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="264.24" cy="211.55" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="244.70" cy="230.00" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="227.94" cy="251.01" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="214.27" cy="274.14" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="203.96" cy="298.96" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="197.22" cy="324.98" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="194.18" cy="351.68" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="194.90" cy="378.54" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="199.36" cy="405.04" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="207.47" cy="430.66" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="219.09" cy="454.89" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="233.97" cy="477.27" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="251.83" cy="497.34" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="272.32" cy="514.73" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="295.04" cy="529.09" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="319.54" cy="540.13" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="345.34" cy="547.65" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="371.94" cy="551.48" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="398.81" cy="551.57" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="425.50" cy="548.30" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="452.12" cy="544.47" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="478.74" cy="540.65" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="505.36" cy="536.82" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="531.98" cy="532.99" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="558.60" cy="529.17" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="585.22" cy="525.34" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="611.84" cy="521.52" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="638.47" cy="517.69" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="665.09" cy="513.87" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="691.71" cy="510.04" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="718.33" cy="506.22" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="744.95" cy="502.39" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="771.57" cy="498.56" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="798.19" cy="494.74" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="824.82" cy="490.91" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="851.44" cy="487.09" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="877.99" cy="482.85" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="903.38" cy="474.14" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="926.34" cy="460.24" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="945.85" cy="441.79" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="961.00" cy="419.63" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="971.11" cy="394.77" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="975.72" cy="368.32" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="974.63" cy="341.50" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="967.89" cy="315.52" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="955.79" cy="291.55" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="938.89" cy="270.70" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="917.95" cy="253.90" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="893.94" cy="241.91" r="5.0" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.50;" />
+    <circle cx="867.92" cy="235.28" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="841.30" cy="231.46" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="814.68" cy="227.63" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="788.06" cy="223.80" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="761.44" cy="219.98" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="734.82" cy="216.15" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="708.19" cy="212.33" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="681.57" cy="208.50" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="654.95" cy="204.68" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="628.33" cy="200.85" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="601.71" cy="197.03" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="575.09" cy="193.20" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="548.47" cy="189.37" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="521.84" cy="185.55" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="495.22" cy="181.72" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="468.60" cy="177.90" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="441.98" cy="174.07" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="415.36" cy="170.25" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="388.58" cy="168.02" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="361.75" cy="169.54" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="335.39" cy="174.79" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="310.03" cy="183.67" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="286.15" cy="196.00" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="264.24" cy="211.55" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="244.70" cy="230.00" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="227.94" cy="251.01" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="214.27" cy="274.14" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="203.96" cy="298.96" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="197.22" cy="324.98" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="194.18" cy="351.68" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="194.90" cy="378.54" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="199.36" cy="405.04" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="207.47" cy="430.66" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="219.09" cy="454.89" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="233.97" cy="477.27" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="251.83" cy="497.34" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="272.32" cy="514.73" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="295.04" cy="529.09" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="319.54" cy="540.13" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="345.34" cy="547.65" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="371.94" cy="551.48" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="398.81" cy="551.57" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="425.50" cy="548.30" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="452.12" cy="544.47" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="478.74" cy="540.65" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="505.36" cy="536.82" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="531.98" cy="532.99" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="558.60" cy="529.17" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="585.22" cy="525.34" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="611.84" cy="521.52" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="638.47" cy="517.69" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="665.09" cy="513.87" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="691.71" cy="510.04" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="718.33" cy="506.22" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="744.95" cy="502.39" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="771.57" cy="498.56" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="798.19" cy="494.74" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="824.82" cy="490.91" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="851.44" cy="487.09" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="877.99" cy="482.85" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="903.38" cy="474.14" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="926.34" cy="460.24" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="945.85" cy="441.79" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="961.00" cy="419.63" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="971.11" cy="394.77" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="975.72" cy="368.32" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="974.63" cy="341.50" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="967.89" cy="315.52" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="955.79" cy="291.55" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="938.89" cy="270.70" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="917.95" cy="253.90" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+    <circle cx="893.94" cy="241.91" r="2.35" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.45px;stroke-opacity:0.65;" />
+  </g>
+
+  <!-- Anti-clockwise directional chevrons on the chain between stations -->
+  <g id="chain-direction">
+    <polygon points="6.5,0 -4.5,-5.0 -2.2,0 -4.5,5.0" transform="translate(666.7,206.4) rotate(-171.8)" style="fill:rgb(11,17,32);fill-opacity:0.86;stroke:rgb(209,211,212);stroke-width:0.8px;stroke-opacity:0.55;" />
+    <polygon points="6.5,0 -4.5,-5.0 -2.2,0 -4.5,5.0" transform="translate(515.2,184.6) rotate(-171.8)" style="fill:rgb(11,17,32);fill-opacity:0.86;stroke:rgb(209,211,212);stroke-width:0.8px;stroke-opacity:0.55;" />
+    <polygon points="6.5,0 -4.5,-5.0 -2.2,0 -4.5,5.0" transform="translate(373.1,168.4) rotate(-183.9)" style="fill:rgb(11,17,32);fill-opacity:0.86;stroke:rgb(209,211,212);stroke-width:0.8px;stroke-opacity:0.55;" />
+    <polygon points="6.5,0 -4.5,-5.0 -2.2,0 -4.5,5.0" transform="translate(238.7,236.8) rotate(-230.1)" style="fill:rgb(11,17,32);fill-opacity:0.86;stroke:rgb(209,211,212);stroke-width:0.8px;stroke-opacity:0.55;" />
+    <polygon points="6.5,0 -4.5,-5.0 -2.2,0 -4.5,5.0" transform="translate(194.5,373.4) rotate(-274.0)" style="fill:rgb(11,17,32);fill-opacity:0.86;stroke:rgb(209,211,212);stroke-width:0.8px;stroke-opacity:0.55;" />
+    <polygon points="6.5,0 -4.5,-5.0 -2.2,0 -4.5,5.0" transform="translate(263.2,507.6) rotate(-320.2)" style="fill:rgb(11,17,32);fill-opacity:0.86;stroke:rgb(209,211,212);stroke-width:0.8px;stroke-opacity:0.55;" />
+    <polygon points="6.5,0 -4.5,-5.0 -2.2,0 -4.5,5.0" transform="translate(484.3,539.8) rotate(-8.2)" style="fill:rgb(11,17,32);fill-opacity:0.86;stroke:rgb(209,211,212);stroke-width:0.8px;stroke-opacity:0.55;" />
+    <polygon points="6.5,0 -4.5,-5.0 -2.2,0 -4.5,5.0" transform="translate(691.3,510.1) rotate(-8.2)" style="fill:rgb(11,17,32);fill-opacity:0.86;stroke:rgb(209,211,212);stroke-width:0.8px;stroke-opacity:0.55;" />
+    <polygon points="6.5,0 -4.5,-5.0 -2.2,0 -4.5,5.0" transform="translate(937.8,450.4) rotate(-44.1)" style="fill:rgb(11,17,32);fill-opacity:0.86;stroke:rgb(209,211,212);stroke-width:0.8px;stroke-opacity:0.55;" />
+    <polygon points="6.5,0 -4.5,-5.0 -2.2,0 -4.5,5.0" transform="translate(933.7,265.8) rotate(-138.4)" style="fill:rgb(11,17,32);fill-opacity:0.86;stroke:rgb(209,211,212);stroke-width:0.8px;stroke-opacity:0.55;" />
+  </g>
+
+  <!-- Subordinate bottom corollary chamber (Obs. 7, iso-L* = 75.7) -->
+  <rect x="360" y="662" width="464" height="88" rx="34" style="fill:rgb(211,178,188);stroke:rgb(71,85,105);stroke-width:1.0px;stroke-opacity:0.20;" />
+
+  <!-- Magnified Link View inset (quiet bottom-left reference showing the 3 link shapes) -->
+  <g transform="translate(52,664)">
+    <rect x="0" y="0" width="234" height="86" rx="22" style="fill:rgb(198,202,206);stroke:rgb(71,85,105);stroke-width:1.0px;stroke-opacity:0.24;" />
+    <text x="117" y="18" text-anchor="middle" style="font-family:'PublicSans-Regular','Arial',sans-serif;font-size:9.8px;font-weight:700;fill:rgb(30,41,59);">Link View · 72 links (pitch 26.9 px)</text>
+    <g transform="translate(74,47)">
+      <path d="M 0 -20.00 C 20.64 -20.00, 22.36 -14.40, 43.00 -14.40 C 63.64 -14.40, 65.36 -20.00, 86.00 -20.00 A 20.00 20.00 0 0 1 86.00 20.00 C 65.36 20.00, 63.64 14.40, 43.00 14.40 C 22.36 14.40, 20.64 20.00, 0 20.00 A 20.00 20.00 0 0 1 0 -20.00 Z" style="fill:url(#grad-plate-out);stroke:rgb(15,23,42);stroke-width:1.0px;stroke-opacity:0.65;" />
+      <circle cx="0" cy="0" r="13.5" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.8px;stroke-opacity:0.52;" />
+      <circle cx="0" cy="0" r="6.3" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.68;" />
+      <circle cx="86" cy="0" r="13.5" style="fill:url(#grad-roller);stroke:rgb(15,23,42);stroke-width:0.8px;stroke-opacity:0.52;" />
+      <circle cx="86" cy="0" r="6.3" style="fill:url(#grad-pin);stroke:rgb(15,23,42);stroke-width:0.6px;stroke-opacity:0.68;" />
+    </g>
+    <text x="44" y="77" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:7.6px;fill:rgb(51,65,85);">pin</text>
+    <text x="117" y="77" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:7.6px;fill:rgb(51,65,85);">plate (aniso)</text>
+    <text x="190" y="77" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:7.6px;fill:rgb(51,65,85);">roller (spec)</text>
+    <line x1="56" y1="73" x2="72" y2="52" style="stroke:rgb(71,85,105);stroke-width:0.7px;stroke-opacity:0.55;" />
+    <line x1="117" y1="68" x2="117" y2="61" style="stroke:rgb(71,85,105);stroke-width:0.7px;stroke-opacity:0.55;" />
+    <line x1="178" y1="73" x2="167" y2="59" style="stroke:rgb(71,85,105);stroke-width:0.7px;stroke-opacity:0.55;" />
+  </g>
+
+  <!-- Zone Titles (physically proximate to owning shapes) -->
+  <text x="794" y="160" text-anchor="middle" style="font-family:'PublicSans-Regular','Arial',sans-serif;font-size:14.0px;font-weight:700;fill:rgb(11,17,32);">Principal Loop · Ostinato.foldLeft</text>
+  <text x="580" y="144" text-anchor="middle" style="font-family:'PublicSans-Regular','Arial',sans-serif;font-size:11.0px;font-weight:700;fill:rgb(30,41,59);">decomposeRightPair</text>
+  <text x="592" y="679" text-anchor="middle" style="font-family:'PublicSans-Regular','Arial',sans-serif;font-size:10.4px;font-weight:700;fill:rgb(30,41,59);">Obs. 7 — Non-Exhaustion (∀p ∈ ps, p ≥ 2)</text>
+
+  <!-- Quiet central courtyard label between front axle hub and rear cog -->
+  <text x="648" y="352" text-anchor="middle" style="font-family:'PublicSans-Regular','Arial',sans-serif;font-size:11.8px;font-weight:700;fill:rgb(11,17,32);fill-opacity:0.42;">foldLeft : Ostinato → Ostinato → Ostinato × FoldStats</text>
+  <text x="648" y="374" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:10.2px;fill:rgb(11,17,32);fill-opacity:0.36;">anti-clockwise · span = lcm(l, r) · r = unit.period</text>
+
+  <!-- ================= SHORT INTERIOR & TELEMETRY CONNECTORS ================= -->
+  <!-- Subtle labels flanking the chain segments -->
+  <text x="668" y="196" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-size:8.4px;fill:rgb(11,17,32);">period l</text>
+  <text x="366" y="148" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-size:8.2px;fill:rgb(11,17,32);">split</text>
+  <text x="248" y="502" text-anchor="end" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-size:9.0px;fill:rgb(11,17,32);">i</text>
+  <text x="484" y="516" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-size:8.4px;fill:rgb(11,17,32);">rawBeats</text>
+
+  <!-- Interior hub feeds from circular I02 directly to UNIT & D03 -->
+  <path d="M 358 311 L 315 224" style="fill:none;stroke:rgb(11,17,32);stroke-width:2.3px;" marker-end="url(#arr-ink)" />
+  <text x="322" y="276" text-anchor="end" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-size:8.2px;fill:rgb(11,17,32);">continue</text>
+  <text x="342" y="264" text-anchor="start" style="font-family:'ArialMT','Arial',sans-serif;font-size:7.6px;fill:rgb(30,41,59);">none</text>
+
+  <path d="M 434 334 C 520 326, 616 314, 614 244" style="fill:none;stroke:rgb(51,65,85);stroke-width:1.6px;stroke-dasharray:3,4;" marker-end="url(#arr-muted)" />
+  <text x="588" y="324" text-anchor="start" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-size:8.2px;fill:rgb(30,41,59);">period r</text>
+
+  <!-- Clean tap from D03 into P05 -->
+  <path d="M 562 238 L 544 253" style="fill:none;stroke:rgb(51,65,85);stroke-width:1.3px;stroke-dasharray:2,3;" marker-end="url(#arr-muted)" />
+
+  <!-- Quiet telemetry taps (FoldStats + Obs. 7) -->
+  <path d="M 406 516 L 474 468" style="fill:none;stroke:rgb(51,65,85);stroke-width:1.3px;stroke-dasharray:2,3;" marker-end="url(#arr-muted)" />
+
+  <path d="M 840 543 L 840 712 L 806 712" style="fill:none;stroke:rgb(51,65,85);stroke-width:1.8px;stroke-dasharray:3,4;" marker-end="url(#arr-ink)" />
+  <text x="852" y="642" text-anchor="start" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-size:8.6px;fill:rgb(30,41,59);">open &amp; L</text>
+  <path d="M 608 712 L 567 712" style="fill:none;stroke:rgb(51,65,85);stroke-width:1.4px;stroke-dasharray:2,3.5;" marker-end="url(#arr-muted)" />
+
+  <!-- Exact redline Golden Ratio legend -->
+  <text x="1128" y="772" text-anchor="end" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8.8px;fill:rgb(51,65,85);">Golden Ratio Scale: Rank 0 (φ⁰ = 1.) · Rank 1 (φ⁻¹ = 0.62) · Rank 2 (φ⁻² = 0.38)</text>
+
+  <!-- ================= NODES BY RANK ================= -->
+  <g transform="translate(685.4,181.7)" opacity="1.0">
+    <rect x="0" y="0" width="204.0" height="84.0" rx="20.0" style="fill:rgb(11,17,32);stroke:rgb(252,211,77);stroke-width:3.60px;stroke-opacity:1.00;" />
+    <text x="102.0" y="25.2" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:17.5px;fill:rgb(252,211,77);">object : Ostinato</text>
+    <text x="102.0" y="45.4" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:11.2px;fill:rgb(248,250,252);">beats : List Beat (l &gt; 0)</text>
+    <text x="102.0" y="62.2" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:11.2px;fill:rgb(191,203,218);">period = l · gapCount</text>
+    <text x="102.0" y="76.4" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:9.0px;fill:rgb(191,203,218);fill-opacity:0.65;">O01</text>
+  </g>
+  <g transform="translate(346.0,547.8)">
+    <circle cx="-9.0" cy="9.0" r="68.0" style="fill:rgb(11,17,32);stroke:rgb(125,211,252);stroke-width:2.30px;stroke-opacity:0.72;" />
+    <circle cx="-4.5" cy="4.5" r="68.0" style="fill:rgb(11,17,32);stroke:rgb(125,211,252);stroke-width:2.30px;stroke-opacity:0.72;" />
+    <circle cx="0" cy="0" r="68.0" style="fill:rgb(11,17,32);stroke:rgb(125,211,252);stroke-width:3.60px;stroke-opacity:1.00;" />
+    <text x="0" y="-29.9" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:16.8px;fill:rgb(248,250,252);">Beat.fold</text>
+    <text x="0" y="-6.8" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:10.1px;fill:rgb(248,250,252);">object[i%l] ⊕ unit[i%r]</text>
+    <text x="0" y="11.6" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:10.1px;fill:rgb(248,250,252);">shadow: ⋃ hit</text>
+    <text x="0" y="28.6" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:10.1px;fill:rgb(248,250,252);">survivor: ⋂ rest</text>
+    <text x="0" y="49.0" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:9.0px;fill:rgb(248,250,252);fill-opacity:0.68;">F09</text>
+  </g>
+  <g transform="translate(696.6,452.7)" opacity="1.0">
+    <rect x="0" y="0" width="204.0" height="84.0" rx="20.0" style="fill:rgb(11,17,32);stroke:rgb(110,231,183);stroke-width:3.60px;stroke-opacity:1.00;" />
+    <text x="102.0" y="25.2" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:17.5px;fill:rgb(110,231,183);">result : Ostinato</text>
+    <text x="102.0" y="45.4" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:11.2px;fill:rgb(248,250,252);">obs6 (d∣L): L−1 rest, L hit</text>
+    <text x="102.0" y="62.2" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:11.2px;fill:rgb(191,203,218);">rank = max(prev, in.period)</text>
+    <text x="102.0" y="76.4" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:9.0px;fill:rgb(191,203,218);fill-opacity:0.65;">O_NEXT</text>
+  </g>
+  <g transform="translate(976.0,358.2)">
+    <circle cx="0" cy="0" r="48.0" style="fill:rgb(60,77,99);stroke:rgb(252,211,77);stroke-width:2.22px;stroke-opacity:1.00;" />
+    <text x="0" y="-12.5" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:11.0px;fill:rgb(252,211,77);">next</text>
+    <text x="0" y="1.9" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:7.8px;fill:rgb(248,250,252);">foldLeft</text>
+    <text x="0" y="14.4" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:7.8px;fill:rgb(248,250,252);">2 → ∞</text>
+    <text x="0" y="30.7" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:6.4px;fill:rgb(248,250,252);fill-opacity:0.68;">LOOP</text>
+  </g>
+  <g transform="translate(590.0,195.3)">
+    <circle cx="0" cy="0" r="43.0" style="fill:rgb(60,77,99);stroke:rgb(253,224,71);stroke-width:2.22px;stroke-opacity:1.00;" />
+    <text x="0" y="-11.2" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:10.4px;fill:rgb(253,224,71);">Factor d</text>
+    <text x="0" y="1.7" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:7.3px;fill:rgb(226,232,240);">l%d=0 ∧ r%d=0</text>
+    <text x="0" y="12.9" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:7.3px;fill:rgb(226,232,240);">2 ≤ d &lt; r</text>
+    <text x="0" y="27.5" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:6.3px;fill:rgb(226,232,240);fill-opacity:0.68;">D03</text>
+  </g>
+  <g transform="translate(446.2,174.7)" opacity="1.0">
+    <polygon points="0,-41.0 69.0,0 0,41.0 -69.0,0" style="fill:rgb(60,77,99);stroke:rgb(253,224,71);stroke-width:2.22px;" />
+    <text x="0" y="-9.8" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:10.4px;fill:rgb(253,224,71);">covers?</text>
+    <text x="0" y="3.7" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:7.5px;fill:rgb(226,232,240);">part ∧ cof ∧</text>
+    <text x="0" y="14.8" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:7.5px;fill:rgb(226,232,240);">(pure ∨ in)</text>
+    <text x="0" y="29.5" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:6.2px;fill:rgb(226,232,240);fill-opacity:0.68;">C06</text>
+  </g>
+  <g transform="translate(243.1,159.3)" opacity="1.0">
+    <rect x="0" y="0" width="122.0" height="54.0" rx="14.0" style="fill:rgb(60,77,99);stroke:rgb(253,224,71);stroke-width:2.22px;stroke-opacity:1.00;" />
+    <text x="61.0" y="21.1" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:10.8px;fill:rgb(253,224,71);">unit : Ostinato</text>
+    <text x="61.0" y="36.2" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:8.3px;fill:rgb(226,232,240);">factor d ∨ incoming</text>
+    <text x="61.0" y="48.6" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:7.0px;fill:rgb(214,224,235);fill-opacity:0.68;">UNIT · r=unit.p</text>
+  </g>
+  <g transform="translate(204.0,299.0)">
+    <circle cx="0" cy="0" r="44.0" style="fill:rgb(60,77,99);stroke:rgb(125,211,252);stroke-width:2.22px;stroke-opacity:1.00;" />
+    <text x="0" y="-11.4" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:10.6px;fill:rgb(248,250,252);">Span</text>
+    <text x="0" y="1.8" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:7.3px;fill:rgb(226,232,240);">lcm(l, r)</text>
+    <text x="0" y="13.2" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:7.3px;fill:rgb(226,232,240);">subs = span/l</text>
+    <text x="0" y="28.2" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:6.4px;fill:rgb(226,232,240);fill-opacity:0.68;">S07</text>
+  </g>
+  <g transform="translate(213.4,444.0)">
+    <circle cx="0" cy="0" r="44.0" style="fill:rgb(60,77,99);stroke:rgb(253,224,71);stroke-width:2.22px;stroke-opacity:1.00;" />
+    <text x="0" y="-11.4" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:10.6px;fill:rgb(253,224,71);">Enum</text>
+    <text x="0" y="1.8" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:7.5px;fill:rgb(226,232,240);">0 .. i ..</text>
+    <text x="0" y="13.2" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:7.5px;fill:rgb(226,232,240);">span − 1</text>
+    <text x="0" y="28.2" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:6.4px;fill:rgb(226,232,240);fill-opacity:0.68;">Z08</text>
+  </g>
+  <g transform="translate(601.2,523.0)">
+    <circle cx="0" cy="0" r="45.0" style="fill:rgb(60,77,99);stroke:rgb(125,211,252);stroke-width:2.22px;stroke-opacity:1.00;" />
+    <text x="0" y="-11.7" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:9.9px;fill:rgb(248,250,252);">fromCycle</text>
+    <text x="0" y="1.8" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:7.3px;fill:rgb(226,232,240);">min p ∣ span</text>
+    <text x="0" y="13.5" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:7.3px;fill:rgb(226,232,240);">take p</text>
+    <text x="0" y="28.8" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:6.4px;fill:rgb(226,232,240);fill-opacity:0.68;">N11</text>
+  </g>
+  <g transform="translate(386.0,360.0)">
+    <circle cx="0" cy="0" r="56.0" style="fill:rgb(70,86,108);stroke:rgb(253,164,175);stroke-width:1.85px;stroke-opacity:0.88;" />
+    <text x="0" y="-14.6" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:10.8px;fill:rgb(253,164,175);">incoming</text>
+    <text x="0" y="2.2" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:7.3px;fill:rgb(248,250,252);">r = period</text>
+    <text x="0" y="16.8" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:7.3px;fill:rgb(248,250,252);">pure: factor(r)</text>
+    <text x="0" y="35.8" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:6.7px;fill:rgb(248,250,252);fill-opacity:0.68;">I02</text>
+  </g>
+  <g transform="translate(608.0,687.0)" opacity="1.0">
+    <rect x="0" y="0" width="192.0" height="50.0" rx="12.0" style="fill:rgb(70,86,108);stroke:rgb(253,164,175);stroke-width:1.80px;stroke-opacity:0.86;" />
+    <text x="96.0" y="19.5" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:10.6px;fill:rgb(248,250,252);">Transmittance ρ(ps)</text>
+    <text x="96.0" y="33.5" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:7.9px;fill:rgb(226,232,240);">∏(1−1/p) = open/L &gt; 0</text>
+    <text x="96.0" y="45.0" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:6.6px;fill:rgb(214,224,235);fill-opacity:0.68;">T12 · cov &lt; 1</text>
+  </g>
+  <g transform="translate(426.0,255.0)" opacity="0.95">
+    <rect x="0" y="0" width="152.0" height="42.0" rx="10.0" style="fill:rgb(102,117,137);stroke:rgb(148,163,184);stroke-width:1.38px;stroke-opacity:1.00;" />
+    <text x="76.0" y="16.4" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:7.3px;fill:rgb(248,250,252);">least d · q = r/d</text>
+    <text x="76.0" y="28.1" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:5.6px;fill:rgb(232,238,244);">part=factor d · cof=factor q</text>
+    <text x="76.0" y="37.8" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:4.6px;fill:rgb(232,238,244);fill-opacity:0.68;">B04 · P05 · 1&lt;d,q</text>
+  </g>
+  <g transform="translate(463.0,422.0)" opacity="0.95">
+    <rect x="0" y="0" width="126.0" height="44.0" rx="10.0" style="fill:rgb(102,117,137);stroke:rgb(148,163,184);stroke-width:1.38px;stroke-opacity:1.00;" />
+    <text x="63.0" y="17.2" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:7.9px;fill:rgb(248,250,252);">FoldStats</text>
+    <text x="63.0" y="29.5" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:5.5px;fill:rgb(232,238,244);">subs · created · filled</text>
+    <text x="63.0" y="39.6" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:4.7px;fill:rgb(232,238,244);fill-opacity:0.68;">T10 · netGaps : ℤ</text>
+  </g>
+  <g transform="translate(382.0,689.0)" opacity="0.95">
+    <rect x="0" y="0" width="180.0" height="46.0" rx="10.0" style="fill:rgb(102,117,137);stroke:rgb(148,163,184);stroke-width:1.38px;stroke-opacity:1.00;" />
+    <text x="90.0" y="17.9" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:7.7px;fill:rgb(248,250,252);">Antipodal L±1</text>
+    <text x="90.0" y="30.8" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:5.6px;fill:rgb(232,238,244);">primes ps, L≥3: minFac ∉ ps</text>
+    <text x="90.0" y="41.4" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:4.7px;fill:rgb(232,238,244);fill-opacity:0.68;">W13 · obs7_next_prime</text>
+  </g>
+</svg>

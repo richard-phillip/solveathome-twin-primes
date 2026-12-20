@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 1160 860" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;">
+  <defs>
+    <marker id="arr-pink" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgb(196,52,130)" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgb(218,142,38)" />
+    </marker>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgb(42,152,196)" />
+    </marker>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgb(11,17,32)" />
+    </marker>
+  </defs>
+
+  <!-- Clean light outer ground -->
+  <rect x="0" y="0" width="1160" height="860" style="fill:rgb(245,246,248);" />
+
+  <!-- Minimal top-right title (clear of slab, rollers, and t-axis) -->
+  <text x="1124" y="54" text-anchor="end" style="font-family:'PublicSans-Regular','Arial',sans-serif;font-weight:700;font-size:18.5px;fill:rgb(11,17,32);">euclid-optimized</text>
+
+  <!-- Minimal top-left `t = 1, 2, 3` timeline indicator (echoing roller stepping in t) -->
+  <g transform="translate(86,52)">
+    <line x1="0" y1="74" x2="0" y2="0" style="stroke:rgb(11,17,32);stroke-width:1.8px;" />
+    <line x1="0" y1="74" x2="210" y2="74" style="stroke:rgb(11,17,32);stroke-width:1.8px;" marker-end="url(#arr-ink)" />
+    <circle cx="48" cy="52" r="20" style="fill:none;stroke:rgb(11,17,32);stroke-width:2.0px;" />
+    <line x1="48" y1="68" x2="48" y2="80" style="stroke:rgb(11,17,32);stroke-width:1.6px;" />
+    <line x1="108" y1="68" x2="108" y2="80" style="stroke:rgb(11,17,32);stroke-width:1.6px;" />
+    <line x1="168" y1="68" x2="168" y2="80" style="stroke:rgb(11,17,32);stroke-width:1.6px;" />
+    <text x="-8" y="96" text-anchor="end" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:12.0px;fill:rgb(11,17,32);">t =</text>
+    <text x="48" y="96" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:12.0px;fill:rgb(11,17,32);">1</text>
+    <text x="108" y="96" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:12.0px;fill:rgb(11,17,32);">2</text>
+    <text x="168" y="96" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:12.0px;fill:rgb(11,17,32);">3</text>
+  </g>
+
+  <!-- Tilted solid light desaturated grey 4-pipe slab (with subtle thickness) -->
+  <polygon points="73.6,493.2 620.8,766.8 620.8,778.8 73.6,505.2" style="fill:rgb(184,187,190);" />
+  <polygon points="1109.2,485.6 620.8,766.8 620.8,778.8 1109.2,497.6" style="fill:rgb(168,172,176);" />
+  <polygon points="562.0,212.0 1109.2,485.6 620.8,766.8 73.6,493.2" style="fill:rgb(209,211,212);stroke:rgb(148,154,160);stroke-width:0.8px;" />
+
+  <!-- Flat projected graph on z = 0 -->
+  
+  <g transform="matrix(0.720,0.360,-0.660,0.380,562.0,212.0)">
+    <!-- 4 dead-vertical laminar pipes (zero bends on the plane) -->
+    <line x1="226.0" y1="146" x2="226.0" y2="196" style="stroke:rgb(11,17,32);stroke-width:2.8px;" />
+    <line x1="226.0" y1="538" x2="226.0" y2="618" style="stroke:rgb(11,17,32);stroke-width:2.8px;" />
+    <line x1="374.0" y1="146" x2="374.0" y2="346" style="stroke:rgb(11,17,32);stroke-width:2.5px;" />
+    <line x1="374.0" y1="426" x2="374.0" y2="618" style="stroke:rgb(11,17,32);stroke-width:2.5px;" />
+    <line x1="508.0" y1="146" x2="508.0" y2="346" style="stroke:rgb(11,17,32);stroke-width:2.5px;" />
+    <line x1="508.0" y1="426" x2="508.0" y2="618" style="stroke:rgb(11,17,32);stroke-width:2.5px;" />
+    <line x1="656.0" y1="146" x2="656.0" y2="346" style="stroke:rgb(11,17,32);stroke-width:2.5px;" />
+    <line x1="656.0" y1="426" x2="656.0" y2="618" style="stroke:rgb(11,17,32);stroke-width:2.5px;" />
+
+    <!-- yes / no control branches -->
+    <line x1="176" y1="302" x2="98.0" y2="458" style="stroke:rgb(11,17,32);stroke-width:2.5px;" />
+    <line x1="86.0" y1="534" x2="206.0" y2="626" style="stroke:rgb(11,17,32);stroke-width:2.5px;" />
+    <line x1="274" y1="302" x2="234.0" y2="452" style="stroke:rgb(11,17,32);stroke-width:2.4px;" />
+    <line x1="292" y1="298" x2="354.0" y2="352" style="stroke:rgb(11,17,32);stroke-width:2.2px;" />
+    <line x1="298" y1="294" x2="486.0" y2="352" style="stroke:rgb(11,17,32);stroke-width:2.2px;" />
+    <line x1="300" y1="290" x2="628.0" y2="354" style="stroke:rgb(11,17,32);stroke-width:2.2px;" />
+    <!-- Quiet P' -> minFac tap -->
+    <line x1="348.0" y1="458" x2="264.0" y2="486" style="stroke:rgb(51,65,85);stroke-width:1.6px;stroke-dasharray:4,4;stroke-opacity:0.70;" />
+
+    <!-- Top state slab + 4 flush sockets -->
+    <rect x="182.0" y="36.0" width="520.0" height="56.0" rx="3.0"  style="fill:rgb(11,17,32);stroke:rgb(252,211,77);stroke-width:3.4px;" />
+    <rect x="200.0" y="100.0" width="52.0" height="44.0" rx="2.0"  style="fill:rgb(60,77,99);stroke:rgb(252,211,77);stroke-width:2.8px;" />
+    <rect x="348.0" y="100.0" width="52.0" height="44.0" rx="2.0"  style="fill:rgb(60,77,99);stroke:rgb(252,211,77);stroke-width:2.8px;" />
+    <rect x="482.0" y="100.0" width="52.0" height="44.0" rx="2.0"  style="fill:rgb(60,77,99);stroke:rgb(252,211,77);stroke-width:2.8px;" />
+    <rect x="599.0" y="100.0" width="114.0" height="44.0" rx="2.0"  style="fill:rgb(60,77,99);stroke:rgb(252,211,77);stroke-width:2.8px;" />
+
+    <!-- composite? diamond + yes/no sockets -->
+    <polygon points="226.0,192 310.0,248 226.0,304 142.0,248" style="fill:rgb(60,77,99);stroke:rgb(253,224,71);stroke-width:2.4px;" />
+    <rect x="157.0" y="276.0" width="38.0" height="28.0" rx="2.0"  style="fill:rgb(60,77,99);stroke:rgb(252,211,77);stroke-width:2.0px;" />
+    <rect x="257.0" y="276.0" width="38.0" height="28.0" rx="2.0"  style="fill:rgb(60,77,99);stroke:rgb(252,211,77);stroke-width:2.0px;" />
+
+    <!-- advance & minFac -->
+    <circle cx="86.0" cy="496" r="40" style="fill:rgb(60,77,99);stroke:rgb(252,211,77);stroke-width:2.4px;" />
+    <circle cx="226.0" cy="496" r="46" style="fill:rgb(11,17,32);stroke:rgb(125,211,252);stroke-width:3.2px;" />
+    <path d="M 261.0 462 A 54 54 0 1 0 266.0 534" style="fill:none;stroke:rgb(11,17,32);stroke-width:2.0px;stroke-opacity:0.70;" />
+
+    <!-- mul, shade, append -->
+    <circle cx="374.0" cy="386" r="39" style="fill:rgb(60,77,99);stroke:rgb(253,164,175);stroke-width:2.4px;" />
+    <circle cx="508.0" cy="386" r="39" style="fill:rgb(60,77,99);stroke:rgb(253,164,175);stroke-width:2.4px;" />
+    <circle cx="656.0" cy="386" r="39" style="fill:rgb(60,77,99);stroke:rgb(253,164,175);stroke-width:2.4px;" />
+
+    <!-- Intermediate P', q, t' registers -->
+    <rect x="344.0" y="439.0" width="60.0" height="34.0" rx="2.0"  style="fill:rgb(102,117,137);stroke:rgb(148,163,184);stroke-width:1.6px;" />
+    <rect x="202.0" y="549.0" width="48.0" height="34.0" rx="2.0"  style="fill:rgb(102,117,137);stroke:rgb(148,163,184);stroke-width:1.6px;" />
+    <rect x="62.0" y="541.0" width="48.0" height="34.0" rx="2.0"  style="fill:rgb(102,117,137);stroke:rgb(148,163,184);stroke-width:1.6px;" />
+
+    <!-- Bottom state' mirrored slab + 4 output sockets -->
+    <rect x="200.0" y="616.0" width="52.0" height="40.0" rx="2.0"  style="fill:rgb(102,117,137);stroke:rgb(148,163,184);stroke-width:1.8px;" />
+    <rect x="344.0" y="616.0" width="60.0" height="40.0" rx="2.0"  style="fill:rgb(102,117,137);stroke:rgb(148,163,184);stroke-width:1.8px;" />
+    <rect x="478.0" y="616.0" width="60.0" height="40.0" rx="2.0"  style="fill:rgb(102,117,137);stroke:rgb(148,163,184);stroke-width:1.8px;" />
+    <rect x="599.0" y="616.0" width="114.0" height="40.0" rx="2.0"  style="fill:rgb(102,117,137);stroke:rgb(148,163,184);stroke-width:1.8px;" />
+    <rect x="182.0" y="664.0" width="520.0" height="56.0" rx="3.0"  style="fill:rgb(11,17,32);stroke:rgb(110,231,183);stroke-width:3.4px;" />
+  </g>
+
+  <!-- Subtle translucent vertical lift/press columns -->
+  <ellipse cx="644.2" cy="299.7" rx="26.0" ry="56.0" style="fill:rgb(194,132,144);fill-opacity:0.24;stroke:none;" />
+  <ellipse cx="750.8" cy="353.0" rx="26.0" ry="56.0" style="fill:rgb(194,132,144);fill-opacity:0.22;stroke:none;" />
+  <ellipse cx="847.2" cy="401.2" rx="26.0" ry="56.0" style="fill:rgb(194,132,144);fill-opacity:0.22;stroke:none;" />
+  <ellipse cx="953.8" cy="454.5" rx="30.0" ry="58.0" style="fill:rgb(194,132,144);fill-opacity:0.22;stroke:none;" />
+  <ellipse cx="659.7" cy="433.4" rx="22.0" ry="48.0" style="fill:rgb(118,162,198);fill-opacity:0.16;stroke:none;" />
+  <ellipse cx="756.2" cy="481.7" rx="22.0" ry="48.0" style="fill:rgb(118,162,198);fill-opacity:0.16;stroke:none;" />
+  <ellipse cx="862.7" cy="535.0" rx="22.0" ry="48.0" style="fill:rgb(118,162,198);fill-opacity:0.16;stroke:none;" />
+  <ellipse cx="397.4" cy="445.8" rx="34.0" ry="62.0" style="fill:rgb(118,162,198);fill-opacity:0.20;stroke:none;" />
+  <ellipse cx="576.5" cy="461.3" rx="28.0" ry="52.0" style="fill:rgb(194,132,144);fill-opacity:0.22;stroke:none;" />
+  <ellipse cx="673.0" cy="509.6" rx="28.0" ry="52.0" style="fill:rgb(194,132,144);fill-opacity:0.22;stroke:none;" />
+  <ellipse cx="779.6" cy="562.8" rx="30.0" ry="54.0" style="fill:rgb(194,132,144);fill-opacity:0.22;stroke:none;" />
+  <ellipse cx="305.0" cy="501.0" rx="24.0" ry="52.0" style="fill:rgb(194,132,144);fill-opacity:0.24;stroke:none;" />
+  <ellipse cx="411.5" cy="554.3" rx="24.0" ry="52.0" style="fill:rgb(194,132,144);fill-opacity:0.22;stroke:none;" />
+  <ellipse cx="508.0" cy="602.6" rx="24.0" ry="52.0" style="fill:rgb(194,132,144);fill-opacity:0.22;stroke:none;" />
+  <ellipse cx="614.6" cy="655.8" rx="28.0" ry="54.0" style="fill:rgb(194,132,144);fill-opacity:0.22;stroke:none;" />
+
+  <!-- Upright legible labels over the isometric plane -->
+  <g transform="translate(838.0,395.4)">
+  <text x="0" y="-1.5" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-weight:700;font-size:14.2px;fill:rgb(252,211,77);">state</text>
+  <text x="0" y="9.2" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:8.4px;fill:rgb(191,203,218);">euclid-state</text>
+  </g>
+  <g transform="translate(644.2,339.7)">
+  <text x="0" y="3.5" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-weight:700;font-size:12.6px;fill:rgb(252,211,77);">t</text>
+  </g>
+  <g transform="translate(750.8,393.0)">
+  <text x="0" y="3.5" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-weight:700;font-size:12.6px;fill:rgb(252,211,77);">P</text>
+  </g>
+  <g transform="translate(847.2,441.2)">
+  <text x="0" y="3.5" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-weight:700;font-size:10.8px;fill:rgb(252,211,77);">sol</text>
+  </g>
+  <g transform="translate(953.8,494.5)">
+  <text x="0" y="3.5" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-weight:700;font-size:10.0px;fill:rgb(252,211,77);">[ primes ]</text>
+  </g>
+  <g transform="translate(561.0,387.6)">
+  <text x="0" y="-1.5" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-weight:700;font-size:9.2px;fill:rgb(253,224,71);">composite?</text>
+  <text x="0" y="9.2" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:6.4px;fill:rgb(191,203,218);">gcd&gt;1 ∨ minFac&lt;t</text>
+  </g>
+  <g transform="translate(497.3,385.6)">
+  <text x="0" y="3.5" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-weight:700;font-size:9.4px;fill:rgb(252,211,77);">yes</text>
+  </g>
+  <g transform="translate(569.3,421.6)">
+  <text x="0" y="3.5" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-weight:700;font-size:9.4px;fill:rgb(252,211,77);">no</text>
+  </g>
+  <g transform="translate(296.6,431.4)">
+  <text x="0" y="-1.5" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-weight:700;font-size:9.6px;fill:rgb(252,211,77);">advance</text>
+  <text x="0" y="9.2" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:7.2px;fill:rgb(191,203,218);">t + 1</text>
+  </g>
+  <g transform="translate(397.4,481.8)">
+  <text x="0" y="-1.5" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-weight:700;font-size:10.4px;fill:rgb(248,250,252);">minFac</text>
+  <text x="0" y="9.2" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:7.4px;fill:rgb(191,203,218);">1 + 2P&#x27;</text>
+  </g>
+  <g transform="translate(576.5,493.3)">
+  <text x="0" y="-1.5" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-weight:700;font-size:10.8px;fill:rgb(248,250,252);">mul</text>
+  <text x="0" y="9.2" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:7.4px;fill:rgb(191,203,218);">P × t</text>
+  </g>
+  <g transform="translate(673.0,541.6)">
+  <text x="0" y="-1.5" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-weight:700;font-size:9.8px;fill:rgb(248,250,252);">shade</text>
+  <text x="0" y="9.2" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:7.2px;fill:rgb(191,203,218);">(t−1)/t</text>
+  </g>
+  <g transform="translate(779.6,594.8)">
+  <text x="0" y="-1.5" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-weight:700;font-size:9.8px;fill:rgb(253,164,175);">append</text>
+  <text x="0" y="9.2" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:7.2px;fill:rgb(191,203,218);">primes</text>
+  </g>
+  <g transform="translate(530.3,519.9)">
+  <text x="0" y="3.5" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-weight:700;font-size:10.6px;fill:rgb(248,250,252);">P&#x27;</text>
+  </g>
+  <g transform="translate(351.2,508.4)">
+  <text x="0" y="3.5" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-weight:700;font-size:10.8px;fill:rgb(248,250,252);">q</text>
+  </g>
+  <g transform="translate(255.6,455.0)">
+  <text x="0" y="3.5" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-weight:700;font-size:10.6px;fill:rgb(248,250,252);">t&#x27;</text>
+  </g>
+  <g transform="translate(305.0,535.0)">
+  <text x="0" y="3.5" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-weight:700;font-size:11.0px;fill:rgb(248,250,252);">t</text>
+  </g>
+  <g transform="translate(411.5,588.3)">
+  <text x="0" y="3.5" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-weight:700;font-size:10.8px;fill:rgb(248,250,252);">P&#x27;</text>
+  </g>
+  <g transform="translate(508.0,636.6)">
+  <text x="0" y="3.5" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-weight:700;font-size:10.0px;fill:rgb(248,250,252);">sol&#x27;</text>
+  </g>
+  <g transform="translate(614.6,689.8)">
+  <text x="0" y="3.5" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-weight:700;font-size:9.4px;fill:rgb(248,250,252);">[ primes ]</text>
+  </g>
+  <g transform="translate(423.5,634.1)">
+  <text x="0" y="-1.5" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-weight:700;font-size:14.2px;fill:rgb(110,231,183);">state&#x27;</text>
+  <text x="0" y="9.2" text-anchor="middle" style="font-family:'ArialMT','Arial',sans-serif;font-size:8.4px;fill:rgb(191,203,218);">euclid-state</text>
+  </g>
+
+  <!-- Vertical roller stem & cam wheel (`1.`) lifting t above the plane -->
+  <line x1="542.3" y1="361.2" x2="542.3" y2="253.2" style="stroke:rgb(11,17,32);stroke-width:1.8px;stroke-dasharray:3,3;stroke-opacity:0.55;" />
+  <line x1="542.3" y1="253.2" x2="542.3" y2="185.2" style="stroke:rgb(11,17,32);stroke-width:2.0px;" marker-end="url(#arr-ink)" />
+  <g transform="translate(542.3,253.2)">
+    <circle cx="0" cy="0" r="22" style="fill:rgb(232,235,238);fill-opacity:0.78;stroke:rgb(11,17,32);stroke-width:2.4px;" />
+    <circle cx="0" cy="0" r="11" style="fill:none;stroke:rgb(11,17,32);stroke-width:1.6px;" />
+    <circle cx="0" cy="0" r="3.5" style="fill:rgb(11,17,32);" />
+    <!-- Rotational spin hint -->
+    <path d="M -28 -10 A 30 30 0 0 1 28 -10" style="fill:none;stroke:rgb(42,152,196);stroke-width:1.8px;" marker-end="url(#arr-cyan)" />
+  </g>
+
+  <!-- Secondary `fold` roller wheel pressing updated values into state' -->
+  <line x1="720.4" y1="632.0" x2="720.4" y2="480.0" style="stroke:rgb(11,17,32);stroke-width:1.6px;stroke-dasharray:3,3;stroke-opacity:0.55;" />
+  <g transform="translate(720.4,480.0)">
+    <circle cx="0" cy="0" r="28" style="fill:rgb(11,17,32);fill-opacity:0.92;stroke:rgb(125,211,252);stroke-width:2.8px;" />
+    <path d="M -35 -10 A 37 37 0 0 1 35 -10" style="fill:none;stroke:rgb(125,211,252);stroke-width:1.8px;" marker-end="url(#arr-cyan)" />
+    <text x="0" y="4.2" text-anchor="middle" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-weight:700;font-size:11.6px;fill:rgb(248,250,252);">fold</text>
+  </g>
+
+  <!-- 3D parabolic lift-and-press trajectories -->
+  <path d="M 644.2 329.7 Q 593.3 202.5 542.3 253.2" style="fill:none;stroke:rgb(196,52,130);stroke-width:2.10px;" marker-end="url(#arr-pink)" />
+  <path d="M 542.3 253.2 Q 551.7 218.4 561.0 375.6" style="fill:none;stroke:rgb(218,142,38);stroke-width:2.00px;stroke-dasharray:4,3;" marker-end="url(#arr-amber)" />
+  <path d="M 542.3 253.2 Q 419.4 254.3 296.6 419.4" style="fill:none;stroke:rgb(42,152,196);stroke-width:2.00px;" marker-end="url(#arr-cyan)" />
+  <path d="M 397.4 469.8 Q 351.2 346.4 305.0 523.0" style="fill:none;stroke:rgb(196,52,130);stroke-width:2.40px;" marker-end="url(#arr-pink)" />
+  <path d="M 576.5 481.3 Q 494.0 404.8 411.5 576.3" style="fill:none;stroke:rgb(196,52,130);stroke-width:2.20px;" marker-end="url(#arr-pink)" />
+  <path d="M 673.0 529.6 Q 590.5 455.1 508.0 624.6" style="fill:none;stroke:rgb(196,52,130);stroke-width:2.20px;" marker-end="url(#arr-pink)" />
+  <path d="M 779.6 582.8 Q 697.1 510.3 614.6 677.8" style="fill:none;stroke:rgb(196,52,130);stroke-width:2.20px;" marker-end="url(#arr-pink)" />
+
+  <!-- Station badges (0., 1., 2(-), 2+, 3+, 4+) -->
+  <g transform="translate(614.1,217.1)"><rect x="-15" y="-11" width="30" height="22" rx="2" style="fill:rgb(252,252,253);stroke:rgb(11,17,32);stroke-width:1.4px;" /><text x="0" y="4.2" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-weight:700;font-size:10.0px;fill:rgb(11,17,32);">0.</text></g>
+  <g transform="translate(542.3,165.2)"><rect x="-15" y="-11" width="30" height="22" rx="2" style="fill:rgb(252,252,253);stroke:rgb(11,17,32);stroke-width:1.4px;" /><text x="0" y="4.2" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-weight:700;font-size:10.0px;fill:rgb(11,17,32);">1.</text></g>
+  <g transform="translate(351.2,386.4)"><rect x="-15" y="-11" width="30" height="22" rx="2" style="fill:rgb(252,252,253);stroke:rgb(11,17,32);stroke-width:1.4px;" /><text x="0" y="4.2" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-weight:700;font-size:10.0px;fill:rgb(11,17,32);">2(-)</text></g>
+  <g transform="translate(494.0,452.8)"><rect x="-15" y="-11" width="30" height="22" rx="2" style="fill:rgb(252,252,253);stroke:rgb(11,17,32);stroke-width:1.4px;" /><text x="0" y="4.2" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-weight:700;font-size:10.0px;fill:rgb(11,17,32);">2+</text></g>
+  <g transform="translate(558.2,559.7)"><rect x="-15" y="-11" width="30" height="22" rx="2" style="fill:rgb(252,252,253);stroke:rgb(11,17,32);stroke-width:1.4px;" /><text x="0" y="4.2" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-weight:700;font-size:10.0px;fill:rgb(11,17,32);">3+</text></g>
+  <g transform="translate(672.6,600.4)"><rect x="-15" y="-11" width="30" height="22" rx="2" style="fill:rgb(252,252,253);stroke:rgb(11,17,32);stroke-width:1.4px;" /><text x="0" y="4.2" text-anchor="middle" style="font-family:'Menlo-Regular','Menlo',monospace;font-weight:700;font-size:10.0px;fill:rgb(11,17,32);">4+</text></g>
+
+  <!-- Verbatim Golden Ratio legend -->
+  <text x="1136" y="844" text-anchor="end" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8.4px;fill:rgb(51,65,85);">Golden Ratio Scale: Rank 0 (φ⁰ = 1.) · Rank 1 (φ⁻¹ = 0.62) · Rank 2 (φ⁻² = 0.38)</text>
+</svg>
