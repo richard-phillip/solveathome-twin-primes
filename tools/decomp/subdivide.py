@@ -1,272 +1,366 @@
 #!/usr/bin/env python3
-"""Subdivide closeup diagram generator (canonical 1-to-1 pair).
+"""Ostinato subdivide — minimal construction column + right-hand assertions.
 
-Outputs (overwritten in place in the current working directory, or --out-dir):
+Canonical 1-to-1 pair (written beside this script):
   - subdivide.svg
-  - subdivide.png (2200x1620 raster)
+  - subdivide.png (rendered via `brainmap encoder-view`)
 
-Primarily vertical chain under the sequential precondition (`537cf23:lean/Core/Ostinato.lean`):
-  - `accumulated` has folded every prime p ≤ p_max (minimal period L = ∏_{p ≤ p_max} p)
-  - `inbound = factor R` (single period R > 1, pure = true)
-  - p_max < R ≤ p_next (next prime after p_max)
-Edge logic:
-  - coprime?(L, R) = false (gcd(L, R) > 1): inbound shares a common factor with L,
-    so every prime factor of R is already ≤ p_max and covered by `accumulated`;
-    `keep` passes `accumulated` (unchanged beats & period L) straight through to bottom-right `accumulated`.
-    (Note: Lean's `foldLeft` still updates `largestFoldedRank := max prev R`.)
-  - coprime?(L, R) = true (gcd(L, R) = 1): `lcm` yields `span = L × R`,
-    `fold` runs pairwise `Beat.fold` looping over `i % L, i % R`, producing the new bottom-right `accumulated`.
+Pure #FFFFFF ground, mid-grey flow, teal IN/OUT, blue value/set chips (dark teal L / acc),
+orange verb circles (→ ℕ / Ostinato), magenta comparison circles (bool, yes/no).
+No prose chrome, subtitles, legends, or footers — short section tags only, plus
+the literal coverage/multiple equivalence inside the `3B–3C` exception block.
+
+Grounded in `537cf23:lean/Core/Ostinato.lean` (`factor`, `Beat.fold`, `foldLeft`, `fromCycle`):
+  - Precondition (`1C`): `acc` (length L) covers every prime `2 ≤ p < t` (so `p ∣ L`).
+  - `in = factor(t)` (length R = t) is necessarily a single-factor ostinato
+    (`complexRest` at `1..t−1`, `hit` at `t`, i.e. `hit ⇔ t ∣ b`).
+  - Subdivide (`2A–2C`): `lcm(L, R) -> span`, `fold by Beat.fold` -> `fromCycle` -> `acc′ (L′)`.
+    When `gcd(L, R) = 1`, `t` is prime and `L′ = L × t`.
+    When `gcd(L, R) > 1`, `t` is composite and already covered (`L′ = L`).
+  - Postcondition (`3A–3C`): `acc′` covers all primes `2 ≤ p ≤ t` and all their multiples.
 """
 
 import argparse
 import html
-import math
 import subprocess
 from pathlib import Path
 
-OUT_DIR = Path.cwd()
-OUT_SVG = OUT_DIR / "subdivide.svg"
-OUT_PNG = OUT_DIR / "subdivide.png"
+OUT_DIR = Path(__file__).resolve().parent
 
-PHI = (1 + math.sqrt(5)) / 2
-R1 = 1.0 / PHI          # 0.618034
-R2 = 1.0 / (PHI * PHI)  # 0.381966
+W, H = 1040, 1080
 
-# Golden-Ratio-calibrated CIELAB L* fills relative to iso-lightness zones (L* = 75.6):
-#   Rank 0: rgb(11,17,32)    -> L* = 5.2   (ΔL* = 70.4, 1.000x)
-#   Rank 1: rgb(60,77,99)    -> L* = 32.2  (ΔL* = 43.4, 0.617x ≈ φ⁻¹)
-#   Rank 2: rgb(102,117,137) -> L* = 48.7  (ΔL* = 26.9, 0.382x ≈ φ⁻²)
-F0 = "rgb(11,17,32)"
-F1 = "rgb(60,77,99)"
-F2 = "rgb(102,117,137)"
+BG = "#FFFFFF"
+STROKE = "#6E747B"        # mid grey connectors
+STROKE_SUB = "#9AA0A6"    # subordinate rails & taps
+INK = "#2B2F34"           # bare section tags
+TEAL = "#3D7F91"          # IN / OUT
+REG_ACC = "#2A697E"       # accumulator register (matches M in euclid-9.20)
+CHIP = "#5BA9CC"          # value / scalar / ostinato chips
+ORANGE = "#D47542"        # verb operators (→ ℕ / Ostinato)
+ORANGE_RING = "#B95E2E"
+MAGENTA = "#B8305E"       # comparison operators (bool)
 
-# Iso-lightness full-bleed backdrop planes (no rounded rectangles)
-SAND_ZONE = "rgb(198,185,159)"  # L* = 75.6  a* = +0.4  b* = +14.9
-BLUE_ZONE = "rgb(144,193,221)"  # L* = 75.6  a* = -9.3  b* = -19.1
-ROSE_ZONE = "rgb(211,178,188)"  # L* = 75.7  a* = +13.5 b* = -0.6
-
-INK = "rgb(11,17,32)"
-BUS_INK = "rgb(51,65,85)"
-AMBER = "rgb(252,211,77)"
-SKY = "rgb(125,211,252)"
-EMERALD = "rgb(110,231,183)"
-ROSE = "rgb(253,164,175)"
-GOLD_R1 = "rgb(253,224,71)"
-SLATE_R2 = "rgb(148,163,184)"
-
-T_WHITE = "rgb(248,250,252)"
-T_SUB0 = "rgb(191,203,218)"
-
-SW0 = 3.40
-SW1 = round(SW0 * R1, 2)  # 2.10
-SW2 = round(SW0 * R2, 2)  # 1.30
+FONT_SANS = "'Helvetica Neue', Arial, 'Arial Unicode MS', sans-serif"
+FONT_MONO = "Menlo, 'Arial Unicode MS', monospace"
 
 
-def register_box(cx, cy, w, h, sw, fill, stroke, title, sub=None, title_col=T_WHITE, sub_col=T_SUB0, ft=14.8, fb=10.0, rx=3.0):
-    """Square blueprint register node."""
-    x, y = cx - w / 2, cy - h / 2
-    title = html.escape(title)
-    parts = [
-        f'<g transform="translate({x:.1f},{y:.1f})">',
-        f'  <rect x="0" y="0" width="{w:.1f}" height="{h:.1f}" rx="{rx:.1f}" style="fill:{fill};stroke:{stroke};stroke-width:{sw:.2f}px;" />',
-    ]
-    if sub:
-        sub = html.escape(sub)
-        parts.append(
-            f'  <text x="{w/2:.1f}" y="{h*0.44:.1f}" text-anchor="middle" '
-            f'style="font-family:\'Menlo-Regular\',\'Menlo\',monospace;font-weight:700;font-size:{ft:.1f}px;fill:{title_col};">{title}</text>'
-        )
-        parts.append(
-            f'  <text x="{w/2:.1f}" y="{h*0.76:.1f}" text-anchor="middle" '
-            f'style="font-family:\'ArialMT\',\'Arial\',sans-serif;font-size:{fb:.1f}px;fill:{sub_col};">{sub}</text>'
-        )
-    else:
-        parts.append(
-            f'  <text x="{w/2:.1f}" y="{h*0.54:.1f}" text-anchor="middle" dominant-baseline="middle" '
-            f'style="font-family:\'Menlo-Regular\',\'Menlo\',monospace;font-weight:700;font-size:{ft:.1f}px;fill:{title_col};">{title}</text>'
-        )
-    parts.append("</g>")
-    return "\n  ".join(parts)
+def esc(s: str) -> str:
+    return html.escape(s, quote=True)
 
 
-def socket_square(cx, cy, size, sw, fill, stroke, label, col=T_WHITE, ft=14.5):
-    """Flush square blueprint socket attached to a register."""
-    x, y = cx - size / 2, cy - size / 2
-    label = html.escape(label)
+def text(x, y, s, size=12, fill=INK, weight=600, anchor="middle", family=FONT_MONO, baseline="auto"):
+    dom = f' dominant-baseline="{baseline}"' if baseline != "auto" else ""
+    return (
+        f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}"{dom} '
+        f'style="font-family:{family};font-size:{size:.1f}px;font-weight:{weight};fill:{fill};">'
+        f"{esc(s)}</text>"
+    )
+
+
+def path(d, stroke=STROKE, sw=1.8, marker_end=None, dashed=None):
+    dash = f'stroke-dasharray:{dashed};' if dashed else ""
+    me = f' marker-end="url(#{marker_end})"' if marker_end else ""
+    return f'<path d="{d}" style="fill:none;stroke:{stroke};stroke-width:{sw:.2f}px;{dash}"{me} />'
+
+
+def terminal(cx, cy, w, h, label):
     return "\n  ".join([
-        f'<g transform="translate({x:.1f},{y:.1f})">',
-        f'  <rect x="0" y="0" width="{size:.1f}" height="{size:.1f}" rx="2.0" style="fill:{fill};stroke:{stroke};stroke-width:{sw:.2f}px;" />',
-        f'  <text x="{size/2:.1f}" y="{size/2+5.0:.1f}" text-anchor="middle" '
-        f'style="font-family:\'Menlo-Regular\',\'Menlo\',monospace;font-weight:700;font-size:{ft:.1f}px;fill:{col};">{label}</text>',
-        "</g>",
+        f'<rect x="{cx - w/2:.1f}" y="{cy - h/2:.1f}" width="{w:.1f}" height="{h:.1f}" rx="3" fill="{TEAL}" />',
+        text(cx, cy + 1, label, size=22, fill="#FFFFFF", weight=700, family=FONT_SANS, baseline="middle"),
     ])
 
 
-def verb_circle(cx, cy, r, sw, fill, stroke, token, col=T_WHITE, ft=13.8, sub=None, fb=9.0, loop_ring=False):
-    """Circular single-token verb node."""
-    token = html.escape(token)
-    parts = [f'<g transform="translate({cx:.1f},{cy:.1f})">']
-    if loop_ring:
-        rr = r + 10.0
-        parts.append(
-            f'  <path d="M {rr*0.82:.1f} {-rr*0.57:.1f} A {rr:.1f} {rr:.1f} 0 1 0 {rr*0.92:.1f} {rr*0.39:.1f}" '
-            f'style="fill:none;stroke:{INK};stroke-width:2.0px;stroke-opacity:0.72;" marker-end="url(#arr-ink)" />'
-        )
-    parts.append(f'  <circle cx="0" cy="0" r="{r:.1f}" style="fill:{fill};stroke:{stroke};stroke-width:{sw:.2f}px;" />')
+def chip(cx, cy, w, h, label, fill=CHIP, size=14.0, rx=4, sub=None, sub_size=9.2):
+    parts = [f'<rect x="{cx - w/2:.1f}" y="{cy - h/2:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx}" fill="{fill}" />']
     if sub:
-        sub = html.escape(sub)
-        parts.append(
-            f'  <text x="0" y="-2.5" text-anchor="middle" '
-            f'style="font-family:\'Arial-BoldMT\',\'Arial\',sans-serif;font-weight:700;font-size:{ft:.1f}px;fill:{col};">{token}</text>'
-        )
-        parts.append(
-            f'  <text x="0" y="14.5" text-anchor="middle" '
-            f'style="font-family:\'Menlo-Regular\',\'Menlo\',monospace;font-size:{fb:.1f}px;fill:{T_SUB0};">{sub}</text>'
-        )
+        parts.append(text(cx, cy - 6.0, label, size=size, fill="#FFFFFF", weight=700, baseline="middle"))
+        parts.append(text(cx, cy + 10.0, sub, size=sub_size, fill="#E8F4F8", weight=600, baseline="middle"))
     else:
-        parts.append(
-            f'  <text x="0" y="4.6" text-anchor="middle" '
-            f'style="font-family:\'Arial-BoldMT\',\'Arial\',sans-serif;font-weight:700;font-size:{ft:.1f}px;fill:{col};">{token}</text>'
-        )
-    parts.append("</g>")
+        parts.append(text(cx, cy + 1, label, size=size, fill="#FFFFFF", weight=700, baseline="middle"))
     return "\n  ".join(parts)
 
 
-def evaluator_diamond(cx, cy, w, h, sw, fill, stroke, token, col=T_WHITE, ft=13.8, sub=None):
-    """Diamond evaluator decision node with magnifying glass icon."""
-    rx, ry = w / 2, h / 2
-    token = html.escape(token)
-    parts = [
-        f'<g transform="translate({cx:.1f},{cy:.1f})">',
-        f'  <polygon points="0,{-ry:.1f} {rx:.1f},0 0,{ry:.1f} {-rx:.1f},0" style="fill:{fill};stroke:{stroke};stroke-width:{sw:.2f}px;" />',
-        f'  <g transform="translate(-1,-24)">',
-        f'    <circle cx="0" cy="0" r="8.4" style="fill:none;stroke:{col};stroke-width:2.2px;" />',
-        f'    <path d="M -3.9 -2.8 A 4.9 4.9 0 0 1 2.2 -3.6" style="fill:none;stroke:{T_WHITE};stroke-width:1.2px;stroke-opacity:0.75;" />',
-        f'    <line x1="6.1" y1="6.1" x2="11.8" y2="11.8" style="stroke:{col};stroke-width:2.5px;stroke-linecap:round;" />',
-        f'  </g>',
-        f'  <text x="0" y="8.5" text-anchor="middle" '
-        f'style="font-family:\'Arial-BoldMT\',\'Arial\',sans-serif;font-weight:700;font-size:{ft:.1f}px;fill:{col};">{token}</text>',
-    ]
+def verb(cx, cy, r, label, loop=False, size=14.0, sub=None, sub_size=10.2):
+    parts = []
+    if loop:
+        rr = r + 8.5
+        parts.append(
+            f'<path d="M {cx + rr * 0.78:.1f} {cy - rr * 0.62:.1f} '
+            f'A {rr:.1f} {rr:.1f} 0 1 0 {cx + rr * 0.90:.1f} {cy + rr * 0.43:.1f}" '
+            f'style="fill:none;stroke:{ORANGE_RING};stroke-width:2.0px;" marker-end="url(#arr-orange)" />'
+        )
+    parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="{ORANGE}" />')
     if sub:
-        sub = html.escape(sub)
-        parts.append(
-            f'  <text x="0" y="25.5" text-anchor="middle" '
-            f'style="font-family:\'Menlo-Regular\',\'Menlo\',monospace;font-size:9.2px;fill:{T_SUB0};">{sub}</text>'
-        )
-    parts.append("</g>")
+        parts.append(text(cx, cy - 6.5, label, size=size, fill="#FFFFFF", weight=700, baseline="middle"))
+        parts.append(text(cx, cy + 9.5, sub, size=sub_size, fill="#FFF4EE", weight=700, baseline="middle"))
+    else:
+        parts.append(text(cx, cy + 1, label, size=size, fill="#FFFFFF", weight=700, baseline="middle"))
     return "\n  ".join(parts)
 
 
-def build(out_dir: Path = OUT_DIR) -> None:
-    out_svg = out_dir / "subdivide.svg"
-    out_png = out_dir / "subdivide.png"
+def cmp_node(cx, cy, r, label, size=14.0, family=FONT_MONO, sub=None, sub_size=9.5):
+    parts = [f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="{MAGENTA}" />']
+    if sub:
+        parts.append(text(cx, cy - 5.5, label, size=size, fill="#FFFFFF", weight=700, family=family, baseline="middle"))
+        parts.append(text(cx, cy + 9.5, sub, size=sub_size, fill="#FDE8EF", weight=700, family=family, baseline="middle"))
+    else:
+        parts.append(text(cx, cy + 1, label, size=size, fill="#FFFFFF", weight=700, family=family, baseline="middle"))
+    return "\n  ".join(parts)
 
-    # ==================== START REGISTERS (L & R SOCKETS AT BOTTOM) ====================
-    ACC_START = register_box(
-        290, 96, 188, 68, SW0, F0, AMBER,
-        "accumulated", "Ostinato", AMBER, T_SUB0, ft=14.8, fb=10.2
-    )
-    SOCK_L = socket_square(290, 153, 46, SW0, F1, AMBER, "L", AMBER, ft=15.5)
 
-    IN_START = register_box(
-        760, 96, 184, 68, SW0, F0, ROSE,
-        "inbound", "factor R", ROSE, T_SUB0, ft=14.8, fb=10.2
-    )
-    SOCK_R = socket_square(760, 153, 46, SW0, F1, ROSE, "R", ROSE, ft=15.5)
+def tag(x, y, code, anchor="end"):
+    return text(x, y, code, size=11.0, fill=INK, weight=700, anchor=anchor, baseline="middle")
 
-    # ==================== EVALUATOR DIAMOND ====================
-    V_COPRIME = evaluator_diamond(525, 226, 174, 114, SW1, F1, GOLD_R1, "coprime?", GOLD_R1, ft=13.8, sub="gcd = 1")
 
-    # ==================== LEFT BRANCH: false -> keep accumulated ====================
-    V_KEEP = verb_circle(290, 496, 42, SW1, F1, AMBER, "keep", AMBER, ft=14.0)
+def pill(cx, cy, w, label, stroke=STROKE, fg=INK, dashed=False):
+    dash = "stroke-dasharray:3.5,2.5;" if dashed else ""
+    return "\n  ".join([
+        f'<rect x="{cx - w/2:.1f}" y="{cy - 12:.1f}" width="{w:.1f}" height="24" rx="12" '
+        f'style="fill:#FFFFFF;stroke:{stroke};stroke-width:1.4px;{dash}" />',
+        text(cx, cy + 1, label, size=10.5, fill=fg, weight=700, baseline="middle"),
+    ])
 
-    # ==================== RIGHT VERTICAL SPINE: true -> lcm -> span -> fold -> accumulated ====================
-    V_LCM = verb_circle(760, 392, 40, SW1, F1, SKY, "lcm", T_WHITE, ft=14.0)
-    REG_SPAN = register_box(760, 496, 96, 44, SW2, F2, SLATE_R2, "span", "L × R", T_WHITE, T_SUB0, ft=12.6, fb=8.6, rx=2.5)
-    V_FOLD = verb_circle(
-        760, 608, 48, SW0, F0, SKY,
-        "fold", T_WHITE, ft=15.0, sub="i % L, i % R", fb=8.8, loop_ring=True
-    )
-    ACC_NEW = register_box(
-        760, 732, 192, 68, SW0, F0, EMERALD,
-        "accumulated", "Ostinato", EMERALD, T_SUB0, ft=14.8, fb=10.2
-    )
 
-    svg = f"""<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg width="100%" height="100%" viewBox="0 0 1100 810" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;">
-  <defs>
-    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.0" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="{INK}" />
-    </marker>
-    <marker id="arr-bus" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="{BUS_INK}" />
-    </marker>
-  </defs>
+def dot(cx, cy, fill=STROKE):
+    return f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="3.4" fill="{fill}" />'
 
-  <!-- Full-bleed edge-to-edge iso-lightness backdrop planes (no rounded rectangles) -->
-  <rect x="0" y="0" width="1100" height="810" style="fill:{SAND_ZONE};" />
-  <rect x="590" y="318" width="510" height="492" style="fill:{BLUE_ZONE};" />
-  <rect x="590" y="0" width="510" height="318" style="fill:{ROSE_ZONE};" />
 
-  <!-- Minimal title -->
-  <text x="36" y="42" text-anchor="start" style="font-family:'PublicSans-Regular','Arial',sans-serif;font-size:17.5px;font-weight:700;fill:{INK};">subdivide</text>
+def build_svg() -> str:
+    CX = 250   # Core construction vertical spine
+    RL = 64    # Outer left rail: acc(L) -> fold
+    TX = 408   # Assertion tap trunk
+    AX = 516   # Aligned assertion column center
+    RR = 992   # Outer right rail: 1C invariant -> 3B-3C block
 
-  <!-- Direct data buses (unobstructed straight lines) -->
-  <!-- accumulated -> keep (vertical left spine) -->
-  <line x1="230" y1="130" x2="274" y2="452" style="stroke:{BUS_INK};stroke-width:1.4px;stroke-dasharray:3,4;stroke-opacity:0.60;" marker-end="url(#arr-bus)" />
-  <!-- accumulated -> fold (diagonal through open center) -->
-  <line x1="354" y1="130" x2="714" y2="578" style="stroke:{BUS_INK};stroke-width:1.3px;stroke-dasharray:3,4;stroke-opacity:0.50;" marker-end="url(#arr-bus)" />
-  <!-- inbound -> fold (clear right margin) -->
-  <line x1="848" y1="130" x2="812" y2="574" style="stroke:{BUS_INK};stroke-width:1.3px;stroke-dasharray:3,4;stroke-opacity:0.55;" marker-end="url(#arr-bus)" />
-  <!-- L -> lcm & R -> lcm -->
-  <line x1="313" y1="176" x2="718" y2="376" style="stroke:{BUS_INK};stroke-width:1.2px;stroke-dasharray:3,4;stroke-opacity:0.46;" marker-end="url(#arr-bus)" />
-  <line x1="760" y1="176" x2="760" y2="346" style="stroke:{BUS_INK};stroke-width:1.2px;stroke-dasharray:3,4;stroke-opacity:0.48;" marker-end="url(#arr-bus)" />
+    out = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
+        f'style="background:{BG};font-kerning:normal;">',
+        "  <defs>",
+        f'    <marker id="arr-grey" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto-start-reverse">'
+        f'<path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="{STROKE}" /></marker>',
+        f'    <marker id="arr-sub" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">'
+        f'<path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="{STROKE_SUB}" /></marker>',
+        f'    <marker id="arr-mag" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse">'
+        f'<path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="{MAGENTA}" /></marker>',
+        f'    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse">'
+        f'<path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="{ORANGE_RING}" /></marker>',
+        "  </defs>",
+        f'  <rect x="0" y="0" width="{W}" height="{H}" fill="{BG}" />',
+    ]
 
-  <!-- Direct straight socket wires -> coprime? -->
-  <line x1="313" y1="158" x2="458" y2="200" style="stroke:{INK};stroke-width:2.8px;" marker-end="url(#arr-ink)" />
-  <line x1="737" y1="158" x2="592" y2="200" style="stroke:{INK};stroke-width:2.8px;" marker-end="url(#arr-ink)" />
+    # =========================================================================
+    # CORE CONSTRUCTION SPINE (heavier corridor weight)
+    # =========================================================================
+    SP = 3.2
+    # IN -> ASSIGNED (splits into acc(L) left & t right, both feed forward)
+    out.append(path(f"M {CX} 92 L {CX} 112 L 194 112 L 194 130", sw=SP, marker_end="arr-grey"))
+    out.append(path(f"M {CX} 112 L 304 112 L 304 130", sw=SP, marker_end="arr-grey"))
+    # t -> 1A factor
+    out.append(path(f"M 304 176 L 304 202 L {CX} 202 L {CX} 226", sw=SP, marker_end="arr-grey"))
+    # 1A factor -> in(R=t)
+    out.append(path(f"M {CX} 312 L {CX} 348", sw=SP, marker_end="arr-grey"))
+    # in(R=t) -> 2A lcm
+    out.append(path(f"M {CX} 394 L {CX} 444", sw=SP, marker_end="arr-grey"))
+    # 2A lcm -> span
+    out.append(path(f"M {CX} 522 L {CX} 556", sw=SP, marker_end="arr-grey"))
+    # span -> 2B fold by Beat.fold
+    out.append(path(f"M {CX} 596 L {CX} 632", sw=SP, marker_end="arr-grey"))
+    # 2B fold -> 2C fromCycle (minimal period L')
+    out.append(path(f"M {CX} 728 L {CX} 760", sw=SP, marker_end="arr-grey"))
+    # 2C fromCycle -> acc'(L')
+    out.append(path(f"M {CX} 834 L {CX} 878", sw=SP, marker_end="arr-grey"))
+    # acc'(L') -> OUT
+    out.append(path(f"M {CX} 924 L {CX} 984", sw=SP, marker_end="arr-grey"))
 
-  <!-- Direct coprime? -> false -> keep -> bottom-right accumulated -->
-  <line x1="478" y1="254" x2="322" y2="462" style="stroke:{INK};stroke-width:3.2px;" marker-end="url(#arr-ink)" />
-  <text x="386" y="346" text-anchor="end" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-size:9.0px;fill:{INK};">false</text>
+    # acc(L) outer left rail -> 2A lcm (L) and -> 2B fold (beats)
+    out.append(path(f"M 148 153 L {RL} 153 L {RL} 680 L {CX - 49} 680", stroke=STROKE_SUB, sw=1.6, marker_end="arr-sub"))
+    out.append(dot(RL, 483, fill=STROKE_SUB))
+    out.append(path(f"M {RL} 483 L {CX - 39} 483", stroke=STROKE_SUB, sw=1.6, marker_end="arr-sub"))
 
-  <line x1="326" y1="518" x2="660" y2="720" style="stroke:{INK};stroke-width:3.2px;" marker-end="url(#arr-ink)" />
+    # in(R=t) short left spur -> 2B fold (beats)
+    out.append(path(f"M {CX - 48} 371 L 122 371 L 122 664 L {CX - 47} 664", stroke=STROKE_SUB, sw=1.45, dashed="4,3", marker_end="arr-sub"))
 
-  <!-- Direct coprime? -> true -> vertical chain (lcm -> span -> fold -> accumulated) -->
-  <line x1="576" y1="258" x2="726" y2="366" style="stroke:{INK};stroke-width:3.2px;" marker-end="url(#arr-ink)" />
-  <text x="668" y="302" text-anchor="start" style="font-family:'Arial-BoldMT','Arial',sans-serif;font-size:9.0px;fill:{INK};">true</text>
+    # =========================================================================
+    # TAPS -> RIGHT-HAND ASSERTIONS COLUMN
+    # =========================================================================
 
-  <line x1="760" y1="432" x2="760" y2="468" style="stroke:{INK};stroke-width:3.0px;" marker-end="url(#arr-ink)" />
-  <line x1="760" y1="518" x2="760" y2="554" style="stroke:{INK};stroke-width:3.0px;" marker-end="url(#arr-ink)" />
-  <line x1="760" y1="656" x2="760" y2="692" style="stroke:{INK};stroke-width:3.4px;" marker-end="url(#arr-ink)" />
+    # t -> 1B (≥ 2) & 1C (fold by Σ mod p, p < t)
+    out.append(path(f"M 340 153 L {TX} 153", stroke=STROKE, sw=1.6))
+    out.append(dot(TX, 153))
+    out.append(path(f"M {TX} 153 L {AX - 27} 153", stroke=STROKE_SUB, sw=1.5, marker_end="arr-sub"))
+    out.append(path(f"M {TX} 153 L {TX} 226 L {AX} 226 L {AX} 240", stroke=STROKE_SUB, sw=1.5, marker_end="arr-sub"))
 
-  <!-- Verbatim Golden Ratio legend -->
-  <text x="1076" y="794" text-anchor="end" style="font-family:'Menlo-Regular','Menlo',monospace;font-size:8.4px;fill:rgb(51,65,85);">Golden Ratio Scale: Rank 0 (φ⁰ = 1.) · Rank 1 (φ⁻¹ = 0.62) · Rank 2 (φ⁻² = 0.38)</text>
+    # 1B: 2 -> ≥ 2
+    out.append(path(f"M {AX} 112 L {AX} 126", stroke=STROKE_SUB, sw=1.5, marker_end="arr-sub"))
+    out.append(path(f"M {AX + 27} 153 L 584 153", stroke=MAGENTA, sw=1.5, marker_end="arr-mag"))
+    out.append(text(564, 145, "no", size=9.2, fill=MAGENTA, weight=700))
+    out.append(path(f"M {AX} 180 L {AX} 198", stroke=MAGENTA, sw=1.5, marker_end="arr-mag"))
+    out.append(text(AX + 8, 191, "yes", size=8.6, fill=MAGENTA, weight=700, anchor="start"))
 
-  <!-- ================= NODES ================= -->
-  {ACC_START}
-  {SOCK_L}
-  {IN_START}
-  {SOCK_R}
-  {V_COPRIME}
-  {V_KEEP}
-  {V_LCM}
-  {REG_SPAN}
-  {V_FOLD}
-  {ACC_NEW}
-</svg>
-"""
+    # acc(L) -> 1C (L mod p, p < t)
+    out.append(path(f"M 240 153 L 254 153", stroke=STROKE_SUB, sw=0.0))  # no-op spacer
+    out.pop()
+    out.append(path(f"M 194 176 L 194 190 L 386 190 L 386 284 L {AX - 45} 284", stroke=STROKE_SUB, sw=1.5, marker_end="arr-sub"))
+
+    # 1C: fold by Σ mod p -> r -> == 0
+    out.append(path(f"M {AX + 44} 284 L 588 284", stroke=STROKE_SUB, sw=1.5, marker_end="arr-sub"))
+    out.append(path("M 626 284 L 656 284", stroke=STROKE_SUB, sw=1.5, marker_end="arr-sub"))
+    out.append(path("M 684 234 L 684 256", stroke=STROKE_SUB, sw=1.5, marker_end="arr-sub"))
+    out.append(path("M 712 284 L 748 284", stroke=MAGENTA, sw=1.5, marker_end="arr-mag"))
+    out.append(text(730, 276, "no", size=9.2, fill=MAGENTA, weight=700))
+    # 1C yes -> outer right rail -> 3B-3C postcondition block
+    out.append(path(f"M 684 312 L 684 336 L {RR} 336 L {RR} 834 L 966 834", stroke=MAGENTA, sw=1.45, dashed="5,3.5", marker_end="arr-mag"))
+    out.append(text(693, 326, "yes", size=9.2, fill=MAGENTA, weight=700, anchor="start"))
+
+    # in(R=t) -> 1D (factor?) & 2C (gcd)
+    out.append(path(f"M {CX + 48} 371 L {TX} 371", stroke=STROKE, sw=1.6))
+    out.append(dot(TX, 371))
+    out.append(path(f"M {TX} 371 L {AX - 29} 371", stroke=STROKE_SUB, sw=1.5, marker_end="arr-sub"))
+    out.append(path(f"M {TX} 371 L {TX} 483 L {AX - 31} 483", stroke=STROKE_SUB, sw=1.5, marker_end="arr-sub"))
+
+    # 1D: factor? -> no: ⊥, yes: ✓
+    out.append(path(f"M {AX + 29} 371 L 584 371", stroke=MAGENTA, sw=1.5, marker_end="arr-mag"))
+    out.append(text(564, 363, "no", size=9.2, fill=MAGENTA, weight=700))
+    out.append(path(f"M {AX} 400 L {AX} 418", stroke=MAGENTA, sw=1.5, marker_end="arr-mag"))
+    out.append(text(AX + 8, 411, "yes", size=8.6, fill=MAGENTA, weight=700, anchor="start"))
+
+    # L -> 2C (gcd)
+    out.append(path(f"M 386 284 L 386 468 L {AX - 29} 468", stroke=STROKE_SUB, sw=1.4, dashed="4,3", marker_end="arr-sub"))
+    out.append(dot(386, 284, fill=STROKE_SUB))
+
+    # 2C: gcd -> g -> == 1
+    out.append(path(f"M {AX + 30} 483 L 582 483", stroke=STROKE_SUB, sw=1.5, marker_end="arr-sub"))
+    out.append(path("M 620 483 L 648 483", stroke=STROKE_SUB, sw=1.5, marker_end="arr-sub"))
+    out.append(path("M 676 436 L 676 456", stroke=STROKE_SUB, sw=1.5, marker_end="arr-sub"))
+    # == 1 yes -> prime(t), L' = L × t
+    out.append(path("M 704 473 L 748 473", stroke=MAGENTA, sw=1.5, marker_end="arr-mag"))
+    out.append(text(726, 465, "yes", size=8.8, fill=MAGENTA, weight=700))
+    # == 1 no -> keep (L' = L)
+    out.append(path("M 704 493 L 728 493 L 728 509 L 748 509", stroke=MAGENTA, sw=1.5, marker_end="arr-mag"))
+    out.append(text(719, 514, "no", size=8.8, fill=MAGENTA, weight=700))
+
+    # acc'(L') -> 3A (fold by Σ mod p, p ≤ t) & 3B-3C frame
+    out.append(path(f"M {CX + 49} 901 L {TX} 901", stroke=STROKE, sw=1.6))
+    out.append(dot(TX, 901))
+    out.append(path(f"M {TX} 901 L {TX} 618 L {AX - 45} 618", stroke=STROKE_SUB, sw=1.5, marker_end="arr-sub"))
+    out.append(path(f"M {TX} 901 L {TX} 834 L 468 834", stroke=STROKE_SUB, sw=1.45, dashed="4,3", marker_end="arr-sub"))
+
+    # 3A: fold by Σ mod p -> r' -> == 0
+    out.append(path(f"M {AX + 44} 618 L 588 618", stroke=STROKE_SUB, sw=1.5, marker_end="arr-sub"))
+    out.append(path("M 626 618 L 656 618", stroke=STROKE_SUB, sw=1.5, marker_end="arr-sub"))
+    out.append(path("M 684 568 L 684 590", stroke=STROKE_SUB, sw=1.5, marker_end="arr-sub"))
+    out.append(path("M 712 618 L 748 618", stroke=MAGENTA, sw=1.5, marker_end="arr-mag"))
+    out.append(text(730, 610, "no", size=9.2, fill=MAGENTA, weight=700))
+    out.append(path("M 684 646 L 684 666", stroke=MAGENTA, sw=1.5, marker_end="arr-mag"))
+    out.append(text(692, 658, "yes", size=8.6, fill=MAGENTA, weight=700, anchor="start"))
+
+    # =========================================================================
+    # 3B–3C EXPLICIT COVERAGE & MULTIPLES FRAME (literal math exception)
+    # =========================================================================
+    out.append(f'<rect x="468" y="726" width="498" height="196" rx="5" '
+               f'style="fill:#FFFFFF;stroke:{MAGENTA};stroke-width:1.25px;stroke-dasharray:4.5,3.5;" />')
+    out.append(f'<rect x="480" y="716" width="56" height="18" fill="{BG}" />')
+    out.append(tag(508, 725, "3B–3C", anchor="middle"))
+
+    out.append(text(488, 754, "∀ b ≥ 1:   hit(acc′, b)  ⇔  hit(acc, b) ∨ hit(in, b)", size=10.0, fill=INK, weight=700, anchor="start"))
+    out.append(text(488, 777, "acc (1C):  hit(acc, b)  ⇔  ∃ p < t, prime(p) ∧ p ∣ b", size=9.4, fill=STROKE, weight=600, anchor="start"))
+    out.append(text(488, 798, "in  (1A):  hit(in,  b)  ⇔  t ∣ b    (1..t−1: rest · t: hit)", size=9.4, fill=STROKE, weight=600, anchor="start"))
+    out.append(path("M 488 814 L 946 814", stroke="#E0E4E8", sw=1.0))
+    out.append(text(488, 836, "⇒  hit(acc′, b)  ⇔  ∃ p ≤ t, prime(p) ∧ p ∣ b", size=10.0, fill=MAGENTA, weight=700, anchor="start"))
+    out.append(text(488, 859, "   gcd(L, t) = 1  ⇒  prime(t),  L′ = L × t  (+ multiples k·t)", size=9.1, fill=STROKE, weight=600, anchor="start"))
+    out.append(text(488, 879, "   gcd(L, t) > 1  ⇒  ∃ p < t, p ∣ t  ⇒  acc hits k·t,  L′ = L", size=9.1, fill=STROKE, weight=600, anchor="start"))
+    out.append(text(488, 902, "   beat 1:  ∀ p ≤ t, ¬(p ∣ 1)  ⇒  beatAt(acc′, 1) = rest", size=9.0, fill=STROKE_SUB, weight=600, anchor="start"))
+
+    # =========================================================================
+    # CORE CONSTRUCTION NODES (left column)
+    # =========================================================================
+    out.append(terminal(CX, 70, 128, 44, "IN"))
+
+    out.append(text(136, 138, "ASSIGNED:", size=11.0, fill=INK, weight=700, anchor="end", baseline="middle"))
+    out.append(chip(194, 153, 92, 46, "acc", fill=REG_ACC, size=14.5, sub="len L"))
+    out.append(chip(304, 153, 72, 46, "t", fill=CHIP, size=16.5, sub="≥ 2"))
+
+    out.append(tag(194, 269, "1A"))
+    out.append(verb(CX, 269, 43, "factor", size=13.0, sub="t → R", sub_size=10.2))
+
+    out.append(chip(CX, 371, 96, 46, "in", fill=CHIP, size=14.5, sub="len R = t"))
+
+    out.append(tag(198, 463, "2A"))
+    out.append(verb(CX, 483, 39, "lcm", size=13.5, sub="L, R", sub_size=10.0))
+
+    out.append(chip(CX, 576, 86, 40, "span", fill=CHIP, size=14.0))
+
+    out.append(tag(190, 646, "2B"))
+    out.append(verb(CX, 680, 48, "fold by", loop=True, size=11.0, sub="Beat.fold", sub_size=10.8))
+
+    out.append(tag(198, 797, "2C"))
+    out.append(verb(CX, 797, 37, "fromCycle", size=10.2))
+
+    out.append(chip(CX, 901, 98, 46, "acc′", fill=REG_ACC, size=15.0, sub="len L′"))
+
+    out.append(terminal(CX, 1008, 128, 44, "OUT"))
+
+    # =========================================================================
+    # RIGHT-HAND ASSERTIONS (bare operators + tags only)
+    # =========================================================================
+
+    # 1B: t ≥ 2
+    out.append(tag(476, 128, "1B"))
+    out.append(chip(AX, 100, 30, 24, "2", fill=CHIP, size=12.5))
+    out.append(cmp_node(AX, 153, 27, "≥ 2", size=13.5))
+    out.append(pill(606, 153, 42, "⊥", stroke=MAGENTA, fg=MAGENTA, dashed=True))
+    out.append(pill(AX, 207, 44, "✓"))
+
+    # 1C: acc covers all primes p < t (Σ (L mod p) == 0)
+    out.append(tag(462, 246, "1C"))
+    out.append(verb(AX, 284, 44, "fold by", loop=True, size=10.2, sub="Σ mod p", sub_size=10.5))
+    out.append(chip(607, 284, 38, 32, "r", fill=CHIP, size=14.0))
+    out.append(chip(684, 222, 30, 24, "0", fill=CHIP, size=12.5))
+    out.append(cmp_node(684, 284, 28, "== 0", size=12.5))
+    out.append(pill(770, 284, 42, "⊥", stroke=MAGENTA, fg=MAGENTA, dashed=True))
+
+    # 1D: incoming is a single-factor ostinato
+    out.append(tag(476, 351, "1D"))
+    out.append(cmp_node(AX, 371, 29, "factor?", size=10.8, family=FONT_SANS))
+    out.append(pill(606, 371, 42, "⊥", stroke=MAGENTA, fg=MAGENTA, dashed=True))
+    out.append(pill(AX, 430, 44, "✓"))
+
+    # 2D: gcd(L, R) == 1
+    out.append(tag(472, 453, "2D"))
+    out.append(verb(AX, 483, 30, "gcd", size=12.5))
+    out.append(chip(601, 483, 38, 32, "g", fill=CHIP, size=14.0))
+    out.append(chip(676, 424, 30, 24, "1", fill=CHIP, size=12.5))
+    out.append(cmp_node(676, 483, 28, "== 1", size=12.5))
+    out.append(pill(808, 473, 120, "prime(t) · L×t"))
+    out.append(pill(808, 509, 120, "keep · L′ = L"))
+
+    # 3A: acc' covers all primes p ≤ t (Σ (L' mod p) == 0)
+    out.append(tag(462, 580, "3A"))
+    out.append(verb(AX, 618, 44, "fold by", loop=True, size=10.2, sub="Σ mod p", sub_size=10.5))
+    out.append(chip(607, 618, 38, 32, "r′", fill=CHIP, size=13.5))
+    out.append(chip(684, 556, 30, 24, "0", fill=CHIP, size=12.5))
+    out.append(cmp_node(684, 618, 28, "== 0", size=12.5))
+    out.append(pill(770, 618, 42, "⊥", stroke=MAGENTA, fg=MAGENTA, dashed=True))
+    out.append(pill(684, 678, 44, "✓"))
+
+    out.append("</svg>")
+    return "\n".join(out) + "\n"
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Generate canonical subdivide.svg + Encoder View PNG")
+    parser.add_argument("--out-dir", type=Path, default=OUT_DIR, help="Output directory (defaults beside script)")
+    args = parser.parse_args()
+
+    out_dir = args.out_dir
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_svg.write_text(svg, encoding="utf-8")
-    subprocess.check_call(
-        ["rsvg-convert", "-w", "2200", "-h", "1620", str(out_svg), "-o", str(out_png)]
-    )
-    print(f"Wrote {out_svg} ({out_svg.stat().st_size} bytes)")
-    print(f"Wrote {out_png} ({out_png.stat().st_size} bytes)")
+    svg_path = out_dir / "subdivide.svg"
+
+    svg_path.write_text(build_svg(), encoding="utf-8")
+    subprocess.run(["brainmap", "encoder-view", str(svg_path)], cwd=str(out_dir), check=True)
+    print(f"wrote {svg_path}")
 
 
 if __name__ == "__main__":
-    p = argparse.ArgumentParser(description="Generate subdivide.svg and subdivide.png in the working directory.")
-    p.add_argument("--out-dir", type=Path, default=Path.cwd(), help="Output directory (default: current working directory)")
-    build(p.parse_args().out_dir)
+    main()
