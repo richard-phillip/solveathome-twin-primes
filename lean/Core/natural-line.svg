@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1280" viewBox="0 0 1080 1280" style="background:#FFFFFF;font-kerning:normal;">
+  <defs>
+    <marker id="arr-grey" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto-start-reverse"><path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#6E747B" /></marker>
+    <marker id="arr-sub" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#9AA0A6" /></marker>
+    <marker id="arr-mag" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#B8305E" /></marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#B95E2E" /></marker>
+  </defs>
+  <rect x="0" y="0" width="1080" height="1280" fill="#FFFFFF" />
+<path d="M 258 86 L 258 118" style="fill:none;stroke:#6E747B;stroke-width:3.20px;" marker-end="url(#arr-grey)" />
+<path d="M 258 158 L 258 188" style="fill:none;stroke:#6E747B;stroke-width:3.20px;" marker-end="url(#arr-grey)" />
+<path d="M 258 274 L 258 304" style="fill:none;stroke:#6E747B;stroke-width:3.20px;" marker-end="url(#arr-grey)" />
+<path d="M 258 348 L 258 388" style="fill:none;stroke:#6E747B;stroke-width:3.20px;" marker-end="url(#arr-grey)" />
+<path d="M 258 466 L 258 496" style="fill:none;stroke:#6E747B;stroke-width:3.20px;" marker-end="url(#arr-grey)" />
+<path d="M 258 540 L 258 574" style="fill:none;stroke:#6E747B;stroke-width:3.20px;" marker-end="url(#arr-grey)" />
+<path d="M 258 652 L 258 682" style="fill:none;stroke:#6E747B;stroke-width:3.20px;" marker-end="url(#arr-grey)" />
+<path d="M 258 726 L 258 760" style="fill:none;stroke:#6E747B;stroke-width:3.20px;" marker-end="url(#arr-grey)" />
+<path d="M 258 838 L 258 868" style="fill:none;stroke:#6E747B;stroke-width:3.20px;" marker-end="url(#arr-grey)" />
+<path d="M 258 912 L 258 946" style="fill:none;stroke:#6E747B;stroke-width:3.20px;" marker-end="url(#arr-grey)" />
+<path d="M 258 1024 L 258 1054" style="fill:none;stroke:#6E747B;stroke-width:3.20px;" marker-end="url(#arr-grey)" />
+<path d="M 258 1098 L 258 1188" style="fill:none;stroke:#6E747B;stroke-width:3.20px;" marker-end="url(#arr-grey)" />
+<path d="M 152 427 L 218 427" style="fill:none;stroke:#9AA0A6;stroke-width:1.55px;" marker-end="url(#arr-sub)" />
+<path d="M 152 613 L 218 613" style="fill:none;stroke:#9AA0A6;stroke-width:1.55px;stroke-dasharray:4,3;" marker-end="url(#arr-sub)" />
+<path d="M 152 799 L 218 799" style="fill:none;stroke:#9AA0A6;stroke-width:1.55px;" marker-end="url(#arr-sub)" />
+<path d="M 152 985 L 218 985" style="fill:none;stroke:#9AA0A6;stroke-width:1.55px;stroke-dasharray:4,3;" marker-end="url(#arr-sub)" />
+<path d="M 466 348 L 466 397" style="fill:none;stroke:#9AA0A6;stroke-width:1.55px;" marker-end="url(#arr-sub)" />
+<path d="M 466 457 L 466 496" style="fill:none;stroke:#9AA0A6;stroke-width:1.55px;" marker-end="url(#arr-sub)" />
+<path d="M 466 540 L 466 583" style="fill:none;stroke:#9AA0A6;stroke-width:1.55px;" marker-end="url(#arr-sub)" />
+<path d="M 466 643 L 466 682" style="fill:none;stroke:#9AA0A6;stroke-width:1.55px;" marker-end="url(#arr-sub)" />
+<path d="M 466 726 L 466 769" style="fill:none;stroke:#9AA0A6;stroke-width:1.55px;" marker-end="url(#arr-sub)" />
+<path d="M 466 829 L 466 868" style="fill:none;stroke:#9AA0A6;stroke-width:1.55px;" marker-end="url(#arr-sub)" />
+<path d="M 466 912 L 466 955" style="fill:none;stroke:#9AA0A6;stroke-width:1.55px;" marker-end="url(#arr-sub)" />
+<path d="M 466 1015 L 466 1054" style="fill:none;stroke:#9AA0A6;stroke-width:1.55px;" marker-end="url(#arr-sub)" />
+<path d="M 314 326 L 422 326" style="fill:none;stroke:#C4C9CE;stroke-width:1.20px;stroke-dasharray:3,3;" />
+<path d="M 314 518 L 422 518" style="fill:none;stroke:#C4C9CE;stroke-width:1.20px;stroke-dasharray:3,3;" />
+<path d="M 314 704 L 422 704" style="fill:none;stroke:#C4C9CE;stroke-width:1.20px;stroke-dasharray:3,3;" />
+<path d="M 314 890 L 422 890" style="fill:none;stroke:#C4C9CE;stroke-width:1.20px;stroke-dasharray:3,3;" />
+<path d="M 314 1076 L 422 1076" style="fill:none;stroke:#C4C9CE;stroke-width:1.20px;stroke-dasharray:3,3;" />
+<path d="M 510 326 L 564 326 L 564 231 L 598 231" style="fill:none;stroke:#9AA0A6;stroke-width:1.50px;" marker-end="url(#arr-sub)" />
+<circle cx="510.0" cy="326.0" r="3.4" fill="#9AA0A6" />
+<path d="M 654 231 L 686 231" style="fill:none;stroke:#9AA0A6;stroke-width:1.50px;" marker-end="url(#arr-sub)" />
+<path d="M 740 231 L 768 231" style="fill:none;stroke:#9AA0A6;stroke-width:1.50px;" marker-end="url(#arr-sub)" />
+<path d="M 796 184 L 796 204" style="fill:none;stroke:#9AA0A6;stroke-width:1.50px;" marker-end="url(#arr-sub)" />
+<path d="M 824 231 L 860 231" style="fill:none;stroke:#B8305E;stroke-width:1.50px;" marker-end="url(#arr-mag)" />
+<text x="842.0" y="223.0" text-anchor="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:9.0px;font-weight:700;fill:#B8305E;">no</text>
+<path d="M 796 259 L 796 280" style="fill:none;stroke:#B8305E;stroke-width:1.50px;" marker-end="url(#arr-mag)" />
+<text x="804.0" y="272.0" text-anchor="start" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:8.6px;font-weight:700;fill:#B8305E;">yes</text>
+<path d="M 510 704 L 597 704" style="fill:none;stroke:#9AA0A6;stroke-width:1.50px;" marker-end="url(#arr-sub)" />
+<path d="M 654 704 L 688 704" style="fill:none;stroke:#9AA0A6;stroke-width:1.50px;" marker-end="url(#arr-sub)" />
+<path d="M 716 658 L 716 676" style="fill:none;stroke:#9AA0A6;stroke-width:1.50px;" marker-end="url(#arr-sub)" />
+<path d="M 744 694 L 784 694" style="fill:none;stroke:#B8305E;stroke-width:1.50px;" marker-end="url(#arr-mag)" />
+<text x="764.0" y="686.0" text-anchor="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:8.6px;font-weight:700;fill:#B8305E;">yes</text>
+<path d="M 744 714 L 764 714 L 764 726 L 784 726" style="fill:none;stroke:#B8305E;stroke-width:1.50px;" marker-end="url(#arr-mag)" />
+<text x="756.0" y="731.0" text-anchor="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:8.6px;font-weight:700;fill:#B8305E;">no</text>
+<rect x="576" y="758" width="468" height="196" rx="5" style="fill:#FFFFFF;stroke:#B8305E;stroke-width:1.25px;stroke-dasharray:4.5,3.5;" />
+<rect x="588" y="748" width="42" height="18" fill="#FFFFFF" />
+<text x="609.0" y="757.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:11.0px;font-weight:700;fill:#2B2F34;">3C</text>
+<text x="594.0" y="784.0" text-anchor="start" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:9.2px;font-weight:700;fill:#2B2F34;">q:          1 2 3 4 5 6 7 8 9 10 11 12 …</text>
+<text x="594.0" y="807.0" text-anchor="start" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:8.9px;font-weight:600;fill:#6E747B;">2A (2):     ○ ■ ○ ■ ○ ■ ○ ■ ○  ■  ○  ■  sol=1/2</text>
+<text x="594.0" y="829.0" text-anchor="start" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:8.9px;font-weight:600;fill:#6E747B;">2B (2≫2):   ○ ■ ○ ■ ○ ■ ○ ■ ○  ■  ○  ■  sol=1/2</text>
+<text x="594.0" y="851.0" text-anchor="start" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:8.9px;font-weight:600;fill:#6E747B;">3A (3):     ○ ■ ■ ■ ○ ■ ○ ■ ■  ■  ○  ■  sol=1/3</text>
+<text x="594.0" y="873.0" text-anchor="start" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:8.9px;font-weight:700;fill:#B8305E;">3B (3≫2):   ○ ■ ■ ■ ■ ■ ○ ■ ■  ■  ■  ■  sol=1/6</text>
+<path d="M 594 891 L 1026 891" style="fill:none;stroke:#E0E4E8;stroke-width:1.00px;" />
+<text x="594.0" y="914.0" text-anchor="start" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:9.0px;font-weight:600;fill:#2B2F34;">sol × L = openCount  ⇒  (1/6) × 6 = 1  ({1})</text>
+<text x="594.0" y="935.0" text-anchor="start" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:8.8px;font-weight:600;fill:#6E747B;">positional:  q % 6 = 1  ⇔  2,3 ∤ q ∧ 2,3 ∤ (q−2)</text>
+<path d="M 466 1098 L 466 1140 L 598 1140" style="fill:none;stroke:#B8305E;stroke-width:1.55px;" marker-end="url(#arr-mag)" />
+<path d="M 654 1140 L 690 1140" style="fill:none;stroke:#B8305E;stroke-width:1.55px;" marker-end="url(#arr-mag)" />
+<text x="668.0" y="1132.0" text-anchor="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:8.8px;font-weight:700;fill:#B8305E;">yes</text>
+<path d="M 626 1168 L 626 1188" style="fill:none;stroke:#B8305E;stroke-width:1.50px;" marker-end="url(#arr-mag)" />
+<text x="634.0" y="1181.0" text-anchor="start" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:8.6px;font-weight:700;fill:#B8305E;">no</text>
+<path d="M 626 1092 L 626 1112" style="fill:none;stroke:#9AA0A6;stroke-width:1.50px;" marker-end="url(#arr-sub)" />
+<text x="594.0" y="1236.0" text-anchor="start" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:8.8px;font-weight:600;fill:#6E747B;">0 &lt; sol (1/6) ∧ L = 6 &gt; 0  ⇒  openCount ≥ 1  ⇒  ∀ k ∈ ℕ, ∃ q &gt; k  (e.g. 6k+7)</text>
+<rect x="194.0" y="42.0" width="128.0" height="44.0" rx="3" fill="#3D7F91" />
+  <text x="258.0" y="65.0" text-anchor="middle" dominant-baseline="middle" style="font-family:'Helvetica Neue', Arial, 'Arial Unicode MS', sans-serif;font-size:22.0px;font-weight:700;fill:#FFFFFF;">IN</text>
+<text x="192.0" y="138.0" text-anchor="end" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:11.0px;font-weight:700;fill:#2B2F34;">GENERATOR:</text>
+<rect x="204.0" y="118.0" width="108.0" height="40.0" rx="4" fill="#5BA9CC" />
+  <text x="258.0" y="139.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:14.0px;font-weight:700;fill:#FFFFFF;">unit 1</text>
+<text x="192.0" y="231.0" text-anchor="end" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:11.0px;font-weight:700;fill:#2B2F34;">1A</text>
+<path d="M 297.8 199.4 A 51.0 51.0 0 1 0 303.9 252.9" style="fill:none;stroke:#B95E2E;stroke-width:1.9px;" marker-end="url(#arr-orange)" />
+  <circle cx="258.0" cy="231.0" r="43.0" fill="#D47542" />
+  <text x="258.0" y="225.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:12.8px;font-weight:700;fill:#FFFFFF;">gen</text>
+  <text x="258.0" y="240.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:9.5px;font-weight:700;fill:#FFF4EE;">n ↦ n+1</text>
+<rect x="202.0" y="304.0" width="112.0" height="44.0" rx="4" fill="#2A697E" />
+  <text x="258.0" y="320.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:18.0px;font-weight:700;fill:#FFFFFF;">ℕ</text>
+  <text x="258.0" y="336.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:9.0px;font-weight:600;fill:#E8F4F8;">len ∞</text>
+<rect x="60.0" y="408.0" width="92.0" height="38.0" rx="4" fill="#5BA9CC" />
+  <text x="106.0" y="421.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:12.5px;font-weight:700;fill:#FFFFFF;">in₂</text>
+  <text x="106.0" y="437.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:9.0px;font-weight:600;fill:#E8F4F8;">factor 2</text>
+<text x="202.0" y="398.0" text-anchor="end" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:11.0px;font-weight:700;fill:#2B2F34;">2A</text>
+<path d="M 294.7 397.9 A 47.0 47.0 0 1 0 300.3 447.2" style="fill:none;stroke:#B95E2E;stroke-width:1.9px;" marker-end="url(#arr-orange)" />
+  <circle cx="258.0" cy="427.0" r="39.0" fill="#D47542" />
+  <text x="258.0" y="421.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:12.5px;font-weight:700;fill:#FFFFFF;">fold</text>
+  <text x="258.0" y="436.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:9.6px;font-weight:700;fill:#FFF4EE;">2 ∣ q</text>
+<rect x="202.0" y="496.0" width="112.0" height="44.0" rx="4" fill="#2A697E" />
+  <text x="258.0" y="512.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:14.0px;font-weight:700;fill:#FFFFFF;">acc₂a</text>
+  <text x="258.0" y="528.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:9.0px;font-weight:600;fill:#E8F4F8;">q: L=2</text>
+<rect x="60.0" y="594.0" width="92.0" height="38.0" rx="4" fill="#5BA9CC" />
+  <text x="106.0" y="607.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:11.0px;font-weight:700;fill:#FFFFFF;">in₂ ≫ 2</text>
+  <text x="106.0" y="623.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:9.0px;font-weight:600;fill:#E8F4F8;">q−2 mod 2</text>
+<text x="202.0" y="584.0" text-anchor="end" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:11.0px;font-weight:700;fill:#2B2F34;">2B</text>
+<path d="M 294.7 583.9 A 47.0 47.0 0 1 0 300.3 633.2" style="fill:none;stroke:#B95E2E;stroke-width:1.9px;" marker-end="url(#arr-orange)" />
+  <circle cx="258.0" cy="613.0" r="39.0" fill="#D47542" />
+  <text x="258.0" y="607.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:12.5px;font-weight:700;fill:#FFFFFF;">fold</text>
+  <text x="258.0" y="622.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:9.2px;font-weight:700;fill:#FFF4EE;">2 ∣ q−2</text>
+<rect x="202.0" y="682.0" width="112.0" height="44.0" rx="4" fill="#2A697E" />
+  <text x="258.0" y="698.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:14.5px;font-weight:700;fill:#FFFFFF;">acc₂</text>
+  <text x="258.0" y="714.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:9.0px;font-weight:600;fill:#E8F4F8;">q: L=2</text>
+<rect x="60.0" y="780.0" width="92.0" height="38.0" rx="4" fill="#5BA9CC" />
+  <text x="106.0" y="793.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:12.5px;font-weight:700;fill:#FFFFFF;">in₃</text>
+  <text x="106.0" y="809.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:9.0px;font-weight:600;fill:#E8F4F8;">factor 3</text>
+<text x="202.0" y="770.0" text-anchor="end" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:11.0px;font-weight:700;fill:#2B2F34;">3A</text>
+<path d="M 294.7 769.9 A 47.0 47.0 0 1 0 300.3 819.2" style="fill:none;stroke:#B95E2E;stroke-width:1.9px;" marker-end="url(#arr-orange)" />
+  <circle cx="258.0" cy="799.0" r="39.0" fill="#D47542" />
+  <text x="258.0" y="793.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:12.5px;font-weight:700;fill:#FFFFFF;">fold</text>
+  <text x="258.0" y="808.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:9.6px;font-weight:700;fill:#FFF4EE;">3 ∣ q</text>
+<rect x="202.0" y="868.0" width="112.0" height="44.0" rx="4" fill="#2A697E" />
+  <text x="258.0" y="884.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:14.0px;font-weight:700;fill:#FFFFFF;">acc₆a</text>
+  <text x="258.0" y="900.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:9.0px;font-weight:600;fill:#E8F4F8;">q: L=6</text>
+<rect x="60.0" y="966.0" width="92.0" height="38.0" rx="4" fill="#5BA9CC" />
+  <text x="106.0" y="979.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:11.0px;font-weight:700;fill:#FFFFFF;">in₃ ≫ 2</text>
+  <text x="106.0" y="995.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:9.0px;font-weight:600;fill:#E8F4F8;">q−2 mod 3</text>
+<text x="202.0" y="956.0" text-anchor="end" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:11.0px;font-weight:700;fill:#2B2F34;">3B</text>
+<path d="M 294.7 955.9 A 47.0 47.0 0 1 0 300.3 1005.2" style="fill:none;stroke:#B95E2E;stroke-width:1.9px;" marker-end="url(#arr-orange)" />
+  <circle cx="258.0" cy="985.0" r="39.0" fill="#D47542" />
+  <text x="258.0" y="979.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:12.5px;font-weight:700;fill:#FFFFFF;">fold</text>
+  <text x="258.0" y="994.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:9.2px;font-weight:700;fill:#FFF4EE;">3 ∣ q−2</text>
+<rect x="202.0" y="1054.0" width="112.0" height="44.0" rx="4" fill="#2A697E" />
+  <text x="258.0" y="1070.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:14.5px;font-weight:700;fill:#FFFFFF;">acc₆</text>
+  <text x="258.0" y="1086.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:9.0px;font-weight:600;fill:#E8F4F8;">q: L=6</text>
+<rect x="194.0" y="1188.0" width="128.0" height="44.0" rx="3" fill="#3D7F91" />
+  <text x="258.0" y="1211.0" text-anchor="middle" dominant-baseline="middle" style="font-family:'Helvetica Neue', Arial, 'Arial Unicode MS', sans-serif;font-size:22.0px;font-weight:700;fill:#FFFFFF;">OUT</text>
+<rect x="422.0" y="304.0" width="88.0" height="44.0" rx="4" fill="#5BA9CC" />
+  <text x="466.0" y="320.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:13.5px;font-weight:700;fill:#FFFFFF;">sol₀</text>
+  <text x="466.0" y="336.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:9.0px;font-weight:600;fill:#E8F4F8;">1</text>
+<circle cx="466.0" cy="427.0" r="30.0" fill="#D47542" />
+  <text x="466.0" y="428.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:11.0px;font-weight:700;fill:#FFFFFF;">× 1/2</text>
+<rect x="422.0" y="496.0" width="88.0" height="44.0" rx="4" fill="#5BA9CC" />
+  <text x="466.0" y="512.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:12.8px;font-weight:700;fill:#FFFFFF;">sol₂a</text>
+  <text x="466.0" y="528.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:9.0px;font-weight:600;fill:#E8F4F8;">1/2</text>
+<circle cx="466.0" cy="613.0" r="30.0" fill="#D47542" />
+  <text x="466.0" y="614.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:11.5px;font-weight:700;fill:#FFFFFF;">× 1</text>
+<rect x="422.0" y="682.0" width="88.0" height="44.0" rx="4" fill="#5BA9CC" />
+  <text x="466.0" y="698.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:13.2px;font-weight:700;fill:#FFFFFF;">sol₂</text>
+  <text x="466.0" y="714.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:9.0px;font-weight:600;fill:#E8F4F8;">1/2</text>
+<circle cx="466.0" cy="799.0" r="30.0" fill="#D47542" />
+  <text x="466.0" y="800.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:11.0px;font-weight:700;fill:#FFFFFF;">× 2/3</text>
+<rect x="422.0" y="868.0" width="88.0" height="44.0" rx="4" fill="#5BA9CC" />
+  <text x="466.0" y="884.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:12.8px;font-weight:700;fill:#FFFFFF;">sol₆a</text>
+  <text x="466.0" y="900.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:9.0px;font-weight:600;fill:#E8F4F8;">1/3</text>
+<circle cx="466.0" cy="985.0" r="30.0" fill="#D47542" />
+  <text x="466.0" y="986.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:11.0px;font-weight:700;fill:#FFFFFF;">× 1/2</text>
+<rect x="422.0" y="1054.0" width="88.0" height="44.0" rx="4" fill="#2A697E" />
+  <text x="466.0" y="1070.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:13.2px;font-weight:700;fill:#FFFFFF;">sol₆</text>
+  <text x="466.0" y="1086.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:9.0px;font-weight:600;fill:#E8F4F8;">1/6</text>
+<text x="584.0" y="204.0" text-anchor="end" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:11.0px;font-weight:700;fill:#2B2F34;">1B</text>
+<circle cx="626.0" cy="231.0" r="28.0" fill="#D47542" />
+  <text x="626.0" y="232.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:13.5px;font-weight:700;fill:#FFFFFF;">+1</text>
+<rect x="686.0" y="216.0" width="54.0" height="30.0" rx="4" fill="#5BA9CC" />
+  <text x="713.0" y="232.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:12.0px;font-weight:700;fill:#FFFFFF;">n+1</text>
+<rect x="780.0" y="160.0" width="32.0" height="24.0" rx="4" fill="#5BA9CC" />
+  <text x="796.0" y="173.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:12.5px;font-weight:700;fill:#FFFFFF;">n</text>
+<circle cx="796.0" cy="231.0" r="27.0" fill="#B8305E" />
+  <text x="796.0" y="232.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:12.5px;font-weight:700;fill:#FFFFFF;">&gt; n</text>
+<rect x="863.0" y="219.0" width="42.0" height="24" rx="12" style="fill:#FFFFFF;stroke:#B8305E;stroke-width:1.4px;stroke-dasharray:3.5,2.5;" />
+  <text x="884.0" y="232.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:9.8px;font-weight:700;fill:#B8305E;">⊥</text>
+<rect x="737.0" y="280.0" width="118.0" height="24" rx="12" style="fill:#FFFFFF;stroke:#6E747B;stroke-width:1.4px;" />
+  <text x="796.0" y="293.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:9.8px;font-weight:700;fill:#2B2F34;">✓ unbounded</text>
+<text x="584.0" y="678.0" text-anchor="end" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:11.0px;font-weight:700;fill:#2B2F34;">2C</text>
+<circle cx="626.0" cy="704.0" r="28.0" fill="#D47542" />
+  <text x="626.0" y="705.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:10.2px;font-weight:700;fill:#FFFFFF;">mod 2</text>
+<rect x="701.0" y="635.0" width="30.0" height="22.0" rx="4" fill="#5BA9CC" />
+  <text x="716.0" y="647.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:12.0px;font-weight:700;fill:#FFFFFF;">1</text>
+<circle cx="716.0" cy="704.0" r="27.0" fill="#B8305E" />
+  <text x="716.0" y="705.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:12.0px;font-weight:700;fill:#FFFFFF;">== 1</text>
+<rect x="785.0" y="682.0" width="138.0" height="24" rx="12" style="fill:#FFFFFF;stroke:#6E747B;stroke-width:1.4px;" />
+  <text x="854.0" y="695.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:9.8px;font-weight:700;fill:#2B2F34;">○  {1} · 1/2</text>
+<rect x="785.0" y="714.0" width="138.0" height="24" rx="12" style="fill:#FFFFFF;stroke:#9AA0A6;stroke-width:1.4px;" />
+  <text x="854.0" y="727.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:9.8px;font-weight:700;fill:#2B2F34;">■  2 ∣ q (same q−2)</text>
+<text x="584.0" y="1116.0" text-anchor="end" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:11.0px;font-weight:700;fill:#2B2F34;">4A</text>
+<rect x="609.0" y="1069.0" width="34.0" height="22.0" rx="4" fill="#5BA9CC" />
+  <text x="626.0" y="1081.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:12.0px;font-weight:700;fill:#FFFFFF;">0</text>
+<circle cx="626.0" cy="1140.0" r="28.0" fill="#B8305E" />
+  <text x="626.0" y="1141.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:9.6px;font-weight:700;fill:#FFFFFF;">0 &lt; sol</text>
+<rect x="692.0" y="1128.0" width="248.0" height="24" rx="12" style="fill:#FFFFFF;stroke:#6E747B;stroke-width:1.4px;" />
+  <text x="816.0" y="1141.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:9.8px;font-weight:700;fill:#2B2F34;">✓  openCount = sol·L = 1 ≥ 1  ⇒  ∞</text>
+<rect x="605.0" y="1188.0" width="42.0" height="24" rx="12" style="fill:#FFFFFF;stroke:#B8305E;stroke-width:1.4px;stroke-dasharray:3.5,2.5;" />
+  <text x="626.0" y="1201.0" text-anchor="middle" dominant-baseline="middle" style="font-family:Menlo, 'Arial Unicode MS', monospace;font-size:9.8px;font-weight:700;fill:#B8305E;">⊥</text>
+</svg>
