@@ -16,7 +16,7 @@ Hashes check output custody, not mathematical correctness. Missing fingerprints
 are tracked by the `embed-backlog` advisory. The mechanism and its limits are
 documented in [qc/README.md](qc/README.md).
 
-Scripts: **437**. Cited by at least one document: **437**.
+Scripts: **438**. Cited by at least one document: **438**.
 Carrying a correction or superseded banner in the header: **87**.
 Carrying one further down, in the OUTPUT or the READINGS: **66**.
 Cited by nothing: **0**.
@@ -28,7 +28,7 @@ its scope before quoting a figure.** Absence from this list is not validation.
 
 | script | title | cited by |
 |---|---|---|
-| [03-legendre-error-budget.js](03-legendre-error-budget.js) | 03 — THE FORMULA THAT KNOWS BUT CANNOT PROVE (Legendre's error budget) | 7 |
+| [03-legendre-error-budget.js](03-legendre-error-budget.js) | 03 — THE FORMULA THAT KNOWS BUT CANNOT PROVE (Legendre's error budget) | 8 |
 | [a3-02-diagonal-f.js](a3-02-diagonal-f.js) | 2026-08-16 was the version that was REFUTED later the same day, and this file did not absorb… | 15 |
 | [agent-readiness-validation.js](agent-readiness-validation.js) | Question: do the finite algebraic ingredients of the readiness corrections survive… | 4 |
 | [attack-02-head-bias.js](attack-02-head-bias.js) | ATTACK 2 — HEAD-BIAS PROFILE: is the start of the period twin-poor? | 14 |
@@ -44,36 +44,36 @@ its scope before quoting a figure.** Absence from this list is not validation.
 | [attack-foldL-03-transport.js](attack-foldL-03-transport.js) | ATTACK fold-L, ANGLE 3 — THE TRANSPORTABILITY AUDIT | 17 |
 | [attack-growth-law.js](attack-growth-law.js) | ATTACK E — THE GROWTH LAW OF G2: what does the truth actually do, and which candidate laws… | 13 |
 | [attack-kstar-01.js](attack-kstar-01.js) | K*'S GROWTH: EXTEND THE LADDER, EXACTIFY THE HL FIRST MOMENT, AND TURN | 5 |
-| [attack-perfold-01-error-model.js](attack-perfold-01-error-model.js) | ATTACK perfold-01 — THE PER-FOLD ERROR MODEL OF THE EXTINCTION LAW | 4 |
+| [attack-perfold-01-error-model.js](attack-perfold-01-error-model.js) | ATTACK perfold-01 — THE PER-FOLD ERROR MODEL OF THE EXTINCTION LAW | 5 |
 | [attack-tau-repricing.js](attack-tau-repricing.js) | ATTACK 7 — THE tau(m) RE-PRICING: what does the cheaper quantifier price buy? | 10 |
 | [attack-x-offset-01-terms.js](attack-x-offset-01-terms.js) | ATTACK-X-OFFSET 01 — CANDIDATE CORRECTION TERMS FOR THE ~3.8 LAW'S OFFSET | 6 |
 | [attack-x-offset-02-profile.js](attack-x-offset-02-profile.js) | ATTACK-X-OFFSET 02 — WHERE THE OFFSET LIVES: LINE, CONTROL, MARGINALS, BINS | 9 |
 | [attack2-02-08-tomography.js](attack2-02-08-tomography.js) | ATTACKS 2 + 8 — STRATA TOMOGRAPHY & THE 11 ANOMALY | 9 |
 | [discrepancy-two-class.js](discrepancy-two-class.js) | DISCREPANCY, TWO CLASSES — Holt's DeltaPhi custody, its twin-slot analogue, and the… | 48 |
 | [excess-chain-c.js](history/staging/excess-chain-c.js) | EXCESS-CHAIN c — the compressed-tail max correction, tested on all eight levels at once | 8 |
-| [exponent-control.js](exponent-control.js) | EXPONENT-CONTROL — the exponent of G2(x#), calibrated against a control whose answer is known | 89 |
+| [exponent-control.js](exponent-control.js) | EXPONENT-CONTROL — the exponent of G2(x#), calibrated against a control whose answer is known | 88 |
 | [fdecay-deep-01-census-defect.js](fdecay-deep-01-census-defect.js) | fdecay-deep 01 — the 42-point census is corrupted from x = 37 by a 32-bit shift, and here is… | 15 |
 | [fold-profile-01-per-copy.js](fold-profile-01-per-copy.js) | FOLD PROFILE 01 — THE PER-COPY KILL LEDGER | 11 |
 | [fold-profile-03-inside-copy0.js](fold-profile-03-inside-copy0.js) | FOLD PROFILE 03 — INSIDE COPY 0: WHERE THE DAMAGE FALLS | 8 |
 | [fold-profile-15-variance-law.js](fold-profile-15-variance-law.js) | FOLD PROFILE 15 — THE VARIANCE DEFICIT: what law does it follow? | 8 |
 | [fold-profile-16-is-it-the-tile.js](fold-profile-16-is-it-the-tile.js) | FOLD PROFILE 16 — IS THE VARIANCE DEFICIT A TILE PHENOMENON AT ALL? | 7 |
-| [foldL-window5-01-extinction.js](foldL-window5-01-extinction.js) | FOLD-L WINDOW 5 — THE EXTINCTION TEST AT W = 2e11 | 11 |
+| [foldL-window5-01-extinction.js](foldL-window5-01-extinction.js) | FOLD-L WINDOW 5 — THE EXTINCTION TEST AT W = 2e11 | 12 |
 | [global-factor-signs-validation.js](global-factor-signs-validation.js) | Question: does the full logarithmic profile have the small-prime sign normal form, including… | 2 |
 | [h2-length-needed.js](h2-length-needed.js) | How long does a two-class ladder have to be before its growth exponent is readable to the… | 9 |
 | [hsubpow-explicit-K.js](history/staging/hsubpow-explicit-K.js) | hsubpow-explicit-K.js  —  TODO 1d: (H-sub-pow) with an explicit K, checked | 13 |
 | [import-distortion-01-ladder.js](import-distortion-01-ladder.js) | IMPORT-DISTORTION 01 — THE DISTORTION METHOD PRICED ON THE TWO-CLASS WINDOW | 3 |
 | [import-interp-02-correction.js](import-interp-02-correction.js) | FOREIGN IMPORT ROW 9 (BGT interpolation), stage 2: WHICH CORRECTION TERM DOES | 1 |
 | [import-maxplus-02-subadditivity.js](import-maxplus-02-subadditivity.js) | FOREIGN IMPORT 4 of 5, stage 2: THE SUBADDITIVITY HUNT. | 4 |
-| [import-shearer-01-region.js](import-shearer-01-region.js) | IMPORT-SHEARER 01 — SHEARER'S REGION FOR THE TWO-CLASS DELETION EVENTS | 8 |
+| [import-shearer-01-region.js](import-shearer-01-region.js) | IMPORT-SHEARER 01 — SHEARER'S REGION FOR THE TWO-CLASS DELETION EVENTS | 9 |
 | [import-suen-01-transfer.js](import-suen-01-transfer.js) | IMPORT-SUEN 01 — THE CORRELATION-INEQUALITY TRANSFER AT THE ANCHOR | 9 |
 | [import-talagrand-01-price-c.js](import-talagrand-01-price-c.js) | import-talagrand-01-price-c.js  —  THE PRICE OF `c`, AND THE SCORING OF THE FIVE SEALED… | 6 |
 | [joint-correction-validation.js](joint-correction-validation.js) | Exact finite controls for joint-correction-source-audit.md. | 3 |
 | [joint-factor-estimate-validation.js](joint-factor-estimate-validation.js) | Exact finite controls for joint-factor-estimate.md. | 3 |
-| [killrun.js](killrun.js) | It left `prev` pointing at the OLDER of the two tracked residues, so it both over- and… | 22 |
+| [killrun.js](killrun.js) | itself incomplete and was replaced again 2026-09-25 (finding #551, review #341 of return… | 22 |
 | [lemmaV-parseval.js](lemmaV-parseval.js) | LEMMA V BY PARSEVAL — the mean square proved, and the quantifier priced | 20 |
 | [lit-provenance.js](lit-provenance.js) | LITERATURE PROVENANCE INVENTORY | 8 |
 | [localized-04-maxsum.js](localized-04-maxsum.js) | QUESTION.  The Localized Merge Lemma (research/LOCALIZED-GAP.md) reduces the whole upper… | 49 |
-| [measure-0904-argmax.js](history/staging/measure-0904-argmax.js) | measure-0904-argmax — WHERE THE MAXIMUM SITS INSIDE THE TILE, AND HOW OFTEN | 6 |
+| [measure-0904-argmax.js](history/staging/measure-0904-argmax.js) | measure-0904-argmax — WHERE THE MAXIMUM SITS INSIDE THE TILE, AND HOW OFTEN | 7 |
 | [measure-g2-provenance-0829.js](measure-g2-provenance-0829.js) | MEASURE-G2-PROVENANCE — does the 1.50 headline depend on unreproduced terms? | 8 |
 | [measure-record-null2-0829.js](measure-record-null2-0829.js) | THE TWO RECORD NULLS THAT WERE NEVER RUN — C1 (INHOMOGENEOUS INTENSITY) AND C2 (THE 6Z… | 10 |
 | [measure-tail-deficit-0829.js](measure-tail-deficit-0829.js) | THE TAIL-DEFICIT FACTOR FROM ZERO PARAMETERS | 8 |
@@ -82,7 +82,7 @@ its scope before quoting a figure.** Absence from this list is not validation.
 | [natal-cap-05-second-moment.js](natal-cap-05-second-moment.js) | NATAL-CAP 05 — SECOND MOMENT OVER THE SCOUR | 15 |
 | [natal-cap-06-bonferroni.js](natal-cap-06-bonferroni.js) | ATTACK 6 — TRUNCATED INCLUSION–EXCLUSION CERTIFICATES ON THE NATAL@5 SET | 12 |
 | [natal-cap-07-trajectory.js](natal-cap-07-trajectory.js) | ATTACK 7 — TRAJECTORY CONCENTRATION: the Scour march as a near-martingale | 14 |
-| [natal-cap-11-kstar23.js](natal-cap-11-kstar23.js) | ATTACK 11 — K*(23) AND THE ANCHORED DRIFT: the Scour march at x = 23 | 17 |
+| [natal-cap-11-kstar23.js](natal-cap-11-kstar23.js) | ATTACK 11 — K*(23) AND THE ANCHORED DRIFT: the Scour march at x = 23 | 18 |
 | [natal-cap-15-head-certificate.js](natal-cap-15-head-certificate.js) | ATTACK 15 — THE COMPOSED HEAD CERTIFICATE | 3 |
 | [natal-cap-17-cheap-laws.js](natal-cap-17-cheap-laws.js) | NATAL-CAP CHEAP-LAWS PACK | 8 |
 | [natal-cap-18-at29.js](natal-cap-18-at29.js) | ATTACK 18 — THE @29 TRIPLE-DECIDER: one segmented Scour march at x = 29 | 23 |
@@ -91,7 +91,7 @@ its scope before quoting a figure.** Absence from this list is not validation.
 | [natal-cap-32-wrap-identity.js](natal-cap-32-wrap-identity.js) | NATAL-CAP 32 — THE WRAP IDENTITY: T4 WITHOUT QUADRUPLE ENUMERATION | 26 |
 | [natal-cap-33-overnight.js](natal-cap-33-overnight.js) | NATAL-CAP-33 — THE OVERNIGHT COMPUTE QUEUE: three runs, one driver | 30 |
 | [natal-cap-34-wrap-precision.js](natal-cap-34-wrap-precision.js) | NATAL-CAP 34 — PRECISION-GRADING THE WRAP ENGINE: WHERE THE 3.5e-5 LIVES | 33 |
-| [natal-cap-36-skeleton-door.js](natal-cap-36-skeleton-door.js) | NATAL-CAP-36 — THE NAMED DOOR, OPENED AND MEASURED: what equidistribution of ⌈W/q⌉ mod 30… | 52 |
+| [natal-cap-36-skeleton-door.js](natal-cap-36-skeleton-door.js) | NATAL-CAP-36 — THE NAMED DOOR, OPENED AND MEASURED: what equidistribution of ⌈W/q⌉ mod 30… | 53 |
 | [record-location-null.js](history/staging/record-location-null.js) | RECORD-LOCATION NULL (TODO Z5) — DOES THE 6.0% TREND-LOAD DEFICIT SURVIVE A CORRECTED NULL?… | 19 |
 | [records-placement-01.js](records-placement-01.js) | RECORDS PLACEMENT 01 — THE SEVEN UNSWEPT RECORDS (76..82, STARTS ABOVE 2^53) PLACED INSIDE… | 13 |
 | [redteam-0904-item0.js](history/staging/redteam-0904-item0.js) | redteam-0904-item0.js — AN INDEPENDENT ADVERSARIAL CHECK OF THE TWO HELD | 11 |
@@ -110,7 +110,7 @@ its scope before quoting a figure.** Absence from this list is not validation.
 | [thm-buchstab-transfer-shallow.js](history/staging/thm-buchstab-transfer-shallow.js) | thm-buchstab-transfer-shallow.js  —  SCRATCHPAD-GRADE companion to… | 13 |
 | [transition-joint-budget-validation.js](transition-joint-budget-validation.js) | Question: is the four-piece transition decomposition exact, does it leak outside the… | 3 |
 | [transition-round-audit-validation.js](transition-round-audit-validation.js) | Targeted controls for transition-round-audit.md. Finite algebra only: a missing lower… | 4 |
-| [two-class-lower-bounds.js](two-class-lower-bounds.js) | TWO-CLASS LOWER BOUNDS: how large can G2(x#) be FORCED? | 125 |
+| [two-class-lower-bounds.js](two-class-lower-bounds.js) | TWO-CLASS LOWER BOUNDS: how large can G2(x#) be FORCED? | 126 |
 | [verify-0830-usup-convention.js](history/staging/verify-0830-usup-convention.js) | verify-0830-usup-convention.js — are lemmaV-sup-extension.md's u_sup/u_sat and… | 7 |
 | [window-check.js](window-check.js) | SANITY CHECK. For every prime p, does the zone window (p, p_next^2) contain a genuine twin… | 12 |
 | [xchan-at37-01-census.js](xchan-at37-01-census.js) | THE @37 X-CHANNEL CENSUS — THE PRE-REGISTERED BLIND TEST OF THE OFFSET FAMILY | 13 |
@@ -127,10 +127,10 @@ or a file it cites. Start at the listed line and check its scope before reuse.
 | [04-crystallization-and-hl.js](04-crystallization-and-hl.js) | :95 | 04 — CRYSTALLIZATION (possible = actual below p^2) + THE HL NOISE FLOOR | 8 |
 | [a3-03-f-from-census.js](a3-03-f-from-census.js) | :600 | A3 — f FROM THE GRAIN CENSUS LAW, WITHOUT ENUMERATION | 36 |
 | [a3-04-maxsum-recursion.js](a3-04-maxsum-recursion.js) | :864 | A4 (ATTACKS3): a fold recursion for the FAMILY maxsum_m. | 19 |
-| [a3-05-bound-L.js](a3-05-bound-L.js) | :190 | A3-05: BOUND L FROM RUN-CONSISTENCY PLUS CRT INDEPENDENCE | 57 |
+| [a3-05-bound-L.js](a3-05-bound-L.js) | :190 | A3-05: BOUND L FROM RUN-CONSISTENCY PLUS CRT INDEPENDENCE | 59 |
 | [a3-06-origin-vs-max.js](a3-06-origin-vs-max.js) | :663 | A3-06 — THE ORIGIN AGAINST THE MAXIMUM (ATTACKS3 A6, route B of ZONE-POSTULATE) | 18 |
 | [a3-07-pane-overlap.js](a3-07-pane-overlap.js) | :730 | A3-07 — THE PANE BOUND THROUGH OVERLAP | 12 |
-| [a3-08-adjacent-pairs.js](a3-08-adjacent-pairs.js) | :511 | A3-08 — THE EXACT COUNT OF ADJACENT-KILL PAIRS | 21 |
+| [a3-08-adjacent-pairs.js](a3-08-adjacent-pairs.js) | :514 | A3-08 — THE EXACT COUNT OF ADJACENT-KILL PAIRS | 21 |
 | [a3-09-histogram-operator.js](a3-09-histogram-operator.js) | :780 | A9 — THE GAP-HISTOGRAM FOLD RULE, as an exact transfer operator | 42 |
 | [attack-06b-difference-map.js](attack-06b-difference-map.js) | :388 | ATTACK 6b — THE DIFFERENCE MAP: G_d(n) for ALL even d = 2..210 | 16 |
 | [attack-0829n-hsubpow-K.js](history/staging/attack-0829n-hsubpow-K.js) | :154 | attack-0829n-hsubpow-K.js  —  TODO 1d: (H-sub-pow) with an explicit K, pass 2 | 30 |
@@ -141,7 +141,7 @@ or a file it cites. Start at the listed line and check its scope before reuse.
 | [attack-L-subadditivity.js](attack-L-subadditivity.js) | :858 | IS L SUB-ADDITIVE WHEN TWO PRIME SETS MERGE? | 8 |
 | [attack-beta2-A-B-bounded.js](attack-beta2-A-B-bounded.js) | :493 | IS B(z,s) BOUNDED? — the one gap left in the proved mean-square Lemma V | 9 |
 | [attack-fekete-1d-02-lemma.js](attack-fekete-1d-02-lemma.js) | :343 | TODO 1d: WHAT DOES A BOUNDED DEFECT BUY? THE EXACT LEMMA, ITS HYPOTHESES | 6 |
-| [attack-foldL-01-census.js](attack-foldL-01-census.js) | :631 | ATTACK FOLD-L 01 — THE CHANNEL-COMPATIBLE RUN CENSUS, AND THE FORCED CEILING | 13 |
+| [attack-foldL-01-census.js](attack-foldL-01-census.js) | :631 | ATTACK FOLD-L 01 — THE CHANNEL-COMPATIBLE RUN CENSUS, AND THE FORCED CEILING | 15 |
 | [attack-foldL-04-localized.js](attack-foldL-04-localized.js) | :502 | ATTACK foldL-04 — GAP GENEALOGY AMORTIZATION, localized (deep) instrument | 9 |
 | [attack-ford-halberstam.js](attack-ford-halberstam.js) | :881 | ATTACK FORD-HALBERSTAM — the one unexplored inequality on the vector-sieve road, and its… | 12 |
 | [attack-hm-basis.js](attack-hm-basis.js) | :930 | THE u_sup LADDER IN THE (h, m) BASIS — the weights attached, both columns | 13 |
@@ -156,7 +156,7 @@ or a file it cites. Start at the listed line and check its scope before reuse.
 | [fold-profile-05-survival-curve.js](fold-profile-05-survival-curve.js) | :378 | FOLD PROFILE 05 — THE SURVIVAL CURVE INSIDE A FIXED TILE WINDOW | 8 |
 | [fold-profile-07-impact-window.js](fold-profile-07-impact-window.js) | :121 | FOLD PROFILE 07 — THE IMPACT WINDOW: WHICH FOLDS CAN TOUCH THE TILE AT ALL | 6 |
 | [fold-profile-08-zone-localized-gap.js](fold-profile-08-zone-localized-gap.js) | :402 | FOLD PROFILE 08 — THE ZONE-LOCALIZED MAX GAP | 10 |
-| [fold-profile-13-hotspot-sweep.js](fold-profile-13-hotspot-sweep.js) | :197 | FOLD PROFILE 13 — THE SLIDING SWEEP: closing the coverage gaps of 12 | 17 |
+| [fold-profile-13-hotspot-sweep.js](fold-profile-13-hotspot-sweep.js) | :203 | FOLD PROFILE 13 — THE SLIDING SWEEP: closing the coverage gaps of 12 | 17 |
 | [fold-profile-14-underdispersion.js](fold-profile-14-underdispersion.js) | :335 | FOLD PROFILE 14 — THE SUB-BINOMIAL DISPERSION: real, or my estimator? | 7 |
 | [grain-census.js](grain-census.js) | :505 | GRAIN CENSUS — the size distribution of the twin-slot grain, T7..T23 | 25 |
 | [import-chaining-01.js](import-chaining-01.js) | :495 | import-chaining-01.js  —  GENERIC CHAINING (Dudley / Talagrand) against the sieve remainder… | 6 |
@@ -169,9 +169,9 @@ or a file it cites. Start at the listed line and check its scope before reuse.
 | [measure-g2z2-0829.js](measure-g2z2-0829.js) | :602 | MEASURE-G2Z2 0829 — THE REDUCTION'S PRICE G2(x#)/Z2(x) AT EVERY LEVEL WHERE | 14 |
 | [measure-roughpair-null-0829.js](measure-roughpair-null-0829.js) | :42 | MEASURE ROUGHPAIR NULL 0829 — THE INDEPENDENT-THINNING NULL THAT attack-roughpair-error.md… | 9 |
 | [natal-cap-12-overlap-sign.js](natal-cap-12-overlap-sign.js) | :510 | NATAL-CAP 12 — THE SUB-CRT OVERLAP SIGN: PROVE IT OR REFUTE IT | 21 |
-| [natal-cap-14-discrepancy-lemma.js](natal-cap-14-discrepancy-lemma.js) | :694 | ATTACK 14 — THE DISCREPANCY LEMMA: exact per-step laws for the Scour march, and the honest… | 17 |
+| [natal-cap-14-discrepancy-lemma.js](natal-cap-14-discrepancy-lemma.js) | :694 | ATTACK 14 — THE DISCREPANCY LEMMA: exact per-step laws for the Scour march, and the honest… | 16 |
 | [natal-cap-16-fast-variance.js](natal-cap-16-fast-variance.js) | :416 | NATAL-CAP-16 — FAST EXACT VARIANCE: closed form at L=M, product-sieve at L=W | 14 |
-| [natal-cap-19-calm-lemma.js](natal-cap-19-calm-lemma.js) | :707 | NATAL-CAP 19 — THE dev(0,q) SUPPRESSION LEMMA: FUSION AT THE ANCHOR (+ @19) | 37 |
+| [natal-cap-19-calm-lemma.js](natal-cap-19-calm-lemma.js) | :716 | NATAL-CAP 19 — THE dev(0,q) SUPPRESSION LEMMA: FUSION AT THE ANCHOR (+ @19) | 37 |
 | [natal-cap-20-third-order.js](natal-cap-20-third-order.js) | :418 | NATAL-CAP-20 — THIRD ORDER: THE ZONE-SHARE EXPANSION, DERIVED ON PAPER | 9 |
 | [natal-cap-24-boundK-curve.js](natal-cap-24-boundK-curve.js) | :384 | ATTACK 24 — THE bound(K) DEPTH CURVE, MEASURED AND PRICED IN CLOSED FORM | 13 |
 | [natal-cap-25-excess-law.js](natal-cap-25-excess-law.js) | :558 | NATAL-CAP-25 — THE WINDOW-EXCESS DRIFT LAW: EVT vs the exact variance | 22 |
@@ -180,7 +180,7 @@ or a file it cites. Start at the listed line and check its scope before reuse.
 | [natal-cap-37-at41-march.js](natal-cap-37-at41-march.js) | :415 | ATTACK 37 — THE @41 DRIFT POINT: the 2^53 audit, the K-30 engine, and the sharded march at x… | 29 |
 | [natal-cap-38-loudness-driver.js](natal-cap-38-loudness-driver.js) | :354 | NATAL-CAP 38 — THE @19 DRIVER: does the Loudness Ceiling Conjecture survive its first real test? | 15 |
 | [natal-cap-39-triple-census.js](natal-cap-39-triple-census.js) | :809 | NATAL-CAP 39 — THE MIXED SUPER-W TRIPLE CENSUS PAST @17 | 17 |
-| [natal5-variance.js](natal5-variance.js) | :272 | NATAL@5 VARIANCE — exact CRT pair-correlation for the comb {11,17 mod 30} | 31 |
+| [natal5-variance.js](natal5-variance.js) | :275 | NATAL@5 VARIANCE — exact CRT pair-correlation for the comb {11,17 mod 30} | 31 |
 | [redteam-0828-litimports.js](history/staging/redteam-0828-litimports.js) | :82 | REDTEAM 0828 — INDEPENDENT RE-DERIVATIONS FOR THE SIX 2026-08-28 NOTES | 12 |
 | [redteam-0828-varE.js](history/staging/redteam-0828-varE.js) | :596 | redteam-0828-varE.js — ADVERSARIAL companion to redteam-0828-varE.md | 19 |
 | [redteam-0830-engine.js](history/staging/redteam-0830-engine.js) | :262 | RED TEAM 0830 ENGINE — AN INDEPENDENT RE-DERIVATION OF THE THREE NOTES… | 7 |
@@ -189,7 +189,7 @@ or a file it cites. Start at the listed line and check its scope before reuse.
 | [varE-spectral.js](history/staging/varE-spectral.js) | :505 | varE-spectral.js — scratchpad-grade support for varE-spectral.md | 25 |
 | [y2-ladder-recompute.js](y2-ladder-recompute.js) | :268 | Y2 LADDER RECOMPUTE: the sixteen levels, run on the CORRECTED instrument, sharded one… | 8 |
 | [zone-tail-02.js](zone-tail-02.js) | :931 | ZONE-TAIL 02 — the per-zone TAIL field on the full zonegap-01 range | 13 |
-| [zonegap-04-sweep-1e12.js](zonegap-04-sweep-1e12.js) | :570 | ZONEGAP 04 — THE STAGE-3 SWEEP AT X = 1e12: THE SCORING DOCUMENT FOR THE SEALED… | 6 |
+| [zonegap-04-sweep-1e12.js](zonegap-04-sweep-1e12.js) | :570 | ZONEGAP 04 — THE STAGE-3 SWEEP AT X = 1e12: THE SCORING DOCUMENT FOR THE SEALED… | 7 |
 
 ## Cited by nothing
 
@@ -209,7 +209,7 @@ record their disposition. An uncited script need not contain a valid result.
 | [a3-02-diagonal-f.js](a3-02-diagonal-f.js) | 2026-08-16 was the version that was REFUTED later the same day, and this file did not absorb… | `research/ATTACKS3.md` | [research/U-FRAME.md](U-FRAME.md) +14 more |
 | [a3-03-f-from-census.js](a3-03-f-from-census.js) | A3 — f FROM THE GRAIN CENSUS LAW, WITHOUT ENUMERATION |  | [research/README.md](README.md) +35 more |
 | [a3-04-maxsum-recursion.js](a3-04-maxsum-recursion.js) | A4 (ATTACKS3): a fold recursion for the FAMILY maxsum_m. |  | [research/a3-05-bound-L.md](a3-05-bound-L.md) +18 more |
-| [a3-05-bound-L.js](a3-05-bound-L.js) | A3-05: BOUND L FROM RUN-CONSISTENCY PLUS CRT INDEPENDENCE |  | [paper/proposals/prop-exact-fold-L.md](../paper/proposals/prop-exact-fold-L.md) +56 more |
+| [a3-05-bound-L.js](a3-05-bound-L.js) | A3-05: BOUND L FROM RUN-CONSISTENCY PLUS CRT INDEPENDENCE |  | [paper/proposals/prop-exact-fold-L.md](../paper/proposals/prop-exact-fold-L.md) +58 more |
 | [a3-06-origin-vs-max.js](a3-06-origin-vs-max.js) | A3-06 — THE ORIGIN AGAINST THE MAXIMUM (ATTACKS3 A6, route B of ZONE-POSTULATE) |  | [research/ZONE-POSTULATE.md](ZONE-POSTULATE.md) +17 more |
 | [a3-07-pane-overlap.js](a3-07-pane-overlap.js) | A3-07 — THE PANE BOUND THROUGH OVERLAP | `research/ATTACKS3.md` | [research/GLOSSARY.md](GLOSSARY.md) +11 more |
 | [a3-08-adjacent-pairs.js](a3-08-adjacent-pairs.js) | A3-08 — THE EXACT COUNT OF ADJACENT-KILL PAIRS |  | [research/U-FRAME.md](U-FRAME.md) +20 more |
@@ -262,7 +262,7 @@ record their disposition. An uncited script need not contain a valid result.
 | [attack-beta2-02-theta-total.js](attack-beta2-02-theta-total.js) | The minimal theta_total for the vector sieve: Brudern-Fouvry's own polytope, the break-even… |  | [research/history/staging/applied-0828-backfill-4.md](history/staging/applied-0828-backfill-4.md) +5 more |
 | [attack-beta2-03-exact-strata.js](attack-beta2-03-exact-strata.js) | DP3: RE-INSERTING EXACT BUCHSTAB STRATA INTO THE TWO-CLASS INTERVAL SIFT | `research/sift-limit-attack.md` | [research/OUTCOMES.md](OUTCOMES.md) +18 more |
 | [attack-beta2-04-loss-budget.js](attack-beta2-04-loss-budget.js) | CORRECTION 2026-08-19 (monotonicity sweep, history/staging/monotonicity-sweep.md) |  | [research/history/CHANGELOG.md](history/CHANGELOG.md) +17 more |
-| [attack-beta2-05-covering-prune.js](attack-beta2-05-covering-prune.js) | ATTACK beta2-05 — THE COVERING PRUNE: what A144311's branch-and-bound proves, and the exact… | `research/two-class-lower-bounds.md` | [research/history/CHANGELOG.md](history/CHANGELOG.md) +15 more |
+| [attack-beta2-05-covering-prune.js](attack-beta2-05-covering-prune.js) | ATTACK beta2-05 — THE COVERING PRUNE: what A144311's branch-and-bound proves, and the exact… | `research/two-class-lower-bounds.md` | [paper/proposals/prop-suen-import.md](../paper/proposals/prop-suen-import.md) +16 more |
 | [attack-beta2-A-B-bounded.js](attack-beta2-A-B-bounded.js) | IS B(z,s) BOUNDED? — the one gap left in the proved mean-square Lemma V |  | [research/history/staging/attack-AB-bounded.md](history/staging/attack-AB-bounded.md) +8 more |
 | [attack-bf-split.js](attack-bf-split.js) | ATTACK BF-SPLIT — is Brudern-Fouvry's level split (D, Delta) = (x^{1/2}, x^{3/4}) optimal… |  | [research/OUTCOMES.md](OUTCOMES.md) +9 more |
 | [attack-bonferroni-degree.js](attack-bonferroni-degree.js) | ATTACK: WHAT DEGREE DOES THE BOOLE-FRECHET CERTIFICATE NEED? |  | [research/ZONE-POSTULATE.md](ZONE-POSTULATE.md) +9 more |
@@ -272,7 +272,7 @@ record their disposition. An uncited script need not contain a valid result.
 | [attack-f4weak-01.js](attack-f4weak-01.js) | attack-f4weak-01.js — THE WEAKEST SUFFICIENT FORM OF F4: MODE-COUNT CHECK |  | [research/history/staging/applied-0828-backfill-2.md](history/staging/applied-0828-backfill-2.md) +5 more |
 | [attack-fekete-1d-01-defect47.js](attack-fekete-1d-01-defect47.js) | TODO 1d, THE BOUNDED-DEFECT FEKETE ROUTE, PROBED AT 47#. |  | [research/history/staging/attack-0829n-hsubpow-K.md](history/staging/attack-0829n-hsubpow-K.md) +3 more |
 | [attack-fekete-1d-02-lemma.js](attack-fekete-1d-02-lemma.js) | TODO 1d: WHAT DOES A BOUNDED DEFECT BUY? THE EXACT LEMMA, ITS HYPOTHESES |  | [research/history/staging/attack-0829n-hsubpow-K.md](history/staging/attack-0829n-hsubpow-K.md) +5 more |
-| [attack-foldL-01-census.js](attack-foldL-01-census.js) | ATTACK FOLD-L 01 — THE CHANNEL-COMPATIBLE RUN CENSUS, AND THE FORCED CEILING | `research/kappa-not-L.md` | [paper/proposals/prop-exact-fold-L.md](../paper/proposals/prop-exact-fold-L.md) +12 more |
+| [attack-foldL-01-census.js](attack-foldL-01-census.js) | ATTACK FOLD-L 01 — THE CHANNEL-COMPATIBLE RUN CENSUS, AND THE FORCED CEILING | `research/kappa-not-L.md` | [paper/proposals/prop-exact-fold-L.md](../paper/proposals/prop-exact-fold-L.md) +14 more |
 | [attack-foldL-02-bridge.js](attack-foldL-02-bridge.js) | ANGLE 2 on the fold multiplier L: nail the bridge from L to the OLD gap word, then climb the… | `research/a3-05-bound-L.md` | [paper/proposals/prop-exact-fold-L.md](../paper/proposals/prop-exact-fold-L.md) +11 more |
 | [attack-foldL-03-transport.js](attack-foldL-03-transport.js) | ATTACK fold-L, ANGLE 3 — THE TRANSPORTABILITY AUDIT | `research/kappa-not-L.md` | [paper/proposals/prop-tailcount-transport.md](../paper/proposals/prop-tailcount-transport.md) +16 more |
 | [attack-foldL-04-genealogy.js](attack-foldL-04-genealogy.js) | ATTACK foldL-04 — GAP GENEALOGY AMORTIZATION, exact tiles | `research/gate-multiplies.md` | [paper/proposals/prop-thinning-null.md](../paper/proposals/prop-thinning-null.md) +4 more |
@@ -288,18 +288,18 @@ record their disposition. An uncited script need not contain a valid result.
 | [attack-hsub-01.js](attack-hsub-01.js) | TODO 1d: ATTACK ON (H-sub), THE SINGLE REMAINING GAP OF THE BOUNDED-DEFECT |  | [research/G2-STATE.md](G2-STATE.md) +11 more |
 | [attack-hybrid-bound.js](attack-hybrid-bound.js) | ATTACK HYBRID BOUND — gluing an EXACT finite head onto Brun's asymptotic tail, and measuring… | `research/sift-limit-attack.md` | [research/OUTCOMES.md](OUTCOMES.md) +11 more |
 | [attack-ioslack-survey.js](attack-ioslack-survey.js) | TODO 0e, FIRST MOVE: THE INSTRUMENT-SLACK OSCILLATION SURVEY. |  | [research/OUTCOMES.md](OUTCOMES.md) +6 more |
-| [attack-kk-substitution.js](attack-kk-substitution.js) | ATTACK 4 — THE KALMYNIN-KONYAGIN SUBSTITUTION AT D3: does the paper proof stand when Omega_p… |  | [paper/kk-lower-bound.md](../paper/kk-lower-bound.md) +15 more |
+| [attack-kk-substitution.js](attack-kk-substitution.js) | ATTACK 4 — THE KALMYNIN-KONYAGIN SUBSTITUTION AT D3: does the paper proof stand when Omega_p… |  | [paper/proposals/draft-kk-lower-bound.md](../paper/proposals/draft-kk-lower-bound.md) +14 more |
 | [attack-kstar-01.js](attack-kstar-01.js) | K*'S GROWTH: EXTEND THE LADDER, EXACTIFY THE HL FIRST MOMENT, AND TURN |  | [research/history/staging/applied-0828-backfill-1.md](history/staging/applied-0828-backfill-1.md) +4 more |
 | [attack-l1-residue-01-middleband.js](attack-l1-residue-01-middleband.js) | ATTACK L1-RESIDUE 01 — the L = 1 residue count of the Localized Transport |  | [research/history/staging/attack-l1-residue.md](history/staging/attack-l1-residue.md) +3 more |
 | [attack-lambda-ledger-01.js](attack-lambda-ledger-01.js) | ATTACK — THE LAMBDA-WEIGHTED FOLD LEDGER: DOES PARITY INFORMATION SURVIVE |  | [research/data-reuse-audit.md](data-reuse-audit.md), [research/history/staging/attack-lambda-ledger.md](history/staging/attack-lambda-ledger.md), [research/history/staging/fold-ledger-forced.md](history/staging/fold-ledger-forced.md) |
-| [attack-lower-bound.js](attack-lower-bound.js) | ATTACK LOWER BOUND — pricing the OTHER side of the two-class Jacobsthal problem: how far… | `research/two-class-lower-bounds.md` | [paper/kk-lower-bound.md](../paper/kk-lower-bound.md) +21 more |
+| [attack-lower-bound.js](attack-lower-bound.js) | ATTACK LOWER BOUND — pricing the OTHER side of the two-class Jacobsthal problem: how far… | `research/two-class-lower-bounds.md` | [paper/proposals/draft-kk-lower-bound.md](../paper/proposals/draft-kk-lower-bound.md) +20 more |
 | [attack-maxvr-uniform-01.js](attack-maxvr-uniform-01.js) | ATTACK — A LEVEL-UNIFORM UPPER BOUND ON max VR | `research/README.md` | [research/history/staging/attack-maxvr-uniform.md](history/staging/attack-maxvr-uniform.md), [research/history/staging/u2-engine-depth.md](history/staging/u2-engine-depth.md) |
-| [attack-mp-derive-01.js](attack-mp-derive-01.js) | ATTACK mp-derive-01 — DERIVING THE FOLD-FACTOR FIELD M_p FROM ARITHMETIC |  | [research/history/CHANGELOG.md](history/CHANGELOG.md) +5 more |
-| [attack-mp-derive-02-anchor.js](attack-mp-derive-02-anchor.js) | ATTACK mp-derive-02 — THE FORMULA-BAND TEST AT THE FRESH ANCHOR 1.32e11 |  | [research/history/staging/mp-derivation.md](history/staging/mp-derivation.md), [research/history/staging/mp-window-prereg.md](history/staging/mp-window-prereg.md), [research/history/staging/width-sweep-attacks.md](history/staging/width-sweep-attacks.md) |
+| [attack-mp-derive-01.js](attack-mp-derive-01.js) | ATTACK mp-derive-01 — DERIVING THE FOLD-FACTOR FIELD M_p FROM ARITHMETIC |  | [paper/proposals/prop-thinning-null.md](../paper/proposals/prop-thinning-null.md) +6 more |
+| [attack-mp-derive-02-anchor.js](attack-mp-derive-02-anchor.js) | ATTACK mp-derive-02 — THE FORMULA-BAND TEST AT THE FRESH ANCHOR 1.32e11 |  | [paper/proposals/prop-thinning-null.md](../paper/proposals/prop-thinning-null.md) +3 more |
 | [attack-multiplicity3-01.js](attack-multiplicity3-01.js) | ATTACK MULTIPLICITY-3 — THE m ≥ 3 INSTRUMENT, AND WHAT IT BUYS AT THE ANCHOR |  | [research/history/staging/attack-multiplicity3.md](history/staging/attack-multiplicity3.md) |
 | [attack-parity-adversary-01.js](attack-parity-adversary-01.js) | ATTACK PARITY ADVERSARY 01 — THE PARITY OBSTRUCTION AS A FINITE LP ON OUR |  | [research/history/staging/attack-0829n-parity-dstar.md](history/staging/attack-0829n-parity-dstar.md) +4 more |
-| [attack-perfold-01-error-model.js](attack-perfold-01-error-model.js) | ATTACK perfold-01 — THE PER-FOLD ERROR MODEL OF THE EXTINCTION LAW |  | [research/history/staging/mp-window-prereg.md](history/staging/mp-window-prereg.md) +3 more |
-| [attack-perfold-02-blindwindow.js](attack-perfold-02-blindwindow.js) | ATTACK perfold-02 — THE BLIND FOLD-FACTOR BAND TEST AT A FRESH ANCHOR |  | [research/history/staging/mp-window-prereg.md](history/staging/mp-window-prereg.md) +4 more |
+| [attack-perfold-01-error-model.js](attack-perfold-01-error-model.js) | ATTACK perfold-01 — THE PER-FOLD ERROR MODEL OF THE EXTINCTION LAW |  | [paper/proposals/prop-thinning-null.md](../paper/proposals/prop-thinning-null.md) +4 more |
+| [attack-perfold-02-blindwindow.js](attack-perfold-02-blindwindow.js) | ATTACK perfold-02 — THE BLIND FOLD-FACTOR BAND TEST AT A FRESH ANCHOR |  | [paper/proposals/prop-thinning-null.md](../paper/proposals/prop-thinning-null.md) +5 more |
 | [attack-prior-art-last-ground.js](attack-prior-art-last-ground.js) | ATTACK: PRIOR ART, THE LAST UNSEARCHED GROUND | `research/SEARCH-CONVENTIONS.md` | [research/OUTCOMES.md](OUTCOMES.md) +5 more |
 | [attack-quadpoint-01.js](attack-quadpoint-01.js) | ATTACK QUADPOINT 01 — THE ANCHORED-CAP TRANSPLANT TO THE QUADRATIC POINT |  | [research/history/staging/applied-0828-quadpoint.md](history/staging/applied-0828-quadpoint.md) +12 more |
 | [attack-quadpoint-02.js](attack-quadpoint-02.js) | ATTACK QUADPOINT 02 — THE DEPTH-COST DECADE EXTENSION (Z1): THE SEGMENTED |  | [research/history/staging/applied-0828-backfill-3.md](history/staging/applied-0828-backfill-3.md) +14 more |
@@ -320,9 +320,9 @@ record their disposition. An uncited script need not contain a valid result.
 | [attack2-01-06-seam-census.js](attack2-01-06-seam-census.js) | ATTACK2 1+6 — SEAM CENSUS: do the seams supply ACTUAL twin primes? |  | [paper/moire-primes.md](../paper/moire-primes.md) +10 more |
 | [attack2-02-08-tomography.js](attack2-02-08-tomography.js) | ATTACKS 2 + 8 — STRATA TOMOGRAPHY & THE 11 ANOMALY |  | [paper/moire-primes.md](../paper/moire-primes.md) +8 more |
 | [attack2-03-09-depth-formula.js](attack2-03-09-depth-formula.js) | ATTACK2 03+09 — FOSSIL DEPTH FORMULA + STACKING CALCULUS |  | [paper/moire-primes.md](../paper/moire-primes.md) +10 more |
-| [attack2-04-10-hierarchy-oeis.js](attack2-04-10-hierarchy-oeis.js) | ATTACK2 #4 + #10 — SEAM HIERARCHY + SEAM SEQUENCES FOR OEIS |  | [research/ATTACKS2.md](ATTACKS2.md) +7 more |
+| [attack2-04-10-hierarchy-oeis.js](attack2-04-10-hierarchy-oeis.js) | ATTACK2 #4 + #10 — SEAM HIERARCHY + SEAM SEQUENCES FOR OEIS |  | [paper/moire-primes.md](../paper/moire-primes.md) +8 more |
 | [attack2-05-07-integral-ladder.js](attack2-05-07-integral-ladder.js) | ATTACK2-05 + ATTACK2-07 — THE FOSSIL INTEGRAL and THE SEAM LADDER | `research/anchored-windows.md` | [paper/moire-primes.md](../paper/moire-primes.md) +12 more |
-| [attack2-rankin2d.js](attack2-rankin2d.js) | ATTACK2 — RANKIN-2D: how far can TWO classes per prime actually cover? | `research/covering-dive.md` | [paper/kk-lower-bound.md](../paper/kk-lower-bound.md) +26 more |
+| [attack2-rankin2d.js](attack2-rankin2d.js) | ATTACK2 — RANKIN-2D: how far can TWO classes per prime actually cover? | `research/covering-dive.md` | [research/ATTACKS2.md](ATTACKS2.md) +25 more |
 | [attack2-rich-vein.js](attack2-rich-vein.js) | ATTACK 2 FOLLOW-UP — THE RICH VEIN [1667,1956) mod 2310 |  | [paper/moire-primes.md](../paper/moire-primes.md) +8 more |
 
 ### discrepancy (1)
@@ -335,7 +335,7 @@ record their disposition. An uncited script need not contain a valid result.
 
 | script | title | companion prose | cited by |
 |---|---|---|---|
-| [exponent-control.js](exponent-control.js) | EXPONENT-CONTROL — the exponent of G2(x#), calibrated against a control whose answer is known | `research/PRIOR-ART.md` | [paper/beta2-note.md](../paper/beta2-note.md) +88 more |
+| [exponent-control.js](exponent-control.js) | EXPONENT-CONTROL — the exponent of G2(x#), calibrated against a control whose answer is known | `research/PRIOR-ART.md` | [paper/beta2-note.md](../paper/beta2-note.md) +87 more |
 
 ### fold-profile (17)
 
@@ -405,17 +405,17 @@ record their disposition. An uncited script need not contain a valid result.
 | [natal-cap-01-window-cartography.js](natal-cap-01-window-cartography.js) | NATAL-CAP ATTACK 1 — MAXIMAL-WINDOW CARTOGRAPHY of the Natal@5 pattern |  | [research/NATAL-CAP-CAMPAIGN.md](NATAL-CAP-CAMPAIGN.md) +8 more |
 | [natal-cap-02-fourier-budget.js](natal-cap-02-fourier-budget.js) | NATAL CAP 02 — FOURIER / ERDOS–TURAN CERTIFIED DISCREPANCY OF THE NATAL SET |  | [paper/wall-note.md](../paper/wall-note.md) +26 more |
 | [natal-cap-03-dilation-ensemble.js](natal-cap-03-dilation-ensemble.js) | NATAL CAP 03 — THE DILATION ENSEMBLE |  | [research/NATAL-CAP-CAMPAIGN.md](NATAL-CAP-CAMPAIGN.md) +6 more |
-| [natal-cap-04-packing-cap.js](natal-cap-04-packing-cap.js) | ATTACK 4 — THE UNIVERSAL PACKING CAP (two-class admissible tuples) natal-cap-04-packing-cap.js |  | [research/NATAL-CAP-CAMPAIGN.md](NATAL-CAP-CAMPAIGN.md) +18 more |
-| [natal-cap-05-second-moment.js](natal-cap-05-second-moment.js) | NATAL-CAP 05 — SECOND MOMENT OVER THE SCOUR | `research/natal-cap-19-calm-lemma.md` | [paper/anchored-note.md](../paper/anchored-note.md) +14 more |
+| [natal-cap-04-packing-cap.js](natal-cap-04-packing-cap.js) | ATTACK 4 — THE UNIVERSAL PACKING CAP (two-class admissible tuples) natal-cap-04-packing-cap.js |  | [research/NATAL-CAP-CAMPAIGN.md](NATAL-CAP-CAMPAIGN.md) +19 more |
+| [natal-cap-05-second-moment.js](natal-cap-05-second-moment.js) | NATAL-CAP 05 — SECOND MOMENT OVER THE SCOUR | `research/natal-cap-19-calm-lemma.md` | [research/NATAL-CAP-CAMPAIGN.md](NATAL-CAP-CAMPAIGN.md) +14 more |
 | [natal-cap-06-bonferroni.js](natal-cap-06-bonferroni.js) | ATTACK 6 — TRUNCATED INCLUSION–EXCLUSION CERTIFICATES ON THE NATAL@5 SET |  | [paper/proposals/prop-staircase-note.md](../paper/proposals/prop-staircase-note.md) +11 more |
 | [natal-cap-07-trajectory.js](natal-cap-07-trajectory.js) | ATTACK 7 — TRAJECTORY CONCENTRATION: the Scour march as a near-martingale | `research/natal-cap-14-discrepancy-lemma.md` | [paper/anchored-note.md](../paper/anchored-note.md) +13 more |
-| [natal-cap-08-staircase.js](natal-cap-08-staircase.js) | ATTACK 8 — THE STAIRCASE OF HARD CAPS |  | [paper/anchored-note.md](../paper/anchored-note.md) +18 more |
+| [natal-cap-08-staircase.js](natal-cap-08-staircase.js) | ATTACK 8 — THE STAIRCASE OF HARD CAPS |  | [paper/proposals/prop-staircase-note.md](../paper/proposals/prop-staircase-note.md) +17 more |
 | [natal-cap-09-mirror.js](natal-cap-09-mirror.js) | ATTACK 9: MIRROR PAIRING — does the palindrome force EXACT kill-splitting? |  | [research/NATAL-CAP-CAMPAIGN.md](NATAL-CAP-CAMPAIGN.md) +6 more |
-| [natal-cap-10-sieve-cap.js](natal-cap-10-sieve-cap.js) | NATAL-CAP ATTACK 10 — THE RIGOROUS SIEVE CAP (upper-bound sieve, per prime) |  | [paper/anchored-note.md](../paper/anchored-note.md) +39 more |
-| [natal-cap-11-kstar23.js](natal-cap-11-kstar23.js) | ATTACK 11 — K*(23) AND THE ANCHORED DRIFT: the Scour march at x = 23 |  | [paper/anchored-note.md](../paper/anchored-note.md) +16 more |
+| [natal-cap-10-sieve-cap.js](natal-cap-10-sieve-cap.js) | NATAL-CAP ATTACK 10 — THE RIGOROUS SIEVE CAP (upper-bound sieve, per prime) |  | [paper/anchored-note.md](../paper/anchored-note.md) +40 more |
+| [natal-cap-11-kstar23.js](natal-cap-11-kstar23.js) | ATTACK 11 — K*(23) AND THE ANCHORED DRIFT: the Scour march at x = 23 |  | [paper/anchored-note.md](../paper/anchored-note.md) +17 more |
 | [natal-cap-12-overlap-sign.js](natal-cap-12-overlap-sign.js) | NATAL-CAP 12 — THE SUB-CRT OVERLAP SIGN: PROVE IT OR REFUTE IT | `research/natal-cap-12-overlap-sign.md` | [research/NATAL-CAP-CAMPAIGN.md](NATAL-CAP-CAMPAIGN.md) +20 more |
 | [natal-cap-13-anchored-calm.js](natal-cap-13-anchored-calm.js) | NATAL-CAP 13 — THE ANCHORED CALM: STRUCTURE OR LUCK? |  | [paper/anchored-note.md](../paper/anchored-note.md) +10 more |
-| [natal-cap-14-discrepancy-lemma.js](natal-cap-14-discrepancy-lemma.js) | ATTACK 14 — THE DISCREPANCY LEMMA: exact per-step laws for the Scour march, and the honest… |  | [paper/anchored-note.md](../paper/anchored-note.md) +16 more |
+| [natal-cap-14-discrepancy-lemma.js](natal-cap-14-discrepancy-lemma.js) | ATTACK 14 — THE DISCREPANCY LEMMA: exact per-step laws for the Scour march, and the honest… |  | [research/NATAL-CAP-CAMPAIGN.md](NATAL-CAP-CAMPAIGN.md) +15 more |
 | [natal-cap-15-head-certificate.js](natal-cap-15-head-certificate.js) | ATTACK 15 — THE COMPOSED HEAD CERTIFICATE |  | [research/history/NIGHT-LEDGER-2026-08-14-15.md](history/NIGHT-LEDGER-2026-08-14-15.md), [research/history/staging/embed-backlog-0829.md](history/staging/embed-backlog-0829.md), [research/history/staging/qc-scripts-S1.md](history/staging/qc-scripts-S1.md) |
 | [natal-cap-16-fast-variance.js](natal-cap-16-fast-variance.js) | NATAL-CAP-16 — FAST EXACT VARIANCE: closed form at L=M, product-sieve at L=W |  | [paper/anchored-note.md](../paper/anchored-note.md) +13 more |
 | [natal-cap-17-cheap-laws.js](natal-cap-17-cheap-laws.js) | NATAL-CAP CHEAP-LAWS PACK |  | [research/history/CHANGELOG.md](history/CHANGELOG.md) +7 more |
@@ -424,10 +424,10 @@ record their disposition. An uncited script need not contain a valid result.
 | [natal-cap-20-third-order.js](natal-cap-20-third-order.js) | NATAL-CAP-20 — THIRD ORDER: THE ZONE-SHARE EXPANSION, DERIVED ON PAPER |  | [research/bv-import-survey.md](bv-import-survey.md) +8 more |
 | [natal-cap-21-beyond-chebyshev.js](natal-cap-21-beyond-chebyshev.js) | ATTACK 21 — BEYOND CHEBYSHEV: the first unconditional ensemble bound past the second moment,… |  | [research/NATAL-CAP-CAMPAIGN.md](NATAL-CAP-CAMPAIGN.md) +28 more |
 | [natal-cap-22-at31-drift.js](natal-cap-22-at31-drift.js) | ATTACK 22 — THE @31 DRIFT POINT: one totals-only march at x = 31 |  | [paper/anchored-note.md](../paper/anchored-note.md) +9 more |
-| [natal-cap-23-covadj-proof.js](natal-cap-23-covadj-proof.js) | NATAL-CAP-23 — Cov_adj < 0: certified in aggregate, refuted uniformly in q | `research/natal-cap-23-covadj-proof.md` | [paper/anchored-note.md](../paper/anchored-note.md) +30 more |
+| [natal-cap-23-covadj-proof.js](natal-cap-23-covadj-proof.js) | NATAL-CAP-23 — Cov_adj < 0: certified in aggregate, refuted uniformly in q | `research/natal-cap-23-covadj-proof.md` | [research/NATAL-CAP-CAMPAIGN.md](NATAL-CAP-CAMPAIGN.md) +29 more |
 | [natal-cap-24-boundK-curve.js](natal-cap-24-boundK-curve.js) | ATTACK 24 — THE bound(K) DEPTH CURVE, MEASURED AND PRICED IN CLOSED FORM |  | [paper/staircase-note.md](../paper/staircase-note.md) +12 more |
 | [natal-cap-25-excess-law.js](natal-cap-25-excess-law.js) | NATAL-CAP-25 — THE WINDOW-EXCESS DRIFT LAW: EVT vs the exact variance |  | [research/GLOSSARY.md](GLOSSARY.md) +21 more |
-| [natal-cap-26-minus-half.js](natal-cap-26-minus-half.js) | NATAL-CAP-26 — THE MINUS-HALF THEOREM: the exact −1/2 anticorrelation constant | `research/natal-cap-26-minus-half.md` | [paper/anchored-note.md](../paper/anchored-note.md) +31 more |
+| [natal-cap-26-minus-half.js](natal-cap-26-minus-half.js) | NATAL-CAP-26 — THE MINUS-HALF THEOREM: the exact −1/2 anticorrelation constant | `research/natal-cap-26-minus-half.md` | [paper/variance-note.md](../paper/variance-note.md) +30 more |
 | [natal-cap-27-t4-at13.js](natal-cap-27-t4-at13.js) | NATAL-CAP 27 — THE @13 FOURTH MOMENT: T4 over C(990,4) = 39,782,707,965 quadruples, and the… |  | [research/history/CHANGELOG.md](history/CHANGELOG.md) +31 more |
 | [natal-cap-28-analytic-certificate.js](natal-cap-28-analytic-certificate.js) | ATTACK 28 — THE CERTIFICATE ENGINE: one proven head theorem, two unproven ingredients, and… | `research/certificate-engine.md` | [research/NATAL-CAP-CAMPAIGN.md](NATAL-CAP-CAMPAIGN.md) +32 more |
 | [natal-cap-29-sigma-plateau.js](natal-cap-29-sigma-plateau.js) | NATAL-CAP-29 — THE σ-PLATEAU DERIVED: the hyperuniform variance's level law |  | [paper/variance-note.md](../paper/variance-note.md) +27 more |
@@ -437,7 +437,7 @@ record their disposition. An uncited script need not contain a valid result.
 | [natal-cap-33-overnight.js](natal-cap-33-overnight.js) | NATAL-CAP-33 — THE OVERNIGHT COMPUTE QUEUE: three runs, one driver |  | [paper/anchored-note.md](../paper/anchored-note.md) +29 more |
 | [natal-cap-34-wrap-precision.js](natal-cap-34-wrap-precision.js) | NATAL-CAP 34 — PRECISION-GRADING THE WRAP ENGINE: WHERE THE 3.5e-5 LIVES |  | [research/history/CHANGELOG.md](history/CHANGELOG.md) +32 more |
 | [natal-cap-35-x-multiplicity.js](natal-cap-35-x-multiplicity.js) | NATAL-CAP 35 — THE MULTIPLICITY SPECTRUM OF THE ANCHORED OVERLAP CREDIT |  | [paper/anchored-note.md](../paper/anchored-note.md) +28 more |
-| [natal-cap-36-skeleton-door.js](natal-cap-36-skeleton-door.js) | NATAL-CAP-36 — THE NAMED DOOR, OPENED AND MEASURED: what equidistribution of ⌈W/q⌉ mod 30… | `research/natal-cap-36-skeleton-door.md` | [research/IMPORT-MAP.md](IMPORT-MAP.md) +51 more |
+| [natal-cap-36-skeleton-door.js](natal-cap-36-skeleton-door.js) | NATAL-CAP-36 — THE NAMED DOOR, OPENED AND MEASURED: what equidistribution of ⌈W/q⌉ mod 30… | `research/natal-cap-36-skeleton-door.md` | [paper/anchored-note.md](../paper/anchored-note.md) +52 more |
 | [natal-cap-37-at41-march.js](natal-cap-37-at41-march.js) | ATTACK 37 — THE @41 DRIFT POINT: the 2^53 audit, the K-30 engine, and the sharded march at x… |  | [paper/anchored-note.md](../paper/anchored-note.md) +28 more |
 | [natal-cap-38-loudness-driver.js](natal-cap-38-loudness-driver.js) | NATAL-CAP 38 — THE @19 DRIVER: does the Loudness Ceiling Conjecture survive its first real test? | `research/natal-cap-31-calm-vs-kill.md` | [research/GLOSSARY.md](GLOSSARY.md) +14 more |
 | [natal-cap-39-triple-census.js](natal-cap-39-triple-census.js) | NATAL-CAP 39 — THE MIXED SUPER-W TRIPLE CENSUS PAST @17 |  | [paper/wall-note.md](../paper/wall-note.md) +16 more |
@@ -448,26 +448,26 @@ record their disposition. An uncited script need not contain a valid result.
 |---|---|---|---|
 | [origin-excess.js](origin-excess.js) | research/origin-excess.js | `research/maier-matrix.md` | [research/ATTACKS.md](ATTACKS.md) +62 more |
 
-### other (243)
+### other (244)
 
 | script | title | companion prose | cited by |
 |---|---|---|---|
 | [01-zone-twin-share.js](01-zone-twin-share.js) | 01 — DOES THE GUARANTEED ZONE GET ITS FAIR SHARE OF TWIN SLOTS? |  | [research/README.md](README.md) +6 more |
 | [02-first-twin-margin.js](02-first-twin-margin.js) | 02 — HOW DEEP IN THE ZONE DOES THE FIRST TWIN SIT? (the safety margin) |  | [research/README.md](README.md) +5 more |
-| [03-legendre-error-budget.js](03-legendre-error-budget.js) | 03 — THE FORMULA THAT KNOWS BUT CANNOT PROVE (Legendre's error budget) |  | [research/README.md](README.md) +6 more |
+| [03-legendre-error-budget.js](03-legendre-error-budget.js) | 03 — THE FORMULA THAT KNOWS BUT CANNOT PROVE (Legendre's error budget) |  | [paper/wall-note.md](../paper/wall-note.md) +7 more |
 | [04-crystallization-and-hl.js](04-crystallization-and-hl.js) | 04 — CRYSTALLIZATION (possible = actual below p^2) + THE HL NOISE FLOOR |  | [paper/moire-primes.md](../paper/moire-primes.md) +7 more |
-| [05-twin-jacobsthal.js](05-twin-jacobsthal.js) | 05 — THE TWIN JACOBSTHAL FUNCTION G2(n): measuring the wall itself |  | [paper/two-class-jacobsthal.md](../paper/two-class-jacobsthal.md) +15 more |
-| [05b-twin-jacobsthal-segmented.js](05b-twin-jacobsthal-segmented.js) | 05b — G2(29#) BY SEGMENTED STREAMING (6.47 billion positions) |  | [paper/two-class-jacobsthal.md](../paper/two-class-jacobsthal.md) +10 more |
+| [05-twin-jacobsthal.js](05-twin-jacobsthal.js) | 05 — THE TWIN JACOBSTHAL FUNCTION G2(n): measuring the wall itself |  | [paper/beta2-note.md](../paper/beta2-note.md) +15 more |
+| [05b-twin-jacobsthal-segmented.js](05b-twin-jacobsthal-segmented.js) | 05b — G2(29#) BY SEGMENTED STREAMING (6.47 billion positions) |  | [paper/beta2-note.md](../paper/beta2-note.md) +11 more |
 | [06-variance-theorem.js](06-variance-theorem.js) | 06 — THE VARIANCE THEOREM ("no wide conspiracy") |  | [paper/variance-note.md](../paper/variance-note.md) +8 more |
-| [Lgrowth.js](Lgrowth.js) | research/a3-08-adjacent-pairs.js found the same bug independently and agrees on the… |  | [research/U-FRAME.md](U-FRAME.md) +17 more |
-| [a060256-seam-ladder.js](a060256-seam-ladder.js) | THE SEAM LADDER ON 500 TRUSTED TERMS — A060256 ADOPTED, THE GROWTH SCALE |  | [research/ATTACKS2.md](ATTACKS2.md) +4 more |
+| [Lgrowth.js](Lgrowth.js) | incomplete and was replaced again 2026-09-25 (finding #550, review #341 of return #1038):… |  | [research/U-FRAME.md](U-FRAME.md) +17 more |
+| [a060256-seam-ladder.js](a060256-seam-ladder.js) | THE SEAM LADDER ON 500 TRUSTED TERMS — A060256 ADOPTED, THE GROWTH SCALE |  | [research/ATTACKS2.md](ATTACKS2.md) +5 more |
 | [a113274-gap-records.js](a113274-gap-records.js) | THE TWIN-GAP RECORD LADDER ADOPTED AS TRUSTED DATA — A113274 + A113275 |  | [research/PRIOR-ART.md](PRIOR-ART.md) +20 more |
 | [a144311-full-ladder.js](a144311-full-ladder.js) | THE FULL A144311 LADDER, ADOPTED AS TRUSTED DATA — 22 TERMS TO x = 79 |  | [paper/two-class-jacobsthal.md](../paper/two-class-jacobsthal.md) +16 more |
 | [adversary-wave2-01-shadow.js](adversary-wave2-01-shadow.js) | ADVERSARY WAVE 2 / 01 — THE KILL SHADOW, ATTACKED |  | [research/history/staging/adversary-wave2.md](history/staging/adversary-wave2.md) +4 more |
 | [adversary-wave2-02-scanstat-sofic.js](adversary-wave2-02-scanstat-sofic.js) | ADVERSARY WAVE 2 / 02 — THE SCAN-STATISTIC DUALITY AND THE SOFIC RATIO TEST |  | [research/history/staging/adversary-wave2.md](history/staging/adversary-wave2.md) |
 | [adversary-wave2-03-shearer.js](adversary-wave2-03-shearer.js) | ADVERSARY WAVE 2 / 03 — SHEARER'S REGION AND THE FAMILY CLOSURE, ATTACKED |  | [research/history/staging/adversary-wave2.md](history/staging/adversary-wave2.md), [research/history/staging/constants-audit-2.md](history/staging/constants-audit-2.md), [research/history/staging/width-sweep-attacks.md](history/staging/width-sweep-attacks.md) |
 | [agent-readiness-validation.js](agent-readiness-validation.js) | Question: do the finite algebraic ingredients of the readiness corrections survive… |  | [research/OUTCOMES.md](OUTCOMES.md) +3 more |
-| [audit-numbers.js](audit-numbers.js) | AUDIT-NUMBERS — every load-bearing number recomputed independently, retired values included |  | [CLAUDE.md](../CLAUDE.md) +66 more |
+| [audit-numbers.js](audit-numbers.js) | AUDIT-NUMBERS — every load-bearing number recomputed independently, retired values included |  | [CLAUDE.md](../CLAUDE.md) +64 more |
 | [birth-cohorts.js](birth-cohorts.js) | BIRTH COHORTS — decomposing the census by creation fold | `research/GLOSSARY.md` | [paper/moire-primes.md](../paper/moire-primes.md) +7 more |
 | [blind-0830-omega-floor.js](history/staging/blind-0830-omega-floor.js) | blind-0830-omega-floor.js — a SEALED blind test of the DERIVED growth law |  | [research/history/CHANGELOG.md](history/CHANGELOG.md) +4 more |
 | [blind-0830-quadpoint-31607.js](history/staging/blind-0830-quadpoint-31607.js) | BLIND 0830 QUADPOINT 31607 — THE ZERO-PARAMETER DEPTH LAW'S BLIND TEST AT THE THIRD DECADE… |  | [research/history/CHANGELOG.md](history/CHANGELOG.md) +4 more |
@@ -493,7 +493,7 @@ record their disposition. An uncited script need not contain a valid result.
 | [endpoint-fourier-validation.js](endpoint-fourier-validation.js) | ENDPOINT FOURIER — aggregated divisor coefficients, Vaaler tails and exponents. | `research/endpoint-fourier.md` | [research/OUTCOMES.md](OUTCOMES.md), [research/README.md](README.md), [research/endpoint-fourier.md](endpoint-fourier.md) |
 | [endpoint-pairing-validation.js](endpoint-pairing-validation.js) | ENDPOINT PAIRING — interval cancellation, full tails and exact power budgets. | `research/endpoint-pairing.md` | [research/OUTCOMES.md](OUTCOMES.md), [research/README.md](README.md), [research/endpoint-pairing.md](endpoint-pairing.md) |
 | [engine-0830-at43-bigint.js](history/staging/engine-0830-at43-bigint.js) | ENGINE 0830 — THE @43 ARITHMETIC CEILING: the K-30 natal march with every path that leaves… |  | [research/history/CHANGELOG.md](history/CHANGELOG.md) +4 more |
-| [exact-g2-ladder.js](exact-g2-ladder.js) | THE EXACT G2 LADDER AND ITS CERTIFICATES |  | [paper/proposals/prop-tailcount-transport.md](../paper/proposals/prop-tailcount-transport.md) +55 more |
+| [exact-g2-ladder.js](exact-g2-ladder.js) | THE EXACT G2 LADDER AND ITS CERTIFICATES |  | [paper/beta2-note.md](../paper/beta2-note.md) +56 more |
 | [excess-chain-c.js](history/staging/excess-chain-c.js) | EXCESS-CHAIN c — the compressed-tail max correction, tested on all eight levels at once |  | [research/history/CHANGELOG.md](history/CHANGELOG.md) +7 more |
 | [external-ladders-01.js](external-ladders-01.js) | THE ONE-CLASS AND ADVERSARIAL LADDERS ADOPTED AS TRUSTED DATA — h (A048670) AND h2 (A288815)… |  | [research/G2-STATE.md](G2-STATE.md) +9 more |
 | [fdecay-band-01.js](fdecay-band-01.js) | research/fdecay-band-01.js | `research/f-decays.md` | [research/history/staging/embed-backlog-0829.md](history/staging/embed-backlog-0829.md), [research/history/staging/reconcile-bind.md](history/staging/reconcile-bind.md), [research/history/staging/width-sweep-census.md](history/staging/width-sweep-census.md) |
@@ -509,7 +509,7 @@ record their disposition. An uncited script need not contain a valid result.
 | [fold-ledger-03-iterate.js](fold-ledger-03-iterate.js) | FOLD LEDGER 03 — THE ITERATION FORM: ONE MULTIPLICATION PER FOLD GIVES THE EXPECTED LEDGER… |  | [research/history/staging/fold-ledger-forced.md](history/staging/fold-ledger-forced.md) |
 | [fold-ledger-forced.js](history/staging/fold-ledger-forced.js) | FOLD LEDGER — FORCED (scratchpad-grade). Which properties of the ledger's columns are… |  | [research/history/CHANGELOG.md](history/CHANGELOG.md) +8 more |
 | [fold-succession-autocorr.js](fold-succession-autocorr.js) | FOLD-SUCCESSION AUTOCORRELATION — does the moire structure of successive folds damp the fold… |  | [research/OUTCOMES.md](OUTCOMES.md) +6 more |
-| [foldL-window5-01-extinction.js](foldL-window5-01-extinction.js) | FOLD-L WINDOW 5 — THE EXTINCTION TEST AT W = 2e11 |  | [research/data-reuse-audit.md](data-reuse-audit.md) +10 more |
+| [foldL-window5-01-extinction.js](foldL-window5-01-extinction.js) | FOLD-L WINDOW 5 — THE EXTINCTION TEST AT W = 2e11 |  | [paper/proposals/prop-thinning-null.md](../paper/proposals/prop-thinning-null.md) +11 more |
 | [fossil-shadows.js](fossil-shadows.js) | FOSSIL SHADOWS — Chris's copying refinement |  | [paper/moire-primes.md](../paper/moire-primes.md) +7 more |
 | [full-coefficient-average-validation.js](full-coefficient-average-validation.js) | Finite checks for full-coefficient-average.md. | `research/full-coefficient-average.md` | [research/OUTCOMES.md](OUTCOMES.md) +3 more |
 | [gap-spectrum-01.js](gap-spectrum-01.js) | GAP-SPECTRUM-01 — THE FULL GAP-LENGTH DISTRIBUTION OF TWIN SLOTS OVER ONE | `research/G2-STATE.md` | [research/history/CHANGELOG.md](history/CHANGELOG.md) +8 more |
@@ -547,10 +547,10 @@ record their disposition. An uncited script need not contain a valid result.
 | [import-scanstat-02-leadbetter.js](import-scanstat-02-leadbetter.js) | import-scanstat-02-leadbetter.js  —  D(u_n), D'(u_n) AND THE EXTREMAL INDEX foreign-import… | `research/SEARCH-CONVENTIONS.md` | [research/history/staging/import-scanstat.md](history/staging/import-scanstat.md), [research/history/staging/scanstat2-prereg.md](history/staging/scanstat2-prereg.md), [research/history/staging/scanstat2.md](history/staging/scanstat2.md) |
 | [import-scanstat-03-prereg.js](import-scanstat-03-prereg.js) | import-scanstat-03-prereg.js  —  THE PRE-REGISTRATION, WRITTEN BEFORE T_23 foreign-import… | `research/IMPORT-MAP.md` | [research/history/staging/constants-audit-2.md](history/staging/constants-audit-2.md) +6 more |
 | [import-scanstat-04-score.js](import-scanstat-04-score.js) | import-scanstat-04-score.js  —  SCORING THE PRE-REGISTERED PREDICTIONS foreign-import… |  | [research/history/staging/attack-0c-holesweep.md](history/staging/attack-0c-holesweep.md) +6 more |
-| [import-shearer-01-region.js](import-shearer-01-region.js) | IMPORT-SHEARER 01 — SHEARER'S REGION FOR THE TWO-CLASS DELETION EVENTS | `research/IMPORT-MAP.md` | [research/history/staging/adversary-wave2.md](history/staging/adversary-wave2.md) +7 more |
+| [import-shearer-01-region.js](import-shearer-01-region.js) | IMPORT-SHEARER 01 — SHEARER'S REGION FOR THE TWO-CLASS DELETION EVENTS | `research/IMPORT-MAP.md` | [paper/proposals/prop-suen-import.md](../paper/proposals/prop-suen-import.md) +8 more |
 | [import-sofic-01-graph.js](import-sofic-01-graph.js) | FOREIGN IMPORT (IMPORT-MAP row 2), stage 1: CONSTRAINED CODING AND SYMBOLIC | `research/kappa-not-L.md` | [research/history/staging/import-sofic-prereg.md](history/staging/import-sofic-prereg.md), [research/history/staging/import-sofic.md](history/staging/import-sofic.md), [research/history/staging/readings-traceability.md](history/staging/readings-traceability.md) |
 | [import-sofic-02-prediction.js](import-sofic-02-prediction.js) | FOREIGN IMPORT (IMPORT-MAP row 2), stage 2: THE FIRST-MOMENT LONGEST-RUN LAW |  | [research/history/staging/import-sofic-prereg.md](history/staging/import-sofic-prereg.md) +3 more |
-| [import-stein-01-multikill.js](import-stein-01-multikill.js) | IMPORT-STEIN 01 — AGG's b1, b2, b3 FOR THE MULTI-KILL EVENTS OF A FOLD | `research/IMPORT-MAP.md` | [research/history/staging/constants-audit-2.md](history/staging/constants-audit-2.md) +4 more |
+| [import-stein-01-multikill.js](import-stein-01-multikill.js) | IMPORT-STEIN 01 — AGG's b1, b2, b3 FOR THE MULTI-KILL EVENTS OF A FOLD | `research/IMPORT-MAP.md` | [paper/proposals/prop-thinning-null.md](../paper/proposals/prop-thinning-null.md) +5 more |
 | [import-stein-02-strikes.js](import-stein-02-strikes.js) | IMPORT-STEIN 02 — AGG's b1, b2, b3 FOR THE SCOUR-PRIME STRIKE PROCESS | `research/IMPORT-MAP.md` | [research/history/staging/constants-audit-2.md](history/staging/constants-audit-2.md) +5 more |
 | [import-suen-01-transfer.js](import-suen-01-transfer.js) | IMPORT-SUEN 01 — THE CORRELATION-INEQUALITY TRANSFER AT THE ANCHOR |  | [paper/proposals/prop-suen-import.md](../paper/proposals/prop-suen-import.md) +8 more |
 | [import-talagrand-01-price-c.js](import-talagrand-01-price-c.js) | import-talagrand-01-price-c.js  —  THE PRICE OF `c`, AND THE SCORING OF THE FIVE SEALED… |  | [research/history/staging/custody-overnight.md](history/staging/custody-overnight.md) +5 more |
@@ -560,7 +560,7 @@ record their disposition. An uncited script need not contain a valid result.
 | [joint-correction-validation.js](joint-correction-validation.js) | Exact finite controls for joint-correction-source-audit.md. | `research/joint-correction-source-audit.md` | [research/OUTCOMES.md](OUTCOMES.md), [research/README.md](README.md), [research/joint-correction-source-audit.md](joint-correction-source-audit.md) |
 | [joint-factor-estimate-validation.js](joint-factor-estimate-validation.js) | Exact finite controls for joint-factor-estimate.md. | `research/joint-factor-estimate.md` | [research/OUTCOMES.md](OUTCOMES.md), [research/history/reviews-0908/01-second-reader-A-B-C.md](history/reviews-0908/01-second-reader-A-B-C.md), [research/joint-factor-estimate.md](joint-factor-estimate.md) |
 | [kernel-sign-control.js](kernel-sign-control.js) | KERNEL SIGN CONTROL — does the ACTUAL aggregated Mobius/von Mangoldt right coefficient b_u =… | `research/grouped-divisor-moment.md` | [TODO.md](../TODO.md) +15 more |
-| [killrun.js](killrun.js) | It left `prev` pointing at the OLDER of the two tracked residues, so it both over- and… |  | [TODO.md](../TODO.md) +21 more |
+| [killrun.js](killrun.js) | itself incomplete and was replaced again 2026-09-25 (finding #551, review #341 of return… |  | [TODO.md](../TODO.md) +21 more |
 | [left-divisor-signs-validation.js](left-divisor-signs-validation.js) | LEFT DIVISOR SIGNS — Vaughan/Heath-Brown on the left coefficient instead of the first Cauchy… | `research/left-divisor-signs.md` | [research/OUTCOMES.md](OUTCOMES.md) +6 more |
 | [lemmaV-parseval.js](lemmaV-parseval.js) | LEMMA V BY PARSEVAL — the mean square proved, and the quantifier priced |  | [research/history/CHANGELOG.md](history/CHANGELOG.md) +19 more |
 | [lemmaV-sup-extension.js](lemmaV-sup-extension.js) | THE FOURIER SUP BOUND, EXTENDED — plateau or slow divergence? |  | [research/history/CHANGELOG.md](history/CHANGELOG.md) +21 more |
@@ -571,7 +571,7 @@ record their disposition. An uncited script need not contain a valid result.
 | [maier-matrix.js](maier-matrix.js) | research/maier-matrix.js |  | [research/G2-STATE.md](G2-STATE.md) +39 more |
 | [measure-0830-delta-reader.js](history/staging/measure-0830-delta-reader.js) | measure-0830-delta-reader.js  —  TODO 1d: a delta-reader that passes its control |  | [research/history/CHANGELOG.md](history/CHANGELOG.md) +4 more |
 | [measure-0830-rho-sup-z41.js](history/staging/measure-0830-rho-sup-z41.js) | measure-0830-rho-sup-z41.js — THE EXACT sup\|rho~\| AT z = 41, AND sup\|R_H\| AT H = z^3 AND… |  | [research/history/staging/measure-0830-rho-sup-z41.md](history/staging/measure-0830-rho-sup-z41.md), [research/history/staging/redteam-0830-rml.md](history/staging/redteam-0830-rml.md), [research/history/staging/session-0830-summary.md](history/staging/session-0830-summary.md) |
-| [measure-0904-argmax.js](history/staging/measure-0904-argmax.js) | measure-0904-argmax — WHERE THE MAXIMUM SITS INSIDE THE TILE, AND HOW OFTEN |  | [research/G2-STATE.md](G2-STATE.md) +5 more |
+| [measure-0904-argmax.js](history/staging/measure-0904-argmax.js) | measure-0904-argmax — WHERE THE MAXIMUM SITS INSIDE THE TILE, AND HOW OFTEN |  | [paper/two-class-jacobsthal.md](../paper/two-class-jacobsthal.md) +6 more |
 | [measure-g2-generic-0829.js](measure-g2-generic-0829.js) | MEASURE-G2-GENERIC 01 — IS G2 GENERIC IN THE COORDINATE THE SIEVE DISCARDS? |  | [research/history/staging/applied-0829-ledger.md](history/staging/applied-0829-ledger.md) +6 more |
 | [measure-g2-provenance-0829.js](measure-g2-provenance-0829.js) | MEASURE-G2-PROVENANCE — does the 1.50 headline depend on unreproduced terms? |  | [research/G2-STATE.md](G2-STATE.md) +7 more |
 | [measure-g2z2-0829.js](measure-g2z2-0829.js) | MEASURE-G2Z2 0829 — THE REDUCTION'S PRICE G2(x#)/Z2(x) AT EVERY LEVEL WHERE |  | [research/history/CHANGELOG.md](history/CHANGELOG.md) +13 more |
@@ -584,15 +584,16 @@ record their disposition. An uncited script need not contain a valid result.
 | [natal-onset-01.js](natal-onset-01.js) | NATAL-ONSET 01 — THE DESTRUCTION-ONSET INSTRUMENT ON THE ORIGIN-LOCAL LINE |  | [research/GLOSSARY.md](GLOSSARY.md) +6 more |
 | [natal5-variance.js](natal5-variance.js) | NATAL@5 VARIANCE — exact CRT pair-correlation for the comb {11,17 mod 30} |  | [paper/anchored-note.md](../paper/anchored-note.md) +30 more |
 | [next-transfer-review-validation.js](next-transfer-review-validation.js) | FINITE ALGEBRA CHECKS FOR THE ADVERSARIAL REVIEW OF prime-band-transfer.md | `research/prime-band-transfer.md` | [research/OUTCOMES.md](OUTCOMES.md) +3 more |
-| [null-limsup-01-score.js](null-limsup-01-score.js) | null-limsup-01-score.js  —  THE THINNING NULL'S MAXIMAL GAP |  | [research/history/staging/embed-backlog-0829.md](history/staging/embed-backlog-0829.md) +3 more |
+| [null-limsup-01-score.js](null-limsup-01-score.js) | null-limsup-01-score.js  —  THE THINNING NULL'S MAXIMAL GAP |  | [paper/proposals/prop-thinning-null.md](../paper/proposals/prop-thinning-null.md) +4 more |
 | [paired-factor-budget-validation.js](paired-factor-budget-validation.js) | Paired factor budget: directed rational enclosures and sign controls. | `research/paired-factor-budget.md` | [research/OUTCOMES.md](OUTCOMES.md), [research/README.md](README.md), [research/paired-factor-budget.md](paired-factor-budget.md) |
 | [prime-band-completion-validation.js](prime-band-completion-validation.js) | PRIME BAND COMPLETION — retained prime averages, exact transforms and scope. | `research/prime-band-completion.md` | [research/OUTCOMES.md](OUTCOMES.md), [research/README.md](README.md), [research/prime-band-completion.md](prime-band-completion.md) |
 | [prime-detection-validation.js](prime-detection-validation.js) | PRIME DETECTION — exact local-comparator and Vaughan/fold identity checks. | `research/prime-detection-spec.md` | [research/OUTCOMES.md](OUTCOMES.md) +8 more |
 | [prime-dispersion-validation.js](prime-dispersion-validation.js) | PRIME DISPERSION — regrouping, exact second moments and composite completion. | `research/prime-dispersion.md` | [research/OUTCOMES.md](OUTCOMES.md), [research/README.md](README.md), [research/prime-dispersion.md](prime-dispersion.md) |
 | [prime-power-dispersion-validation.js](prime-power-dispersion-validation.js) | PRIME POWER DISPERSION — exact decomposition, integer kernels and moment budgets. | `research/prime-power-dispersion.md` | [research/OUTCOMES.md](OUTCOMES.md) +4 more |
+| [prime-power-subdivision-validation.js](prime-power-subdivision-validation.js) | Exact finite checks for the local/absolute Frobenius comparison and the prime-power… | `research/prime-power-subdivision.md` | [research/OUTCOMES.md](OUTCOMES.md) +3 more |
 | [reachability-validation.js](reachability-validation.js) | REACHABILITY COVERAGE — exact rational bookkeeping of the grouped-moment block budgets, the… | `research/reachability-coverage.md` | [research/OUTCOMES.md](OUTCOMES.md) +6 more |
 | [recon-0830-rec-killrun.js](history/staging/recon-0830-rec-killrun.js) | recon-0830-rec-killrun.js  --  the arithmetic behind recon-0830-rec-killrun.md |  | [TODO.md](../TODO.md) +5 more |
-| [recon-0830-smooth-aps.js](history/staging/recon-0830-smooth-aps.js) | recon-0830-smooth-aps.js — support for recon-0830-smooth-aps.md |  | [TODO.md](../TODO.md) +5 more |
+| [recon-0830-smooth-aps.js](history/staging/recon-0830-smooth-aps.js) | recon-0830-smooth-aps.js — support for recon-0830-smooth-aps.md |  | [TODO.md](../TODO.md) +6 more |
 | [recon-0904-sifting-limit-floor.js](history/staging/recon-0904-sifting-limit-floor.js) | THE LEVEL-D LINEAR PROGRAM ACROSS THE DIMENSION AXIS: IS THE ONE-POINT |  | [TODO.md](../TODO.md) +8 more |
 | [record-location-null.js](history/staging/record-location-null.js) | RECORD-LOCATION NULL (TODO Z5) — DOES THE 6.0% TREND-LOAD DEFICIT SURVIVE A CORRECTED NULL?… |  | [research/IMPORT-MAP.md](IMPORT-MAP.md) +18 more |
 | [records-placement-01.js](records-placement-01.js) | RECORDS PLACEMENT 01 — THE SEVEN UNSWEPT RECORDS (76..82, STARTS ABOVE 2^53) PLACED INSIDE… |  | [research/history/staging/applied-0828-backfill-2.md](history/staging/applied-0828-backfill-2.md) +12 more |
@@ -609,7 +610,7 @@ record their disposition. An uncited script need not contain a valid result.
 | [redteam-0830-fekete.js](history/staging/redteam-0830-fekete.js) | redteam-0830-fekete.js  —  adversarial re-derivation of the two TODO-1d notes… |  | [TODO.md](../TODO.md), [research/history/staging/redteam-0830-fekete.md](history/staging/redteam-0830-fekete.md) |
 | [redteam-0830-floor-growth.js](history/staging/redteam-0830-floor-growth.js) | ADVERSARIAL, INDEPENDENT re-derivation of the GROWTH half of… |  | [TODO.md](../TODO.md) +10 more |
 | [redteam-0830-floor-sign.js](history/staging/redteam-0830-floor-sign.js) | redteam-0830-floor-sign.js — ADVERSARIAL re-derivation of the EXACT half of… |  | [TODO.md](../TODO.md) +6 more |
-| [redteam-0830-imports.js](history/staging/redteam-0830-imports.js) | redteam-0830-imports.js — independent re-derivations for redteam-0830-imports.md |  | [TODO.md](../TODO.md) +5 more |
+| [redteam-0830-imports.js](history/staging/redteam-0830-imports.js) | redteam-0830-imports.js — independent re-derivations for redteam-0830-imports.md |  | [TODO.md](../TODO.md) +6 more |
 | [redteam-0830-records.js](history/staging/redteam-0830-records.js) | RED TEAM 2026-08-30 — the two record/D* notes of 2026-08-29 evening and 2026-08-30, attacked… |  | [TODO.md](../TODO.md) +5 more |
 | [redteam-0830-rml.js](history/staging/redteam-0830-rml.js) | redteam-0830-rml.js — ADVERSARIAL re-derivation of three HELD notes |  | [TODO.md](../TODO.md) +6 more |
 | [redteam-0830-slack.js](history/staging/redteam-0830-slack.js) | redteam-0830-slack.js — adversarial re-derivation, on code written from the definitions, of… |  | [TODO.md](../TODO.md) +5 more |
@@ -640,7 +641,7 @@ record their disposition. An uncited script need not contain a valid result.
 | [scanstat2-01-t31.js](scanstat2-01-t31.js) | scanstat2-01-t31.js  —  THE SIXTH EXACT LEVEL, AND THE TAIL-FACTOR TEST follow-up to the… |  | [research/history/staging/attack-0c-holesweep.md](history/staging/attack-0c-holesweep.md) +9 more |
 | [scanstat2-02-crossover.js](scanstat2-02-crossover.js) | scanstat2-02-crossover.js  —  THE TURNOVER THE DUALITY FORCES, MEASURED follow-up to the… |  | [research/history/staging/custody-wave3.md](history/staging/custody-wave3.md) +4 more |
 | [scope-fractional-retention.js](scope-fractional-retention.js) | Scoping: can Brady/Li fractional retention rules be applied at kappa = 2? |  | [research/OUTCOMES.md](OUTCOMES.md) +9 more |
-| [scour-into-fixed-tile.js](scour-into-fixed-tile.js) | SCOUR INTO A FIXED TILE — the p² rule seen from the kill direction |  | [paper/anchored-note.md](../paper/anchored-note.md) +8 more |
+| [scour-into-fixed-tile.js](scour-into-fixed-tile.js) | SCOUR INTO A FIXED TILE — the p² rule seen from the kill direction |  | [paper/staircase-note.md](../paper/staircase-note.md) +7 more |
 | [shadow-amplitude-01-derivation.js](shadow-amplitude-01-derivation.js) | SHADOW-AMPLITUDE 01 — THE FINITE-y CORRECTION TO THE KILL SHADOW'S DEPTH |  | [research/history/staging/constants-audit-2.md](history/staging/constants-audit-2.md), [research/history/staging/shadow-amplitude-prereg.md](history/staging/shadow-amplitude-prereg.md), [research/history/staging/shadow-amplitude.md](history/staging/shadow-amplitude.md) |
 | [shadow-amplitude-02-measure.js](shadow-amplitude-02-measure.js) | SHADOW-AMPLITUDE 02 — THE BLIND HALF: THE EFFECTIVE SAMPLE SIZE, THE EMPIRICAL LOCAL PAIR… |  | [research/history/staging/constants-audit-2.md](history/staging/constants-audit-2.md), [research/history/staging/shadow-amplitude-prereg.md](history/staging/shadow-amplitude-prereg.md), [research/history/staging/shadow-amplitude.md](history/staging/shadow-amplitude.md) |
 | [shadow-buchstab-01-candidate.js](shadow-buchstab-01-candidate.js) | SHADOW-BUCHSTAB 01 — THE BAND-AVERAGED PAIR-BUCHSTAB CANDIDATE | `research/anchored-windows.md` | [research/history/staging/adversary-wave2.md](history/staging/adversary-wave2.md) +3 more |
@@ -674,16 +675,16 @@ record their disposition. An uncited script need not contain a valid result.
 | [uframe-repro-02-maxgap-forensics.js](uframe-repro-02-maxgap-forensics.js) | U-FRAME REPRODUCTION 2 — THE MAX-GAP FORENSICS: research/U-FRAME.md §5, and the extension to… | `research/U-FRAME.md` | [research/U-FRAME.md](U-FRAME.md) +6 more |
 | [var41-price.js](var41-price.js) | VAR41-PRICE — the instrument check and the honest price of Var(41) |  | [research/history/staging/defect-class-hunt.md](history/staging/defect-class-hunt.md) +5 more |
 | [varE-asymptotic.js](history/staging/varE-asymptotic.js) | varE-asymptotic.js — scratchpad-grade support for varE-asymptotic.md |  | [paper/variance-note.md](../paper/variance-note.md) +11 more |
-| [varE-exact-ladder-01.js](varE-exact-ladder-01.js) | varE-EXACT-LADDER-01 — TWO NEW EXACT LEVELS FOR THE DECOUPLING RATIO |  | [paper/variance-note.md](../paper/variance-note.md) +6 more |
+| [varE-exact-ladder-01.js](varE-exact-ladder-01.js) | varE-EXACT-LADDER-01 — TWO NEW EXACT LEVELS FOR THE DECOUPLING RATIO |  | [paper/variance-note.md](../paper/variance-note.md) +7 more |
 | [varE-limit-theorem.js](history/staging/varE-limit-theorem.js) | varE-limit-theorem.js — the SECOND open step of varE-spectral.md, attacked: the decoupled… |  | [paper/variance-note.md](../paper/variance-note.md) +14 more |
 | [varE-spectral.js](history/staging/varE-spectral.js) | varE-spectral.js — scratchpad-grade support for varE-spectral.md |  | [paper/variance-note.md](../paper/variance-note.md) +24 more |
 | [varE-theta2-proof.js](history/staging/varE-theta2-proof.js) | varE-theta2-proof.js — support for varE-theta2-proof.md |  | [paper/variance-note.md](../paper/variance-note.md) +16 more |
-| [varE-theta2-step.js](history/staging/varE-theta2-step.js) | varE-theta2-step.js — scratchpad-grade support for varE-theta2-step.md |  | [TODO.md](../TODO.md) +18 more |
-| [verify-0830-record-defects.js](history/staging/verify-0830-record-defects.js) | verify-0830-record-defects.js — three defect claims raised on 2026-08-30, each recomputed… |  | [research/history/CHANGELOG.md](history/CHANGELOG.md) +8 more |
+| [varE-theta2-step.js](history/staging/varE-theta2-step.js) | varE-theta2-step.js — scratchpad-grade support for varE-theta2-step.md |  | [paper/variance-note.md](../paper/variance-note.md) +17 more |
+| [verify-0830-record-defects.js](history/staging/verify-0830-record-defects.js) | verify-0830-record-defects.js — three defect claims raised on 2026-08-30, each recomputed… |  | [paper/variance-note.md](../paper/variance-note.md) +10 more |
 | [verify-0830-usup-convention.js](history/staging/verify-0830-usup-convention.js) | verify-0830-usup-convention.js — are lemmaV-sup-extension.md's u_sup/u_sat and… |  | [research/history/CHANGELOG.md](history/CHANGELOG.md) +6 more |
-| [verify-kk-substitution.js](verify-kk-substitution.js) | VERIFY: the Kalmynin-Konyagin substitution, re-derived by an adversary |  | [paper/kk-lower-bound.md](../paper/kk-lower-bound.md) +13 more |
-| [verify-ladder-big.js](verify-ladder-big.js) | LADDER VERIFICATION, BIG TILES — T29, T31, T37 by mod-30 lattice scan. |  | [paper/beta2-note.md](../paper/beta2-note.md) +14 more |
-| [verify-ladder.js](verify-ladder.js) | LADDER VERIFICATION — census of every tile, split into Chris's two columns: "new" = the… |  | [paper/beta2-note.md](../paper/beta2-note.md) +16 more |
+| [verify-kk-substitution.js](verify-kk-substitution.js) | VERIFY: the Kalmynin-Konyagin substitution, re-derived by an adversary |  | [paper/proposals/draft-kk-lower-bound.md](../paper/proposals/draft-kk-lower-bound.md) +12 more |
+| [verify-ladder-big.js](verify-ladder-big.js) | LADDER VERIFICATION, BIG TILES — T29, T31, T37 by mod-30 lattice scan. |  | [paper/beta2-note.md](../paper/beta2-note.md) +15 more |
+| [verify-ladder.js](verify-ladder.js) | LADDER VERIFICATION — census of every tile, split into Chris's two columns: "new" = the… |  | [paper/beta2-note.md](../paper/beta2-note.md) +17 more |
 | [whatmadeit.js](whatmadeit.js) | What actually produces the new maximum gap at each fold? |  | [research/history/staging/custody-embed-migration.md](history/staging/custody-embed-migration.md), [research/history/staging/embed-backlog-0829.md](history/staging/embed-backlog-0829.md), [research/history/staging/qc-scripts-S3.md](history/staging/qc-scripts-S3.md) |
 | [xchan-at29-01-segmented.js](xchan-at29-01-segmented.js) | XCHAN-AT29 01 — THE SEGMENTED MIXED SUPER-W TRIPLE CENSUS, AND @29 |  | [research/G2-STATE.md](G2-STATE.md) +11 more |
 | [xchan-at37-01-census.js](xchan-at37-01-census.js) | THE @37 X-CHANNEL CENSUS — THE PRE-REGISTERED BLIND TEST OF THE OFFSET FAMILY |  | [research/history/CHANGELOG.md](history/CHANGELOG.md) +12 more |
@@ -694,7 +695,7 @@ record their disposition. An uncited script need not contain a valid result.
 | [zonegap-01.js](zonegap-01.js) | ZONEGAP 01 — Z2(p): THE LARGEST GAP BETWEEN CONSECUTIVE TWIN PAIRS IN THE ZONE (p, p'^2),… | `research/ZONE-POSTULATE.md` | [TODO.md](../TODO.md) +42 more |
 | [zonegap-02-reduction.js](zonegap-02-reduction.js) | ZONEGAP 02 — THE Z2 REDUCTION, VERIFIED: THE CERTIFICATION IDENTITY, THE CHAIN'S ARITHMETIC,… |  | [research/history/CHANGELOG.md](history/CHANGELOG.md) +20 more |
 | [zonegap-03-model.js](zonegap-03-model.js) | ZONEGAP 03 — THE STAIRCASE-AWARE MODEL: Z2(p) = env(p) + D(p), AND D IS |  | [research/IMPORT-MAP.md](IMPORT-MAP.md) +20 more |
-| [zonegap-04-sweep-1e12.js](zonegap-04-sweep-1e12.js) | ZONEGAP 04 — THE STAGE-3 SWEEP AT X = 1e12: THE SCORING DOCUMENT FOR THE SEALED… |  | [research/data-reuse-audit.md](data-reuse-audit.md) +5 more |
+| [zonegap-04-sweep-1e12.js](zonegap-04-sweep-1e12.js) | ZONEGAP 04 — THE STAGE-3 SWEEP AT X = 1e12: THE SCORING DOCUMENT FOR THE SEALED… |  | [paper/two-class-jacobsthal.md](../paper/two-class-jacobsthal.md) +6 more |
 
 ### sift (2)
 
@@ -714,7 +715,7 @@ record their disposition. An uncited script need not contain a valid result.
 
 | script | title | companion prose | cited by |
 |---|---|---|---|
-| [two-class-lower-bounds.js](two-class-lower-bounds.js) | TWO-CLASS LOWER BOUNDS: how large can G2(x#) be FORCED? | `research/two-class-lower-bounds.md` | [paper/anchored-note.md](../paper/anchored-note.md) +124 more |
+| [two-class-lower-bounds.js](two-class-lower-bounds.js) | TWO-CLASS LOWER BOUNDS: how large can G2(x#) be FORCED? | `research/two-class-lower-bounds.md` | [paper/anchored-note.md](../paper/anchored-note.md) +125 more |
 
 ### window (2)
 
@@ -767,9 +768,7 @@ march -- 6.16 hours of compute -- was recorded as NEEDS COMPUTE in a wave
 report while its completed log and shard JSONs sat there. **If that directory
 is lost, those results are lost.**
 
-- `~/Files/primeoire-runs/at41/` — 30 file(s)
-- `~/Files/primeoire-runs/chain/` — 5 file(s)
-- `~/Files/primeoire-runs/lemmaV/` — 1 file(s)
+- (directory not present on this machine)
 
 ---
 

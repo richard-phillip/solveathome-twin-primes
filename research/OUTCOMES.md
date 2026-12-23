@@ -2799,6 +2799,79 @@ does not referee every argument in the repository.
 
 ### Fold ledger and the parity table
 
+#### Prime-power subdivision — Self-factor branches and local shtukas
+
+**Question:** Q-prime-power-subdivision.
+**Calibration:** exact arithmetic derivations, Lean-checked finite-height
+and all-depth equivalences, and a derived local geometric realization
+using stated classical Witt-vector and untilt inputs.
+**Established:** at exponent e a divisible flank survives provisionally
+when congruent to its factor p modulo p^e. At odd p the local count is
+(p−2)p^(e−1)+2, with p children per strict parent and one per marked
+parent. At p=2 the exponent-one set is full and from exponent two only
+odd residues survive. CRT gives the product of these counts. Every
+fixed q≥5 survives every rectangle iff both flanks are prime, and any
+rectangle with T≥floor(sqrt(q)) and 2^e>q gives that exact result.
+The common ring Int(Z)[z] with x=c+z and fixed center c carries commuting
+Frobenius lifts z↦z^n. Its specialization at c=p+1 preserves the local
+marked cylinders under the own-prime map. The multiplier
+u_n=(z^(2n)−1)/(z²−1) is a compatible rank-one polynomial cocycle,
+a rational coboundary. Its Witt-vector specialization z↦[a], with
+a^sharp=q−p−1, produces a genuine local shtuka of rank one with no leg
+or a degree-one untilt divisor according to whether q(q−2) is a unit
+or divisible at p. The original untilt evaluation retains the two
+marked valuations; a moving Frobenius evaluation preserves the chosen
+integer value locally.
+**Limit:** the refined inverse limit intersects the natural diagonal
+in exactly the twin set, whose unboundedness remains OPEN. Even the
+new finite rectangles contain arbitrarily large composite candidates.
+An ordinary algebraic Frobenius lift on Spec Z[x,1/(x(x−2))] cannot
+exist by the degree bound for self-maps of the generic thrice-punctured
+line; its p-adic completion admits the local lift. The common integer
+power family fails cross-prime preservation of the local marked sets
+at (p,e,q,n)=(5,2,19,2), and product-local operations lose diagonal
+invariance. The proposed absolute geometric descent, real rescaling
+comparison and all sufficient global twin margins remain OPEN.
+**Evidence:** [owning derivation](prime-power-subdivision.md),
+[standalone Lean module](../lean/Core/PrimePowerSubdivision.lean),
+[bound validation](prime-power-subdivision-validation.js).
+**Reuse/revisit:** use the explicit local maps, marked divisor and
+height-sensitive rectangle. A global payoff requires descent or a
+matched arithmetic estimate for the shared integer evaluation, as in
+equation (14) of the owning note. The scoped open-scheme obstruction
+does not exclude ambient, meromorphic or other absolute constructions.
+
+#### Chiral boundary depth — Carry thresholds and conductor resolution
+
+**Question:** Q-chiral-boundary-depth.
+**Calibration:** exact phase, CRT and finite Fourier identities with
+bounded independent validation of the integer formulas.
+**Established:** the view's signed relative phase for nonzero harmonics
+at A>B is the floor difference K minus t(A−B)/(AB). Negative dot
+products depend on K as well as the half-integer thresholds of that
+fraction. At A=n^e, B=(n−1)^e the first curve is
+t=(n(n−1))^e/(2(n^e−(n−1)^e)); its fixed-e asymptotic is n^(e+1)/(2e).
+The complete-period count for the even modulus M and odd modulus N is
+2 sum_{1≤j<M/2} floor(Nj/M). The p-power harmonics realize the additive
+characters of conductor p^e. For odd p and e≥2 the marked exceptions
+have nonzero Fourier coefficients at every primitive conductor and
+energy 2(p−1)/p^(e+1). The Bost–Connes phase algebra and its local
+transfer give a prior-art match for the one-child subdivision after
+translation back to its marked center. The profinite multiplier λ_p
+equals p times a unit, so the marked affine transfer is a Bost–Connes
+transfer with a unit twist and translation, acts only at p, and commutes
+with other prime updates. A diagonal integer fixed by such a map must
+equal its marked center.
+**Limit:** the first chiral threshold is not an exclusion boundary;
+t=11,n=6 is a negative pair beyond it. Complete CRT and conductor
+statistics give no estimate of the diagonal height-window count.
+**Evidence:** [phase and conductor derivation](chiral-boundary-depth.md),
+[bound validation](prime-power-subdivision-validation.js),
+local phase-view snapshot identified in the chiral note.
+**Reuse/revisit:** use the carry formula and high-conductor coefficients
+when investigating an anchored phase estimate. Match any imported
+dynamical or trace theorem to the actual shifted integer section.
+
 #### Fold-arithmetic-bridge — Aggregate sieve input and certified failure of two tests
 
 **Grade:** DERIVED and independently reviewed identities and bounds;
@@ -2879,6 +2952,10 @@ responsible for the closure. Dates identify the recorded checks.
 
 | route | verdict | why, in one clause | closed | record |
 |---|---|---|---|---|
+| algebraic Frobenius self-map of the strict twin-open scheme Spec Z[x,1/(x(x−2))] | REFUTED at that scheme | a nonconstant self-map of its characteristic-zero thrice-punctured projective line has degree at most one by Hurwitz, and specialization cannot produce degree-p Frobenius; its p-adic completion does admit a local lift | 2026-12-23 | [prime-power-subdivision.md](prime-power-subdivision.md) §6 |
+| preservation of every local admissible cylinder under all exponents of the common centered-power action | REFUTED | the actual twin pair (17,19) survives at p=5,e=2, but exponent 2 with center 6 sends its upper flank to 175, rejected modulo 25 | 2026-12-23 | [prime-power-subdivision.md](prime-power-subdivision.md) §6, [validation](prime-power-subdivision-validation.js) |
+| preservation of the entire natural diagonal by prime-local affine depth embeddings | REFUTED at those embeddings | unchanged coordinates force the image integer to equal the input q; the changed p coordinate then forces q to equal its marked center. The common fixed-section incidence at distinct primes is a twin-pair reformulation | 2026-12-23 | [chiral-boundary-depth.md](chiral-boundary-depth.md) §4.2, [validation](prime-power-subdivision-validation.js) |
+| the first chiral half-phase threshold as an exclusion boundary for negative phase pairs | REFUTED | t=11,n=6 is live and has fractional-part difference 19/30 despite 2t<n(n−1); the floor-difference carry controls the sign at every threshold | 2026-12-23 | [chiral-boundary-depth.md](chiral-boundary-depth.md) §1, [validation](prime-power-subdivision-validation.js) |
 | separating the four endpoint classes of the (D1) weight as a route to the 7/400 block saving | CLOSED, class-uniform | the four classes collapse to 2e(varsigma R/(cm))[cos(delta R/(cm)) - cos(delta S/(cm))], so the corpus's inflation factor f = min(1,v0) is the size of the DIFFERENCE of two endpoint weights: the split is free exactly at the binding band (v0 = 1) and costs v0^(-2) away from it, so no class carries the deficit alone | 2026-09-16 | return #714; job1506-D1-obligation-dossier.md sections 3 and 7 |
 | replacing the weight's variation by an l^2 / Parseval norm inside (6)+(7) | REFUTED at the corpus's own lines | (7)'s t != 0 branch bounds the weight by its variation and the Dirichlet l^1, not by a t-sum of the weight, so Parseval has no insertion point there; the substitution moves the block exponent from 407/400 to 519/400, i.e. it pays the factor instead of winning it | 2026-09-16 | return #714; job1506-D1-obligation-dossier.md section 5 |
 | improving the Weil input relative to G, or imposing G <= x^gamma | REFUTED for this chain | a G-relative gain is identically zero because the gcd averages (8)-(9) are flat in the exponent, and a cap G <= x^gamma is worth at most 1/400 on the A-piece, seven times short of 7/400 | 2026-09-16 | return #714; job1506-D1-obligation-dossier.md section 5 |

@@ -41,6 +41,7 @@ history of a specific claim.
 | the question | read, in this order |
 |---|---|
 | what to give the core handler so agents can continue | [RESEARCH-EXECUTION.md](RESEARCH-EXECUTION.md); reviewed closeout, candidate next obligations, ownership, checkpoints and acceptance |
+| how width and prime-power depth interact with local shtukas and the phase boundary | [prime-power-subdivision.md](prime-power-subdivision.md), [chiral-boundary-depth.md](chiral-boundary-depth.md), [validator](prime-power-subdivision-validation.js); exact rectangles, marked cylinders, conductor and local Frobenius comparison; absolute descent OPEN |
 | how an incoming research agent should start without loading the entire corpus | [AGENT-START.md](AGENT-START.md), then [RESEARCH-HANDOFF.md](RESEARCH-HANDOFF.md) sections 1–3 and the assigned lane |
 | whether the shifted-Mobius source keeps its moving cutoff and what explicit error tolerance suffices | [moving-cutoff-parity.md](moving-cutoff-parity.md), [validator](moving-cutoff-validation.js); source counterexample, dyadic repair, exact centered discrepancy and OPEN arithmetic estimate |
 | whether joint prime-partner/complement completion supplies a new estimate | [joint-correction-source-audit.md](joint-correction-source-audit.md), [validator](joint-correction-validation.js); prior-art matches, short Vaughan reconstruction, selected-branch control and remaining arithmetic |
