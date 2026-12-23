@@ -614,6 +614,21 @@ shtuka specialization in §5.1 is a mathematical derivation from the
 cited geometric theorems; those inputs have not been formalized in this
 module.
 
+Fresh-clone validation was completed against the pinned upstream baseline
+and the local research commit. The new validator's embedded output
+reproduced, the Lean package built, and `git diff --check` passed.
+`node research/qc/selftest.js` passed all 58 positive fixtures and 47
+controls. The full `node research/audit-numbers.js` audit passed 251 of
+251 checks in 626.6 seconds of reported wall time. These are routine
+repository validations in addition to the 0.7-second bounded research
+validator; they do not establish an arithmetic lower bound. The
+`node research/qc.js --index --strict` gate returned 202 whole-corpus
+findings in the public mirror. Its five selected baseline checks returned
+identical totals (157) before and after, and the follow-up filtered check
+found zero findings naming the new research notes or validator. The
+generated indexes are current. Independent mathematical review remains
+PENDING.
+
 Sources were searched in the conventions of local shtukas, shtukas over
 Spec Z, Λ-ring Frobenius lifts, binomial rings and Mahler expansions.
 The constructions of Borger, Elliott and Mahler supply the known
