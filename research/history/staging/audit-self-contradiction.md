@@ -855,10 +855,10 @@ positives, because the file has already asserted the two lists are the same
 thing. `maxgap-law.md`:63-85 and `gate-multiplies.md`:533-537 are two more
 custody blocks this would police for free.
 
-**(f) A band or centre claim against its own list — NEW, small.** Finding 18 is
+**(f) A band or center claim against its own list — NEW, small.** Finding 18 is
 "It is **flat, near 0.8**, over the whole range" over a list running 0.36 to
 0.87. Not a direction claim, so (a) misses it by construction. The test is
-different and just as easy: extract a stated centre (`near X`, `about X`, `flat
+different and just as easy: extract a stated center (`near X`, `about X`, `flat
 at X`) or band (`X to Y`) and check that the adjacent list actually falls inside
 it. This shape also covers finding 11 (`variance-note.md`'s lever arm) and the
 `natal-cap-10`-style "0.2 to 0.6%" band that this corpus has already been

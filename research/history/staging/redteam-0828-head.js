@@ -18,7 +18,7 @@
 //         require, and what the N4 plateau would need of beta*CV^2 at height.
 //  SEC 3  MOD-30 with per-class marginals subtracted first (repo rule):
 //         h - R_cop = sum_c w_c (h_c - R_c) + sum_c (w_c - v_c) R_c.
-//  SEC 4  LEFT/RIGHT, model-free: prime counts at centre-distance +s and -s
+//  SEC 4  LEFT/RIGHT, model-free: prime counts at center-distance +s and -s
 //         around every twin pair in [1e7,1e8).
 //  SEC 5  HL from scratch: psi, 3*P5, rho(t,g) from nu_q of the two tuples,
 //         W(g), kappa fixed by the identity, Delta_HL, and its error bars.
@@ -276,7 +276,7 @@ console.log('SEC 3 — MOD-30 WITH PER-CLASS MARGINALS SUBTRACTED FIRST (repo ru
 console.log('');
 
 // ---------------------------------------------------------------------------
-console.log('SEC 4 — LEFT/RIGHT AROUND A TWIN PAIR, model-free: primes at centre-distance +s and -s');
+console.log('SEC 4 — LEFT/RIGHT AROUND A TWIN PAIR, model-free: primes at center-distance +s and -s');
 {
   const MARG = 200, LO = 1e7, HI = 1e8;
   const cntUp = new Float64Array(MARG + 2), cntDn = new Float64Array(MARG + 2);
@@ -302,8 +302,8 @@ console.log('SEC 4 — LEFT/RIGHT AROUND A TWIN PAIR, model-free: primes at cent
       }
     }
   }
-  console.log(`  ${nPairs} twin pairs in [1e7,1e8); m = a+1 is the pair centre; only odd s can hold a prime`);
-  console.log('  cumulative primes per pair above vs below the centre:');
+  console.log(`  ${nPairs} twin pairs in [1e7,1e8); m = a+1 is the pair center; only odd s can hold a prime`);
+  console.log('  cumulative primes per pair above vs below the center:');
   let up = 0, dn = 0;
   for (let s = 1; s <= MARG; s += 2) {
     up += cntUp[s] / nPairs; dn += cntDn[s] / nPairs;
@@ -632,9 +632,9 @@ if (failures > 0) process.exitCode = 1;
 //   bound 2 (TV*30) is NOT an upper bound on a mean shift: mass moved from h = 2 to h = 302 shifts the
 //   mean by 300 and leaves the mod-30 histogram unchanged. The class-reweighting term above is the bound.
 //
-// SEC 4 — LEFT/RIGHT AROUND A TWIN PAIR, model-free: primes at centre-distance +s and -s
-//   381332 twin pairs in [1e7,1e8); m = a+1 is the pair centre; only odd s can hold a prime
-//   cumulative primes per pair above vs below the centre:
+// SEC 4 — LEFT/RIGHT AROUND A TWIN PAIR, model-free: primes at center-distance +s and -s
+//   381332 twin pairs in [1e7,1e8); m = a+1 is the pair center; only odd s can hold a prime
+//   cumulative primes per pair above vs below the center:
 //     s <=   1: up 1.0000  down 1.0000  difference 0.0000  (Poisson sd 0.0023, so 0.00 sd)
 //     s <=  29: up 2.3957  down 2.3959  difference -0.0002  (Poisson sd 0.0035, so -0.05 sd)
 //     s <=  59: up 4.0361  down 4.0391  difference -0.0030  (Poisson sd 0.0046, so -0.65 sd)
@@ -727,7 +727,7 @@ if (failures > 0) process.exitCode = 1;
 //    is not an upper bound on a mean shift at all.
 //
 // 4. THE LEFT-HEAVINESS IS BINNING, MEASURED DIRECTLY. Primes per pair at
-//    centre-distance +s and -s over 381,332 pairs: 11.9752 up against 11.9807
+//    center-distance +s and -s over 381,332 pairs: 11.9752 up against 11.9807
 //    down out to s = 199, a 0.70 Poisson sd difference. No HL input needed.
 //
 // 5. THE HL MACHINERY REPRODUCES. An independent implementation of psi and rho

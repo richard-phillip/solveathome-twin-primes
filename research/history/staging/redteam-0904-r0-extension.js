@@ -41,7 +41,7 @@
 // C. PROPOSITION A AGAINST TAO'S OWN EXAMPLES, AND ITS CONVERSE'S FALSIFIER.
 //    k = 2 hull test, exact: for a subset S of the four corners of {-1,+1}^2,
 //    the origin lies in conv(S) iff |S| >= 3 (any three corners of a square
-//    contain its centre) or S contains an antipodal pair. Checked here against
+//    contain its center) or S contains an antipodal pair. Checked here against
 //    Tao 2014 Examples 2 and 3 as transcribed at source, against the
 //    one-coordinate-confined property that derive-0904 flags as the scope
 //    slip, and against a confined-rough property whose further condition R
@@ -119,7 +119,7 @@ console.log('\n--- C: k=2 hull test on named properties (exact corner rule) ---'
 const CORNERS=[[1,1],[1,-1],[-1,1],[-1,-1]];
 function key(e){return e.join(',')}
 function hullHasOrigin(S){
-  if(S.length>=3) return true;                     // any 3 corners of a square contain its centre
+  if(S.length>=3) return true;                     // any 3 corners of a square contain its center
   if(S.length===2) return S[0][0]===-S[1][0] && S[0][1]===-S[1][1];
   return false;
 }

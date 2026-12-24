@@ -78,7 +78,7 @@ Fix s = 3.0 (the measured family; any s > 1 + √e = 2.6487 gives M > 0), a
 prime z, W = P(z), D = z^s, the divisor-pair lattice (block, d₁, d₂) with
 q = [d₁, d₂], w = ε μ(d₁)μ(d₂) ∈ {±1}, c the CRT class, n the term count and
 M = Σ w/q > 0 (`rho-maximal-law.md` §1). The potential ρ(y) = Σ_j w_j
-ψ((y − c_j)/q_j), the centred ρ̃ = ρ + M/2, and for a window H the certificate
+ψ((y − c_j)/q_j), the centerd ρ̃ = ρ + M/2, and for a window H the certificate
 
     T(x) = H·M + R_H(x),      R_H(x) = ρ(x) − ρ(x + H),
 

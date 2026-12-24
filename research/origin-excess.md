@@ -556,7 +556,7 @@ three fail, and the three failure modes are worth keeping separate.
 
 The palindrome σ(r) = W − 2 − r is an involution on the slot set, and it maps
 [0,S) onto the interval immediately *below* 0 in the periodic tile. So the
-"fused" head-plus-mirror window is one centred window of width 2S about the point
+"fused" head-plus-mirror window is one centerd window of width 2S about the point
 −1, and its count is exactly twice the head's. Sample size and count double
 together and the ratio to the mean is unchanged.
 
@@ -750,7 +750,7 @@ survives §7's one question.
     measured maximum 1.372 is near the ceiling, not a small sample. §6.
 12. **REFUTED.** The mirror is not an independent origin observation. σ(r) =
     W − 2 − r maps [0,S) onto the interval below 0, so head + mirror is one
-    centred window of width 2S with exactly twice the count. Ratio to the mean
+    centerd window of width 2S with exactly twice the count. Ratio to the mean
     unchanged, at every (x,S) tested. §7 G1.
 13. **REFUTED, with a mechanism, plus a small positive.** Abutting windows in the
     row ensemble are negatively correlated at −0.39 to −0.45, an independent

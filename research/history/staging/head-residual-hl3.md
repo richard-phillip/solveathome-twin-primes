@@ -243,7 +243,7 @@ t = 32 are both live and carry large rho, so they subtract about three units
 from the right column's first shell. The sibling's sentence "the asymmetry is
 the mechanism naming itself" is withdrawn there. The symmetry also holds
 without HL: measured over 381,332 pairs, the prime count per pair at
-centre-distance +s and -s agrees to 0.70 Poisson sd out to s = 199, 11.9752
+center-distance +s and -s agrees to 0.70 Poisson sd out to s = 199, 11.9752
 against 11.9807 [MEASURED, `redteam-0828-head.js`, no model].
 
 **The "two live positions" bracket is the d = 0, 2 term of this expansion, and

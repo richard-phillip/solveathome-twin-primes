@@ -70,9 +70,9 @@ excluded set solves
 $$
  i(i+2)+b_p=0\pmod p.
 $$
-When the two roots exist at an odd prime, they have centre $-1$ and
+When the two roots exist at an odd prime, they have center $-1$ and
 separation depending on $b_p$. Our excluded pair
-$\{a_p,a_p-2\}$ has a moving centre and a fixed separation. Thus [KK,
+$\{a_p,a_p-2\}$ has a moving center and a fixed separation. Thus [KK,
 Theorem 1] is not itself a theorem about $G_2$. Sections 4--7 below
 adapt its proof architecture to this specific pair.
 

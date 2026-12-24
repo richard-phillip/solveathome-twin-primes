@@ -215,7 +215,7 @@ const bAm = mean(bA), bAs = sd(bA);
   log('  data ' + F(dM, 4) + ' vs null ' + F(nMm, 4) + ' +- ' + F(nMs, 4) + '  =>  deficit ' +
       F(100 * (1 - dM / nMm), 2) + '%, z = ' + F((dM - nMm) / nMs, 2) +
       ', MC tail ' + nM.filter(v => v <= dM).length + '/' + BIG + '.');
-  log('  null height marginals mu(ln e), bin centres ' + F(LO + W / 2, 1) + '..' + F(HI - W / 2, 1) + ':');
+  log('  null height marginals mu(ln e), bin centers ' + F(LO + W / 2, 1) + '..' + F(HI - W / 2, 1) + ':');
   log('    ' + mu.map(m => F(m, 3)).join(' '));
 }
 log('');
@@ -304,7 +304,7 @@ log('done in ' + F((Date.now() - T0) / 1000, 1) + ' s');
 //   at its height, 15 bins in ln e, before pooling — the repo's rule that a
 //   pooled test subtracts per-unit marginals first).
 //   data 0.9413 vs null 1.0014 +- 0.0180  =>  deficit 6.01%, z = -3.33, MC tail 1/5000.
-//   null height marginals mu(ln e), bin centres 10.2..37.8:
+//   null height marginals mu(ln e), bin centers 10.2..37.8:
 //     0.998 0.992 0.990 0.985 0.985 0.986 0.985 0.985 0.987 0.985 0.986 0.987 0.988 0.989 0.989
 //
 // R1 (window robustness — WLO = 1e4 is a choice; the deficit must not be it):

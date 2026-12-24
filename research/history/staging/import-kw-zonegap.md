@@ -158,7 +158,7 @@ many exceptions (§2), so the conditional statement is not even the postulate.
 data — trend curves as reference shapes for the measured envelope, exactly
 as `zonegap-01.js` already used the E-form as an estimator control; (b)
 PRIOR-SETTING — sealed prereg bands for the next sweep's staircase-correction
-model may be centred on KW forms (a prereg band is a bet, not a premise);
+model may be centerd on KW forms (a prereg band is a bet, not a premise);
 (c) GUARD DUTY — the ceiling as a falsifiable published guard on our
 measurements (a breach would be publishable AGAINST them; non-breach claims
 nothing); (d) PRIOR-ART/ANCHORING — the owning convention for the envelope's

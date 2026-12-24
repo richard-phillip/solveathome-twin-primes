@@ -61,7 +61,7 @@ choosing `a_p` per prime and deleting `{a_p, a_p − 2}`. Re-derived: `x + i` is
 twin start iff `(x+i, N) = (x+i+2, N) = 1`, so `i` is killed iff
 `i ≡ −x` or `i ≡ −x−2 (mod p)`, and CRT makes `a_p = −x mod p` free. The report
 uses it correctly, and correctly says in §1b that `j_f` at `f = x(x+2)` is a
-**different object** (fixed centre, varying separation) and is not being invoked.
+**different object** (fixed center, varying separation) and is not being invoked.
 
 ### 2b. Corollary 1 sees `Ω_p` only through `|Ω_p|` — verified at the source
 

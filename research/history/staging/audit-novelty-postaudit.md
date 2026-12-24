@@ -70,7 +70,7 @@ against ξ = log³p, binned exactly the way our attack binned them:
 
 Our `research/ZONE-POSTULATE.md`:138 records **"max A = (0.49 ± 0.09)·ln³v per
 decade, flat over nine decades, band 0.321 to 0.571 with no trend."** Kourbatov's
-four published slopes sit inside our band, centred on our central value.
+four published slopes sit inside our band, centerd on our central value.
 
 **The consequential part is not the priority, it is the trend.** Immediately
 under his table Kourbatov writes, verbatim:

@@ -91,7 +91,7 @@ the per-opener probability is `V2(K) - 2 V2(K) U(K) + V2(nR)`, which is
 **Two variants, because the note prices `E` against the corrected main term.**
 The naive product carries the fundamental-lemma bias `omega(u) e^gamma` per
 member, 26% at the depths in play (`attack-roughpair-error.md` §2), so a null
-centred on `Xnaive` and scored against `Xcorr` would be reporting that bias and
+centerd on `Xnaive` and scored against `Xcorr` would be reporting that bias and
 not the dispersion. The two variants are run and both are reported:
 
 - **N1 (uncalibrated):** `p = Xnaive/C`, scored as `E = X_null - Xcorr`.

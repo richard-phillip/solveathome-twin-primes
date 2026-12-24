@@ -338,7 +338,7 @@ Consequences differ per file and none is fatal:
   bounds stand** — they were simply found by a far weaker search than the file
   claims. No embedded OUTPUT.
 - **`fold-profile-13-hotspot-sweep.js`** — the three control rows in its
-  embedded OUTPUT share ~5196 centres, so they are not the independent draws the
+  embedded OUTPUT share ~5196 centers, so they are not the independent draws the
   table implies. Per-row statistics are not degenerate.
 - **`attack-theta-margin.js`** — ~10,960 draws before the first revisit, so its
   embedded run never reused a state. The stream simply is not the LCG the code

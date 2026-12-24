@@ -154,9 +154,9 @@
      * Only the axes at ODD multiples of p#/2 are drawn. Reflection about 0 is
      * r -> -r and reflection about p#/2 is r -> p# - r, which are the same map
      * mod p#: one symmetry, whose two fixed points sit half a period apart.
-     * The centre one folds a tile onto itself. The one at the boundary folds a
+     * The center one folds a tile onto itself. The one at the boundary folds a
      * tile onto its neighbour, which is forced by periodicity and shows
-     * nothing the centre does not.
+     * nothing the center does not.
      *
      * No labels on either: at the 5-tile they repeat every fifteen positions
      * and the text collides into noise. The key below the canvas names them.

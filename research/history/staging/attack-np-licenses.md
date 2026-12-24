@@ -138,9 +138,9 @@ ARGUMENT — and they are different problems.** `A + c` with
 `n` iff `(n+1)² ≡ 1 − c (mod p)`: a fibre `{−1 ± √(1−c)}` of size **2, 1 or 0**
 according as `1−c` is a non-zero residue, zero, or a non-residue mod `p`, with the
 **same** `c` shared by every prime. That is the Kalmynin–Konyagin shape
-(`research/covering-dive.md` §4.2: *"fixed centre, varying separation"*), not
+(`research/covering-dive.md` §4.2: *"fixed center, varying separation"*), not
 ours. Our shift acts on the argument, giving `{a_p, a_p−2}` — a fibre of size 2
-at **every** odd prime, free centre, separation locked.
+at **every** odd prime, free center, separation locked.
 
 **These are not two descriptions of one optimum. [VERIFIED]** Run in this session:
 
@@ -184,7 +184,7 @@ Printed p. 1, quoted exactly and in full, because the corpus quotes it truncated
 > conjecture.
 
 Classes **fixed** at `{0, 2}` with `A` a **free** interval is, by the same CRT
-collapse as our §1, exactly free centre with separation locked at 2. **This is our
+collapse as our §1, exactly free center with separation locked at 2. **This is our
 system, and it is the only place in the thesis where it is.** `twin` occurs
 **exactly three times** in the whole 9,046-line extraction — once here and twice in
 the p. 12 remark. There is no third mention, no bound, no data, no construction.

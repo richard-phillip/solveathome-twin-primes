@@ -69,8 +69,8 @@ which is the entire proof of Theorem 1.
 ### 1b. Their object and ours are different, and that has not changed
 
 `j_f` shifts the **value**: the fibre at `f = x(x+2)` is `{−1 ± √(1−x_p)}`,
-centre fixed at `−1`, separation varying. `G₂` shifts the **argument**: the pair
-is `{a_p, a_p − 2}`, centre varying, separation fixed at 2. One may not apply
+center fixed at `−1`, separation varying. `G₂` shifts the **argument**: the pair
+is `{a_p, a_p − 2}`, center varying, separation fixed at 2. One may not apply
 Theorem 1 at `f = x(x+2)` and read off a `G₂` bound, and
 `lit-pdf-kalmynin-konyagin.md` §2 says so correctly. **Nothing below disturbs
 that verdict.** What is transferred is the **method** — the bands, the

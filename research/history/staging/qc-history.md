@@ -419,7 +419,7 @@ the 16 grep hits in this file and 5 of the 12 in G2-STATE.
 | line | class | offending text | disposition |
 |---|---|---|---|
 | 31 | REWORD | "and so do the briefing's three pilot numbers 1.191, 1.282, 1.801" | "and so do the three pilot numbers on record, 1.191, 1.282, 1.801" |
-| 50-53 | REWORD | "The briefing's +0.19 is an unlucky-low draw from a distribution centred on +0.26" | "The +0.19 on record is an unlucky-low draw from a distribution centred on +0.26; the window [5, 37] sits near the bottom of it." Both following sentences (the distribution mean at matched width; 1.610 → 1.539) are current and stay. |
+| 50-53 | REWORD | "The briefing's +0.19 is an unlucky-low draw from a distribution centerd on +0.26" | "The +0.19 on record is an unlucky-low draw from a distribution centerd on +0.26; the window [5, 37] sits near the bottom of it." Both following sentences (the distribution mean at matched width; 1.610 → 1.539) are current and stay. |
 | 144 | REWORD | "which is the briefing's doubt (c)" | delete the clause |
 | 177 | REWORD | "Chris's ~1.6 survives; the route to it in the briefing does not." | "Chris's ~1.6 survives; the bias-transfer route to it does not." (The route being rejected is a fact; that a briefing proposed it is not.) |
 | 206 | REWORD | "Two corrections to how the margin is being read, then the number." | "Two things about how the margin must be read, then the number." |

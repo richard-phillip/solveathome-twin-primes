@@ -39,7 +39,7 @@
 //   k(p)       the zone's pair count.
 //   seam       a multiple of the previous primorial (GLOSSARY.md "Seam").
 //   stratum    the interval [x^2, 2x^2] (GLOSSARY.md "Stratum (fossil)").
-//   mirror     sigma(s) = x# - 2 - s; centre (x# - 2)/2 (GLOSSARY.md "Mirror").
+//   mirror     sigma(s) = x# - 2 - s; center (x# - 2)/2 (GLOSSARY.md "Mirror").
 //
 // WIDTH AUDIT. Sections A and B: zone arithmetic to 83^2 = 6889, exact in
 // doubles. Tile positions and primorials from 23# up exceed 2^53 and are
@@ -237,7 +237,7 @@ for (let i = 0; i < 14; i++) {
   let st = 1n; while (!isSlot((partner + st) % P, x)) st++;
   need(st === BigInt(z.G2), `x=${x}: next slot above the mirror partner is +${st}, not +${z.G2}`);
   need(partner >= pos, `x=${x}: mirror partner below the reported least attaining position`);
-  const centre = (P - 2n) / 2n, dMir = pos > centre ? pos - centre : centre - pos;
+  const center = (P - 2n) / 2n, dMir = pos > center ? pos - center : center - pos;
   const fPos = Number(pos) / Number(P), fSeam = Number(dSeam) / Number(Sprev);
   SEAMD.push({ x, fSeam });
   log('  ' + String(x).padEnd(4) + pos.toString().padEnd(20) + String(mult).padEnd(6) +

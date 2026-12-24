@@ -4388,8 +4388,8 @@ an interval it is the Jacobsthal problem. Ours supplies two at locked separation
 2. The two-class setting is his **Problem 2** (p. 1), about which he proves
 nothing computational. (iii) His twin instance `A + c` with `A = {n(n+2)}`
 shifts the **value**, giving the fibre `{−1 ± √(1−c)}`, which is the
-Kalmynin–Konyagin shape of fixed centre and varying separation; ours shifts the
-**argument**, giving free centre and separation locked at 2. **These are
+Kalmynin–Konyagin shape of fixed center and varying separation; ours shifts the
+**argument**, giving free center and separation locked at 2. **These are
 numerically different problems**: the value-shift maximum is **17 against our 11
 at x = 5** and **65 against our 41 at x = 11**, while the argument-shift column
 reproduces **A144311** exactly, which is the calibration.
@@ -6858,7 +6858,7 @@ round slip but fixed only one of the three occurrences.)
 0.321 to 0.571 with no trend."** The flatness is RETRACTED. Kourbatov, J.
 Integer Seq. 16 (2013) 13.5.2 = arXiv:1301.2242, Table 1 gives four published
 slopes for exactly this object -- 0.4576, 0.4756, 0.5203, 0.5628 below 10^6,
-10^9, 10^12, 10^15 -- which sit inside our band and centre on our value, so the
+10^9, 10^12, 10^15 -- which sit inside our band and center on our value, so the
 measurement replicates. They also rise monotonically over the decades we called
 flat, and he writes directly under the table: "record gaps between k-tuples
 farther from zero have a steeper trendline ... This is not a

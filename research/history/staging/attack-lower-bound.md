@@ -417,8 +417,8 @@ At `f = x(x+2)`: `ℓ_f = 2`, `h_f = 0`, and `M(f) = 2`, giving **exactly**
 `y(ln y)³(lll y)²/(ll y)⁴`. So the right-hand side is a theorem, not a template.
 
 **Only the left-hand side is INFERRED.** `j_f` shifts the **value** — the fibre
-is `{−1 ± √(1−x_p)}`, centre fixed at −1, separation varying — and `G₂` shifts
-the **argument** — pairs `{a_p, a_p−2}`, centre varying, separation fixed at 2.
+is `{−1 ± √(1−x_p)}`, center fixed at −1, separation varying — and `G₂` shifts
+the **argument** — pairs `{a_p, a_p−2}`, center varying, separation fixed at 2.
 Two different families of 2-element sets, coinciding only at `x_p = 0`. One may
 not apply Theorem 1 at `f = x(x+2)` and read off a `G₂` bound. That verdict is
 already in the corpus at `lit-pdf-kalmynin-konyagin.md` §2 and this attack does

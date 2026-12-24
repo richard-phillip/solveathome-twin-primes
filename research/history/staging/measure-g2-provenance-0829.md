@@ -191,7 +191,7 @@ Three things hold that reading down.
   produce is a residual near +6.58: their largest are +2.96 (h₂ at x = 47) and
   +2.40 (h at x = 71).
 - c₂′ drifts upward (`Q-c2prime-drift`, PARTIAL), so a trailing forecast
-  under-predicts by construction. The post-37 G₂ rows centre above zero (+0.65,
+  under-predicts by construction. The post-37 G₂ rows center above zero (+0.65,
   +0.07, −0.13, +0.47, +0.05, −0.26, +0.50, +1.00, +0.59, +0.97). The size of
   that effect is computable, and the red team computed it: the seven-term window
   has mean 0.4653 and sd 0.0196, the ten post-37 levels have mean 0.5118 and sd

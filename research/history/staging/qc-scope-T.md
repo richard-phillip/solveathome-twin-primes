@@ -724,7 +724,7 @@ Recorded so the next pass does not spend the same time.
   all carry "VERIFIED 40 of 40, over five folds and m ≤ 8", and §5a step 2 carries the
   unproven clause in terms ("No straddling window ever beats a single-copy one").
   Wave 3's D-1 fix held.
-- **The Poisson law's 476 to 633.** Carried at both ends and with its centre at all
+- **The Poisson law's 476 to 633.** Carried at both ends and with its center at all
   three U-FRAME sites (§4, §6a, §7 item 3). Wave 4's 475→476 fix landed.
 - **`Lgrowth.js`'s stale prohibition.** `U-FRAME.md` §8 now reads "`research/Lgrowth.js`
   **was corrected on 2026-08-16 and may be quoted**", with the bug and its fix
@@ -736,8 +736,8 @@ Recorded so the next pass does not spend the same time.
   regenerate the *census* ladder (D, seams, survivors) and not §§2/4/5's fold ladders
   or max-gap forensics, and no other script does. **The claim stands.**
 - **OBSERVATIONS §1a's "no mention anywhere in `research/` or `paper/` as of
-  2026-08-15"** for the mirror-centre pair. Grepped `p#/2`, "mirror centre", "cousin
-  slot" and "centre pair" over `research/*.md`, `paper/*.md`, `README.md`, `TODO.md`
+  2026-08-15"** for the mirror-center pair. Grepped `p#/2`, "mirror center", "cousin
+  slot" and "center pair" over `research/*.md`, `paper/*.md`, `README.md`, `TODO.md`
   and `GLOSSARY.md`: `OBSERVATIONS.md` is the only file. The known positive for the
   pattern is `OBSERVATIONS.md` itself, so the zero is meaningful. **The claim stands.**
 - **OBSERVATIONS §7's Mertens crossing.** "2·Σ_{7≤q≤U} 1/q … is 0.931 through q = 23

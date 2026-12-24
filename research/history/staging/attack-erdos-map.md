@@ -233,7 +233,7 @@ Using `research/SEARCH-CONVENTIONS.md` §1's owning conventions.
 |---|---|---|---|
 | **#687 / #970** | **one**, `a_p` | free | `a_p` |
 | **#689** | **one**, `a_p` | free | `a_p`; the **2** is a covering *multiplicity*, each integer hit twice |
-| **our `G2`** | **two**, `{a_p, a_p − 2}` | free centre, **separation locked at 2** | `a_p` |
+| **our `G2`** | **two**, `{a_p, a_p − 2}` | free center, **separation locked at 2** | `a_p` |
 | paired Jacobsthal `h₂` | **two**, independent | both free | both |
 
 - **Against #687/#970:** `G2` deletes twice as much per prime. Sifting dimension
@@ -523,7 +523,7 @@ instances are `f(x) = x` and `f(x) = x⁵ − x + 5r`. The instantiation at
 
 The instantiation is nonetheless **correct**: `(f(m), n) = 1` with `f = x(x+2)`
 is exactly `m` and `m+2` both coprime to `n`, so `g_f(x#) = G2(x#)` on the nose,
-and the free centre comes from translating the window (CRT). The defect is
+and the free center comes from translating the window (CRT). The defect is
 attribution, not mathematics. Two fixes needed:
 
 1. The `g_f` half of that cell is our reading of Foo's definition, not Foo's
@@ -539,7 +539,7 @@ attribution, not mathematics. Two fixes needed:
 ### 5.2 Paseman's 2012 answer contains our CRT lemma, and the corpus does not cite it
 
 `research/two-class-lower-bounds.md` §1 proves, PROVEN (elementary, CRT), that the
-free-centre form of the pair is equivalent to the fixed form. Paseman's accepted
+free-center form of the pair is equivalent to the fixed form. Paseman's accepted
 answer at MO 88323, read at source, states it:
 
 > I believe (and it should be easily confirmed), that if one were to take just one

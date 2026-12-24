@@ -77,7 +77,7 @@ independent big-integer primorial arithmetic (no repo script used):
 | `c₂′` mean, sd, cv | 0.4814, 0.0490, 10.2% | 0.4814, 0.0490, 10.2% | exact |
 | `m·lnD` at x = 41 | 1065.7 | 1065.7 (`:502`) | exact |
 | window low | **475.6 → 476** | 476 | exact |
-| window centre | **513.0 → 513** | 513 | exact |
+| window center | **513.0 → 513** | 513 | exact |
 | window high | **633.0 → 633** | 633 | exact |
 | outlier branch (median `c₂′` over x ≤ 31 = 0.4577) | **487.7 → 488** | 488 (`:514`) | exact |
 | level-shift branch | 633 | 633 | exact |
@@ -155,7 +155,7 @@ I do not claim more than that; what is outside the noise is the **one-class
 channel's consistent 18% underprediction** (see §5).
 
 **Estimator spread.** The reasonable estimators span **606 to 664** at 43# and
-**708 to 773** at 47#. My centre carries roughly ±5% model uncertainty on top of
+**708 to 773** at 47#. My center carries roughly ±5% model uncertainty on top of
 the ~10% sampling scatter. Stated in advance so it cannot be claimed afterwards.
 
 **A methodological note on the window.** The corpus's "range of `c₂′`" basis is
@@ -189,9 +189,9 @@ multiples of 6, the decision points are exact integers:
 - **Split one each.** Unresolved. `p = 0.024` for the weaker "top 3 of 11 among
   the last 4" statement. **Report it as unresolved; do not spin it.**
 
-My centre (630, 720) sits just *below* both thresholds, so I am predicting **"no
+My center (630, 720) sits just *below* both thresholds, so I am predicting **"no
 confirmed level shift", weakly** — and the estimator's own 10% scatter is larger
-than the 19% gap between the two hypothesis centres divided by √2, so a single
+than the 19% gap between the two hypothesis centers divided by √2, so a single
 term gives ~1.9σ and the pair gives ~2.7σ. **This test needs both terms.**
 
 ### D2. Does `G₂(x#)/x²` fall? (the repo's one open empirical question)
@@ -206,7 +206,7 @@ at 47**, consistent with the corpus's "+0.05 ± 0.11 over eleven exact terms".
 
 Note the flat-law reading is a slightly different prediction: `c₂′` constant
 gives 609 and 709, i.e. `G₂/x²` of 0.3294 and 0.3210 — **flat at 43 and down 1.2%
-at 47**. So the flat law and my AR(1) centre straddle the D2 threshold at 47#.
+at 47**. So the flat law and my AR(1) center straddle the D2 threshold at 47#.
 **That is the most decision-relevant single bit these two terms carry.**
 
 If `G2(47#) < 653` (the window floor), `G₂/x²` drops to below 0.2956, a 9% fall,

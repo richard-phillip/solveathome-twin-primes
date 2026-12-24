@@ -114,7 +114,7 @@ expected count inside the 90% predictive bands = 34.6 of 37
 **Expected counts under the model, fixed here:** 34.6 of 37 inside the 90%
 bands; 28.1 of 37 inside the old Poisson clause (76%, still below the 90% that
 clause demands). **Expected under the refuted rival** (i.i.d. NB mixing per
-window, k ≈ 3.5): the fold-factor bands are then mis-centred and
+window, k ≈ 3.5): the fold-factor bands are then mis-centerd and
 Poisson-narrow, and control C of the embedded battery measured their coverage
 at 56–59%, i.e. ≈ 21.5 of 37. The test separates the two by ~13 folds.
 

@@ -134,7 +134,7 @@ CONFIRMED, with its numbers roughly three times too generous.
 
 The companion re-implements the Kourbatov-Wolf record process from its
 definition with sfc32 in place of mulberry32, its own seed family, geometric
-block centres in place of arithmetic, and exact inversion of
+block centers in place of arithmetic, and exact inversion of
 `P(max ≤ m) = (1−e^{−m})^N` in place of the Gumbel form. PART B, 2,000 reps:
 
 | statistic | note §2 | this pass, `dLn = 0.005` | this pass, `dLn = 0.001` |

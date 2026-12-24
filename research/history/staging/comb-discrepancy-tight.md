@@ -184,7 +184,7 @@ D_x is a maximum, and no closed form for it is offered here.
 **A measured regularity with no proof attached.** sup|G| / D_x reads 0.5106,
 0.5046, 0.5020, 0.5011, 0.5004, 0.5002, 0.5001 at @7..@29, so the anchored
 (one-endpoint) channel is half the two-endpoint one to four digits and
-tightening. G is antisymmetric about its own centre to that precision. No
+tightening. G is antisymmetric about its own center to that precision. No
 derivation is offered and none was attempted; flagged as measured only.
 
 ## 5. What the tighter constant buys the certificate engine

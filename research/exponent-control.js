@@ -630,7 +630,7 @@ for(let i=0;i<12;i++)if(G2T[i]!==G2[i])throw new Error('22-term ladder disagrees
 //    more data. It GROWS: +0.191 on ten terms, +0.238 on nineteen, +0.282 on
 //    fifty-six. The sliding-window means are +0.262, +0.267, +0.280, +0.282,
 //    +0.283 at widths 10, 12, 19, 21, 30. The scatter collapses from sd 0.094
-//    to sd 0.036 while the centre stays at 1.28. The estimator converges, and
+//    to sd 0.036 while the center stays at 1.28. The estimator converges, and
 //    it converges to the wrong number. Fifty-eight terms of an object whose
 //    true exponent is 1 report 1.282 +- 0.008 and give no hint of the truth.
 //

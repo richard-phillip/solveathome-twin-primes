@@ -476,7 +476,7 @@ trap 2 records.
   rule, but a rule with an unvalidated regime is a rule with a hole in it, and
   the hole is exactly where a future x = 100 campaign would live.
 - **No G2 term was computed above 41.** The forecast in §6.1 uses noiseless
-  continuations, so it shows where the rule's centre lands, not the spread.
+  continuations, so it shows where the rule's center lands, not the spread.
 
 **What I suspect but could not prove.**
 

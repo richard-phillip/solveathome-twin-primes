@@ -84,7 +84,7 @@ coefficient `2 - 1/ln 2` (a first moment inside the band).
 ## 2. The corrected prediction, frozen
 
 Clusters, level lists and `B_x` are those of
-`shadow-buchstab-02-instrument.js` part (B) (centres `y0`, pool `[0.88 y0,
+`shadow-buchstab-02-instrument.js` part (B) (centers `y0`, pool `[0.88 y0,
 1.12 y0]`, budget `4e8`). `measured` is that file's embedded column, cited.
 
 | y0 | levels | range | B_x | mean 1/K | **B_corr** | measured | measured − B_corr |

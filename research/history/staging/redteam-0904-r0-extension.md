@@ -143,7 +143,7 @@ independently; I reach the target's statement and its scope.]
 Part C evaluates the exact `k = 2` hull test (for a subset of the four corners of
 the square, the origin lies in the hull iff the subset has three or more members,
 or contains an antipodal pair — any three corners of a square contain its
-centre):
+center):
 
 - **Tao's Example 3**, both prime: forbidden `(+1,+1), (+1,-1), (-1,+1)`, H5
   holds. Matches the source's own list verbatim. The target note checks this one.

@@ -45,7 +45,7 @@ What is measured, in three pieces:
   the least attaining position is known (`research/exact-g2-ladder.js` LADDER,
   x <= 43): whether that position lies in the zone (x, x'^2), in the stratum
   [x^2, 2x^2], or elsewhere, with its distance to the nearest seam (a multiple of
-  the previous primorial) and to the mirror centre.
+  the previous primorial) and to the mirror center.
 - **(c)** The count of zones holding exactly two pairs, R0's tight case where
   head + Z2 + tail = width exactly (`zonegap-02-reduction.md` §2), by decade of p
   in a sweep, against the Hardy-Littlewood Poisson prediction from the zone's

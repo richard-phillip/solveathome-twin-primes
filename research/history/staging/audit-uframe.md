@@ -52,7 +52,7 @@ threshold. Section now states the frame-matched numbers.
 **§4, "G₂(41#) is no longer the decisive measurement … it would supply one exact term inside a bound we already have."** NARROWED, right conclusion, wrong reason.
 It is not decisive because adding an eleventh term to a ten-term fit moves the
 exponent by 0.022 on average against a bias of +0.262. Its value is as a test of
-the Poisson law's **475 to 633, centre 513** (`research/G2-STATE.md` §6.2).
+the Poisson law's **475 to 633, center 513** (`research/G2-STATE.md` §6.2).
 Retired the extrapolation "~740".
 
 **§4, new.** Added the Overshoot Budget as a measured quantity: ln(x²/G₂(x#)) is

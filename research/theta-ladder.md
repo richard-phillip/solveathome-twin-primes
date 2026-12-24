@@ -575,7 +575,7 @@ that is a statement about the method, not about the budget.
    data pulls toward 2, and the direction of the instability is away from it, not toward it.
 
 3. **theta settles above 2: SUPPORTED as to "above 2", NOT ESTABLISHED as to "settles".** Every
-   estimator centre on both ladders in both parametrisations puts theta above 2, with the range
+   estimator center on both ladders in both parametrisations puts theta above 2, with the range
    of point estimates 2.37 to 2.99. But "settles" is not observed: the fitted exponent climbs
    from about 1 on the first four points to 2.2 or 3.1 on the last four, and the mechanism of §3
    says why, namely that <rho^2> tracks a divisor-pair count growing like z^{4.6} with a

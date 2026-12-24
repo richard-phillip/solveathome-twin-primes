@@ -56,13 +56,13 @@ Sliding windows of every width, over all 58 control terms, true exponent 1:
 | 21 | 38 | 1.282 | 0.053 | 1.214 | 1.400 | +0.282 |
 | 30 | 29 | 1.283 | 0.036 | 1.236 | 1.349 | +0.283 |
 
-The scatter collapses by a factor of three. The centre does not move. **The
+The scatter collapses by a factor of three. The center does not move. **The
 estimator converges, and it converges to 1.28.** Nested ranges say the same
 thing: 1.191 on ten terms, 1.238 on nineteen, 1.282 on fifty-six, and 1.259 on
 the disjoint tail [179, 271]. There is no drift toward 1 anywhere in the data.
 
 Two immediate consequences. The +0.19 on record is an unlucky-low draw from a
-distribution centred on +0.26; the window [5, 37] sits near the bottom of it.
+distribution centerd on +0.26; the window [5, 37] sits near the bottom of it.
 And the correct correction to use is the distribution mean at matched width,
 which moves G2's corrected reading from 1.610 down to 1.539.
 

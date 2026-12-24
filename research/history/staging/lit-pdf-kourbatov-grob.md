@@ -310,11 +310,11 @@ either.
 > 0 ≤ x ≤ Πp_i, p_i ε M) and that each member of M divides either (x – 1) or (x + 1)."
 
 and Tables 11–13 print those residue sets explicitly — D_{5} = {1, 4}, D_{5,7} = {1, 6, 29, 34},
-D_{5,7,11} = {1, 34, 76, 111, 274, 309, 351, 384} — i.e. combs of dead centres mod a primorial, the
+D_{5,7,11} = {1, 34, 76, 111, 274, 309, 351, 384} — i.e. combs of dead centers mod a primorial, the
 same kind of object as our `{11,17} mod 30 minus {0, p−2} mod p`. Then §5B, page 16, Table 14 does a
-**lift by hand**: it takes the discarded centre 34 of M = {5, 11}, walks its 7 copies at
+**lift by hand**: it takes the discarded center 34 of M = {5, 11}, walks its 7 copies at
 34 + 55k across the period 385, and finds that exactly **2 of the 7** have a wing divisible by 7
-(34 and 309). Four discarded centres × 2 = the 8 of D_{5,7,11}. That is the two-class "2 of p copies
+(34 and 309). Four discarded centers × 2 = the 8 of D_{5,7,11}. That is the two-class "2 of p copies
 struck per fold" fact, demonstrated on one example.
 
 **What is still absent, and this is the part that matters for our novelty claims.** He does not
@@ -328,7 +328,7 @@ never the survivors' arrangement. There is:
   bearing p−2 children, the seam, or `D_new = 1 + carried·(p−2) + natal(p−3)`. 1905.03117 Theorem 5
   is the nearest thing and it is the one-class version for n-primes: *"The (n+1)th prime, p_{n+1},
   divides one and only one n-prime in the series K·Πp_i + a for any n-prime a and 0 ≤ K ≤ p_{n+1} −
-  1."* One class, no cohorts, and it is about n-primes rather than twin centres.
+  1."* One class, no cohorts, and it is about n-primes rather than twin centers.
 - **no mirror/edge structure used.** Theorem 2/2a give the symmetry x ↔ Πp_i − x, which is our
   mirror, but he never derives a protected slot from it. In his indexing 1 and Πp − 1 are always
   *discarded* (0 is divisible by everything), the opposite normalisation to our eternal edge, and he

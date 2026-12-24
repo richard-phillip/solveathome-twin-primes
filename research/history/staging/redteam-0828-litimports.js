@@ -116,7 +116,7 @@ function statsOn(recs, lo, hi) {
 }
 const dataAll = statsOn(E.map((e, i) => ({ e, g: GAP[i] })), WLO, EMAX);
 log('PART B. THE CORRECTED NULL, re-derived. 2,000 reps, sfc32, my own seeds,');
-log('  exact-max inversion instead of the Gumbel form, geometric block centres.');
+log('  exact-max inversion instead of the Gumbel form, geometric block centers.');
 log('  DATA on [1e4, ' + EMAX.toExponential(2) + ']: n = ' + dataAll.n +
     ', A = ' + F(dataAll.A, 4) + ', z mean = ' + F(mean(dataAll.z), 4) +
     ', z sd = ' + F(sd(dataAll.z), 4) + ', z median = ' + F(med(dataAll.z), 4));
@@ -474,7 +474,7 @@ log('done in ' + F((Date.now() - T0) / 1000, 1) + ' s');
 //   A1. Kourbatov C_2 vs repo 1/(2*C2): agree to 5 decimals, the printed precision
 //
 // PART B. THE CORRECTED NULL, re-derived. 2,000 reps, sfc32, my own seeds,
-//   exact-max inversion instead of the Gumbel form, geometric block centres.
+//   exact-max inversion instead of the Gumbel form, geometric block centers.
 //   DATA on [1e4, 7.05e+16]: n = 72, A = 0.9295, z mean = -1.2981, z sd = 1.0213, z median = -1.3159
 //   dLn=0.005            null A = 0.9883 +- 0.0174, null N = 68.6 +- 7.6,  N0 z = -3.39,  deficit 5.96%
 //   dLn=0.001 (control)  null A = 0.9889 +- 0.0178, null N = 68.5 +- 7.9,  N0 z = -3.35,  deficit 6.01%

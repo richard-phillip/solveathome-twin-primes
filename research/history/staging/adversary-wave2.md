@@ -94,7 +94,7 @@ indeed stale. [VERIFIED against the embed]
 **D2 is not cherry-binned.** On a binning the record never used — one prime per
 rung of a fixed geometric ladder, no pooling — the fall is violated 2 times in 14
 steps against the record's 1 in 9. The trend is a property of the object, not of
-the author's cluster centres. [MEASURED]
+the author's cluster centers. [MEASURED]
 
 ### Corrections required before integration
 
@@ -125,7 +125,7 @@ the author's cluster centres. [MEASURED]
 
 4. **The cluster design is post-registration.** The prereg fixed the tolerance,
    the deciding levels and the three criteria, but not the measurement design:
-   the ten `y`-centres, the ±12% pool and the 4e8 budget were all chosen after
+   the ten `y`-centers, the ±12% pool and the 4e8 budget were all chosen after
    it, and the prereg's Poisson floor was computed for a *single* level while the
    score is run on pooled clusters. Neither changes a verdict — the pooling only
    sharpens the test — but the record should say the estimator, not only the

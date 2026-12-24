@@ -116,10 +116,10 @@ identification itself (§7).
 ## 3. The dictionary, checked at the page
 
 **Custody.** `curl` at 2026-08-28T08:02Z returned HTTP 200 and 1,548,052 bytes
-from `https://aif.centre-mersenne.org/item/10.5802/aif.649.pdf` with sha256
+from `https://aif.center-mersenne.org/item/10.5802/aif.649.pdf` with sha256
 `26ea860646aea8e0007bed07cc074dcf2abb3f646d173688f3939dbf32439bde`, matching
 the hash row 15 §5 recorded. Part I was fetched as well,
-`https://aif.centre-mersenne.org/item/10.5802/aif.634.pdf`, 951,862 bytes,
+`https://aif.center-mersenne.org/item/10.5802/aif.634.pdf`, 951,862 bytes,
 sha256 `8ec0e78a4d7cd007d9d10c667b2a06e737a5026eb5673d86cff3d88c1f624cae`,
 because the definition the dictionary turns on lives there and not in II.
 Both were read with `pdftotext -layout`; the scan is a 1977 Numdam

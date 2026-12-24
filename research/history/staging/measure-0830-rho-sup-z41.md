@@ -4,7 +4,7 @@
 id: Q-rho-sup-z41-0830
 status: PARTIAL
 todo: 0
-question: What is the exact sup over all positions of the centred sawtooth remainder at z = 41 (period 7.42e12), and of R_H at H = z^3 and z^4, and what does the eighth exact point do to the truth's slope and to the u0 = 3 form of REC(s, u0)?
+question: What is the exact sup over all positions of the centerd sawtooth remainder at z = 41 (period 7.42e12), and of R_H at H = z^3 and z^4, and what does the eighth exact point do to the truth's slope and to the u0 = 3 form of REC(s, u0)?
 verdict: Not run in full; the exact z = 41 point prices at 4.8 to 5.4 h on this machine from measured per-position costs (naive 69.8, table 23.5, table-plus-windows 36.6 ns per worker; fleet 4.52 ns of wall at z = 41), above the 3.5 h rule, so what exists is a new engine (a PROVEN reflection that halves the walk, a P(29) periodic table worth 2.9x, per-block exact re-seeding) reproducing every cited exact sup at z = 13..37 digit for digit, sup|R_H| at H = z^3 walked for the first time at z = 19..37 (F3 = 26.4 to 35.9, the factor 2 was 1.5 to 2.2x loose), a sealed pre-registration (forecast sup 60.07, band [47.25, 76.37], kill needs sup|R_H3| >= 1807.417), one pilot twelfth giving lower bounds sup|rho~|(41) >= 70.651250 and sup|R_H3| >= 64.416936, and an eleven-segment plan for the box; no bound-and-prune exists on three routes; nothing asymptotic can move whatever the point turns out to be.
 -->
 

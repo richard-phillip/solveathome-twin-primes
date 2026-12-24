@@ -91,10 +91,10 @@ console.log('  1/A(y) - 1 = sum_{p>y} 1/(p-1)^2 + ... is the twin-constant tail 
 
 // ================= (B) K on the two published binnings ======================
 console.log('\n=== (B) the correction on the ten clusters of shadow-buchstab-02 part (B) ===');
-console.log('  design rebuilt from that file: centres, pool [0.88 y0, 1.12 y0], budget 4e8');
-const CENTRES = [1000,1400,2000,2900,4200,6000,8500,12000,18000,26000], BUDGET = 4.0e8;
+console.log('  design rebuilt from that file: centers, pool [0.88 y0, 1.12 y0], budget 4e8');
+const CENTERS = [1000,1400,2000,2900,4200,6000,8500,12000,18000,26000], BUDGET = 4.0e8;
 const rows = [];
-for (const y0 of CENTRES){
+for (const y0 of CENTERS){
   const pool = ALL.filter(p => p >= 0.88*y0 && p <= 1.12*y0);
   const ys = []; let tot = 0;
   for (const p of pool){ if (tot > BUDGET && ys.length) break; ys.push(p); tot += p*p; }
@@ -206,7 +206,7 @@ console.log('  * cited from the embedded output of shadow-buchstab-02-instrument
 //   1/A(y) - 1 = sum_{p>y} 1/(p-1)^2 + ... is the twin-constant tail and is O(1/(y ln y)).
 //
 // === (B) the correction on the ten clusters of shadow-buchstab-02 part (B) ===
-//   design rebuilt from that file: centres, pool [0.88 y0, 1.12 y0], budget 4e8
+//   design rebuilt from that file: centers, pool [0.88 y0, 1.12 y0], budget 4e8
 //   y0     lev range          B_x       mean 1/K   B_corr     measured*  res_old*   res_corr*
 //   1000   36 881-1117      0.83365   1.00967    0.84171    0.85004   +0.01639   +0.00833
 //   1400   45 1237-1567     0.83192   1.00728    0.83797    0.84124   +0.00932   +0.00327

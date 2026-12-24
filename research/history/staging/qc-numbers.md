@@ -431,7 +431,7 @@ Recorded so a later pass does not redo them.
   `two-class-lower-bounds.md`:485-490. The cost chain reconciles exactly: 54 min
   for the 37# walk × 41 = 36.9 h = "roughly 37 hours" = "about 40×", and
   `U-FRAME.md`:539 explicitly welds its own figure to `G2-STATE.md` §9.6's. The
-  band and the 513 centre at c2' = 0.4814 agree at all sites. One 1-unit drift
+  band and the 513 center at c2' = 0.4814 agree at all sites. One 1-unit drift
   below.
 - **The parity floor 2 and the 2·3^{π(x)−1} Level Ledger bound.** The ledger
   bound is quoted with the same exponent convention everywhere

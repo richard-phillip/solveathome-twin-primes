@@ -183,7 +183,7 @@ error `adversary-wave2.md` §1 correction 1 caught in the parent record.
 What would settle the remainder is more **distinct** pairs. At `y ~ 1000` that
 means a wider pool, not a longer run: the 36 bands there already exhaust the
 `x`-range they cover, and 12981 pairs is all the arithmetic in
-`[776161, 2495378]` contains. A ±40% pool at each centre, or centres chosen so
+`[776161, 2495378]` contains. A ±40% pool at each center, or centers chosen so
 the unions do not overlap, would roughly halve every floor in §3.
 
 ## 6. Proposed disposition of TODO item 5

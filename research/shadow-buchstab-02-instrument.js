@@ -130,10 +130,10 @@ console.log(`  section-5 entries reproduced to 3 decimals: ${s5hits} of ${s5tot}
 
 // ===================== (B) the pre-registered band, swept in y ==============
 console.log('\n=== (B) the ignition band [y^2, 2y^2] at the level\'s own square ===');
-const CENTRES = [1000, 1400, 2000, 2900, 4200, 6000, 8500, 12000, 18000, 26000];
+const CENTERS = [1000, 1400, 2000, 2900, 4200, 6000, 8500, 12000, 18000, 26000];
 const BUDGET = 4.0e8;                     // total band length per cluster
 const summary = [];
-for (const y0 of CENTRES){
+for (const y0 of CENTERS){
   const pool = ALL.filter(p => p >= 0.88*y0 && p <= 1.12*y0);
   const ys = []; let tot = 0;
   for (const p of pool){ if (tot > BUDGET && ys.length) break; ys.push(p); tot += p*p; }

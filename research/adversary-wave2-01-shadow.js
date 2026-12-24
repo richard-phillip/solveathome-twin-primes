@@ -25,7 +25,7 @@
 //      ten pre-registered clusters are re-measured, slot counts included.
 //
 //  (C) IS THE D2 TREND MONOTONE, OR CHERRY-BINNED? The record's ten clusters
-//      are the author's own centres. This part re-bins the SAME object on a
+//      are the author's own centers. This part re-bins the SAME object on a
 //      binning the record never used — single levels on a fixed geometric
 //      ladder, one prime per rung, no pooling — and counts monotonicity
 //      violations. It also tests something D2's sign test cannot see: whether
@@ -99,7 +99,7 @@ function bandCount(y, lo, hi, bins){
   return out;
 }
 
-const CENTRES = [1000, 1400, 2000, 2900, 4200, 6000, 8500, 12000, 18000, 26000];
+const CENTERS = [1000, 1400, 2000, 2900, 4200, 6000, 8500, 12000, 18000, 26000];
 const BUDGET = 4.0e8;
 const PUB = {   // research/history/staging/shadow-buchstab.md section 1 and the producer's part (B)
   1000:[0.85004,0.83365,266735], 1400:[0.84124,0.83192,591384], 2000:[0.83285,0.83025,1417269],
@@ -108,7 +108,7 @@ const PUB = {   // research/history/staging/shadow-buchstab.md section 1 and the
   26000:[0.82279,0.82177,1779677] };
 console.log('  cluster  levels  y range        measured   published  slots        published    B_x(pred)  residual');
 const mine = [];
-for (const y0 of CENTRES){
+for (const y0 of CENTERS){
   const pool = ALL.filter(p => p >= 0.88*y0 && p <= 1.12*y0);
   const ys = []; let tot = 0;
   for (const p of pool){ if (tot > BUDGET && ys.length) break; ys.push(p); tot += p*p; }
@@ -321,7 +321,7 @@ console.log('\n=== (E) the score, read by the letter of shadow-prereg.md ===');
 //   binning the record never used -- one prime per rung of a fixed geometric
 //   ladder, no pooling -- the fall is violated 2 times in 14 steps against the
 //   record's 1 in 9, so the trend is a property of the object and not of the
-//   author's cluster centres. But the SIZE of the drift is not what the law
+//   author's cluster centers. But the SIZE of the drift is not what the law
 //   predicts: measured -0.03207 against predicted -0.01211 over the ladder, a
 //   ratio of 2.648, and 2.295 on the record's own clusters. Restricted to
 //   y >= 2000 the ratio falls to 1.186. So the drift law's FORM is right and its

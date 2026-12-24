@@ -185,11 +185,11 @@ to 16%, not an identity.
    0.621, but a bracket that wide and a shape that wrong is not a derivation.
 2. **The left-heavy column, 0.5295 against 0.1942, is a binning artefact and
    not a mechanism.** The prime field around a twin pair is symmetric: measured
-   over 381,332 pairs, the prime count per pair at centre-distance +s and -s
+   over 381,332 pairs, the prime count per pair at center-distance +s and -s
    agrees to 0.70 Poisson sd out to s = 199, 11.9752 against 11.9807 primes per
    pair [MEASURED, `redteam-0828-head.js`, no model]. Hardy-Littlewood says the
    same without measuring, the conditional density being exactly
-   reflection-symmetric about the pair centre, and it reproduces the 4.079 ratio
+   reflection-symmetric about the pair center, and it reproduces the 4.079 ratio
    at 4.232 out of the binning alone (`head-residual-hl3.md` §4). The two causes
    are this script's skipped pair slots and the right column's 30-shell running
    over t = 3..32 against the left's t = 3..29.

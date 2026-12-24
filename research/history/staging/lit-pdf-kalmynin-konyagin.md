@@ -235,8 +235,8 @@ shift of the **argument** — the covering formulation of
 `research/two-class-lower-bounds.md` §1 puts the pair `{a_p, a_p − 2}` at every
 prime with `a_p` free. `j_f` is a shift of the **value**. The file's one-line
 algebra at `:134` is correct as printed: `i(i+2) ≡ −x_p (mod p)` is
-`(i+1)² ≡ 1 − x_p`, giving the fibre `{−1 ± √(1−x_p)}`, fixed centre `−1`,
-varying separation — against `G₂`'s varying centre and separation fixed at 2.
+`(i+1)² ≡ 1 − x_p`, giving the fibre `{−1 ± √(1−x_p)}`, fixed center `−1`,
+varying separation — against `G₂`'s varying center and separation fixed at 2.
 Two different families of 2-element sets, coinciding only at `x_p = 0`. The
 verdict *"one may not 'apply Theorem 1 at f = x(x+2)' and read off a G₂ bound;
 the theorem is not about G₂"* is **correct**.

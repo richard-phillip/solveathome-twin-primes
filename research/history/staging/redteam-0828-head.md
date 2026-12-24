@@ -35,7 +35,7 @@ REFUTED row is in §2.
 | 4 | factor §0 and its table: the N4 plateau h/R - 1 -> -0.0315 is a live competing description, listed OPEN | **REFUTED as OPEN** | The plateau needs beta CV^2 = 2.713 at ln p = 17.9, 3.208 at 27.6, 6.633 at 100. The note's own identity excludes it unless beta diverges |
 | 5 | null §1: "beta_null = 2 exactly", and its correction of the sibling's 2 - 2/ln p | **WEAKENED** | 2 is the continuum value. The density-consistent DISCRETE null, in the convention the measured beta uses, is 2 - 2 lambda_bulk = 1.898. The sibling's 1.887 was off by 0.011, not by 0.113 |
 | 6 | hl3 §0 and title: "HL over-predicts at 5.5 standard errors" | **WEAKENED** | 5.49 OLS s.e., 6.51 interleaved-jackknife s.e., 3.31 contiguous-jackknife s.e. It is a 0.276 percent miss in alpha amplified 19.29x by the near-cancellation in Delta = E[g](alpha - lambda_s), and HL's own 1/ln x term at ln x = 17.7 is the same size as the miss |
-| 7 | null §3 reading 2: "the asymmetry is the mechanism naming itself" | **REFUTED** | Direct measurement, no model: 11.9752 primes per pair above the pair centre against 11.9807 below, out to s = 199 over 381,332 pairs, a 0.70 Poisson sd difference |
+| 7 | null §3 reading 2: "the asymmetry is the mechanism naming itself" | **REFUTED** | Direct measurement, no model: 11.9752 primes per pair above the pair center against 11.9807 below, out to s = 199 over 381,332 pairs, a 0.70 Poisson sd difference |
 | 8 | null §3 reading 3: the pair's two slots are 6 lambda_s to 7.5 lambda_s, "roughly half" of Delta | **REFUTED**; hl3's correction CONFIRMED | 2 lambda_s = 0.0963 (15.5 percent of Delta) and 2 lambda_bulk = 0.1020 (14.1 percent of the d < 120 profile total). hl3's "16 percent not 52" is right |
 | 9 | hl3 §5: Delta = O(lnln p/ln p), "Delta_HL ln p/lnln p = 4.02 stable" | **WEAKENED** | 4.019, 4.004, 4.025 is a property of the PREDICTION, which has the log divergence built into it. The measured version is 3.504, 3.857, 3.822 and is not flat |
 | 10 | hl3 §0: the one-opener sum diverges at c = 0.844 per nat | **WEAKENED** | D(T) reproduces exactly (3.429, 5.688, 8.475, 12.924). The slope does not: c = 0.722 on a four-point subset of the same points, so c is pinned to about 15 percent |
@@ -49,7 +49,7 @@ REFUTED row is in §2.
 | 18 | null §3: beta = 2 - (alpha - lambda_s)/lambda_2, E[n] = 1/theta | CONFIRMED | Equivalent to Delta = E[g](alpha - lambda_s), reproduced at three windows |
 | 19 | null §0: the variance note's sub-Poisson constant does not transport | CONFIRMED | `paper/variance-note.md` §2 does carry the sum rule (line 96) and does say the full-period window has variance 0, so the renewal plateau the identity needs does not exist |
 | 20 | hl3 §1: psi's local factors, 3*P5, the live set t = 0, 2 mod 6, 6 \| g | CONFIRMED | Re-derived by hand for q = 2, 3 and q >= 5. Independent computation gives 3*P5 = 2.164809078 against the published-triplet route 2.164809087 |
-| 21 | hl3 §1: rho is exactly reflection-symmetric about a twin pair | CONFIRMED | Re-derived: {0,u,u+2} reflects to {0,2,u+2}, so the symmetry is about the pair centre a+1, not about the opener. Confirmed independently by measurement (row 7) |
+| 21 | hl3 §1: rho is exactly reflection-symmetric about a twin pair | CONFIRMED | Re-derived: {0,u,u+2} reflects to {0,2,u+2}, so the symmetry is about the pair center a+1, not about the opener. Confirmed independently by measurement (row 7) |
 | 22 | hl3 §3: Delta_HL = 0.7914, 0.7124, 0.6545; the binned profile; L/R 4.079 against 4.232; share 0.796 against 0.761; r = 0.9989 | CONFIRMED | Every figure reproduced to the printed digit by an independent implementation of rho built from nu_q of the two tuples |
 | 23 | hl3 §0: HL is stronger than what it supports | CONFIRMED, and under-applied | It applies equally to the factor note's A_forced (HL for the twin density) and to its CV^2 -> 1, neither of which is flagged there |
 
@@ -157,7 +157,7 @@ Replacements, ready to paste, one per REFUTED or WEAKENED row.
   decompositions of 2 - beta CV^2; taking the factors in the other order reads
   81/19 at the same window. The rise survives both orders."
 - null §3 reading 2: withdraw, as hl3 §4 already asks. Add the direct evidence:
-  "measured over 381,332 pairs, the prime count per pair at centre-distance +s
+  "measured over 381,332 pairs, the prime count per pair at center-distance +s
   and -s agrees to 0.70 Poisson sd out to s = 199, so there is no physical
   asymmetry to name."
 - null §3 reading 3: replace [0.289, 0.361] with "2 lambda_s = 0.0963, 15.5
@@ -203,7 +203,7 @@ Three later corrections were checked against the data of the note they correct.
 3. **left-heavy -> symmetric** (hl3 §4 against null §3 reading 2). CONFIRMED,
    and now established without HL. hl3 argues from rho's reflection symmetry,
    which re-derives correctly ({0,u,u+2} reflects to {0,2,u+2}, so the symmetry
-   is about the pair centre a+1, one position left of the opener the null note
+   is about the pair center a+1, one position left of the opener the null note
    measures from). The direct measurement in §1 needs no model at all: 11.9752
    against 11.9807 primes per pair out to s = 199, 0.70 Poisson sd.
 

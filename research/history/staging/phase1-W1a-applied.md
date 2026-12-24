@@ -56,8 +56,8 @@ by reading K–K rather than by reading the reports about it.** K–K's object i
 shift of the **value**: `j_f(N) = max m : ∃x, (x + f(i), N) > 1 for all i ≤ m`.
 G₂'s covering formulation is a shift of the **argument**. One line of algebra
 separates them even at f(x) = x(x+2): `i(i+2) ≡ −x_p` is `(i+1)² ≡ 1 − x_p`, so
-K–K's fibre is `{−1 ± √(1−x_p)}` — **fixed centre −1, varying separation** —
-against G₂'s `{a_p, a_p−2}` — **varying centre, separation fixed at 2**. They
+K–K's fibre is `{−1 ± √(1−x_p)}` — **fixed center −1, varying separation** —
+against G₂'s `{a_p, a_p−2}` — **varying center, separation fixed at 2**. They
 coincide only at `x_p = 0`, where both are `{0, −2}`, which is exactly K–K's
 outer-band choice. **So one may not "apply Theorem 1 at f = x(x+2)" and read
 off a G₂ bound.** `phase1-W3-literature.md` §1b writes the transfer that way in

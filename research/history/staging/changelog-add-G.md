@@ -369,7 +369,7 @@ stays; that a briefing asked for it does not.
 1.191, 1.282, 1.801."
 
 **:50-51 (REWORDED).** Verbatim: "The briefing's +0.19 is an unlucky-low draw
-from a distribution centred on +0.26". The +0.19 stays as a number on record.
+from a distribution centerd on +0.26". The +0.19 stays as a number on record.
 
 **:144 (CLAUSE DELETED).** Verbatim: "which is the briefing's doubt (c)".
 

@@ -222,7 +222,7 @@ every published record, no breach in 82 (`research/a113274-gap-records.js`).
 campaign's anchored attack measured `max A = (0.49 ± 0.09)·ln³v per decade`,
 band 0.321 to 0.571, and read that as flat. Kourbatov's four published slopes —
 0.4576, 0.4756, 0.5203, 0.5628 for p below 10⁶, 10⁹, 10¹², 10¹⁵ — sit inside
-our band and centre on our value, so the *measurement* replicates his. The
+our band and center on our value, so the *measurement* replicates his. The
 *flatness* does not survive him. Directly under that table he writes: "record
 gaps between k-tuples farther from zero have a steeper trendline ... This is not
 a 'one-slope-fits-all' situation!" His slopes rise monotonically over the same

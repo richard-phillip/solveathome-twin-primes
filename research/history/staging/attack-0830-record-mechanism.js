@@ -300,7 +300,7 @@ function sieveHist() {
   return { hists, counts, maxg, runmax };
 }
 function histLaw(h, n) {
-  // moments from bin centres; S(u) at raw edges every 0.05; -ln S table where the
+  // moments from bin centers; S(u) at raw edges every 0.05; -ln S table where the
   // tail count >= 30; far-tail slope by OLS of -ln S on raw u over u in [4, 12].
   let s1 = 0, s2 = 0;
   for (let k = 0; k <= HN; k++) { const c = (k + 0.5) * HB; s1 += h[k] * c; s2 += h[k] * c * c; }

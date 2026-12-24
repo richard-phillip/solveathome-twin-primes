@@ -543,7 +543,7 @@ when the truth is 1 (`exponent-control.md` §1). The bias grows and then sticks:
 | 21 | 38 | 1.282 | 0.053 | +0.282 |
 | 30 | 29 | 1.283 | 0.036 | +0.283 |
 
-The scatter collapses by a factor of three across those widths and the centre
+The scatter collapses by a factor of three across those widths and the center
 does not move. On the same data the pure power law beats the family containing
 the truth by 47 AIC units with white residuals (27 sign runs against 28.5
 expected, lag-1 autocorrelation 0.118) and its exponent is wrong by 0.28. So a

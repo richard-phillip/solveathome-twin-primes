@@ -1073,8 +1073,8 @@ console.log('   c2\' instrument prefers attack E\'s law and EXCLUDES 6\'s c x ln
 //    h_f = 0, M(f) = 2 is EXACTLY y(ln y)^3 (lll y)^2/(ll y)^4, and that is a
 //    published theorem about j_{x(x+2)}(P(y)). Only the replacement of the
 //    left-hand side by G2(P(y)) is INFERRED, because j_f shifts the VALUE
-//    (fibres {-1 +/- sqrt(1-x_p)}, centre fixed at -1, separation varying) and
-//    G2 shifts the ARGUMENT (pairs {a_p, a_p-2}, centre varying, separation
+//    (fibres {-1 +/- sqrt(1-x_p)}, center fixed at -1, separation varying) and
+//    G2 shifts the ARGUMENT (pairs {a_p, a_p-2}, center varying, separation
 //    fixed at 2). Two different families of 2-element sets, coinciding only at
 //    x_p = 0. See `history/staging/lit-pdf-kalmynin-konyagin.md` §2.
 //

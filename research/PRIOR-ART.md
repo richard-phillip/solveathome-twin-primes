@@ -472,8 +472,8 @@ keeping.
   v2 and the publisher PDF.
   *What still separates it from G₂.* Their object `j_f` is a shift of the
   **value**; G₂'s covering formulation is a shift of the **argument**. At
-  f = x(x+2) their fibre is {−1 ± √(1−x_p)} — fixed centre, varying separation
-  — against our {a_p, a_p−2} — varying centre, separation fixed at 2. So
+  f = x(x+2) their fibre is {−1 ± √(1−x_p)} — fixed center, varying separation
+  — against our {a_p, a_p−2} — varying center, separation fixed at 2. So
   Theorem 1 may not be evaluated at f = x(x+2) and read off as a G₂ bound. The
   words "twin", "dimension", "two classes" and "k-tuple" occur zero times in
   all three versions.

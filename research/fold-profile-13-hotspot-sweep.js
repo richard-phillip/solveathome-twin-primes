@@ -15,7 +15,7 @@
 // AND THE STATISTICAL POINT 12 DID NOT MAKE. With tens of thousands of windows,
 // some will beat the mean by chance. The honest test is whether the extremes
 // exceed what that many draws should produce. So every window is scored against
-// a LOCAL baseline (the survival of a 10x wider window on the same centre), which
+// a LOCAL baseline (the survival of a 10x wider window on the same center), which
 // removes the ln^2 y trend, and the extreme z is compared with sqrt(2 ln N), the
 // expected maximum of N standard normals.
 //

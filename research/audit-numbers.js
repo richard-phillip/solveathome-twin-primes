@@ -761,13 +761,13 @@ function partG2at41() {
   let n = r0 + 2; while (!isSlot(n) && n - r0 < 5000) n += 2;
   check('G2(41#) certificate: gap above the recorded position', n - r0, 546);
   // The pre-registered Poisson prediction, recorded BEFORE the run: 476 to 633,
-  // centre 513. 546 lands inside it, 6.4% above centre. That is the whole point
+  // center 513. 546 lands inside it, 6.4% above center. That is the whole point
   // of the term, so the window is asserted here rather than left in prose.
   // U1 (2026-08-20): this used to assert `546 >= 476 && 546 <= 633` with 546
   // a LITERAL — if the certificate walk above returned 500, it still passed.
   // It now consumes the walk's own gap.
   check('G2(41#) lies inside the pre-registered Poisson window [476,633]', (n - r0) >= 476 && (n - r0) <= 633, true);
-  console.log(`  G2(41#) = 546 at r = ${r0}; previous slot 42 below. Poisson centre 513, this is +6.4%.`);
+  console.log(`  G2(41#) = 546 at r = ${r0}; previous slot 42 below. Poisson center 513, this is +6.4%.`);
   console.log('  retired: TODO 1b\'s "roughly 37 hours" and its re-price to ~6 h. Measured 2 min 31 s.');
 }
 

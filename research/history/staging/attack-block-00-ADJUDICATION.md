@@ -135,7 +135,7 @@ them override.
 ## What the campaign produced anyway
 
 - **G2(41#) = 546**, a new exact term, inside the pre-registered Poisson window
-  476-633 and 6.4% above its centre. Verified here by local certificate.
+  476-633 and 6.4% above its center. Verified here by local certificate.
   Measured cost 2 min 31 s against a 5.6 h estimate that was itself a correction
   of a 37 h estimate.
 - **max A = (0.49 +/- 0.09) ln^3 v**, flat over nine decades, putting a constant

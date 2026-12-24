@@ -386,7 +386,7 @@ bit-identical. Old → new is the table in §5. `Y2(37)` 355 → 527, `Y2(4001)`
 | `research/G2-STATE.md` line 158 | `lower bound, best constructed \| 356,712 at x = 4001` → 356,712 |
 | `research/G2-STATE.md` line 598 | the `maxM` defect description: the fix is in, and there was a third defect it does not name |
 | `research/ZONE-POSTULATE.md` §5 / line 162 | the 108-fold `x²/certificate` climb: levels change, direction does not |
-| `research/maxgap-law.md` lines 529-537 | the `G2(41#) ≈ 476 to 633` prediction is **settled**: the exact value is 546, inside the band, 6% above the 513 centre, and it discriminates neither branch of the outlier question |
+| `research/maxgap-law.md` lines 529-537 | the `G2(41#) ≈ 476 to 633` prediction is **settled**: the exact value is 546, inside the band, 6% above the 513 center, and it discriminates neither branch of the outlier question |
 | `research/U-FRAME.md` lines 177, 569, 627 | same: the 476-to-633 prediction is now a resolved test, not a pending one |
 | `research/G2-STATE.md` line 864 | same |
 | `TODO.md` line 150 | the `maxM` question is answered; the item can leave the file per its forward-only charter |

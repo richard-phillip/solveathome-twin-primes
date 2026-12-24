@@ -82,9 +82,9 @@ const NTOT = {1000:266735,1400:591384,2000:1417269,2900:2219418,4200:2052941,
               6000:1868376,8500:1945202,12000:1785182,18000:1840503,26000:1779677};
 const LADM = {1009:0.85431, 25409:0.82224};
 
-const CENTRES = [1000,1400,2000,2900,4200,6000,8500,12000,18000,26000], BUDGET = 4.0e8;
+const CENTERS = [1000,1400,2000,2900,4200,6000,8500,12000,18000,26000], BUDGET = 4.0e8;
 const clusters = [];
-for (const y0 of CENTRES){
+for (const y0 of CENTERS){
   const pool = ALL.filter(p => p >= 0.88*y0 && p <= 1.12*y0);
   const ys = []; let tot = 0;
   for (const p of pool){ if (tot > BUDGET && ys.length) break; ys.push(p); tot += p*p; }

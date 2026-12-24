@@ -188,7 +188,7 @@ between what is proven and what is needed.
 **So G₂(41#) is not the decisive measurement.** Measured on 48 control cases,
 adding an eleventh term to a ten-term fit moves the exponent by 0.022 on average
 and 0.078 at worst, against a bias of +0.262. Its real value is as a falsifiable
-test of the Poisson law, which predicts **476 to 633 with centre 513**
+test of the Poisson law, which predicts **476 to 633 with center 513**
 (`research/G2-STATE.md` §6.2), against Ziller and Morack's free-choice ceiling
 of 894.
 

@@ -116,7 +116,7 @@ are reported as engine defects, not findings.
 
 **Score (producer lines 594 to 610): 14 HIT of 14, the E5 coincidence HOLDS
 (1543 = 1543).** The extrapolated points sat inside their bands but not at
-their centres: WE 372 against point 347, the ascending truth depth 1732
+their centers: WE 372 against point 347, the ascending truth depth 1732
 against 1670 (the band's upper 40 percent), the minimal pool 1543 against 1495,
 dead primes 159 against 174, redundant killers 37 against 60. Bands of this
 width are a weak test, and the note says so; the derived five are the custody

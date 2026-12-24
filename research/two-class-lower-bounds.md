@@ -263,8 +263,8 @@ back here by name, where it sat unapplied. What survives is the narrower claim:
 the ledger run in §4 is **Maier-Pomerance's**, whose three-entry decomposition
 is not theirs. Their object is `j_f`, a shift of the **value**; ours is a shift
 of the **argument**, and `covering-dive.md` §4.2 CORRECTION 2 shows the two
-families of 2-element sets differ — theirs has fixed centre and varying
-separation, ours varying centre and separation fixed at 2.
+families of 2-element sets differ — theirs has fixed center and varying
+separation, ours varying center and separation fixed at 2.
 
 ---
 

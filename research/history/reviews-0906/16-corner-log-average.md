@@ -65,7 +65,7 @@ statements. It buys nothing.
   a,b,h << 1/eps, with footnote 5's tower stated only "in the regime where a,b,h are bounded".
   This sharpens F-0905-11 by naming the inequality that fails.
 - **The short-interval Fourier-uniformity input** (Tao Prop 2.4 via MRT; Pilatte Prop 3.1 —
-  "this is the only place where the multiplicativity of lambda is used"; HR's second, uncentred
+  "this is the only place where the multiplicativity of lambda is used"; HR's second, uncenterd
   term) is unavailable for mu*L. Not located in the owning conventions of SEARCH-CONVENTIONS
   section 1. One genuine open door: the band at x^(6/25) sits ABOVE MRT's own factorisation
   range, so the weight is invariant under that factorisation too, and an MRT-type theorem for

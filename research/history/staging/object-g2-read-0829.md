@@ -891,8 +891,8 @@ because both are `x^{1+o(1)}`.
 The corpus's ledger, run for the first time in dimension 2 with Maier–Pomerance's
 own three-entry accounting (`two-class-lower-bounds.md` §4c; the qualifier
 "*their* ledger" is load-bearing, because Kalmynin–Konyagin run a dimension-2
-Mertens ledger of their own on a different family, theirs has fixed centre and
-varying separation, ours varying centre and separation fixed at 2):
+Mertens ledger of their own on a different family, theirs has fixed center and
+varying separation, ours varying center and separation fixed at 2):
 
 | source of a `log` | one class | two classes |
 |---|---|---|

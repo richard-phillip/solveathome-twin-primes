@@ -159,8 +159,8 @@ passed over.
 
 **Our object is not theirs, and the transfer is of method only.** Kalmynin and
 Konyagin's `j_f` shifts the value: at `f = x(x+2)` the fibre is
-`{−1 ± √(1 − x_p)}`, centre fixed and separation varying. `G₂` shifts the
-argument, centre varying and separation fixed at 2. Their Theorem 1 at
+`{−1 ± √(1 − x_p)}`, center fixed and separation varying. `G₂` shifts the
+argument, center varying and separation fixed at 2. Their Theorem 1 at
 `f = x(x+2)` may not be applied and read off as a `G₂` bound. What transfers is
 the construction, instantiated on our own system, and the result is a different
 proof of a different theorem that lands on the same right-hand side.

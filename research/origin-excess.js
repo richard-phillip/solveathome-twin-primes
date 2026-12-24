@@ -337,7 +337,7 @@ for (const x of [13, 17, 19, 23]) {
   }
 }
 say('    The mirrored window is the interval immediately BELOW 0 in the periodic');
-say('    tile. head + mirror is therefore ONE centred window of width 2S about the');
+say('    tile. head + mirror is therefore ONE centerd window of width 2S about the');
 say('    point -1, and its count is exactly 2*head. Sample size and count double');
 say('    together, so the ratio to the mean is unchanged.\n');
 
@@ -1167,7 +1167,7 @@ say(`\n[done in ${el()}]`);
 //       23    841       30       30   YES              60          60
 //       23   3364      116      116   YES             232         232
 //     The mirrored window is the interval immediately BELOW 0 in the periodic
-//     tile. head + mirror is therefore ONE centred window of width 2S about the
+//     tile. head + mirror is therefore ONE centerd window of width 2S about the
 //     point -1, and its count is exactly 2*head. Sample size and count double
 //     together, so the ratio to the mean is unchanged.
 //

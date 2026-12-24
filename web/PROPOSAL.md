@@ -163,7 +163,7 @@ fold is how it will surface.
 **2. Where the monster gaps live.** Attack 1 established that extremal gaps
 migrate deep into the period, which is a statement about position. No branch
 here has asked what those positions *are*: their relation to the seams, to the mirror
-centre, to the strata. Instrument: mark the top hundred gaps in the tile,
+center, to the strata. Instrument: mark the top hundred gaps in the tile,
 coloured by rank, with seams and strata overlaid. Positional structure either
 jumps out of that picture immediately or is not there.
 

@@ -214,7 +214,7 @@ if(FIXED){
 // ---- mode 3: a BAND of windows in one walk -> nP, nS, and the fixed points --
 // The band is the efficient instrument: one pass over the period answers every
 // integer window in it, so nP and nS and every fixed point of f come out of a
-// single walk. --band=w centres it on H*; --Hs=a:b gives it explicitly and needs
+// single walk. --band=w centers it on H*; --Hs=a:b gives it explicitly and needs
 // no iteration at all (the fixed points are read off the same table).
 let nP=null, lastFail=null, nS=null, lastFailS=null, bandFixed=[], bandLo=null, bandHi=null;
 function analyse(Hs,w){

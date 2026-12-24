@@ -2060,7 +2060,7 @@ streaming leg is the right instrument to price against.
 price this at ~40× the 37# run, and both should be repriced to about 6 hours by the
 streaming leg, with the 37-hour figure identified as the lattice-walk cost. A term
 that reads as a 37-hour commitment is parked; a 6-hour one is a same-day falsifiable
-test of the Poisson law, which predicts 476 to 633 with centre 513 and discriminates
+test of the Poisson law, which predicts 476 to 633 with center 513 and discriminates
 whether x = 37's c₂′ = 0.594 is an outlier or a level shift. **This changes TODO's
 ordering and is the campaign's first finding that creates work worth doing rather
 than removing work.**

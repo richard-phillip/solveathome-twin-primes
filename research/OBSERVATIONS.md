@@ -5,7 +5,7 @@ id: Q-observations
 status: PARTIAL
 todo: none
 question: Which sightings from the bench survive being stated precisely enough to check, and at what rung?
-verdict: A running log, each entry carrying its own rung: the mirror-centre and divisor-landmark items stand as VERIFIED, the closed form for the half word is REFUTED as a route (max of the half equals max of the whole at every level), and the compounding window is PROVEN to close only to U = 30.
+verdict: A running log, each entry carrying its own rung: the mirror-center and divisor-landmark items stand as VERIFIED, the closed form for the half word is REFUTED as a route (max of the half equals max of the whole at every level), and the compounding window is PROVEN to close only to U = 30.
 -->
 
 Things noticed while playing with the instruments in `web/bench/`, recorded
@@ -33,12 +33,12 @@ against a published programme are stated in full in [THE-LENS.md](THE-LENS.md)
 
 ---
 
-## 1. The mirror centre is struck by every stacked prime except 2
+## 1. The mirror center is struck by every stacked prime except 2
 
 **Sighting** (Chris, 2026-08-15, on the number line at the mirror jump): the
 column at the mirror axis is always hit by every previous prime except 2.
 
-**Status: PROVEN, one line.** The mirror centre is p#/2, and
+**Status: PROVEN, one line.** The mirror center is p#/2, and
 
     p#/2 = 3 · 5 · 7 · … · p
 
@@ -61,7 +61,7 @@ band single.
 | p#/2 ± 1 | 2 alone |
 | p#/2 ± 2 | nothing: both are holes |
 
-The pair at p#/2 ± 2 is a genuine d = 4 slot of the tile, centred exactly on
+The pair at p#/2 ± 2 is a genuine d = 4 slot of the tile, centerd exactly on
 the mirror axis. Verified as a member of the d = 4 slot set at T5, T7, T11,
 T13, T17.
 
@@ -77,7 +77,7 @@ VERIFIED with zero mismatches over k = 1..200 at T11, T13, T17, T19.
 because the eye reaches for it immediately.** The admissible distances are
 every k = 2^a·m with a ≥ 1, m odd and coprime to p#. Powers of two are simply
 the only such k below 2·p_next, since the smallest odd part greater than 1 that
-is allowed is the next prime. So near the centre the ladder reads as
+is allowed is the next prime. So near the center the ladder reads as
 2, 4, 8, 16, 32 and then breaks. VERIFIED, admissible k ≤ 60:
 
 | level | admissible distances | first non-power-of-two |
@@ -100,33 +100,33 @@ is the Euclid edge already in the glossary; what is new here is only that it
 sits inside a family.
 
 The two mirror axes of the single reflection therefore each carry a guaranteed
-pair at their centre, and the pairs are different:
+pair at their center, and the pairs are different:
 
-| axis | centre struck by | nearest symmetric holes | pair they form |
+| axis | center struck by | nearest symmetric holes | pair they form |
 |---|---|---|---|
 | p# (tile edge) | every prime ≤ p | ±1 | a twin slot, d = 2 |
-| p#/2 (tile centre) | every odd prime ≤ p | ±2 | a cousin slot, d = 4 |
+| p#/2 (tile center) | every odd prime ≤ p | ±2 | a cousin slot, d = 4 |
 
-The edge pair is the Euclid pair and the seam pair of the glossary. The centre
+The edge pair is the Euclid pair and the seam pair of the glossary. The center
 pair appears to have no name in our vocabulary and no mention anywhere in
 `research/` or `paper/` as of 2026-08-15.
 
 **Why this might matter, CONJECTURED and unpriced.** The edge pair is the
 object behind Euclid-in-moiré: it survives every fold, so the family never
-dies. The centre pair survives every fold by the same argument. If the edge
-pair is worth a theorem, it is worth asking what the centre pair is worth, and
+dies. The center pair survives every fold by the same argument. If the edge
+pair is worth a theorem, it is worth asking what the center pair is worth, and
 whether the pair of them is one object seen twice, since they are the two fixed
 points of one reflection.
 
 **First moves.**
 
-- Compute the centre pair's birth fold and house. The edge pair is the eternal
-  edge and House 29; the centre pair's lineage is unexamined.
-- Ask whether the centre pair is ever a real cousin prime pair rather than a
+- Compute the center pair's birth fold and house. The edge pair is the eternal
+  edge and House 29; the center pair's lineage is unexamined.
+- Ask whether the center pair is ever a real cousin prime pair rather than a
   slot, and how the frontier p² relates to p#/2. Note p#/2 is far past p², so
-  the centre pair is never crystallized by the current level and this is a
+  the center pair is never crystallized by the current level and this is a
   statement about slots, not primes. That is the wall again, in a new place.
-- Check `two-moire-argument.md` and the Seam Lemma for whether the centre pair
+- Check `two-moire-argument.md` and the Seam Lemma for whether the center pair
   is already implicit in the edge lineage under a different name.
 
 ## 1b. Divisor landmarks: the general shape
@@ -165,13 +165,13 @@ is certainly known and almost certainly not new. It sits in the same class as
 Euclid's p# ± 1, which `PRIOR-ART.md` already records as classical (Euclid IX.20,
 Meštrović's survey of 180+ proofs), and as the wheel palindrome, recorded there
 as known-obscure folklore (gcd(r, n) = gcd(n − r, n)). Neither entry mentions
-the centre landmark, and a targeted literature check has not been run.
+the center landmark, and a targeted literature check has not been run.
 
 What is worth keeping is the framing rather than the fact. p# and p#/2 are the
 two positions from which the hole pattern is easiest to read, because from
 either one the coprimality test on n ± k collapses to a test on k alone. From
 the edge the answer is that the pattern reads as itself: p# ± k is a hole
-exactly when k is a hole. From the centre it does not: the admissible distances
+exactly when k is a hole. From the center it does not: the admissible distances
 are 2^a·m for odd m coprime to p#, a strictly denser set than the holes. Two
 clean viewpoints, two different pictures, one reflection.
 
@@ -269,8 +269,8 @@ looks promising and is not deserves to stay visible.
 Write the jump word as the wrap gap followed by the interior gaps. Then:
 
 - the interior word is a **palindrome** at every level, exact, no exceptions;
-- its length is φ(p#) − 1, always odd, so it has a true centre entry;
-- the **centre entry is always 4**, and the **wrap gap is always 2**;
+- its length is φ(p#) − 1, always odd, so it has a true center entry;
+- the **center entry is always 4**, and the **wrap gap is always 2**;
 - the **first entry is always p_next − 1**, and the last by the mirror. Nothing
   between 1 and p survives, so the first hole past 1 is the smallest prime
   beyond the stack. VERIFIED 4, 6, 10, 12, 16, 18 at T3..T17.
@@ -282,13 +282,13 @@ against 12, then 22 against 16, then 26 against 18).
 
 So the whole word is determined by its first φ(p#)/2 entries, and the two ends
 are not free: they are the two landmarks of entry 1. The wrap gap of 2 is the
-Euclid pair p# ± 1 straddling the tile edge. The centre entry of 4 is the cousin
+Euclid pair p# ± 1 straddling the tile edge. The center entry of 4 is the cousin
 pair p#/2 ± 2 straddling the mirror. Entry 1 is why both are forced, which makes
 these two observations one observation seen from different sides.
 
 **Why the palindrome holds, PROVEN.** Holes are symmetric under r ↔ p# − r, so
 for holes h₁ < … < h_m the reflection sends hᵢ to p# − h_{m+1−i} and therefore
-gᵢ to g_{m−i}. That is the palindrome, and the centre entry is the gap
+gᵢ to g_{m−i}. That is the palindrome, and the center entry is the gap
 straddling p#/2, which entry 1 pins at 4.
 
 **Honest verdict on whether it helps: partly, and not where it matters.**
