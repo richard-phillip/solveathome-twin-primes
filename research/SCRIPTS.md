@@ -16,7 +16,7 @@ Hashes check output custody, not mathematical correctness. Missing fingerprints
 are tracked by the `embed-backlog` advisory. The mechanism and its limits are
 documented in [qc/README.md](qc/README.md).
 
-Scripts: **438**. Cited by at least one document: **438**.
+Scripts: **440**. Cited by at least one document: **440**.
 Carrying a correction or superseded banner in the header: **87**.
 Carrying one further down, in the OUTPUT or the READINGS: **66**.
 Cited by nothing: **0**.
@@ -448,7 +448,7 @@ record their disposition. An uncited script need not contain a valid result.
 |---|---|---|---|
 | [origin-excess.js](origin-excess.js) | research/origin-excess.js | `research/maier-matrix.md` | [research/ATTACKS.md](ATTACKS.md) +62 more |
 
-### other (244)
+### other (246)
 
 | script | title | companion prose | cited by |
 |---|---|---|---|
@@ -480,6 +480,7 @@ record their disposition. An uncited script need not contain a valid result.
 | [coefficient-structure-validation.js](coefficient-structure-validation.js) | COEFFICIENT STRUCTURE — squarefree signs, sparse exceptions and endpoint sectors. | `research/coefficient-structure.md` | [research/OUTCOMES.md](OUTCOMES.md), [research/README.md](README.md), [research/coefficient-structure.md](coefficient-structure.md) |
 | [cofactor-progression-transfer-validation.js](cofactor-progression-transfer-validation.js) | Finite falsifiers for cofactor-progression-transfer.md. | `research/cofactor-progression-transfer.md` | [research/OUTCOMES.md](OUTCOMES.md), [research/cofactor-progression-transfer.md](cofactor-progression-transfer.md) |
 | [comb-discrepancy-tight.js](history/staging/comb-discrepancy-tight.js) | COMB DISCREPANCY, TIGHTENED — TODO item 8(c), "tighten 2*3^k (~30x slack)" |  | [research/certificate-engine.md](certificate-engine.md) +10 more |
+| [complete-turn-check.js](complete-turn-check.js) | Independent coefficient test for the full turn. The detector receives a single lifted… |  | [research/OUTCOMES.md](OUTCOMES.md), [research/chiral-boundary-depth.md](chiral-boundary-depth.md) |
 | [corner-branch-diagnostic.js](corner-branch-diagnostic.js) | Question: can the exact coefficients C(n) and C'(n-2) be enumerated branch by branch --… | `research/RESEARCH-HANDOFF.md` | [TODO.md](../TODO.md) +5 more |
 | [corner-correlation-validation.js](corner-correlation-validation.js) | Finite EXACT identity checks for the corner S_0 of the residual domain, as specified in… | `research/corner-correlation.md` | [research/OUTCOMES.md](OUTCOMES.md) +8 more |
 | [corner-log-average-validation.js](corner-log-average-validation.js) | Finite checks for research/corner-log-average.md, which asks whether the logarithmically… | `research/corner-log-average.md` | [research/corner-log-average.md](corner-log-average.md), [research/history/reviews-0906/16-corner-log-average.md](history/reviews-0906/16-corner-log-average.md), [research/history/reviews-0906/19-ppd-review.md](history/reviews-0906/19-ppd-review.md) |
@@ -520,6 +521,7 @@ record their disposition. An uncited script need not contain a valid result.
 | [grain-census.js](grain-census.js) | GRAIN CENSUS — the size distribution of the twin-slot grain, T7..T23 |  | [paper/moire-primes.md](../paper/moire-primes.md) +24 more |
 | [greedy-oracle-validation.js](greedy-oracle-validation.js) | IS THE CORRECTED GREEDY A G2 ORACLE? The decisive instrument test. |  | [research/G2-STATE.md](G2-STATE.md) +19 more |
 | [grouped-divisor-validation.js](grouped-divisor-validation.js) | GROUPED DIVISOR MOMENT — general gcd averages, full coefficients and exact cuts. | `research/grouped-divisor-moment.md` | [research/OUTCOMES.md](OUTCOMES.md) +8 more |
+| [guarded-self-turn.js](guarded-self-turn.js) | Run with node research/guarded-self-turn.js. Every angular substitution in the receiver uses… |  | [research/OUTCOMES.md](OUTCOMES.md), [research/chiral-boundary-depth.md](chiral-boundary-depth.md) |
 | [head-residual-factor.js](history/staging/head-residual-factor.js) | HEAD RESIDUAL FACTOR — where the 1.09 -> 1.03 prime-origin excess comes from |  | [research/GLOSSARY.md](GLOSSARY.md) +15 more |
 | [head-residual-hl3.js](history/staging/head-residual-hl3.js) | HEAD RESIDUAL, HL-3 — pricing beta's endpoint deficit from the Hardy |  | [research/history/CHANGELOG.md](history/CHANGELOG.md) +10 more |
 | [head-residual-null.js](history/staging/head-residual-null.js) | HEAD RESIDUAL NULL — what beta and CV^2(g) are under the programme's own null, and what that… |  | [research/history/staging/applied-0828-head.md](history/staging/applied-0828-head.md) +8 more |
