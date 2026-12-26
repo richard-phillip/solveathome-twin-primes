@@ -2811,6 +2811,30 @@ does not referee every argument in the repository.
 
 ### Fold ledger and the parity table
 
+#### Natural-line sweep — Consecutive factor and accumulator history
+
+**Question:** Q-natural-line-sweep.
+**Calibration:** Lean-checked finite-stage theorems and a refuted
+unrestricted scalar conservation claim.
+**Established:** the public twin-fold transition requires the accumulator
+to be the state after all consecutive factors through its recorded rank
+and the incoming factor to be the next natural number. The certificate
+is preserved by the transition. The exact beatwise coverage, composite
+absorption, prime support of the minimized period, and equivalence of
+the next gcd test to primality are formalized. Every fixed stage has
+unbounded surviving candidates and positive tracked scalar.
+**Limit:** the former unrestricted sequence 6,2 preserves a scalar
+of 2/3 while changing the actual density to 1/2. The corrected
+all-stage scalar conservation equation remains to be formalized.
+Finite-stage candidate unboundedness supplies no bound on a witness
+relative to the cutoff and leaves twin-prime infinitude OPEN.
+**Evidence:** [review and counterexample](natural-line-sweep-review.md),
+[Lean source](../lean/Core/NaturalLine.lean).
+**Reuse/revisit:** use the certified next-factor transition and the
+exact coverage theorem. An all-stage scalar argument requires the
+counting and period-compression proof, and a prime-pair argument
+requires a sufficient arithmetic witness bound.
+
 #### Fold-arithmetic-bridge — Aggregate sieve input and certified failure of two tests
 
 **Grade:** DERIVED and independently reviewed identities and bounds;

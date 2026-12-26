@@ -8,16 +8,42 @@ import Core.Subdivide
 /-!
 # Natural Line → Unbounded Check → Separated Folds (`2`, `2≫2`, `3`, `3≫2`) + `sol`
 
-Formalizes `tools/decomp/natural-line.svg` up to period `6`, tracking the later
-(higher) candidate `q` of twin pairs `(q - 2, q)`:
+Formalizes `lean/Core/natural-line.svg` through period `6` and extends it to the
+consecutive natural sweep, tracking the higher candidate `q` of twin pairs `(q - 2, q)`.
+
+## The dual on the natural line
+
+Each pair is read at the same position `q ≥ 3`. The unshifted factor tests the
+higher flank `q` and its rotation by two beats tests the lower flank `q - 2`.
+The pair survives a fold only when both tests leave an open beat.
+
+## Rotational space
+
+An ostinato of period `L` represents the unbounded natural line by repeating
+its finite cycle. Beat `q ≥ 1` is stored at index `(q - 1) % L`.
+Every factor contributes a periodic shade with a hit at residue zero of
+that factor. Rotating the shade by two beats moves the hit to residue two,
+with wraparound at the end of its own period. Consequently both flank
+tests can be folded at the same position in the accumulated ostinato.
+
+The tracked scalar `sol` is the surviving fraction under these shade
+reductions. Initially the cycle contains one open beat and `sol = 1`.
+The exact density of an ostinato satisfies `sol * L = openCount` when its
+conservation equation holds. A positive open count in a periodic cycle
+provides arbitrarily large open positions by repetition.
+
+## Diagram correspondence
+
 - `1A`: `unit`, `step`, `gen` (Peano generator `1, 2, 3, …`)
 - `1B`: `step_gt`, `no_max`, `gen_unbounded`
 - `2A` / `2B`: `acc2a` (after `factor 2`, `sol = 1/2`), `acc2` (after `factor 2 ≫ 2`, `sol = 1/2`)
 - `2C`: `acc2_rest_iff` (`q % 2 = 1`)
 - `3A` / `3B`: `acc6a` (after `factor 3`, `sol = 1/3`), `acc6` (after `factor 3 ≫ 2`, `sol = 1/6`)
 - `3C`: concrete beat traces on `1..12` + `sol * period = openCount` conservation
-- `4A`: `infinite_of_sol_pos` (derives `∀ k, ∃ q > k, open(acc, q)` directly from `0 < sol`)
-        and `infinite_higher_twin_candidates`
+- `4A`: `infinite_of_sol_pos` (derives `∀ k, ∃ q > k, open(acc, q)`
+        from `0 < sol` and `sol * period = openCount`)
+        and `infinite_higher_twin_candidates_from_sol`
+- Natural sweep: `naturalState`, `NextNaturalFactor`, and exact coverage of the processed prefix.
 -/
 
 namespace Core
@@ -54,15 +80,28 @@ theorem gen_unbounded (B : ℕ) : ∃ k : ℕ, B < gen k :=
 
 /-! ## Offset-by-2 operator (`factor(p) ≫ 2`) & `sol` open count -/
 
-/-- Rotate an ostinato forward by `2` beats so beat `q` reads the source at `q - 2 (mod L)`. -/
+/-- Rotate an ostinato forward by two beats within its own period `L`.
+
+The destination at zero-based index `i` reads the source at
+`(i + L - (2 % L)) % L`. Adding `L` implements the cyclic subtraction
+using natural-number arithmetic, including indices near the origin.
+The rotated ostinato has the same period and the same number of each beat.
+
+For a factor shade, a hit originally at residue zero moves to residue
+`2 % L`. In one-based coordinates the destination at `q` therefore
+tests the lower flank `q - 2` of the pair. -/
 def shift2 (o : Ostinato) : Ostinato where
   beats := (List.range o.period).map (fun i => o.beatAt0 (i + o.period - 2 % o.period))
   nonempty := by simp [period]; exact o.nonempty
   largestFoldedRank := o.largestFoldedRank
 
+/-- Rotation preserves the length of the cycle, so both shades have
+the same frequency when folded onto the accumulated ostinato. -/
 theorem shift2_period (o : Ostinato) : (shift2 o).period = o.period := by
   simp [period, shift2]
 
+/-- The rotated lookup first reduces the destination modulo the period,
+then reads the corresponding source phase two positions earlier. -/
 theorem shift2_beatAt0 (o : Ostinato) (i : ℕ) :
     (shift2 o).beatAt0 i = o.beatAt0 (i % o.period + o.period - 2 % o.period) := by
   unfold beatAt0
@@ -80,6 +119,13 @@ theorem shift2_beatAt0 (o : Ostinato) (i : ℕ) :
     _ = o.beatAt0 (i % o.period + o.period - 2 % o.period) := by
           simp only [shift2, List.getElem_map, List.getElem_range]
 
+/-- The shifted factor shade hits exactly the congruence class
+`q ≡ 2 (mod p)`, equivalent to `p ∣ q - 2` for `q ≥ 3`.
+
+For instance, the factor of period 3 hits beats `3, 6, 9, …`.
+After the rotation it hits `2, 5, 8, 11, …`, including `q = 11`
+whose lower flank is 9. The period-2 rotation has a displacement
+of zero modulo 2, so the even hits coincide. -/
 theorem shift2_factor_hit_iff (p : ℕ) (hp : 2 ≤ p) {q : ℕ} (hq : 1 ≤ q) :
     (shift2 (factor p hp)).beatAt q = Beat.hit ↔ q % p = 2 % p := by
   unfold beatAt
@@ -134,21 +180,37 @@ theorem shift2_factor_only_hit_or_rest (p : ℕ) (hp : 2 ≤ p) {q : ℕ} (_hq :
   rw [shift2_beatAt0, factor_beatAt0]
   split_ifs <;> simp
 
-/-- Number of surviving open (`complexRest`) beats in one period of `o`. -/
+/-- Count the surviving open (`complexRest`) residue positions in one
+period of `o`. Each counted position represents its full periodic
+sequence of open beats on the natural line. -/
 def openCount (o : Ostinato) : ℕ :=
   o.beats.count Beat.complexRest
 
-/-- Helper: fold one ostinato step and reduce to minimal repeating period. -/
+/-- Align the accumulated ostinato and the inbound shade on their common
+cycle of length `lcm(acc.period, inbound.period)`. At each position the
+fold retains a rest precisely when both input beats have their rest bit set.
+
+`fromCycle` then compresses the result to its shortest repeating cycle.
+The compressed ostinato represents the same beat sequence on the natural
+line, as established by `fromCycle_beatAt0`. -/
 def foldStep (acc inbound : Ostinato) : Ostinato :=
   let raw := foldBeats acc inbound
   fromCycle raw.beats raw.nonempty raw.largestFoldedRank
 
-/-- Paired state carrying the ostinato and its exact surviving density `sol : ℚ`. -/
+/-- Paired state carrying the accumulated ostinato and its tracked
+surviving fraction `sol : ℚ`. Rational arithmetic records the successive
+shade multipliers exactly. The conservation equation identifies this
+scalar with the fraction of open beats in the cycle. -/
 structure TrackedState where
   ost : Ostinato
   sol : ℚ
 
-/-! ## `0`: Start (`empty`, `sol₀ = 1`) -/
+/-! ## `0`: Start (`empty`, `sol₀ = 1`)
+
+The input already has unbounded extent by `gen_unbounded`. Unity is
+represented by the single open beat, repeated with period 1. All pair
+positions enter the dual as open and the initial surviving fraction is 1.
+-/
 
 def sol0 : ℚ := 1
 def state0 : TrackedState := ⟨empty, sol0⟩
@@ -175,7 +237,13 @@ theorem state2a_conservation :
   have hc : openCount state2a.ost = 1 := by decide
   rw [hp, hc]; norm_num [state2a, sol2a, sol0]
 
-/-! ## `2B` / `2C`: Fold `factor 2 ≫ 2` separately (`sol₂ = 1/2 × 1 = 1/2`) -/
+/-! ## `2B` / `2C`: Fold `factor 2 ≫ 2` separately (`sol₂ = 1/2 × 1 = 1/2`)
+
+In rotational space the phase displacement is `2 % 2 = 0`. Both shades
+therefore hit the same parity, since the two flanks differ by 2. The
+first fold removes the even residue and the second leaves the fraction
+unchanged.
+-/
 
 def in2Shift : Ostinato := shift2 in2
 theorem in2Shift_eq_in2 : in2Shift = in2 := by decide
@@ -207,7 +275,13 @@ theorem acc2_rest_iff {q : ℕ} (hq : 1 ≤ q) :
       simp [hb, hp, h1]
     rw [hhit]; exact ⟨fun h => (by cases h), fun hq1 => by omega⟩
 
-/-! ## `3A`: Fold `factor 3` (`sol₆a = 1/2 × 2/3 = 1/3`) -/
+/-! ## `3A`: Fold `factor 3` (`sol₆a = 1/2 × 2/3 = 1/3`)
+
+The periods 2 and 3 align on their common cycle of length 6.
+The remaining odd phase has three representatives in this cycle.
+The unshifted shade hits residue zero modulo 3, eliminating beat 3
+and leaving beats 1 and 5 open. Its multiplier is `2/3`.
+-/
 
 def in3 : Ostinato := factor 3 (by decide)
 def acc6a : Ostinato := foldStep acc2 in3
@@ -225,7 +299,14 @@ theorem state6a_conservation :
   have hc : openCount state6a.ost = 2 := by decide
   rw [hp, hc]; norm_num [state6a, sol6a, sol2, sol2a, sol0]
 
-/-! ## `3B`: Fold `factor 3 ≫ 2` separately (`sol₆ = 1/3 × 1/2 = 1/6`) -/
+/-! ## `3B`: Fold `factor 3 ≫ 2` separately (`sol₆ = 1/3 × 1/2 = 1/6`)
+
+The period-3 shade rotates by two phases, from residue zero to residue
+two modulo 3. It now hits beat 5 among the two remaining representatives.
+Beat 1 survives, representing the open residue class `q ≡ 1 (mod 6)`
+on the entire line. The rotated shade has multiplier `1/2` relative
+to the two survivors of the first shade.
+-/
 
 def in3Shift : Ostinato := shift2 in3
 def acc6 : Ostinato := foldStep acc6a in3Shift
@@ -352,7 +433,7 @@ theorem infinite_higher_twin_candidates_from_sol (k : ℕ) :
   have hndvd := (acc6_rest_iff_not_dvd hq3).mp hrest
   exact ⟨q, hq, hrest, hndvd.1, hndvd.2.1, hndvd.2.2.1, hndvd.2.2.2⟩
 
-/-! ## General Twin-Fold Procedure (Any New `t ≥ 2`, continuing from `state6`) -/
+/-! ## Twin-Fold Procedure along the natural factors `2, 3, 4, …` -/
 
 /-- Euclid 9.20 Mechanism 3 adapted to gap `2`:
 no odd prime `p ≥ 3` can divide both `q` and `q - 2`, because it would divide
@@ -366,11 +447,27 @@ theorem odd_prime_not_dvd_both {p q : ℕ} (_hp : Nat.Prime p) (hp3 : 3 ≤ p) (
   have hle : p ≤ 2 := Nat.le_of_dvd (by decide) h2
   omega
 
-/-- General `sol` multiplier for a new `t ≥ 2` given incoming period `L`:
-- composite `t` (`gcd(L, t) ≠ 1`): `× 1` (already covered)
-- `t = 2`: `× 1/2` (`factor 2` and `factor 2 ≫ 2` coincide)
-- odd prime `t ≥ 3` (`gcd(L, t) = 1`): `(t - 1)/t` (from `factor t`) × `(t - 2)/(t - 1)`
-  (from `factor t ≫ 2`, guaranteed distinct by `odd_prime_not_dvd_both`) = `(t - 2)/t`. -/
+/-- Scalar multiplier for the next natural factor `t ≥ 2`, after
+processing every factor from `2` through `t - 1`.
+
+When the new prime period `t` is coprime to the accumulated period `L`,
+each previously open residue has `t` lifts in the joint cycle of length
+`L * t`. Those lifts visit every phase of the factor exactly once.
+The two shades act on this same set of rotational phases.
+
+- For `t = 2`, residue zero and residue two coincide. The unshifted
+  shade leaves one of two phases and the rotated shade leaves it unchanged,
+  so the combined multiplier is `1/2`.
+- For an odd prime `t ≥ 3`, the unshifted shade excludes phase zero,
+  giving the multiplier `(t - 1)/t`. The rotated shade excludes phase two
+  among the remaining `t - 1` phases, giving `(t - 2)/(t - 1)`.
+  Their combined multiplier is `(t - 2)/t`.
+- For composite `t`, a smaller prime factor has already contributed
+  both shades. The new shades are covered, giving multiplier 1.
+
+Each multiplier is positive. The prime cases strictly reduce the
+surviving fraction, while the composite case preserves it. The
+consecutive-history hypothesis justifies the composite branch. -/
 def twinSolFactor (L t : ℕ) : ℚ :=
   if Nat.gcd L t ≠ 1 then
     1
@@ -401,7 +498,7 @@ theorem twinSolFactor_pos {L t : ℕ} (ht : 2 ≤ t) : 0 < twinSolFactor L t := 
     have hden  : (0 : ℚ) < (t : ℚ) := by exact_mod_cast (show 0 < t by omega)
     positivity
 
-/-- For any coprime (prime) fold step `t ≥ 2`, the shade multiplier lies strictly in `(0, 1)`. -/
+/-- For any coprime fold step `t ≥ 2`, the scalar multiplier lies strictly in `(0, 1)`. -/
 theorem twinSolFactor_mem_Ioo_of_coprime {L t : ℕ} (ht : 2 ≤ t) (hcop : Nat.Coprime L t) :
     0 < twinSolFactor L t ∧ twinSolFactor L t < 1 := by
   refine ⟨twinSolFactor_pos ht, ?_⟩
@@ -417,7 +514,7 @@ theorem twinSolFactor_mem_Ioo_of_coprime {L t : ℕ} (ht : 2 ≤ t) (hcop : Nat.
     have hlt  : ((t - 2 : ℕ) : ℚ) < (t : ℚ) := by exact_mod_cast (show t - 2 < t by omega)
     exact (div_lt_one hden).mpr hlt
 
-/-- For every `t ≥ 2` (including composite `t`, where the multiplier is `1`),
+/-- For every `t ≥ 2` (including noncoprime `t`, where the multiplier is `1`),
 `0 < twinSolFactor L t ≤ 1`. -/
 theorem twinSolFactor_mem_Ioc {L t : ℕ} (ht : 2 ≤ t) :
     0 < twinSolFactor L t ∧ twinSolFactor L t ≤ 1 := by
@@ -491,9 +588,16 @@ theorem reduceSol_mem_Ioo (sol₀ : ℚ) (rs : List ℚ)
       (hle (sol₀ * r) rest (mul_pos h0 hr.1) (fun y hy => hrs y (by simp [hy])))
       hmul_lt
 
-/-- General twin-fold transition: separate `factor t` and `factor t ≫ 2`,
-while scaling `sol` by `twinSolFactor L t`. -/
-def foldTwinStep (s : TrackedState) (t : ℕ) (ht : 2 ≤ t) : TrackedState :=
+/-- Apply the two shades of a factor to the accumulated ostinato in
+sequence. The first fold excludes positions where `t ∣ q`; the second
+uses the same factor rotated by two beats to exclude positions where
+`t ∣ q - 2`.
+
+Each shade is aligned to the same natural-line coordinate through the
+periodic lookup. The scalar receives the product of the corresponding
+retained fractions, computed by `twinSolFactor`. The scalar update is
+intended for the consecutive sweep defined by `naturalState` below. -/
+private def foldTwinStepRaw (s : TrackedState) (t : ℕ) (ht : 2 ≤ t) : TrackedState :=
   let inT      := factor t ht
   let inTShift := shift2 inT
   let accA     := foldStep s.ost inT
@@ -501,46 +605,104 @@ def foldTwinStep (s : TrackedState) (t : ℕ) (ht : 2 ≤ t) : TrackedState :=
   let sol'     := s.sol * twinSolFactor s.ost.period t
   ⟨acc', sol'⟩
 
-theorem foldTwinStep_sol_pos (s : TrackedState) (t : ℕ) (ht : 2 ≤ t) (hpos : 0 < s.sol) :
-    0 < (foldTwinStep s t ht).sol := by
+private theorem foldTwinStepRaw_sol_pos (s : TrackedState) (t : ℕ) (ht : 2 ≤ t) (hpos : 0 < s.sol) :
+    0 < (foldTwinStepRaw s t ht).sol := by
   exact mul_pos hpos (twinSolFactor_pos ht)
 
-/-- No finite number of `foldTwinStep`s can ever reduce `sol` to `0`. -/
-theorem iterate_foldTwinStep_sol_pos (s : TrackedState) (hpos : 0 < s.sol) :
-    ∀ ts : List ℕ, (∀ t ∈ ts, 2 ≤ t) →
-      0 < (ts.foldl (fun st t =>
-        if ht : 2 ≤ t then foldTwinStep st t ht else st) s).sol := by
-  intro ts hts
-  induction ts generalizing s with
-  | nil => simpa using hpos
-  | cons t rest ih =>
-    simp only [List.foldl_cons]
-    have ht : 2 ≤ t := hts t (by simp)
-    rw [dif_pos ht]
-    exact ih (foldTwinStep s t ht) (foldTwinStep_sol_pos s t ht hpos)
-      (fun x hx => hts x (by simp [hx]))
+/-- The accumulator after exactly `n` twin folds, starting at `state0`.
+At stage `n` all natural factors `2, …, n + 1` have been processed; the
+next inbound factor is necessarily `n + 2`. -/
+def naturalState : ℕ → TrackedState
+  | 0 => state0
+  | n + 1 => foldTwinStepRaw (naturalState n) (n + 2) (by omega)
 
-/-- General beatwise law for any `foldTwinStep`:
+theorem naturalState_rank (n : ℕ) :
+    (naturalState n).ost.largestFoldedRank = n + 1 := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    change (foldTwinStepRaw (naturalState n) (n + 2) (by omega)).ost.largestFoldedRank = n + 1 + 1
+    simp [foldTwinStepRaw, foldStep, fromCycle, foldBeats, shift2_period, factor_period, ih]
+
+/-- The next inbound factor is the successor of the accumulator's actual rank. -/
+theorem naturalState_next_factor (n : ℕ) :
+    step (naturalState n).ost.largestFoldedRank = n + 2 := by
+  simp [naturalState_rank, step, unit]
+
+/-- A valid accumulator/input pair comes from the full consecutive sweep.
+The existence of its stage is the history certificate for the accumulator. -/
+def NextNaturalFactor (s : TrackedState) (t : ℕ) : Prop :=
+  ∃ n : ℕ, s = naturalState n ∧ t = n + 2
+
+theorem naturalState_next_input (n : ℕ) : NextNaturalFactor (naturalState n) (n + 2) :=
+  ⟨n, rfl, rfl⟩
+
+theorem nextNaturalFactor_rank {s : TrackedState} {t : ℕ} (hnext : NextNaturalFactor s t) :
+    t = step s.ost.largestFoldedRank := by
+  rcases hnext with ⟨n, rfl, rfl⟩
+  exact (naturalState_next_factor n).symm
+
+/-- Perform the next natural twin fold. An arbitrary state or skipped incoming
+factor cannot be supplied without a certificate of the consecutive history. -/
+def foldTwinStep (s : TrackedState) (t : ℕ) (hnext : NextNaturalFactor s t) : TrackedState :=
+  foldTwinStepRaw s t (by rcases hnext with ⟨n, _, rfl⟩; omega)
+
+theorem foldTwinStep_naturalState (n : ℕ) :
+    foldTwinStep (naturalState n) (n + 2) (naturalState_next_input n) = naturalState (n + 1) :=
+  rfl
+
+theorem foldTwinStep_next {s : TrackedState} {t : ℕ} (hnext : NextNaturalFactor s t) :
+    NextNaturalFactor (foldTwinStep s t hnext) (t + 1) := by
+  rcases hnext with ⟨n, rfl, rfl⟩
+  exact ⟨n + 1, rfl, by omega⟩
+
+/-- The tracked scalar is positive at every finite stage of the natural
+sweep. Start with `sol₀ = 1`. At each transition multiplication by the
+positive retained fraction preserves positivity, regardless of whether
+the next factor contributes a new shade or is already covered. -/
+theorem iterate_foldTwinStep_sol_pos (n : ℕ) : 0 < (naturalState n).sol := by
+  induction n with
+  | zero => norm_num [naturalState, state0, sol0]
+  | succ n ih =>
+    exact foldTwinStepRaw_sol_pos (naturalState n) (n + 2) (by omega) ih
+
+theorem foldTwinStep_sol_pos (s : TrackedState) (t : ℕ) (hnext : NextNaturalFactor s t) :
+    0 < (foldTwinStep s t hnext).sol := by
+  rcases hnext with ⟨n, rfl, rfl⟩
+  exact iterate_foldTwinStep_sol_pos (n + 1)
+
+theorem foldStep_beatAt (a b : Ostinato) (q : ℕ) :
+    (foldStep a b).beatAt q = Beat.fold (a.beatAt q) (b.beatAt q) := by
+  unfold foldStep beatAt
+  rw [fromCycle_beatAt0]
+  exact foldBeats_beatAt0 a b (q - 1)
+
+theorem foldStep_only_hit_or_rest (a b : Ostinato) (q : ℕ) :
+    (foldStep a b).beatAt q = Beat.hit ∨ (foldStep a b).beatAt q = Beat.complexRest := by
+  rw [foldStep_beatAt]
+  unfold Beat.fold
+  split_ifs <;> simp
+
+theorem naturalState_only_hit_or_rest (n q : ℕ) :
+    (naturalState n).ost.beatAt q = Beat.hit ∨
+      (naturalState n).ost.beatAt q = Beat.complexRest := by
+  cases n with
+  | zero => simp [naturalState, state0, empty, beatAt, beatAt0, period]
+  | succ n => exact foldStep_only_hit_or_rest _ _ q
+
+/-- General beatwise law for any `foldTwinStepRaw`:
 a beat `q ≥ 3` remains open iff it was open in `s` AND `t` divides neither `q` nor `q - 2`. -/
-theorem foldTwinStep_rest_iff_not_dvd (s : TrackedState) (t : ℕ) (ht : 2 ≤ t)
+private theorem foldTwinStepRaw_rest_iff_not_dvd (s : TrackedState) (t : ℕ) (ht : 2 ≤ t)
     (hbin : ∀ q, 1 ≤ q → s.ost.beatAt q = Beat.hit ∨ s.ost.beatAt q = Beat.complexRest)
     {q : ℕ} (hq : 3 ≤ q) :
-    (foldTwinStep s t ht).ost.beatAt q = Beat.complexRest ↔
+    (foldTwinStepRaw s t ht).ost.beatAt q = Beat.complexRest ↔
       s.ost.beatAt q = Beat.complexRest ∧ ¬ (t ∣ q) ∧ ¬ (t ∣ (q - 2)) := by
   let inT := factor t ht
   let inTShift := shift2 inT
   let accA := foldStep s.ost inT
   have h1 : 1 ≤ q := by omega
-  have hfold_beat : ∀ (a b : Ostinato),
-      (foldStep a b).beatAt q = Beat.fold (a.beatAt q) (b.beatAt q) := by
-    intro a b
-    unfold foldStep beatAt
-    rw [fromCycle_beatAt0]
-    exact foldBeats_beatAt0 a b (q - 1)
   have hbinA : accA.beatAt q = Beat.hit ∨ accA.beatAt q = Beat.complexRest := by
-    rw [hfold_beat]
-    unfold Beat.fold
-    split_ifs <;> simp
+    exact foldStep_only_hit_or_rest _ _ q
   have hInT : inT.beatAt q = Beat.hit ∨ inT.beatAt q = Beat.complexRest :=
     factor_only_hit_or_rest t ht h1
   have hInS : inTShift.beatAt q = Beat.hit ∨ inTShift.beatAt q = Beat.complexRest :=
@@ -551,7 +713,7 @@ theorem foldTwinStep_rest_iff_not_dvd (s : TrackedState) (t : ℕ) (ht : 2 ≤ t
       ((foldStep a b).beatAt q = Beat.complexRest ↔
         a.beatAt q = Beat.complexRest ∧ b.beatAt q = Beat.complexRest) := by
     intro a b ha hb
-    rw [hfold_beat, Beat.fold_eq_complexRest_iff]
+    rw [foldStep_beatAt, Beat.fold_eq_complexRest_iff]
     rcases ha with ha | ha <;> rcases hb with hb | hb <;> simp [ha, hb]
   have hshift_rest : inTShift.beatAt q = Beat.complexRest ↔ ¬ (t ∣ (q - 2)) := by
     have hhit := shift2_factor_hit_iff t ht h1
@@ -590,29 +752,334 @@ theorem foldTwinStep_rest_iff_not_dvd (s : TrackedState) (t : ℕ) (ht : 2 ≤ t
       hfac_rest, hshift_rest]
   tauto
 
-/-- Concrete step checks continuing from `state6`:
+/-- The two rotated shade tests implement the joint divisibility
+condition for the flanks of a single candidate pair. A previously open
+position remains open exactly when both sides survive the incoming factor. -/
+theorem foldTwinStep_rest_iff_not_dvd (s : TrackedState) (t : ℕ)
+    (hnext : NextNaturalFactor s t) {q : ℕ} (hq : 3 ≤ q) :
+    (foldTwinStep s t hnext).ost.beatAt q = Beat.complexRest ↔
+      s.ost.beatAt q = Beat.complexRest ∧ ¬ (t ∣ q) ∧ ¬ (t ∣ (q - 2)) := by
+  rcases hnext with ⟨n, rfl, rfl⟩
+  exact foldTwinStepRaw_rest_iff_not_dvd _ _ _
+    (fun b _ => naturalState_only_hit_or_rest n b) hq
+
+/-- A beat survives stage `n` exactly when neither flank is divisible by
+any of the natural factors already processed, from `2` through `n + 1`. -/
+theorem naturalState_rest_iff (n : ℕ) {q : ℕ} (hq : 3 ≤ q) :
+    (naturalState n).ost.beatAt q = Beat.complexRest ↔
+      ∀ t : ℕ, 2 ≤ t → t ≤ n + 1 → ¬ (t ∣ q) ∧ ¬ (t ∣ (q - 2)) := by
+  induction n with
+  | zero =>
+    constructor
+    · intro _ t ht hle
+      omega
+    · intro _
+      simp [naturalState, state0, empty, beatAt, beatAt0, period]
+  | succ n ih =>
+    change (foldTwinStepRaw (naturalState n) (n + 2) (by omega)).ost.beatAt q = Beat.complexRest ↔ _
+    rw [foldTwinStepRaw_rest_iff_not_dvd _ _ _ (fun b _ => naturalState_only_hit_or_rest n b) hq, ih]
+    constructor
+    · rintro ⟨hprev, hnew⟩ t ht hle
+      by_cases heq : t = n + 2
+      · simpa [heq] using hnew
+      · exact hprev t ht (by omega)
+    · intro h
+      exact ⟨fun t ht hle => h t ht (by omega), h (n + 2) (by omega) (by omega)⟩
+
+/-- The consecutive subdivision reaches the primality observation depth for
+each positive position `q` at stage `sqrt(q) - 1`. Its recorded rank is
+exactly `sqrt(q)`, the floor of the square root of the higher flank. -/
+theorem naturalState_sqrt_rank (q : ℕ) (hq : 1 ≤ q) :
+    (naturalState (q.sqrt - 1)).ost.largestFoldedRank = q.sqrt := by
+  rw [naturalState_rank]
+  have hs : 1 ≤ q.sqrt := Nat.le_sqrt.mpr (by omega)
+  omega
+
+/-- Observe each candidate pair at its own square-root cutoff. At that
+stage the dual character certifies twin primality, since any composite
+flank has a divisor at most the cutoff. For `q ≥ 5` both flank values
+exceed the cutoff, so a prime flank has yet to meet its own factor. -/
+theorem naturalState_sqrt_rest_iff_twin_prime {q : ℕ} (hq : 5 ≤ q) :
+    (naturalState (q.sqrt - 1)).ost.beatAt q = Beat.complexRest ↔
+      Nat.Prime (q - 2) ∧ Nat.Prime q := by
+  have hs : 1 ≤ q.sqrt := Nat.le_sqrt.mpr (by omega)
+  have hrank : q.sqrt - 1 + 1 = q.sqrt := by omega
+  have hslt : q.sqrt < q - 2 := by
+    apply Nat.sqrt_lt.mpr
+    have hmul : 2 * (q - 2) < (q - 2) * (q - 2) :=
+      Nat.mul_lt_mul_of_pos_right (by omega) (by omega)
+    omega
+  rw [naturalState_rest_iff (q.sqrt - 1) (by omega), hrank]
+  constructor
+  · intro h
+    refine ⟨Nat.prime_def_le_sqrt.mpr ⟨by omega, ?_⟩,
+      Nat.prime_def_le_sqrt.mpr ⟨by omega, ?_⟩⟩
+    · intro t ht hle
+      exact (h t ht (le_trans hle (Nat.sqrt_le_sqrt (Nat.sub_le q 2)))).2
+    · intro t ht hle
+      exact (h t ht hle).1
+  · rintro ⟨hlo, hhi⟩ t ht hle
+    constructor
+    · intro hd
+      have heq := (Nat.dvd_prime_two_le hhi ht).mp hd
+      omega
+    · intro hd
+      have heq := (Nat.dvd_prime_two_le hlo ht).mp hd
+      omega
+
+/-- At subdivision cutoff `T`, the observation band is
+`T² ≤ q < (T + 1)²`. Throughout this band the same accumulated
+ostinato supplies the exact twin-primality character. As the sweep
+increments `T`, these bands traverse the natural line. -/
+theorem naturalState_square_band_rest_iff_twin_prime (T : ℕ) {q : ℕ} (hq : 5 ≤ q)
+    (hlo : T * T ≤ q) (hhi : q < (T + 1) * (T + 1)) :
+    (naturalState (T - 1)).ost.beatAt q = Beat.complexRest ↔
+      Nat.Prime (q - 2) ∧ Nat.Prime q := by
+  have hle : T ≤ q.sqrt := Nat.le_sqrt.mpr hlo
+  have hlt : q.sqrt < T + 1 := Nat.sqrt_lt.mpr hhi
+  have heq : q.sqrt = T := by omega
+  simpa [heq] using naturalState_sqrt_rest_iff_twin_prime hq
+
+/-- A composite next factor cannot remove a previously surviving beat:
+its least prime factor has already been processed. -/
+theorem naturalState_composite_step_rest_iff (n : ℕ) (hcomp : ¬ Nat.Prime (n + 2))
+    {q : ℕ} (hq : 3 ≤ q) :
+    (naturalState (n + 1)).ost.beatAt q = Beat.complexRest ↔
+      (naturalState n).ost.beatAt q = Beat.complexRest := by
+  rw [naturalState_rest_iff (n + 1) hq, naturalState_rest_iff n hq]
+  constructor
+  · intro h t ht hle
+    exact h t ht (by omega)
+  · intro h t ht hle
+    by_cases heq : t = n + 2
+    · subst t
+      let p := (n + 2).minFac
+      have hp : Nat.Prime p := Nat.minFac_prime (by omega)
+      have hpdvd : p ∣ n + 2 := Nat.minFac_dvd _
+      have hplt : p < n + 2 := by
+        have hle := Nat.le_of_dvd (by omega : 0 < n + 2) hpdvd
+        by_contra hnot
+        have heq : p = n + 2 := by omega
+        exact hcomp (heq ▸ hp)
+      have hprev := h p hp.two_le (by omega)
+      exact ⟨fun hd => hprev.1 (dvd_trans hpdvd hd), fun hd => hprev.2 (dvd_trans hpdvd hd)⟩
+    · exact h t ht (by omega)
+
+/-- Both inbound shadows leave the residue represented by beat `1` open. -/
+theorem naturalState_beat_one_rest (n : ℕ) :
+    (naturalState n).ost.beatAt 1 = Beat.complexRest := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    have ht : 2 ≤ n + 2 := by omega
+    have hf : (factor (n + 2) ht).beatAt 1 = Beat.complexRest := by
+      apply (factor_beatAt_eq_complexRest_iff _ _ (by decide)).mpr
+      intro hd
+      have := Nat.le_of_dvd (by decide : 0 < 1) hd
+      omega
+    have hs : (shift2 (factor (n + 2) ht)).beatAt 1 = Beat.complexRest := by
+      rcases shift2_factor_only_hit_or_rest (n + 2) ht (by decide : 1 ≤ 1) with hh | hr
+      · have hm := (shift2_factor_hit_iff (n + 2) ht (by decide : 1 ≤ 1)).mp hh
+        by_cases heq : n + 2 = 2
+        · simp [heq] at hm
+        · rw [Nat.mod_eq_of_lt (by omega : 1 < n + 2),
+              Nat.mod_eq_of_lt (by omega : 2 < n + 2)] at hm
+          omega
+      · exact hr
+    change (foldStep (foldStep (naturalState n).ost (factor (n + 2) ht))
+      (shift2 (factor (n + 2) ht))).beatAt 1 = Beat.complexRest
+    rw [foldStep_beatAt, foldStep_beatAt, ih, hf, hs]
+    decide
+
+theorem foldStep_period_dvd_lcm (a b : Ostinato) :
+    (foldStep a b).period ∣ Nat.lcm a.period b.period := by
+  change (foldStep a b).period ∣ span a b
+  rw [← foldBeats_period a b]
+  exact fromCycle_period_dvd (foldBeats a b).beats (foldBeats a b).nonempty
+    (foldBeats a b).largestFoldedRank
+
+private theorem foldTwinStepRaw_period_dvd_lcm (s : TrackedState) (t : ℕ) (ht : 2 ≤ t) :
+    (foldTwinStepRaw s t ht).ost.period ∣ Nat.lcm s.ost.period t := by
+  let a := foldStep s.ost (factor t ht)
+  have ha := foldStep_period_dvd_lcm s.ost (factor t ht)
+  rw [factor_period] at ha
+  have hb := foldStep_period_dvd_lcm a (shift2 (factor t ht))
+  rw [shift2_period, factor_period] at hb
+  exact dvd_trans hb (Nat.lcm_dvd ha (Nat.dvd_lcm_right _ _))
+
+/-- The minimized period has exactly the prime support of the processed prefix. -/
+theorem naturalState_period_prime_iff (n p : ℕ) (hp : Nat.Prime p) :
+    p ∣ (naturalState n).ost.period ↔ p ≤ n + 1 := by
+  constructor
+  · induction n with
+    | zero =>
+      intro hd
+      exact False.elim (hp.not_dvd_one hd)
+    | succ n ih =>
+      intro hd
+      have hper : (naturalState (n + 1)).ost.period ∣
+          Nat.lcm (naturalState n).ost.period (n + 2) :=
+        foldTwinStepRaw_period_dvd_lcm _ _ (by omega)
+      have hlcm : Nat.lcm (naturalState n).ost.period (n + 2) ∣
+          (naturalState n).ost.period * (n + 2) :=
+        Nat.lcm_dvd (dvd_mul_right _ _) (dvd_mul_left _ _)
+      rcases hp.dvd_mul.mp (dvd_trans hd (dvd_trans hper hlcm)) with hprev | hnew
+      · have := ih hprev
+        omega
+      · exact Nat.le_of_dvd (by omega) hnew
+  · intro hple
+    by_contra hndvd
+    haveI : NeZero p := ⟨hp.ne_zero⟩
+    let L := (naturalState n).ost.period
+    have hcop : Nat.Coprime L p := (hp.coprime_iff_not_dvd.mpr hndvd).symm
+    have hunit : IsUnit ((L : ℕ) : ZMod p) := (ZMod.isUnit_iff_coprime L p).mpr hcop
+    let k : ℕ := ((-((1 : ZMod p)) * (((L : ℕ) : ZMod p)⁻¹)).val)
+    have hk_zero : ((1 + k * L : ℕ) : ZMod p) = 0 := by
+      push_cast
+      have hval : (k : ZMod p) = -(1 : ZMod p) * (((L : ℕ) : ZMod p)⁻¹) :=
+        ZMod.natCast_zmod_val _
+      have hinv : (((L : ℕ) : ZMod p)⁻¹) * (L : ZMod p) = 1 :=
+        ZMod.inv_mul_of_unit _ hunit
+      rw [hval, mul_assoc, hinv, mul_one, add_neg_cancel]
+    have hpdvd : p ∣ 1 + k * L := (ZMod.natCast_eq_zero_iff _ _).mp hk_zero
+    let q := 1 + (k + p) * L
+    have hq : 3 ≤ q := by
+      have hmul : k + p ≤ (k + p) * L :=
+        Nat.le_mul_of_pos_right _ (naturalState n).ost.period_pos
+      have := hp.two_le
+      omega
+    have hdvdq : p ∣ q := by
+      dsimp [q]
+      rw [Nat.add_mul, ← Nat.add_assoc]
+      exact dvd_add hpdvd (dvd_mul_right _ _)
+    have hrest : (naturalState n).ost.beatAt q = Beat.complexRest := by
+      exact (beatAt_add_period (naturalState n).ost (b := 1) (by decide) (k + p)).trans
+        (naturalState_beat_one_rest n)
+    exact ((naturalState_rest_iff n hq).mp hrest p hp.two_le hple).1 hdvdq
+
+/-- At the next natural factor, the gcd test is equivalent to primality. -/
+theorem naturalState_coprime_iff_prime (n : ℕ) :
+    Nat.Coprime (naturalState n).ost.period (n + 2) ↔ Nat.Prime (n + 2) := by
+  constructor
+  · intro hcop
+    by_contra hcomp
+    let p := (n + 2).minFac
+    have hp : Nat.Prime p := Nat.minFac_prime (by omega)
+    have hpdvd : p ∣ n + 2 := Nat.minFac_dvd _
+    have hplt : p < n + 2 := by
+      have hle := Nat.le_of_dvd (by omega : 0 < n + 2) hpdvd
+      by_contra hnot
+      have heq : p = n + 2 := by omega
+      exact hcomp (heq ▸ hp)
+    have hpL := (naturalState_period_prime_iff n p hp).mpr (by omega)
+    have hpG := Nat.dvd_gcd hpL hpdvd
+    rw [hcop.gcd_eq_one] at hpG
+    exact hp.not_dvd_one hpG
+  · intro hp
+    refine (hp.coprime_iff_not_dvd.mpr ?_).symm
+    intro hd
+    have := (naturalState_period_prime_iff n (n + 2) hp).mp hd
+    omega
+
+theorem nextNaturalFactor_coprime_iff_prime {s : TrackedState} {t : ℕ}
+    (hnext : NextNaturalFactor s t) :
+    Nat.Coprime s.ost.period t ↔ Nat.Prime t := by
+  rcases hnext with ⟨n, rfl, rfl⟩
+  exact naturalState_coprime_iff_prime n
+
+/-- A composite next factor leaves the tracked density unchanged. -/
+theorem foldTwinStep_composite_sol (s : TrackedState) (t : ℕ)
+    (hnext : NextNaturalFactor s t) (hcomp : ¬ Nat.Prime t) :
+    (foldTwinStep s t hnext).sol = s.sol := by
+  have hcop : ¬ Nat.Coprime s.ost.period t := by
+    intro h
+    exact hcomp ((nextNaturalFactor_coprime_iff_prime hnext).mp h)
+  change s.sol * twinSolFactor s.ost.period t = s.sol
+  simp [twinSolFactor, hcop]
+
+/-- Every fixed finite stage has arbitrarily large surviving candidates.
+The open phase represented by beat 1 recurs at `1 + k * L` for every
+cycle number `k`. The divisibility condition holds through that stage's
+processed prefix. -/
+theorem naturalState_unbounded_candidates (n B : ℕ) :
+    ∃ q : ℕ, max B 2 < q ∧ (naturalState n).ost.beatAt q = Beat.complexRest ∧
+      ∀ t : ℕ, 2 ≤ t → t ≤ n + 1 → ¬ (t ∣ q) ∧ ¬ (t ∣ (q - 2)) := by
+  let o := (naturalState n).ost
+  let k := max B 2 + 1
+  let q := 1 + k * o.period
+  have hq : max B 2 < q := by
+    have hmul : k ≤ k * o.period := Nat.le_mul_of_pos_right _ o.period_pos
+    omega
+  have hrest : o.beatAt q = Beat.complexRest :=
+    (beatAt_add_period o (b := 1) (by decide) k).trans (naturalState_beat_one_rest n)
+  exact ⟨q, hq, hrest, (naturalState_rest_iff n (by omega)).mp hrest⟩
+
+theorem naturalState_one : naturalState 1 = state2 := by
+  change foldTwinStepRaw state0 2 (by decide) = state2
+  unfold foldTwinStepRaw state2
+  simp only [TrackedState.mk.injEq]
+  constructor
+  · decide
+  · norm_num [state0, sol0, sol2, sol2a, twinSolFactor, period, empty]
+
+theorem naturalState_two : naturalState 2 = state6 := by
+  change foldTwinStepRaw (naturalState 1) 3 (by decide) = state6
+  rw [naturalState_one]
+  unfold foldTwinStepRaw state6
+  simp only [TrackedState.mk.injEq]
+  constructor
+  · decide
+  · have hg : Nat.gcd 2 3 = 1 := by decide
+    norm_num [state2, acc2_period, sol2, sol2a, sol0, sol6, sol6a, twinSolFactor, hg]
+
+theorem state6_next_input_iff (t : ℕ) : NextNaturalFactor state6 t ↔ t = 4 := by
+  constructor
+  · intro hnext
+    have hr := nextNaturalFactor_rank hnext
+    have hstep : step state6.ost.largestFoldedRank = 4 := by decide
+    exact hr.trans hstep
+  · rintro rfl
+    exact ⟨2, naturalState_two.symm, rfl⟩
+
+/-- Concrete step checks continuing from `state6` along the natural sweep:
 - `t = 4` (composite): keeps `L = 6`, `sol = 1/6`
 - `t = 5` (prime): grows `L = 30`, `sol = 1/10`, `openCount = 3`
 - `t = 6` (composite): keeps `L = 30`, `sol = 1/10` -/
-def state30 : TrackedState :=
-  let s4 := foldTwinStep state6 4 (by decide)
-  foldTwinStep s4 5 (by decide)
+def state30 : TrackedState := naturalState 4
+
+private theorem state30_eq_fold :
+    state30 = foldTwinStepRaw (foldTwinStepRaw state6 4 (by decide)) 5 (by decide) := by
+  change foldTwinStepRaw (foldTwinStepRaw (naturalState 2) 4 (by decide)) 5 (by decide) = _
+  rw [naturalState_two]
 
 theorem check_step4_keeps :
-    let s4 := foldTwinStep state6 4 (by decide)
-    s4.ost.period = 6 ∧ s4.sol = 1 / 6 := by
+    (naturalState 3).ost.period = 6 ∧ (naturalState 3).sol = 1 / 6 := by
+  change (foldTwinStepRaw (naturalState 2) 4 (by decide)).ost.period = 6 ∧
+    (foldTwinStepRaw (naturalState 2) 4 (by decide)).sol = 1 / 6
+  rw [naturalState_two]
   constructor
   · decide
-  · norm_num [foldTwinStep, twinSolFactor, state6, sol6, sol6a, sol2, sol2a, sol0, acc6_period]
+  · norm_num [foldTwinStepRaw, twinSolFactor, state6, sol6, sol6a, sol2, sol2a, sol0, acc6_period]
     decide
 
 theorem check_state30 :
     state30.ost.period = 30 ∧ openCount state30.ost = 3 ∧ state30.sol = 1 / 10 := by
+  rw [state30_eq_fold]
   refine ⟨by decide, by decide, ?_⟩
   have hL6 : (foldStep (foldStep acc6 (factor 4 (by decide))) (shift2 (factor 4 (by decide)))).period = 6 := by decide
   have hg64 : Nat.gcd 6 4 = 2 := by decide
   have hg65 : Nat.gcd 6 5 = 1 := by decide
-  norm_num [state30, foldTwinStep, twinSolFactor, state6, sol6, sol6a, sol2, sol2a, sol0, acc6_period, hL6, hg64, hg65]
+  norm_num [foldTwinStepRaw, twinSolFactor, state6, sol6, sol6a, sol2, sol2a, sol0, acc6_period, hL6, hg64, hg65]
+
+theorem check_step6_keeps :
+    (naturalState 5).ost.period = 30 ∧ (naturalState 5).sol = 1 / 10 := by
+  change (foldTwinStepRaw state30 6 (by decide)).ost.period = 30 ∧ _
+  refine ⟨by decide, ?_⟩
+  rcases check_state30 with ⟨hp, _, hs⟩
+  change state30.sol * twinSolFactor state30.ost.period 6 = 1 / 10
+  rw [hp, hs]
+  have hg : Nat.gcd 30 6 = 6 := by decide
+  norm_num [twinSolFactor, hg]
 
 theorem state30_conservation :
     state30.sol * (state30.ost.period : ℚ) = (openCount state30.ost : ℚ) := by
