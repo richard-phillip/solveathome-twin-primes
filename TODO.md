@@ -87,6 +87,19 @@ Ledger: Q-varE-limit, Q-redteam-0828-varE, Q-applied-0828-varE, Q-var41, Q-paper
 
 ## Conditional routes — no automatic dispatch
 
+**SHT. Compare absolute Frobenius geometry with the refined integer observation.**
+
+Use the prime-cutoff and prime-power precision rectangle and its actual
+local shtuka specializations. Seek a global comparison that transports
+both marked flanks while retaining the shared integer evaluation and
+height window. The Bost–Connes transfer is an exact conductor-level
+match. The common discrete Lambda-ring gives the local Frobenius data
+but cross-prime preservation of the admissible sets fails. Advance only
+with an arithmetic input that implies the positive window count (14)
+of the refinement note, or an independently useful comparison theorem.
+
+Ledger: Q-prime-power-subdivision, Q-chiral-boundary-depth
+
 **Z2. Anchored occupancy certificate.**
 
 Can a new arithmetic input bound the scour count against the channel floor? Read

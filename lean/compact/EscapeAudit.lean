@@ -1,0 +1,8 @@
+import Core.SharedEscape
+
+#print axioms Core.PrimePowerSubdivision.successor_has_odd_divisor
+#print axioms Core.PrimePowerSubdivision.depth_positive_iff
+#print axioms Core.PrimePowerSubdivision.pair_cap_restrict
+#print axioms Core.PrimePowerSubdivision.shared_digits_agree
+#print axioms Core.PrimePowerSubdivision.price_escapes_width
+#print axioms Core.PrimePowerSubdivision.no_fixed_degree_five_seven

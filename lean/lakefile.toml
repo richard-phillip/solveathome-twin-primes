@@ -1,7 +1,8 @@
 name = "leaner-and-meaner"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["Euclid", "Core"]
+# The literal Elements IX.20 remains a separate target: lake build Euclid.
+defaultTargets = ["Core"]
 
 [leanOptions]
 pp.unicode.fun = true

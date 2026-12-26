@@ -2811,6 +2811,197 @@ does not referee every argument in the repository.
 
 ### Fold ledger and the parity table
 
+#### Prime-power subdivision — Self-factor branches and local shtukas
+
+**Question:** Q-prime-power-subdivision.
+**Calibration:** exact arithmetic derivations, Lean-checked finite-height
+and all-depth equivalences, and a derived local geometric realization
+using stated classical Witt-vector and untilt inputs.
+**Established:** at exponent e a divisible flank survives provisionally
+when congruent to its factor p modulo p^e. At odd p the local count is
+(p−2)p^(e−1)+2, with p children per strict parent and one per marked
+parent. At p=2 the exponent-one set is full and from exponent two only
+odd residues survive. CRT gives the product of these counts. Every
+fixed q≥5 survives every rectangle iff both flanks are prime, and any
+rectangle with T≥floor(sqrt(q)) and 2^e>q gives that exact result.
+The common ring Int(Z)[z] with x=c+z and fixed center c carries commuting
+Frobenius lifts z↦z^n. Its specialization at c=p+1 preserves the local
+marked cylinders under the own-prime map. The multiplier
+u_n=(z^(2n)−1)/(z²−1) is a compatible rank-one polynomial cocycle,
+a rational coboundary. Its Witt-vector specialization z↦[a], with
+a^sharp=q−p−1, produces a genuine local shtuka of rank one with no leg
+or a degree-one untilt divisor according to whether q(q−2) is a unit
+or divisible at p. The original untilt evaluation retains the two
+marked valuations; a moving Frobenius evaluation preserves the chosen
+integer value locally.
+**Limit:** the refined inverse limit intersects the natural diagonal
+in exactly the twin set, whose unboundedness remains OPEN. Even the
+new finite rectangles contain arbitrarily large composite candidates.
+An ordinary algebraic Frobenius lift on Spec Z[x,1/(x(x−2))] cannot
+exist by the degree bound for self-maps of the generic thrice-punctured
+line; its p-adic completion admits the local lift. The common integer
+power family fails cross-prime preservation of the local marked sets
+at (p,e,q,n)=(5,2,19,2), and product-local operations lose diagonal
+invariance. Unweighted depth-loss telescoping on J_X=(X/2,X] from e=1
+or fixed e_0>=2 does not bypass the dimension-two u=2 barrier: I_{T,1}
+is identically 1, step e=1->2 already carries the (log X)^(-2) collapse
+with complete-period multiplier kappa_2(11)=63529/31185>2 (measured
+N_2/N_{e(X)}=2.500..2.295>2 at X=10^2..10^5, so e>=3 losses exceed the
+true twin count), and every prime with p+p^e>X is already strict on J_X
+(for e_0>=4 all primes in (X^(1/4),sqrt(X)] exclude X^(1/4)-rough (1,3)
+and (3,1) pairs). The proposed absolute geometric descent, real rescaling
+comparison and all sufficient global twin margins remain OPEN.
+**Local depth comparison (Lean arithmetic).** Excluding the self-factor,
+the marked precision count through K is the capped valuation of the signed
+offset m−p. At the mark it is K. Offsets 1 through N below the first
+omitted power sum to v_p(N!), the compact proof's existing factorial
+calculation at unramified index zero. The centered odd-prime orbit
+increases the marked divisor valuation by t after t iterations for z>1
+and p dividing z²−1. The comparison uses local exponents. Applying a
+colength estimate to the shared integer window still requires a map
+from its point conditions into the actual filtered module.
+**Check scope.** The community check applies the local depth step and
+composition theorem. The compact chart build stopped at its compute cutoff with 77 of 115
+local modules cached. Its direct chart interface remains unverified.
+**Paired telescope (native Lean).** For odd p and both offsets nonzero,
+the joint count at m and m+2 is the capped valuation of their signed
+offset product. At a common sufficient height the window starting at
+p+1 with N inputs sums to the two factorial valuations at N and N+2.
+A centered power increases the valuation by one under §5.3's hypotheses.
+The next product degree exceeds the successor degree of the local depth
+lemma. The charge for a contiguous strip is an exact factorial difference
+plus the chart baseline per degree. A compatible filtration input across
+the strip and a map from the shared integer window remain open.
+**Checks:** [paired derivation and audit scope](prime-power-subdivision.md#53-one-pair-at-the-same-integer),
+[TwinDepth](../lean/Core/TwinDepth.lean), [audit](../lean/compact/TwinAudit.lean).
+**Successive-degree test.** The window map at one chart index is
+injective, so its image carries the full ordered cost. Its degrees
+(i+1)(i+3) increase by 2i+5. The interval-coverage hypothesis of the
+multi-step lemma therefore permits a rise of at most one at any jump.
+A covering schedule with a common integer input and sufficient signed
+control would give a distinct reason to revisit this application.
+[Finite step set and proof](../lean/Core/TwinSchedule.lean), [operator
+specialization and scope](prime-power-subdivision.md#54-which-filtration-intervals-do-the-paired-degrees-cover).
+**Two-degree completion (Lean).** The successor of each gap-two degree is
+a square. The extra row is disjoint and its price equals twice the
+valuation of (N+1)! plus N baseline charges. Under the profile conditions
+in §5.5 the community composition lemma realizes the completed price and
+gives up to two degrees at every active jump. The standalone file passed
+49 axiom checks. The required map from the shared integer window into the
+initial profile and a signed saving remain open.
+[Completed steps](../lean/Core/PairCover.lean), [finite operator and
+evidence](prime-power-subdivision.md#55-completing-two-consecutive-degrees).
+**Single input, two stages (Lean).** When p is an odd prime below m,
+divides either flank and sees both offsets at the chosen height, D+1 is
+a p-unit. The two-degree local operator on the community chart costs
+the paired depth plus twice the baseline and applies to the explicit
+single-row initial profile at that same integer. Realizing the profile
+for the arithmetic problem remains an independent obligation.
+[Fixed-input price](../lean/Core/LocalPair.lean),
+[chart operator](../lean/compact/CommunityLocalPair.lean).
+**Fixed scalar input.** At every odd prime, membership of both
+A(m x) and A((m+2) x) in a single fixed depth submodule is equivalent
+to membership of A(x). Subtract the two elements and invert 2. This
+eliminates the shared fixed-profile scalar test. Allowing the initial
+degree to depend on m requires a separate analysis.
+[Formal statement](../lean/compact/CommunityScalar.lean),
+[transfer boundary](prime-power-subdivision.md#57-the-fixed-vector-test).
+**Shared degree at finite precision.** With m fixed, the product
+of the prime powers of the two marked counts realizes all first-step
+prices. At each old prime, adding primes and raising precision costs
+exactly the new local digits plus three per added chart row. For odd
+primes, fixing one further residue digit by CRT gives a common positive
+degree r with a unit successor even at depth zero and
+\(r\le\prod_{p\in P}p^{T_p(K)+1}\). This realizes arbitrary
+finite profiles, so the arithmetic origin of the initial vectors and a
+signed estimate on the shared window still require separate inputs.
+At that common degree the pinned community chart gives a local
+two-step operator for each tested prime and chart, conditional on initial
+membership for its use. Lean checked the 77 declarations queried in the
+combined community replay with only the standard axioms.
+[Common chart degree](../lean/compact/CommunityShared.lean),
+[Product and price](../lean/Core/SharedDegree.lean),
+[consecutive residues](../lean/Core/SharedSuccessor.lean),
+[scope and finite example](prime-power-subdivision.md#58-one-degree-across-width-and-depth).
+**Width and depth.** With K extra digits at depth K, all refined
+degrees at larger prime bounds and higher caps reduce to the same K
+digits at every old prime. The integer representative can change.
+**One fixed positive degree across every odd prime.** Refuted for
+the prescribed two jumps at the actual pair 5,7 at every positive cap.
+For every m congruent to 5 mod 15, matching the first prices at 3 and
+5 and testing zero successor valuation through B forces an odd prime
+divisor of r+1 in (B,r+1]. Hence r≥B. The case m=35 works strictly above
+both test primes. Revisit with growing degrees and a bound on their cost.
+[Lean proof](../lean/Core/SharedEscape.lean),
+[residue argument](prime-power-subdivision.md#59-why-the-common-degree-moves-with-the-prime-bound).
+**Evidence:** [owning derivation §5.2](prime-power-subdivision.md),
+[marked precision](../lean/Core/MarkedDepth.lean),
+[compact adapter](../lean/compact/ChartDepth.lean),
+[Lean module](../lean/Core/PrimePowerSubdivision.lean),
+[bound validation](prime-power-subdivision-validation.js).
+**Reuse/revisit:** use the explicit local maps, marked divisor and
+height-sensitive rectangle. A global payoff requires descent or a
+matched arithmetic estimate for the shared integer evaluation, as in
+equation (14) of the owning note. The scoped open-scheme obstruction
+does not exclude ambient, meromorphic or other absolute constructions.
+
+#### Chiral boundary depth — Carry thresholds and conductor resolution
+
+**Question:** Q-chiral-boundary-depth.
+**Calibration:** exact phase, CRT and finite Fourier identities with
+bounded independent validation of the integer formulas.
+**Established:** the view's signed relative phase for nonzero harmonics
+at A>B is the floor difference K minus t(A−B)/(AB). Negative dot
+products depend on K as well as the half-integer thresholds of that
+fraction. At A=n^e, B=(n−1)^e the first curve is
+t=(n(n−1))^e/(2(n^e−(n−1)^e)); its fixed-e asymptotic is n^(e+1)/(2e).
+The complete-period count for the even modulus M and odd modulus N is
+2 sum_{1≤j<M/2} floor(Nj/M). The p-power harmonics realize the additive
+characters of conductor p^e. For odd p and e≥2 the marked exceptions
+have nonzero Fourier coefficients at every primitive conductor and
+energy 2(p−1)/p^(e+1). The Bost–Connes phase algebra and its local
+transfer give a prior-art match for the one-child subdivision after
+translation back to its marked center.
+**Limit:** the first chiral threshold is not an exclusion boundary;
+t=11,n=6 is a negative pair beyond it. Complete CRT and conductor
+statistics give no estimate of the diagonal height-window count.
+**Evidence:** [phase and conductor derivation](chiral-boundary-depth.md),
+[bound validation](prime-power-subdivision-validation.js),
+working phase view `tools/decomp/euler-phase-2310.py`.
+**Reuse/revisit:** use the carry formula and high-conductor coefficients
+when investigating an anchored phase estimate. Match any imported
+dynamical or trace theorem to the actual shifted integer section.
+
+#### Natural-line periodic variance — Orthogonal shade differentials
+
+**Question:** Q-natural-line-periodic-variance.
+**Calibration:** exact complete-period covariance and variance
+identities, with bounded exact rational validation.
+**Established:** write I for the open phase character, H_p for
+the newly shaded character, a_p=nu_p/p and
+D_p=H_p-a_p I_(p−). Its mean, conditional on the prior phase,
+is zero and its variance is s_(p−)a_p(1-a_p). Its lag
+covariance is R_(p−)(h)(rho_p(h)/p-a_p²). Distinct prime
+components have zero mixed covariance at every lag over the
+common CRT period. The weighted component sum yields the exact
+variance of the moving exposure trace across translations of
+one common origin. The positive mass over a component's period
+is P_p K_p(0), giving the deterministic bound
+|Z_p(X)|≤P_p K_p(0) by monotone-weight summation by parts.
+The stronger elementary scalar lower bound s_T≥1/(2T) gives
+S(X)≥(X−4)/(2 sqrt(X)); using P_p≤4^p, factors up to one quarter
+log base 4 of X have total anchored error o(S(X)).
+**Limit:** the actual head is one specified translation.
+The complete-period variance does not control the full signed
+discrepancy at that origin. The remaining growing prime range
+and the sufficient head-distribution estimate remain OPEN.
+**Evidence:** [variance derivation and validation](natural-line-periodic-variance.md);
+related ensemble noise-budget identity in
+[the discrepancy lemma](natal-cap-14-discrepancy-lemma.md).
+**Reuse/revisit:** retain the exact periodic covariance kernels and
+their weights. A head estimate needs information controlling the
+specific origin beyond complete-period averaging.
+
 #### Natural-line sweep — Consecutive factor and accumulator history
 
 **Question:** Q-natural-line-sweep.
@@ -2823,17 +3014,63 @@ is preserved by the transition. The exact beatwise coverage, composite
 absorption, prime support of the minimized period, and equivalence of
 the next gcd test to primality are formalized. Every fixed stage has
 unbounded surviving candidates and positive tracked scalar.
+At the observation stage for any candidate q≥5, the recorded rank is
+floor(sqrt(q)) and the dual character is open iff both flanks are prime.
+At cutoff 9, positive scalar and unbounded open positions coexist
+with an entirely hit observation band [81,100), checked in Lean.
+For any finite stage n and bound B, a Lean-checked CRT construction
+also exhibits an open position q>B hit at its own square-root
+exposure. The fixed-stage scalar density follows by counting the
+prime-period lifts and preserving density under period compression.
+The own-factor hit at every position q≥3 also coexists with positive
+scalar at that actual stage, checked in Lean.
+The fixed input family of square positions remains unbounded at every
+finite stage but each member q=a² (a≥3) is hit at completed exposure,
+checked in Lean. Actual twin-prime coordinates have zero natural
+density; removing their contribution leaves the full fixed-stage
+open density by the elementary prime-density bound.
+Advancing to any candidate's completed exposure preserves positive
+scalar and unbounded further open signal, independently of that
+candidate's character, checked in Lean.
+Finite-prefix shared phase returns are also Lean-checked: an offset
+of N! is common to both shades of every factor through N and all
+corresponding accumulated periods. No positive offset is a common
+period across the entire growing sweep, by prime support.
+The angular test gives the Lean-checked bound T³<64L_T (T≥8)
+from three Bertrand primes. At completed exposure the normalized
+head angle tends to the shared identity, but its distance in grid
+cells grows as q−1 and the adjacent phase to the identity is hit.
+The square heads q=T² provide hits with angle tending to zero.
+Complete phase lifts at each new prime are bijective (`lifted_bijective_mod_prime`),
+and every prior `complexRest` residue splits into 1 hit / 1 miss at `p = 2`
+and 2 hits / `p - 2` misses at odd primes `p ≥ 3` (`prime_step_lift_counts`),
+formalized in [NaturalLine.lean](../lean/Core/NaturalLine.lean).
+Multiplicative density preservation over multiples of the period
+(`period_density_eq_of_dvd`), composite-step beat invariance for all `q ≥ 1`
+(`naturalState_composite_step_beatAt_eq`), general all-stage scalar conservation
+`sol * period = openCount` (`naturalState_conservation`, `foldTwinStep_conservation`,
+`naturalState_openCount_pos`), and the exact squarefree period and `openCount`
+step recurrences (`naturalState_period_step`, `naturalState_openCount_step`)
+are now formalized and built with `lake build Core` (zero errors, zero warnings,
+no `sorry`/`axiom`).
+The moving-head first-hit telescope gives C(X)=S(X)-E(X) with S
+the sum of exposed scalar values and E the aggregate actual-minus-mean
+shade losses. The Lean-checked scalar lower bound
+s_T≥1/(T(T-1)) gives divergent S(X).
 **Limit:** the former unrestricted sequence 6,2 preserves a scalar
-of 2/3 while changing the actual density to 1/2. The corrected
-all-stage scalar conservation equation remains to be formalized.
+of 2/3 while changing the actual density to 1/2.
+The sufficient head-distribution estimate E(X)≤(1-epsilon)S(X)
+on unbounded X, fixed epsilon>0, remains OPEN.
 Finite-stage candidate unboundedness supplies no bound on a witness
-relative to the cutoff and leaves twin-prime infinitude OPEN.
+relative to the cutoff. The empty band refutes the every-band
+implication and leaves unbounded occupied bands and twin-prime
+infinitude OPEN.
 **Evidence:** [review and counterexample](natural-line-sweep-review.md),
 [Lean source](../lean/Core/NaturalLine.lean).
-**Reuse/revisit:** use the certified next-factor transition and the
-exact coverage theorem. An all-stage scalar argument requires the
-counting and period-compression proof, and a prime-pair argument
-requires a sufficient arithmetic witness bound.
+**Reuse/revisit:** use the certified next-factor transition, the
+exact coverage theorem, `prime_step_lift_counts`, `naturalState_conservation`,
+and the exact period/`openCount` recurrences. A prime-pair argument
+requires a sufficient arithmetic witness bound on the advancing head.
 
 #### Fold-arithmetic-bridge — Aggregate sieve input and certified failure of two tests
 
@@ -2915,6 +3152,11 @@ responsible for the closure. Dates identify the recorded checks.
 
 | route | verdict | why, in one clause | closed | record |
 |---|---|---|---|---|
+| fixed positive degree for the prescribed first prices at m ≡ 5 mod 15 and baseline successor price at all odd primes | REFUTED for every positive depth cap | a unit successor everywhere odd forces r+1 to be a power of two, then 5 dividing r forces 3 dividing r by the cycle mod 15 | 2026-12-26 | [degree escape](prime-power-subdivision.md#59-why-the-common-degree-moves-with-the-prime-bound), [Lean](../lean/Core/SharedEscape.lean) |
+| telescoping unweighted p-adic depth losses Δ_e(X)=N_e(X)−N_{e+1}(X) on (X/2,X] from e=1 or fixed e_0≥2 without an external dimension-two lower bound | CLOSED at that unweighted scope | I_{T,1}=1 while N_{T,2}/M_{T,2}=κ_2(T)s_T puts the full (log X)^(−2) drop into Δ_1 with κ_2(11)=63529/31185>2 (>50% composite impostors in N_2), and primes with p+p^e>X are already strict on (X/2,X] so N_{e_0} retains the u=2 parity barrier for e_0≥4 | 2026-12-24 | [prime-power-subdivision.md](prime-power-subdivision.md) §2, [validation](prime-power-subdivision-validation.js) |
+| algebraic Frobenius self-map of the strict twin-open scheme Spec Z[x,1/(x(x−2))] | REFUTED at that scheme | a nonconstant self-map of its characteristic-zero thrice-punctured projective line has degree at most one by Hurwitz, and specialization cannot produce degree-p Frobenius; its p-adic completion does admit a local lift | 2026-12-23 | [prime-power-subdivision.md](prime-power-subdivision.md) §6 |
+| preservation of every local admissible cylinder under all exponents of the common centered-power action | REFUTED | the actual twin pair (17,19) survives at p=5,e=2, but exponent 2 with center 6 sends its upper flank to 175, rejected modulo 25 | 2026-12-23 | [prime-power-subdivision.md](prime-power-subdivision.md) §6, [validation](prime-power-subdivision-validation.js) |
+| the first chiral half-phase threshold as an exclusion boundary for negative phase pairs | REFUTED | t=11,n=6 is live and has fractional-part difference 19/30 despite 2t<n(n−1); the floor-difference carry controls the sign at every threshold | 2026-12-23 | [chiral-boundary-depth.md](chiral-boundary-depth.md) §1, [validation](prime-power-subdivision-validation.js) |
 | separating the four endpoint classes of the (D1) weight as a route to the 7/400 block saving | CLOSED, class-uniform | the four classes collapse to 2e(varsigma R/(cm))[cos(delta R/(cm)) - cos(delta S/(cm))], so the corpus's inflation factor f = min(1,v0) is the size of the DIFFERENCE of two endpoint weights: the split is free exactly at the binding band (v0 = 1) and costs v0^(-2) away from it, so no class carries the deficit alone | 2026-09-16 | return #714; job1506-D1-obligation-dossier.md sections 3 and 7 |
 | replacing the weight's variation by an l^2 / Parseval norm inside (6)+(7) | REFUTED at the corpus's own lines | (7)'s t != 0 branch bounds the weight by its variation and the Dirichlet l^1, not by a t-sum of the weight, so Parseval has no insertion point there; the substitution moves the block exponent from 407/400 to 519/400, i.e. it pays the factor instead of winning it | 2026-09-16 | return #714; job1506-D1-obligation-dossier.md section 5 |
 | improving the Weil input relative to G, or imposing G <= x^gamma | REFUTED for this chain | a G-relative gain is identically zero because the gcd averages (8)-(9) are flat in the exponent, and a cap G <= x^gamma is worth at most 1/400 on the A-piece, seven times short of 7/400 | 2026-09-16 | return #714; job1506-D1-obligation-dossier.md section 5 |

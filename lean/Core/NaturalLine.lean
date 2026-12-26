@@ -1,7 +1,12 @@
+import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Rat.Defs
+import Mathlib.Data.Finset.Card
+import Mathlib.Data.Fintype.Prod
+import Mathlib.Data.Nat.Squarefree
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 import Core.Beat
 import Core.Subdivide
 
@@ -1013,6 +1018,731 @@ theorem naturalState_unbounded_candidates (n B : ℕ) :
   have hrest : o.beatAt q = Beat.complexRest :=
     (beatAt_add_period o (b := 1) (by decide) k).trans (naturalState_beat_one_rest n)
   exact ⟨q, hq, hrest, (naturalState_rest_iff n (by omega)).mp hrest⟩
+
+/-! ## CRT lift bijection, exact per-subdivision hit/miss split, and general conservation -/
+
+/-- Exact CRT lift bijection: when `p` is prime and coprime to `L`, for any base
+coordinate `r` the `p` lifts `r + k * L` (`k : Fin p`) visit every residue modulo `p`
+exactly once. -/
+theorem lifted_bijective_mod_prime {L p : ℕ} (hp : Nat.Prime p) (hcop : Nat.Coprime L p) (r : ℕ) :
+    Function.Bijective (fun k : Fin p => ((r + k.val * L : ℕ) : ZMod p)) := by
+  haveI : NeZero p := ⟨hp.ne_zero⟩
+  refine (Fintype.bijective_iff_injective_and_card _).mpr ⟨?_, by simp⟩
+  intro k₁ k₂ h
+  push_cast at h
+  have hmul : (k₁.val : ZMod p) * (L : ZMod p) = (k₂.val : ZMod p) * (L : ZMod p) :=
+    add_left_cancel h
+  have hunit : IsUnit ((L : ℕ) : ZMod p) := (ZMod.isUnit_iff_coprime L p).mpr hcop
+  have hk : (k₁.val : ZMod p) = (k₂.val : ZMod p) := hunit.mul_right_cancel hmul
+  apply Fin.ext
+  have hv := congrArg ZMod.val hk
+  simpa [ZMod.val_natCast, Nat.mod_eq_of_lt k₁.isLt, Nat.mod_eq_of_lt k₂.isLt] using hv
+
+/-- Beatwise law for `foldTwinStepRaw` in `ZMod t`, valid for all `q ≥ 1` and `t ≥ 2`
+(including `q = 1` and `q = 2`). -/
+private theorem foldTwinStepRaw_rest_iff_zmod (s : TrackedState) (t : ℕ) (ht : 2 ≤ t)
+    (hbin : ∀ q, 1 ≤ q → s.ost.beatAt q = Beat.hit ∨ s.ost.beatAt q = Beat.complexRest)
+    {q : ℕ} (hq : 1 ≤ q) :
+    (foldTwinStepRaw s t ht).ost.beatAt q = Beat.complexRest ↔
+      s.ost.beatAt q = Beat.complexRest ∧
+      ((q : ℕ) : ZMod t) ≠ 0 ∧
+      ((q : ℕ) : ZMod t) ≠ (2 : ZMod t) := by
+  haveI : NeZero t := ⟨by omega⟩
+  let inT := factor t ht
+  let inTShift := shift2 inT
+  let accA := foldStep s.ost inT
+  have hbinA : accA.beatAt q = Beat.hit ∨ accA.beatAt q = Beat.complexRest :=
+    foldStep_only_hit_or_rest _ _ q
+  have hInT : inT.beatAt q = Beat.hit ∨ inT.beatAt q = Beat.complexRest :=
+    factor_only_hit_or_rest t ht hq
+  have hInS : inTShift.beatAt q = Beat.hit ∨ inTShift.beatAt q = Beat.complexRest :=
+    shift2_factor_only_hit_or_rest t ht hq
+  have hrest_step : ∀ (a b : Ostinato),
+      (a.beatAt q = Beat.hit ∨ a.beatAt q = Beat.complexRest) →
+      (b.beatAt q = Beat.hit ∨ b.beatAt q = Beat.complexRest) →
+      ((foldStep a b).beatAt q = Beat.complexRest ↔
+        a.beatAt q = Beat.complexRest ∧ b.beatAt q = Beat.complexRest) := by
+    intro a b ha hb
+    rw [foldStep_beatAt, Beat.fold_eq_complexRest_iff]
+    rcases ha with ha | ha <;> rcases hb with hb | hb <;> simp [ha, hb]
+  have hfac_rest : inT.beatAt q = Beat.complexRest ↔ ((q : ℕ) : ZMod t) ≠ 0 := by
+    rw [factor_beatAt_eq_complexRest_iff t ht hq]
+    exact not_congr (ZMod.natCast_eq_zero_iff q t).symm
+  have hshift_rest : inTShift.beatAt q = Beat.complexRest ↔ ((q : ℕ) : ZMod t) ≠ (2 : ZMod t) := by
+    have hhit := shift2_factor_hit_iff t ht hq
+    have hz : q % t = 2 % t ↔ ((q : ℕ) : ZMod t) = (2 : ZMod t) := by
+      constructor
+      · intro hm
+        have := congrArg (fun x : ℕ => (x : ZMod t)) hm
+        simpa [ZMod.natCast_mod] using this
+      · intro heq
+        have hv := congrArg ZMod.val heq
+        simpa [ZMod.val_natCast, show (2 : ZMod t).val = 2 % t by
+          simpa using ZMod.val_natCast (n := t) 2] using hv
+    rcases hInS with hh | hr
+    · have hEq := hz.mp (hhit.mp hh)
+      rw [hh]; exact ⟨fun hx => (by cases hx), fun hne => False.elim (hne hEq)⟩
+    · have hne : ((q : ℕ) : ZMod t) ≠ (2 : ZMod t) := by
+        intro hEq
+        have hh := hhit.mpr (hz.mpr hEq)
+        rw [hr] at hh; cases hh
+      rw [hr]; exact ⟨fun _ => hne, fun _ => rfl⟩
+  change (foldStep accA inTShift).beatAt q = Beat.complexRest ↔ _
+  rw [hrest_step accA inTShift hbinA hInS, hrest_step s.ost inT (hbin q hq) hInT,
+      hfac_rest, hshift_rest]
+  tauto
+
+/-- A beat that is already `hit` remains `hit` after `foldTwinStepRaw`. -/
+private theorem foldTwinStepRaw_hit_of_hit (s : TrackedState) (t : ℕ) (ht : 2 ≤ t)
+    {q : ℕ} (hhit : s.ost.beatAt q = Beat.hit) :
+    (foldTwinStepRaw s t ht).ost.beatAt q = Beat.hit := by
+  change (foldStep (foldStep s.ost (factor t ht)) (shift2 (factor t ht))).beatAt q = Beat.hit
+  rw [foldStep_beatAt, foldStep_beatAt, hhit]
+  cases (factor t ht).beatAt q <;> cases (shift2 (factor t ht)).beatAt q <;> decide
+
+/-- Exact hit and miss counts on the `p` lifts of any prior `complexRest` residue `b`
+at a certified prime step `p`. For `p = 2`, 1 lift is `hit` and 1 is `complexRest`;
+for every odd prime `p ≥ 3`, 2 lifts are `hit` and `p - 2` are `complexRest`. -/
+theorem prime_step_lift_counts (s : TrackedState) (p : ℕ)
+    (hnext : NextNaturalFactor s p) (hp : Nat.Prime p)
+    {b : ℕ} (hb : 1 ≤ b) (hrest : s.ost.beatAt b = Beat.complexRest) :
+    (Finset.univ.filter (fun k : Fin p =>
+      (foldTwinStep s p hnext).ost.beatAt (b + k.val * s.ost.period) = Beat.complexRest)).card =
+        (if p = 2 then 1 else p - 2) ∧
+    (Finset.univ.filter (fun k : Fin p =>
+      (foldTwinStep s p hnext).ost.beatAt (b + k.val * s.ost.period) = Beat.hit)).card =
+        (if p = 2 then 1 else 2) := by
+  haveI : NeZero p := ⟨hp.ne_zero⟩
+  have hcop : Nat.Coprime s.ost.period p := (nextNaturalFactor_coprime_iff_prime hnext).mpr hp
+  have hbin : ∀ q, 1 ≤ q → s.ost.beatAt q = Beat.hit ∨ s.ost.beatAt q = Beat.complexRest := by
+    rcases hnext with ⟨n, rfl, rfl⟩
+    exact fun q _ => naturalState_only_hit_or_rest n q
+  have hbin' : ∀ q, (foldTwinStep s p hnext).ost.beatAt q = Beat.hit ∨
+      (foldTwinStep s p hnext).ost.beatAt q = Beat.complexRest := by
+    rcases hnext with ⟨n, rfl, rfl⟩
+    exact fun q => naturalState_only_hit_or_rest (n + 1) q
+  let e : Fin p ≃ ZMod p :=
+    Equiv.ofBijective (fun k : Fin p => ((b + k.val * s.ost.period : ℕ) : ZMod p))
+      (lifted_bijective_mod_prime hp hcop b)
+  have hopen_eq : (Finset.univ.filter (fun k : Fin p =>
+      (foldTwinStep s p hnext).ost.beatAt (b + k.val * s.ost.period) = Beat.complexRest)).card =
+      ((Finset.univ.erase (0 : ZMod p)).erase (2 : ZMod p)).card := by
+    refine Finset.card_bij (fun k _ => e k) ?_ ?_ ?_
+    · intro k hk
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hk
+      have hz := (foldTwinStepRaw_rest_iff_zmod s p hp.two_le hbin (by omega : 1 ≤ b + k.val * s.ost.period)).mp hk
+      simp only [Finset.mem_erase, Finset.mem_univ, and_true, e, Equiv.ofBijective_apply]
+      exact ⟨hz.2.2, hz.2.1⟩
+    · intro k₁ _ k₂ _ heq
+      exact e.injective heq
+    · intro x hx
+      refine ⟨e.symm x, ?_, e.apply_symm_apply x⟩
+      simp only [Finset.mem_erase, Finset.mem_univ, and_true] at hx
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      have hprev : s.ost.beatAt (b + (e.symm x).val * s.ost.period) = Beat.complexRest :=
+        (beatAt_add_period s.ost hb (e.symm x).val).trans hrest
+      have happ : ((b + (e.symm x).val * s.ost.period : ℕ) : ZMod p) = x := e.apply_symm_apply x
+      exact (foldTwinStepRaw_rest_iff_zmod s p hp.two_le hbin
+        (by omega : 1 ≤ b + (e.symm x).val * s.ost.period)).mpr
+        ⟨hprev, by rw [happ]; exact hx.2, by rw [happ]; exact hx.1⟩
+  have hopen_card :
+      ((Finset.univ.erase (0 : ZMod p)).erase (2 : ZMod p)).card = (if p = 2 then 1 else p - 2) := by
+    by_cases hp2 : p = 2
+    · subst hp2
+      have h20 : (2 : ZMod 2) = 0 := by decide
+      simp [h20, ZMod.card]
+    · have h2ne0 : (2 : ZMod p) ≠ 0 := by
+        intro h
+        have hd : p ∣ 2 := (ZMod.natCast_eq_zero_iff 2 p).mp h
+        have hle := Nat.le_of_dvd (by decide : 0 < 2) hd
+        have := hp.two_le
+        omega
+      have hmem : (2 : ZMod p) ∈ (Finset.univ.erase (0 : ZMod p)) :=
+        Finset.mem_erase.mpr ⟨h2ne0, Finset.mem_univ _⟩
+      rw [if_neg hp2, Finset.card_erase_of_mem hmem, Finset.card_erase_of_mem (Finset.mem_univ _),
+          Finset.card_univ, ZMod.card]
+      omega
+  have hsum :
+      (Finset.univ.filter (fun k : Fin p =>
+        (foldTwinStep s p hnext).ost.beatAt (b + k.val * s.ost.period) = Beat.complexRest)).card +
+      (Finset.univ.filter (fun k : Fin p =>
+        (foldTwinStep s p hnext).ost.beatAt (b + k.val * s.ost.period) = Beat.hit)).card = p := by
+    have hdisj : Disjoint
+        (Finset.univ.filter (fun k : Fin p =>
+          (foldTwinStep s p hnext).ost.beatAt (b + k.val * s.ost.period) = Beat.complexRest))
+        (Finset.univ.filter (fun k : Fin p =>
+          (foldTwinStep s p hnext).ost.beatAt (b + k.val * s.ost.period) = Beat.hit)) := by
+      refine Finset.disjoint_filter.mpr ?_
+      intro k _ hr hh
+      rw [hr] at hh; cases hh
+    have hunion :
+        Finset.univ.filter (fun k : Fin p =>
+          (foldTwinStep s p hnext).ost.beatAt (b + k.val * s.ost.period) = Beat.complexRest) ∪
+        Finset.univ.filter (fun k : Fin p =>
+          (foldTwinStep s p hnext).ost.beatAt (b + k.val * s.ost.period) = Beat.hit) =
+        Finset.univ := by
+      ext k
+      simp only [Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and, iff_true]
+      exact (hbin' (b + k.val * s.ost.period)).symm
+    rw [← Finset.card_union_of_disjoint hdisj, hunion, Finset.card_univ, Fintype.card_fin]
+  have hopen : (Finset.univ.filter (fun k : Fin p =>
+      (foldTwinStep s p hnext).ost.beatAt (b + k.val * s.ost.period) = Beat.complexRest)).card =
+      (if p = 2 then 1 else p - 2) := hopen_eq.trans hopen_card
+  refine ⟨hopen, ?_⟩
+  by_cases hp2 : p = 2
+  · simp [hp2] at hopen hsum ⊢; omega
+  · have := hp.two_le
+    simp [hp2] at hopen hsum ⊢; omega
+
+/-- `openCount o` equals the filtered cardinality of `complexRest` indices in `Fin o.period`. -/
+theorem openCount_eq_card_fin (o : Ostinato) :
+    openCount o = (Finset.univ.filter (fun i : Fin o.period => o.beatAt0 i.val = Beat.complexRest)).card := by
+  unfold openCount beatAt0
+  have hbij : (Finset.univ.filter (fun i : Fin o.period =>
+      o.beats[i.val % o.period]'(Nat.mod_lt i.val o.nonempty) = Beat.complexRest)).card =
+      (Finset.univ.filter (fun i : Fin o.beats.length => o.beats[i.val] = Beat.complexRest)).card := by
+    refine Finset.card_bij (fun i _ => ⟨i.val, i.isLt⟩) ?_ ?_ ?_
+    · intro i hi
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi ⊢
+      have heq : o.beats[i.val % o.period]'(Nat.mod_lt i.val o.nonempty) =
+          o.beats[i.val]'i.isLt := by congr 1; exact Nat.mod_eq_of_lt i.isLt
+      exact heq.symm.trans hi
+    · intro i₁ _ i₂ _ h
+      exact Fin.ext (congrArg Fin.val h)
+    · intro j hj
+      refine ⟨⟨j.val, j.isLt⟩, ?_, Fin.ext rfl⟩
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hj ⊢
+      have heq : o.beats[j.val % o.period]'(Nat.mod_lt j.val o.nonempty) =
+          o.beats[j.val]'j.isLt := by congr 1; exact Nat.mod_eq_of_lt j.isLt
+      exact heq.trans hj
+  rw [hbij]
+  have hlist : ∀ (xs : List Beat),
+      xs.count Beat.complexRest =
+      (Finset.univ.filter (fun i : Fin xs.length => xs[i.val] = Beat.complexRest)).card := by
+    intro xs
+    induction xs with
+    | nil => simp
+    | cons x xs ih =>
+      simp only [List.count_cons, List.length_cons]
+      have hcard :
+          (Finset.univ.filter (fun i : Fin (xs.length + 1) => (x :: xs)[i.val] = Beat.complexRest)).card =
+          (if x = Beat.complexRest then 1 else 0) +
+          (Finset.univ.filter (fun i : Fin xs.length => xs[i.val] = Beat.complexRest)).card := by
+        let f : Fin (xs.length + 1) → ℕ := fun i =>
+          if (x :: xs)[i.val] = Beat.complexRest then 1 else 0
+        have h1 : (Finset.univ.filter (fun i : Fin (xs.length + 1) =>
+            (x :: xs)[i.val] = Beat.complexRest)).card = ∑ i : Fin (xs.length + 1), f i := by
+          rw [Finset.card_filter]
+        have h2 : (Finset.univ.filter (fun i : Fin xs.length =>
+            xs[i.val] = Beat.complexRest)).card = ∑ i : Fin xs.length, f i.succ := by
+          rw [Finset.card_filter]
+          refine Finset.sum_congr rfl fun i _ => ?_
+          simp [f]
+        rw [h1, h2, Fin.sum_univ_succ f]
+        simp [f]
+      rw [hcard, ← ih]
+      by_cases hx : x = Beat.complexRest <;> simp [hx, add_comm]
+  exact hlist o.beats
+
+/-- Density preservation over any positive multiple `m` of `o.period`. -/
+theorem period_density_eq_of_dvd (o : Ostinato) {m : ℕ} (hm : 0 < m) (hdvd : o.period ∣ m) :
+    (Finset.univ.filter (fun i : Fin m => o.beatAt0 i.val = Beat.complexRest)).card * o.period =
+      openCount o * m := by
+  rcases hdvd with ⟨q, hq⟩
+  have hqpos : 0 < q := by
+    by_contra h0
+    have : q = 0 := by omega
+    subst this; simp at hq; omega
+  have hcard :
+      (Finset.univ.filter (fun i : Fin m => o.beatAt0 i.val = Beat.complexRest)).card =
+      openCount o * q := by
+    rw [openCount_eq_card_fin]
+    have hmul :
+        (Finset.univ.filter (fun p : Fin o.period × Fin q =>
+          o.beatAt0 p.1.val = Beat.complexRest)).card =
+        (Finset.univ.filter (fun i : Fin o.period => o.beatAt0 i.val = Beat.complexRest)).card * q := by
+      rw [show (Finset.univ.filter (fun p : Fin o.period × Fin q =>
+            o.beatAt0 p.1.val = Beat.complexRest)) =
+          (Finset.univ.filter (fun i : Fin o.period => o.beatAt0 i.val = Beat.complexRest)) ×ˢ
+            (Finset.univ : Finset (Fin q)) by ext ⟨a, b⟩; simp,
+          Finset.card_product, Finset.card_univ, Fintype.card_fin]
+    rw [← hmul]
+    refine Finset.card_bij
+      (fun i _ => (⟨i.val % o.period, Nat.mod_lt _ o.period_pos⟩,
+                   ⟨i.val / o.period, Nat.div_lt_of_lt_mul (hq ▸ i.isLt)⟩)) ?_ ?_ ?_
+    · intro i hi
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi ⊢
+      have hmod : (i.val % o.period) % o.period = i.val % o.period := Nat.mod_mod _ _
+      change o.beats[(i.val % o.period) % o.period]'(Nat.mod_lt _ o.nonempty) = Beat.complexRest
+      have heq_idx : (i.val % o.period) % o.period = i.val % o.period := hmod
+      have h1 : o.beats[(i.val % o.period) % o.period]'(Nat.mod_lt _ o.nonempty) =
+          o.beats[i.val % o.period]'(Nat.mod_lt _ o.nonempty) := by congr 1
+      exact h1.trans hi
+    · intro i₁ _ i₂ _ heq
+      simp only [Prod.mk.injEq, Fin.mk.injEq] at heq
+      apply Fin.ext
+      calc i₁.val = o.period * (i₁.val / o.period) + i₁.val % o.period := (Nat.div_add_mod _ _).symm
+        _ = o.period * (i₂.val / o.period) + i₂.val % o.period := by rw [heq.1, heq.2]
+        _ = i₂.val := Nat.div_add_mod _ _
+    · rintro ⟨r, k⟩ hrk
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hrk
+      have hlt : r.val + k.val * o.period < m := by
+        have h1 : k.val + 1 ≤ q := k.isLt
+        have h2 : (k.val + 1) * o.period ≤ q * o.period := Nat.mul_le_mul_right _ h1
+        rw [Nat.add_mul, one_mul] at h2
+        have h3 : r.val < o.period := r.isLt
+        have h4 : m = q * o.period := by rw [hq, Nat.mul_comm]
+        omega
+      refine ⟨⟨r.val + k.val * o.period, hlt⟩, ?_, ?_⟩
+      · simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+        have hmod : (r.val + k.val * o.period) % o.period = r.val % o.period :=
+          Nat.add_mul_mod_self_right r.val k.val o.period
+        change o.beats[(r.val + k.val * o.period) % o.period]'(Nat.mod_lt _ o.nonempty) =
+          Beat.complexRest
+        have h1 : o.beats[(r.val + k.val * o.period) % o.period]'(Nat.mod_lt _ o.nonempty) =
+            o.beats[r.val % o.period]'(Nat.mod_lt _ o.nonempty) := by congr 1
+        exact h1.trans hrk
+      · apply Prod.ext <;> apply Fin.ext
+        · simp [Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt r.isLt]
+        · simp [Nat.add_mul_div_right _ _ o.period_pos, Nat.div_eq_of_lt r.isLt]
+  rw [hcard, hq]
+  ring
+
+/-- For every `n ≥ 1`, beat `2` is `hit` in `naturalState n`. -/
+private theorem naturalState_beat_two_hit {n : ℕ} (hn : 1 ≤ n) :
+    (naturalState n).ost.beatAt 2 = Beat.hit := by
+  induction n with
+  | zero => omega
+  | succ n ih =>
+    cases n with
+    | zero => decide
+    | succ m =>
+      exact foldTwinStepRaw_hit_of_hit (naturalState (m + 1)) (m + 3) (by omega) (ih (by omega))
+
+/-- A composite next factor leaves every beat `q ≥ 1` unchanged. -/
+theorem naturalState_composite_step_beatAt_eq (n : ℕ) (hcomp : ¬ Nat.Prime (n + 2))
+    {q : ℕ} (hq : 1 ≤ q) :
+    (naturalState (n + 1)).ost.beatAt q = (naturalState n).ost.beatAt q := by
+  have hn2 : 2 ≤ n := by
+    by_contra hlt
+    have hcases : n = 0 ∨ n = 1 := by omega
+    rcases hcases with rfl | rfl
+    · exact hcomp (by decide)
+    · exact hcomp (by decide)
+  by_cases hq1 : q = 1
+  · subst hq1
+    rw [naturalState_beat_one_rest (n + 1), naturalState_beat_one_rest n]
+  · by_cases hq2 : q = 2
+    · subst hq2
+      rw [naturalState_beat_two_hit (by omega), naturalState_beat_two_hit (by omega)]
+    · have hq3 : 3 ≤ q := by omega
+      have hiff := naturalState_composite_step_rest_iff n hcomp hq3
+      rcases naturalState_only_hit_or_rest n q with hh | hr
+      · rcases naturalState_only_hit_or_rest (n + 1) q with hh' | hr'
+        · rw [hh', hh]
+        · have := hiff.mp hr'; rw [hh] at this; cases this
+      · rw [hiff.mpr hr, hr]
+
+/-- General all-stage conservation: `sol * period = openCount` holds at every stage
+of the consecutive natural sweep. -/
+theorem naturalState_conservation (n : ℕ) :
+    (naturalState n).sol * ((naturalState n).ost.period : ℚ) =
+      (openCount (naturalState n).ost : ℚ) := by
+  induction n with
+  | zero => exact state0_conservation
+  | succ n ih =>
+    set s := naturalState n
+    set t := n + 2
+    have ht : 2 ≤ t := by omega
+    set next := naturalState (n + 1)
+    by_cases htp : Nat.Prime t
+    · -- Prime step: CRT lift bijection on period `L * t`.
+      have hcop : Nat.Coprime s.ost.period t := (naturalState_coprime_iff_prime n).mpr htp
+      have hper_dvd : next.ost.period ∣ s.ost.period * t := by
+        have hd := foldTwinStepRaw_period_dvd_lcm s t ht
+        rwa [hcop.lcm_eq_mul] at hd
+      have hmul_pos : 0 < s.ost.period * t := Nat.mul_pos s.ost.period_pos (by omega)
+      have hden := period_density_eq_of_dvd next.ost hmul_pos hper_dvd
+      have hraw_count :
+          (Finset.univ.filter (fun i : Fin (s.ost.period * t) =>
+            next.ost.beatAt0 i.val = Beat.complexRest)).card =
+          openCount s.ost * (if t = 2 then 1 else t - 2) := by
+        let keep := if t = 2 then 1 else t - 2
+        have hsum_bij :
+            (Finset.univ.filter (fun i : Fin (s.ost.period * t) =>
+              next.ost.beatAt0 i.val = Beat.complexRest)).card =
+            (Finset.univ.filter (fun p : Fin s.ost.period × Fin t =>
+              next.ost.beatAt (p.1.val + 1 + p.2.val * s.ost.period) = Beat.complexRest)).card := by
+          refine Finset.card_bij
+            (fun i _ => (⟨i.val % s.ost.period, Nat.mod_lt _ s.ost.period_pos⟩,
+                         ⟨i.val / s.ost.period, Nat.div_lt_of_lt_mul i.isLt⟩)) ?_ ?_ ?_
+          · intro i hi
+            simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi ⊢
+            unfold beatAt
+            have heq : i.val % s.ost.period + 1 + i.val / s.ost.period * s.ost.period - 1 = i.val := by
+              have hdm := Nat.div_add_mod i.val s.ost.period
+              have hc : i.val / s.ost.period * s.ost.period = s.ost.period * (i.val / s.ost.period) :=
+                Nat.mul_comm _ _
+              omega
+            rwa [heq]
+          · intro i₁ _ i₂ _ heq
+            simp only [Prod.mk.injEq, Fin.mk.injEq] at heq
+            apply Fin.ext
+            calc i₁.val = s.ost.period * (i₁.val / s.ost.period) + i₁.val % s.ost.period :=
+                    (Nat.div_add_mod _ _).symm
+              _ = s.ost.period * (i₂.val / s.ost.period) + i₂.val % s.ost.period := by
+                    rw [heq.1, heq.2]
+              _ = i₂.val := Nat.div_add_mod _ _
+          · rintro ⟨r, k⟩ hrk
+            simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hrk
+            have hlt : r.val + k.val * s.ost.period < s.ost.period * t := by
+              have h1 : k.val + 1 ≤ t := k.isLt
+              have h2 : (k.val + 1) * s.ost.period ≤ t * s.ost.period := Nat.mul_le_mul_right _ h1
+              rw [Nat.add_mul, one_mul] at h2
+              have h3 : r.val < s.ost.period := r.isLt
+              have h4 : s.ost.period * t = t * s.ost.period := Nat.mul_comm _ _
+              omega
+            refine ⟨⟨r.val + k.val * s.ost.period, hlt⟩, ?_, ?_⟩
+            · simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+              unfold beatAt at hrk
+              have heq : r.val + 1 + k.val * s.ost.period - 1 = r.val + k.val * s.ost.period := by omega
+              rwa [heq] at hrk
+            · apply Prod.ext <;> apply Fin.ext
+              · simp [Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt r.isLt]
+              · simp [Nat.add_mul_div_right _ _ s.ost.period_pos, Nat.div_eq_of_lt r.isLt]
+        rw [hsum_bij, openCount_eq_card_fin]
+        calc
+          (Finset.univ.filter (fun p : Fin s.ost.period × Fin t =>
+              next.ost.beatAt (p.1.val + 1 + p.2.val * s.ost.period) = Beat.complexRest)).card
+              = ∑ r : Fin s.ost.period,
+                  (Finset.univ.filter (fun k : Fin t =>
+                    next.ost.beatAt (r.val + 1 + k.val * s.ost.period) = Beat.complexRest)).card := by
+                simp only [Finset.card_eq_sum_ones, Finset.sum_filter, Fintype.sum_prod_type]
+          _ = ∑ r : Fin s.ost.period,
+                if s.ost.beatAt0 r.val = Beat.complexRest then keep else 0 := by
+                refine Finset.sum_congr rfl ?_
+                intro r _
+                by_cases hopen : s.ost.beatAt0 r.val = Beat.complexRest
+                · rw [if_pos hopen]
+                  have hrest_r : s.ost.beatAt (r.val + 1) = Beat.complexRest := by
+                    unfold beatAt; simpa using hopen
+                  exact (prime_step_lift_counts s t (naturalState_next_input n) htp (by omega) hrest_r).1
+                · rw [if_neg hopen]
+                  have hhit_r : s.ost.beatAt (r.val + 1) = Beat.hit := by
+                    rcases naturalState_only_hit_or_rest n (r.val + 1) with hh | hr
+                    · exact hh
+                    · exfalso; apply hopen; unfold beatAt at hr; simpa using hr
+                  refine Finset.card_eq_zero.mpr (Finset.filter_eq_empty_iff.mpr ?_)
+                  intro k _ hok
+                  have hhit_k : s.ost.beatAt (r.val + 1 + k.val * s.ost.period) = Beat.hit :=
+                    (beatAt_add_period s.ost (by omega) k.val).trans hhit_r
+                  have hhit_next : next.ost.beatAt (r.val + 1 + k.val * s.ost.period) = Beat.hit :=
+                    foldTwinStepRaw_hit_of_hit s t ht hhit_k
+                  rw [hhit_next] at hok; cases hok
+          _ = (Finset.univ.filter (fun r : Fin s.ost.period =>
+                s.ost.beatAt0 r.val = Beat.complexRest)).card * keep := by
+                rw [← Finset.sum_filter, Finset.sum_const, smul_eq_mul]
+      rw [hraw_count] at hden
+      have hdenQ : ((openCount s.ost : ℚ) * ((if t = 2 then 1 else t - 2 : ℕ) : ℚ)) *
+          (next.ost.period : ℚ) = (openCount next.ost : ℚ) * ((s.ost.period : ℚ) * (t : ℚ)) := by
+        exact_mod_cast hden
+      have hsol_step : next.sol = s.sol * twinSolFactor s.ost.period t := rfl
+      have htf : twinSolFactor s.ost.period t =
+          ((if t = 2 then 1 else t - 2 : ℕ) : ℚ) / (t : ℚ) := by
+        by_cases ht2 : t = 2
+        · unfold twinSolFactor
+          have hg : Nat.gcd s.ost.period t = 1 := hcop.gcd_eq_one
+          rw [if_neg (by rw [hg]; decide), if_pos ht2, if_pos ht2, ht2]
+          norm_num
+        · have ht3 : 3 ≤ t := by have := htp.two_le; omega
+          rw [twinSolFactor_eq_of_odd_coprime hcop ht3, if_neg ht2]
+      have hLQ : (s.ost.period : ℚ) ≠ 0 := by exact_mod_cast s.ost.period_pos.ne'
+      have htQ : (t : ℚ) ≠ 0 := by exact_mod_cast (show t ≠ 0 by omega)
+      rw [hsol_step, htf]
+      have hmul : s.sol * (((if t = 2 then 1 else t - 2 : ℕ) : ℚ) / (t : ℚ)) *
+          (next.ost.period : ℚ) * ((s.ost.period : ℚ) * (t : ℚ)) =
+          (openCount next.ost : ℚ) * ((s.ost.period : ℚ) * (t : ℚ)) := by
+        calc s.sol * (((if t = 2 then 1 else t - 2 : ℕ) : ℚ) / (t : ℚ)) *
+              (next.ost.period : ℚ) * ((s.ost.period : ℚ) * (t : ℚ))
+            = (s.sol * (s.ost.period : ℚ)) * ((if t = 2 then 1 else t - 2 : ℕ) : ℚ) *
+                (next.ost.period : ℚ) := by field_simp [htQ]
+          _ = (openCount s.ost : ℚ) * ((if t = 2 then 1 else t - 2 : ℕ) : ℚ) *
+                (next.ost.period : ℚ) := by rw [ih]
+          _ = (openCount next.ost : ℚ) * ((s.ost.period : ℚ) * (t : ℚ)) := hdenQ
+      exact mul_right_cancel₀ (mul_ne_zero hLQ htQ) hmul
+    · -- Composite step: every beat is unchanged and `sol` is unchanged.
+      let m := Nat.lcm s.ost.period t
+      have hm_pos : 0 < m := Nat.lcm_pos s.ost.period_pos (by omega)
+      have hden_s := period_density_eq_of_dvd s.ost hm_pos (Nat.dvd_lcm_left s.ost.period t)
+      have hden_n := period_density_eq_of_dvd next.ost hm_pos
+        (foldTwinStepRaw_period_dvd_lcm s t ht)
+      have hfilter_eq :
+          (Finset.univ.filter (fun i : Fin m => next.ost.beatAt0 i.val = Beat.complexRest)) =
+          (Finset.univ.filter (fun i : Fin m => s.ost.beatAt0 i.val = Beat.complexRest)) := by
+        ext i
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+        have hb := naturalState_composite_step_beatAt_eq n htp (q := i.val + 1) (by omega)
+        unfold beatAt at hb
+        simpa using congrArg (· = Beat.complexRest) hb
+      rw [hfilter_eq] at hden_n
+      have hsol_eq : next.sol = s.sol :=
+        foldTwinStep_composite_sol s t (naturalState_next_input n) htp
+      have hLQ : (s.ost.period : ℚ) ≠ 0 := by exact_mod_cast s.ost.period_pos.ne'
+      have hmQ : (m : ℚ) ≠ 0 := by exact_mod_cast hm_pos.ne'
+      have hden_sQ : (Finset.univ.filter (fun i : Fin m => s.ost.beatAt0 i.val = Beat.complexRest)).card *
+          (s.ost.period : ℚ) = (openCount s.ost : ℚ) * (m : ℚ) := by exact_mod_cast hden_s
+      have hden_nQ : (Finset.univ.filter (fun i : Fin m => s.ost.beatAt0 i.val = Beat.complexRest)).card *
+          (next.ost.period : ℚ) = (openCount next.ost : ℚ) * (m : ℚ) := by exact_mod_cast hden_n
+      rw [hsol_eq]
+      have hmul : s.sol * (next.ost.period : ℚ) * ((s.ost.period : ℚ) * (m : ℚ)) =
+          (openCount next.ost : ℚ) * ((s.ost.period : ℚ) * (m : ℚ)) := by
+        calc s.sol * (next.ost.period : ℚ) * ((s.ost.period : ℚ) * (m : ℚ))
+            = (s.sol * (s.ost.period : ℚ)) * (m : ℚ) * (next.ost.period : ℚ) := by ring
+          _ = (openCount s.ost : ℚ) * (m : ℚ) * (next.ost.period : ℚ) := by rw [ih]
+          _ = ((Finset.univ.filter (fun i : Fin m => s.ost.beatAt0 i.val = Beat.complexRest)).card *
+                (s.ost.period : ℚ)) * (next.ost.period : ℚ) := by rw [hden_sQ]
+          _ = ((Finset.univ.filter (fun i : Fin m => s.ost.beatAt0 i.val = Beat.complexRest)).card *
+                (next.ost.period : ℚ)) * (s.ost.period : ℚ) := by ring
+          _ = ((openCount next.ost : ℚ) * (m : ℚ)) * (s.ost.period : ℚ) := by rw [hden_nQ]
+          _ = (openCount next.ost : ℚ) * ((s.ost.period : ℚ) * (m : ℚ)) := by ring
+      exact mul_right_cancel₀ (mul_ne_zero hLQ hmQ) hmul
+
+/-- Conservation corollary for any certified `foldTwinStep`. -/
+theorem foldTwinStep_conservation (s : TrackedState) (t : ℕ) (hnext : NextNaturalFactor s t) :
+    (foldTwinStep s t hnext).sol * ((foldTwinStep s t hnext).ost.period : ℚ) =
+      (openCount (foldTwinStep s t hnext).ost : ℚ) := by
+  rcases hnext with ⟨n, rfl, rfl⟩
+  exact naturalState_conservation (n + 1)
+
+/-- Positivity of `openCount` at every finite stage, from conservation and `0 < sol`. -/
+theorem naturalState_openCount_pos (n : ℕ) : 0 < openCount (naturalState n).ost := by
+  have hpos : (0 : ℚ) < (naturalState n).sol * ((naturalState n).ost.period : ℚ) :=
+    mul_pos (iterate_foldTwinStep_sol_pos n) (by exact_mod_cast (naturalState n).ost.period_pos)
+  have hq : (0 : ℚ) < (openCount (naturalState n).ost : ℚ) := by
+    rwa [← naturalState_conservation n]
+  exact_mod_cast hq
+
+/-! ## Exact minimal period and `openCount` recurrence -/
+
+private theorem minPeriod_le_of_period (beats : List Beat) (nonempty : 0 < beats.length)
+    {p : ℕ} (hp : 0 < p) (hdvd : p ∣ beats.length)
+    (hrot : beats.drop p = beats.take (beats.length - p)) :
+    minPeriod beats ≤ p := by
+  have hple : p ≤ beats.length := Nat.le_of_dvd nonempty hdvd
+  by_cases heq : p = beats.length
+  · subst heq; exact minPeriod_le beats
+  · have hplt : p < beats.length := lt_of_le_of_ne hple heq
+    unfold minPeriod
+    dsimp only
+    let pred : ℕ → Bool := fun n =>
+      beats.length % n == 0 && beats.drop n == beats.take (beats.length - n)
+    let cands : List ℕ := (List.range (beats.length - 1)).map (· + 1)
+    have hp_pred : pred p = true := by
+      simp [pred, Nat.mod_eq_zero_of_dvd hdvd, hrot]
+    have hidx : p - 1 < beats.length - 1 := by omega
+    cases hf : cands.find? pred with
+    | none =>
+      have hmem : p ∈ cands := by
+        refine List.mem_map.mpr ⟨p - 1, List.mem_range.mpr hidx, by omega⟩
+      have hfalse := List.find?_eq_none.mp hf p hmem
+      simp [hp_pred] at hfalse
+    | some m =>
+      simp only [Option.getD_some]
+      rcases List.find?_eq_some_iff_append.mp hf with ⟨_, xs, ys, hsplit, hnone⟩
+      have hmem_p : p ∈ cands :=
+        List.mem_map.mpr ⟨p - 1, List.mem_range.mpr hidx, by omega⟩
+      by_contra hgt
+      have hlt : p < m := Nat.lt_of_not_ge hgt
+      have hm_lt : m - 1 < beats.length - 1 := by
+        have hm_mem : m ∈ cands := by rw [hsplit]; simp
+        rcases List.mem_map.mp hm_mem with ⟨j, hj, rfl⟩
+        rw [List.mem_range] at hj; omega
+      have hlen_xs : xs.length = m - 1 := by
+        have hlt_cands : xs.length < cands.length := by rw [hsplit]; simp
+        have hlt_range : xs.length < beats.length - 1 := by simpa [cands] using hlt_cands
+        have hget : cands[xs.length]'hlt_cands = m := by simp [hsplit]
+        have heq_m : xs.length + 1 = m := by
+          have hmap : cands[xs.length]'hlt_cands = (List.range (beats.length - 1))[xs.length]'(by simpa using hlt_range) + 1 := by
+            simp [cands]
+          rw [hmap, List.getElem_range] at hget
+          exact hget
+        omega
+      have hp_in_xs : p ∈ xs := by
+        have hget_p : cands[p - 1]'(by simp [cands, hidx]) = p := by
+          simp [cands]; omega
+        have hp_lt_xs : p - 1 < xs.length := by omega
+        have heq_p : xs[p - 1]'(hp_lt_xs) = p := by
+          have h1 : cands[p - 1]'(by rw [hsplit]; simp; omega) = xs[p - 1]'hp_lt_xs := by
+            simp [hsplit, List.getElem_append_left hp_lt_xs]
+          exact h1.symm.trans hget_p
+        exact heq_p ▸ List.getElem_mem hp_lt_xs
+      have hfalse := hnone p hp_in_xs
+      simp [hp_pred] at hfalse
+
+private theorem period_eq_of_squarefree_and_primes {a b : ℕ} (ha : Squarefree a) (_ha0 : 0 < a)
+    (hdiv : b ∣ a) (hprimes : ∀ p, Nat.Prime p → p ∣ a → p ∣ b) : b = a := by
+  have hab : a ∣ b := by
+    refine (Nat.dvd_iff_prime_pow_dvd_dvd _ _).mpr ?_
+    intro p k hp hpk
+    by_cases hk0 : k = 0
+    · subst hk0; simp
+    · by_cases hk1 : k = 1
+      · subst hk1
+        simpa using hprimes p hp (by simpa using hpk)
+      · have h2 : p * p ∣ a := by
+          have hk2 : 2 ≤ k := by omega
+          exact dvd_trans (by simpa [pow_two] using Nat.pow_dvd_pow p hk2) hpk
+        exact False.elim (hp.not_isUnit (ha p h2))
+  exact Nat.dvd_antisymm hdiv hab
+
+private theorem composite_period_eq_of_squarefree (n : ℕ) (hcomp : ¬ Nat.Prime (n + 2))
+    (hsq : Squarefree (naturalState n).ost.period) :
+    (naturalState (n + 1)).ost.period = (naturalState n).ost.period := by
+  set s := naturalState n
+  set t := n + 2
+  have ht : 2 ≤ t := by omega
+  set accA := foldStep s.ost (factor t ht)
+  set raw := foldBeats accA (shift2 (factor t ht))
+  have hgcd_eq : Nat.gcd s.ost.period (naturalState (n + 1)).ost.period = s.ost.period :=
+    period_eq_of_squarefree_and_primes hsq s.ost.period_pos
+      (Nat.gcd_dvd_left _ _)
+      (fun p hp hpL => Nat.dvd_gcd hpL
+        ((naturalState_period_prime_iff (n + 1) p hp).mpr
+          (le_trans ((naturalState_period_prime_iff n p hp).mp hpL) (by omega))))
+  have hL_dvd_L' : s.ost.period ∣ (naturalState (n + 1)).ost.period :=
+    hgcd_eq ▸ Nat.gcd_dvd_right s.ost.period (naturalState (n + 1)).ost.period
+  have hL_dvd_raw : s.ost.period ∣ raw.beats.length :=
+    dvd_trans hL_dvd_L' (fromCycle_period_dvd raw.beats raw.nonempty raw.largestFoldedRank)
+  have hrot : raw.beats.drop s.ost.period =
+      raw.beats.take (raw.beats.length - s.ost.period) := by
+    apply List.ext_getElem
+    · simp
+    · intro j hj1 hj2
+      rw [List.getElem_drop, List.getElem_take]
+      have h1 : raw.beats[s.ost.period + j]'(by simp at hj1; omega) =
+          raw.beatAt0 (s.ost.period + j) := by
+        unfold beatAt0
+        simp [Nat.mod_eq_of_lt (show s.ost.period + j < raw.period by
+          simp at hj1; change _ < raw.beats.length; omega)]
+      have h2 : raw.beats[j]'(by simp at hj2; omega) = raw.beatAt0 j := by
+        unfold beatAt0
+        simp [Nat.mod_eq_of_lt (show j < raw.period by
+          simp at hj2; change _ < raw.beats.length; omega)]
+      rw [h1, h2]
+      have hb1 := naturalState_composite_step_beatAt_eq n hcomp (q := s.ost.period + j + 1) (by omega)
+      have hb2 := naturalState_composite_step_beatAt_eq n hcomp (q := j + 1) (by omega)
+      have heq_raw : ∀ i, raw.beatAt0 i = (naturalState (n + 1)).ost.beatAt0 i := by
+        intro i
+        change raw.beatAt0 i = (fromCycle raw.beats raw.nonempty raw.largestFoldedRank).beatAt0 i
+        rw [fromCycle_beatAt0]
+        unfold beatAt0; rfl
+      rw [heq_raw, heq_raw]
+      have heq1 : (naturalState (n + 1)).ost.beatAt0 (s.ost.period + j) =
+          s.ost.beatAt0 (s.ost.period + j) := by
+        unfold beatAt at hb1; simpa using hb1
+      have heq2 : (naturalState (n + 1)).ost.beatAt0 j = s.ost.beatAt0 j := by
+        unfold beatAt at hb2; simpa using hb2
+      rw [heq1, heq2]
+      unfold beatAt0
+      congr 1
+      rw [Nat.add_mod_left]
+  have hle : (naturalState (n + 1)).ost.period ≤ s.ost.period := by
+    change (fromCycle raw.beats raw.nonempty raw.largestFoldedRank).period ≤ s.ost.period
+    rw [fromCycle_period]
+    exact minPeriod_le_of_period raw.beats raw.nonempty s.ost.period_pos hL_dvd_raw hrot
+  exact Nat.le_antisymm hle (Nat.le_of_dvd (naturalState (n + 1)).ost.period_pos hL_dvd_L')
+
+/-- At every stage, the minimized period is squarefree, multiplies by `p` on each
+prime step `p`, and is unchanged on each composite step. -/
+theorem naturalState_period_step (n : ℕ) :
+    Squarefree (naturalState n).ost.period ∧
+    (Nat.Prime (n + 2) →
+      (naturalState (n + 1)).ost.period = (naturalState n).ost.period * (n + 2)) ∧
+    (¬ Nat.Prime (n + 2) →
+      (naturalState (n + 1)).ost.period = (naturalState n).ost.period) := by
+  have hsq : ∀ k, Squarefree (naturalState k).ost.period := by
+    intro k
+    induction k with
+    | zero =>
+      change Squarefree 1
+      exact squarefree_one
+    | succ k ih =>
+      by_cases htp : Nat.Prime (k + 2)
+      · have hcop : Nat.Coprime (naturalState k).ost.period (k + 2) :=
+          (naturalState_coprime_iff_prime k).mpr htp
+        have hdvd : (naturalState (k + 1)).ost.period ∣ (naturalState k).ost.period * (k + 2) := by
+          have hd := foldTwinStepRaw_period_dvd_lcm (naturalState k) (k + 2) (by omega)
+          rwa [hcop.lcm_eq_mul] at hd
+        have hsq_mul : Squarefree ((naturalState k).ost.period * (k + 2)) :=
+          (Nat.squarefree_mul hcop).mpr ⟨ih, htp.squarefree⟩
+        exact hsq_mul.squarefree_of_dvd hdvd
+      · rw [composite_period_eq_of_squarefree k htp ih]
+        exact ih
+  refine ⟨hsq n, ?_, fun hcomp => composite_period_eq_of_squarefree n hcomp (hsq n)⟩
+  intro htp
+  have hcop : Nat.Coprime (naturalState n).ost.period (n + 2) :=
+    (naturalState_coprime_iff_prime n).mpr htp
+  have hdvd : (naturalState (n + 1)).ost.period ∣ (naturalState n).ost.period * (n + 2) := by
+    have hd := foldTwinStepRaw_period_dvd_lcm (naturalState n) (n + 2) (by omega)
+    rwa [hcop.lcm_eq_mul] at hd
+  have hsq_mul : Squarefree ((naturalState n).ost.period * (n + 2)) :=
+    (Nat.squarefree_mul hcop).mpr ⟨hsq n, htp.squarefree⟩
+  exact period_eq_of_squarefree_and_primes hsq_mul
+    (Nat.mul_pos (naturalState n).ost.period_pos (by omega)) hdvd
+    (fun p hp hpmul => (naturalState_period_prime_iff (n + 1) p hp).mpr (by
+      rcases hp.dvd_mul.mp hpmul with h1 | h2
+      · exact le_trans ((naturalState_period_prime_iff n p hp).mp h1) (by omega)
+      · exact Nat.le_of_dvd (by omega) h2))
+
+/-- Exact `openCount` recurrence: unchanged on composites, multiplied by `1` at `p = 2`
+and by `p - 2` at every odd prime `p ≥ 3`. -/
+theorem naturalState_openCount_step (n : ℕ) :
+    (Nat.Prime (n + 2) →
+      openCount (naturalState (n + 1)).ost =
+        openCount (naturalState n).ost * (if n + 2 = 2 then 1 else n)) ∧
+    (¬ Nat.Prime (n + 2) →
+      openCount (naturalState (n + 1)).ost = openCount (naturalState n).ost) := by
+  have hcons0 := naturalState_conservation n
+  have hcons1 := naturalState_conservation (n + 1)
+  have ⟨_, hper_p, hper_c⟩ := naturalState_period_step n
+  constructor
+  · intro htp
+    have hcop : Nat.Coprime (naturalState n).ost.period (n + 2) :=
+      (naturalState_coprime_iff_prime n).mpr htp
+    have hper := hper_p htp
+    have htf : twinSolFactor (naturalState n).ost.period (n + 2) =
+        ((if n + 2 = 2 then 1 else n : ℕ) : ℚ) / ((n + 2 : ℕ) : ℚ) := by
+      by_cases ht2 : n + 2 = 2
+      · unfold twinSolFactor
+        have hg : Nat.gcd (naturalState n).ost.period (n + 2) = 1 := hcop.gcd_eq_one
+        rw [if_neg (by rw [hg]; decide), if_pos ht2, if_pos ht2, ht2]
+        norm_num
+      · have ht3 : 3 ≤ n + 2 := by have := htp.two_le; omega
+        rw [twinSolFactor_eq_of_odd_coprime hcop ht3, if_neg ht2]
+        simp
+    have hq : (openCount (naturalState (n + 1)).ost : ℚ) =
+        (openCount (naturalState n).ost : ℚ) * ((if n + 2 = 2 then 1 else n : ℕ) : ℚ) := by
+      have htQ : ((n + 2 : ℕ) : ℚ) ≠ 0 := by exact_mod_cast (show n + 2 ≠ 0 by omega)
+      calc (openCount (naturalState (n + 1)).ost : ℚ)
+          = (naturalState (n + 1)).sol * ((naturalState (n + 1)).ost.period : ℚ) := hcons1.symm
+        _ = (naturalState n).sol * twinSolFactor (naturalState n).ost.period (n + 2) *
+              (((naturalState n).ost.period : ℚ) * ((n + 2 : ℕ) : ℚ)) := by
+              change ((naturalState n).sol * twinSolFactor (naturalState n).ost.period (n + 2)) *
+                ((naturalState (n + 1)).ost.period : ℚ) = _
+              rw [hper]; push_cast; rfl
+        _ = ((naturalState n).sol * ((naturalState n).ost.period : ℚ)) *
+              ((if n + 2 = 2 then 1 else n : ℕ) : ℚ) := by
+              rw [htf]; field_simp [htQ]
+        _ = (openCount (naturalState n).ost : ℚ) * ((if n + 2 = 2 then 1 else n : ℕ) : ℚ) := by
+              rw [hcons0]
+    exact_mod_cast hq
+  · intro hcomp
+    have hper := hper_c hcomp
+    have hsol : (naturalState (n + 1)).sol = (naturalState n).sol :=
+      foldTwinStep_composite_sol (naturalState n) (n + 2) (naturalState_next_input n) hcomp
+    have hq : (openCount (naturalState (n + 1)).ost : ℚ) = (openCount (naturalState n).ost : ℚ) := by
+      rw [← hcons1, hsol, hper, hcons0]
+    exact_mod_cast hq
 
 theorem naturalState_one : naturalState 1 = state2 := by
   change foldTwinStepRaw state0 2 (by decide) = state2
