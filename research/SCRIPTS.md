@@ -16,7 +16,7 @@ Hashes check output custody, not mathematical correctness. Missing fingerprints
 are tracked by the `embed-backlog` advisory. The mechanism and its limits are
 documented in [qc/README.md](qc/README.md).
 
-Scripts: **440**. Cited by at least one document: **440**.
+Scripts: **441**. Cited by at least one document: **441**.
 Carrying a correction or superseded banner in the header: **87**.
 Carrying one further down, in the OUTPUT or the READINGS: **66**.
 Cited by nothing: **0**.
@@ -448,7 +448,7 @@ record their disposition. An uncited script need not contain a valid result.
 |---|---|---|---|
 | [origin-excess.js](origin-excess.js) | research/origin-excess.js | `research/maier-matrix.md` | [research/ATTACKS.md](ATTACKS.md) +62 more |
 
-### other (246)
+### other (247)
 
 | script | title | companion prose | cited by |
 |---|---|---|---|
@@ -588,6 +588,7 @@ record their disposition. An uncited script need not contain a valid result.
 | [next-transfer-review-validation.js](next-transfer-review-validation.js) | FINITE ALGEBRA CHECKS FOR THE ADVERSARIAL REVIEW OF prime-band-transfer.md | `research/prime-band-transfer.md` | [research/OUTCOMES.md](OUTCOMES.md) +3 more |
 | [null-limsup-01-score.js](null-limsup-01-score.js) | null-limsup-01-score.js  —  THE THINNING NULL'S MAXIMAL GAP |  | [paper/proposals/prop-thinning-null.md](../paper/proposals/prop-thinning-null.md) +4 more |
 | [paired-factor-budget-validation.js](paired-factor-budget-validation.js) | Paired factor budget: directed rational enclosures and sign controls. | `research/paired-factor-budget.md` | [research/OUTCOMES.md](OUTCOMES.md), [research/README.md](README.md), [research/paired-factor-budget.md](paired-factor-budget.md) |
+| [physical-history.js](physical-history.js) | Native angle and retained seam. Run with node research/physical-history.js. | `research/chiral-boundary-depth.md` | [research/chiral-boundary-depth.md](chiral-boundary-depth.md) |
 | [prime-band-completion-validation.js](prime-band-completion-validation.js) | PRIME BAND COMPLETION — retained prime averages, exact transforms and scope. | `research/prime-band-completion.md` | [research/OUTCOMES.md](OUTCOMES.md), [research/README.md](README.md), [research/prime-band-completion.md](prime-band-completion.md) |
 | [prime-detection-validation.js](prime-detection-validation.js) | PRIME DETECTION — exact local-comparator and Vaughan/fold identity checks. | `research/prime-detection-spec.md` | [research/OUTCOMES.md](OUTCOMES.md) +8 more |
 | [prime-dispersion-validation.js](prime-dispersion-validation.js) | PRIME DISPERSION — regrouping, exact second moments and composite completion. | `research/prime-dispersion.md` | [research/OUTCOMES.md](OUTCOMES.md), [research/README.md](README.md), [research/prime-dispersion.md](prime-dispersion.md) |

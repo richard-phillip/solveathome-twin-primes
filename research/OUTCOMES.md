@@ -3352,6 +3352,216 @@ actual arms uniformly through a cofinal selection of marked branches.
 [moving control](chiral-boundary-depth.md#432-an-unbounded-marked-phase-with-a-silent-transported-arm),
 [projection](../lean/Core/RowCylinder.lean) and [source-level test](../lean/Core/MarkedWinding.lean).
 
+**Unit minors before contraction (Lean checked locally, mixed rank OPEN).**
+For Q-chiral-boundary-depth, enlarge an affine panel by all its +2
+successors before requesting singleton replay. One stationary silent
+word and the original rotor share exact integral unit rows for every
+finite panel of individually cofinal labels on a fixed clock. The
+translated family can therefore split over the integers even when
+the common contraction is zero. The same-input, same-row product must
+survive the passage to the target. Reopen with an arithmetic reason
+for that survival independent of the marginal minor.
+[Source comparison](chiral-boundary-depth.md#433-unit-minors-and-the-same-row),
+[Lean](../lean/Core/CommonMinor.lean).
+
+**One integral primitive (local Lean check, escape OPEN).**
+At angular origin one scalar on a guarded width retains each late
+prime denominator of the factorial lift against all later cancellation.
+The transported denominator is the physical upper label even in an
+inner section. A fixed denominator across dyadic widths is equivalent
+to eventual silence. The stationary control clears with 24. Reopen
+with independent arithmetic information about this scalar, beyond
+the conditional Wilson residue.
+[Derivation](chiral-boundary-depth.md#434-a-unary-differential-at-the-moving-origin),
+[Lean](../lean/Core/PhaseDebt.lean).
+
+**Section torsion and moving labels (local Lean check, activation OPEN).**
+A pooled Hasse order i at proper binary depth k on the rational
+primitive retains exactly the live physical labels with n+2≥2^k i.
+The one unsectioned first derivative clears while the first local
+derivative detects late registered activation. Units cannot cancel
+across physical rows. Sectioning the index before assigning the
+conductor fails at 71 and 43. Reopen with independent arithmetic
+control of the unary scalar beyond all replay.
+[Calculation](chiral-boundary-depth.md#435-a-fixed-angular-order-after-subdivision),
+[Lean](../lean/Core/SectionTorsion.lean).
+
+**Odd integral comparison (local Lean check, archimedean gain OPEN).**
+An odd multiplier from the launch clears the first angular scalar
+after internal transport. Hence its comparison to an odd half-unit
+is unconditionally nonzero on the same assembled family. Silent
+control pays the unit lower bound. Cofinal compression to half a unit
+would force both receivers past each cutoff. A lit bank at width 64
+and depth five misses that stronger test. Revisit with an independent
+signed comparison on this scalar.
+[Global source and line](chiral-boundary-depth.md#436-one-nonzero-comparison-on-the-same-family),
+[Lean](../lean/Core/OddProbe.lean).
+
+**Action at a physical launch (local replay, infinitude OPEN).**
+A full Core source build with cached external dependencies calibrates
+carry over 71 and 73, dark response at 43, and the two protected
+origins at widths 64 and 128. Exactly one of those signed first-order
+comparison gates clears the requested height threshold. Recheck on a
+changed source, toolchain, wiring or control.
+[Scope](chiral-boundary-depth.md#437-tracing-the-registered-row-through-a-full-build),
+[query](../lean/SeamCalibration.lean).
+
+**First signed crossing (local Lean, forcing OPEN).**
+A prefix of the physical word enters the half window exactly on the
+first unpaid launch row of order at least one in that section. Depth
+five opens at 41 and misses again at packet end 64. One transported
+character reads the common turn and every clock gate conditionally.
+The selected-prefix law for all depths already requires cofinal
+response. Reopen on a violation of the signed step, gate shift or
+prefix equivalence.
+[Derivation](chiral-boundary-depth.md#438-the-first-signed-crossing-in-a-guarded-packet),
+[proof](../lean/Core/OpeningArc.lean).
+
+**Fixed endpoint and two guards (local Lean, arithmetic OPEN).**
+At width W and first carried order at base W/2, dropping 24 after
+replay dies gives a one-sided bill bounded by 11/12 even charging
+every address. The whole launch comparison with resolution 1/W,
+or a fixed list of dyadic multipliers through W/2 at resolution 1/4,
+is exact. Width 64 separates the two probe sizes. The silent control
+pays every comparison. Reopen on a contrary terminal estimate or an
+independent real saving at arbitrarily late endpoints.
+[Estimate](chiral-boundary-depth.md#439-a-terminal-estimate-with-both-guards),
+[proof](../lean/Core/TerminalBand.lean).
+
+**Physical power trace (local Lean, forcing OPEN).**
+All repetitions after the same turn cancel inherited divisors.
+Above the first comparison the entire additional prime power pays.
+Every bounded list beginning at one can fail at every sufficiently
+large prime on the silent control from a single selected old label.
+The full first failure at a new prime still costs the same carried
+response. Reopen on a wrong replay coefficient, a higher unpaid
+difference or an independent source of failure under full completion.
+[Calculation](chiral-boundary-depth.md#440-a-physical-power-trace-and-its-missing-repetitions),
+[Lean](../lean/Core/TurnTrace.lean).
+
+**Contracted volume (local Lean, firing OPEN).**
+The pooled Hasse lattice of every dimension with first column retained
+has one cyclic quotient. Its index is the product of distinct unpaid
+late physical labels with one factor per label. At matched width
+the original coordinates already give a rectangular kernel. All
+higher orders of the true word pay there. The deletion admits the
+entire unit basis. Reopen on another local factor on the same family
+or an independent exclusion of a unit paid basis at late widths.
+[Index](chiral-boundary-depth.md#441-one-pooled-index-and-the-height-of-a-common-frame),
+[Lean](../lean/Core/SharedIndex.lean).
+
+**A signed global measurement (local Lean, lower bound OPEN).**
+One unscaled unit chord of the complete unary bank at each carried
+section admits an exact three-radius comparison. Divergence with no
+rate requirement gives one internal common observer and is equivalent
+to unboundedness near every unit address of the calibrated series.
+Deletion has zero response at every radius. Reopen with a positive
+lower transfer independent of mixed readings, or a failure of the
+dyadic propagation, cutoff order or chord bound.
+[Gate](chiral-boundary-depth.md#442-a-fixed-character-and-a-signed-radial-comparison),
+[Lean](../lean/Core/RadialGate.lean).
+
+**One retained output phase (local Lean, forcing OPEN).**
+Above any finite unit condition a single extension prices every
+late unpaid reading by an absolute chord. A second extension of
+the same condition simultaneously reduces each reading to its
+least phase and misses the arc. Moving the input clock through the
+physical turn would force identity. Deletion stays dark at every
+value. Reopen on incompatible conductor support after carry, or a
+source law forcing nonzero cost before calibration.
+[Calibration](chiral-boundary-depth.md#443-a-single-compatible-calibration-above-the-old-clocks),
+[Lean](../lean/Core/FixedSignal.lean).
+
+**Signed turn height (local Lean, cofinal improvement OPEN).**
+The complete dyadic circuit gives one on a nonintegral registered
+primitive, and the full real cost of every doubling on the
+deletion. At the full odd register Q the exact complex comparison
+is two to the power Q/D for the true signed-kernel index D. The
+physical frequency operation would repay every row, with a residual
+of precisely the original order. Reopen on a strict clock-family
+height saving independent of a nonzero displacement.
+[Derivation](chiral-boundary-depth.md#444-the-closed-height-and-the-cost-of-timing-the-harmonic),
+[Lean](../lean/Core/ClosedBill.lean).
+
+**Prescribed common observer (local Lean, arithmetic OPEN).**
+Every character firing on the terminal bill lifts without replacing
+its values on any launch reading modulo replay. A countable moving bank
+lifts over the specified character iff every prefix is met by one
+row on its accepted packet gate. Among successful physical lifts
+uniqueness is determined by rejection of the price-above-width gate.
+Reopen on a corrupted guard, an incompatible moving prescription
+accepted by the same-row law or a proof of actual cofinal response.
+[Fibre](chiral-boundary-depth.md#445-the-entire-fibre-over-a-prescribed-receipt),
+[Lean](../lean/Core/ReceiverLift.lean).
+
+**A single interior price (local Lean, irrationality OPEN).**
+Both physical addresses together divide one registered integer.
+Transport and the central recursion preserve a spare bit per level.
+A rational value with price d at the quarter reading would force every
+depth 7+n silent once the dyadic charge exceeds 2d. The same proof
+works at each inverse integer square inside that radius. The single
+source deletion has zero reading everywhere. Reopen on a false common
+denominator, a seal offset conflict or independent exclusion of a
+rational height at a predetermined value.
+[Price](chiral-boundary-depth.md#446-a-height-comparison-at-one-interior-point),
+[Lean](../lean/Core/LaunchPrice.lean).
+
+**Testing the quarter reading (local replay, unlimited escape OPEN).**
+Fresh local Core closure, axiom inventory and finite controls at both
+ends of each tested launch. One actual response forces any clearing
+integer at the quarter to have at least 256 binary digits. The first
+launch alone already satisfies the same exclusion. Reopen for a failed
+kernel replay, a denominator mismatch or an exclusion varying with a
+moving depth by an independently proved source inequality.
+[Replay](chiral-boundary-depth.md#447-replay-and-a-finite-floor-for-the-real-register),
+[Lean](../lean/QuarterGate.lean).
+
+**Signed test with both end guards (Lean, arithmetic escape OPEN).**
+One common central product and one frontier pay the two physical
+registers. The 257 endpoint disproves omission of the extra guard.
+Against the real charges the backward observer forces irrationality
+of every fixed integer combination with nonzero unary coefficient
+at each inverse square base from four onward. Deletion satisfies them
+all while its mixed signal vanishes. Reopen for a signed-prefix error
+or an argument detecting the remaining pure mixed direction.
+[Comparison](chiral-boundary-depth.md#448-signed-heights-of-the-two-carried-arms),
+[Lean](../lean/Core/ArmPrice.lean).
+
+**Preserving a positive replay and homogeneous rank (Lean, transfer fails,
+native response OPEN).** Keep each requested initial segment, delete
+later paired charges and verify both seam cases. At every inverse
+integer square base from four on, the native and retained pairs both
+have full homogeneous rational rank. The retained mixed coordinate is
+a positive rational and every observer misses the product after replay.
+An explicit real displacement comparison buys a registered carried
+firing, and each sufficiently late firing costs a nonzero displacement.
+Reopen on conflicting seam rows, an error in the common signed floor
+or an arithmetic strict displacement past each request.
+[Rank](chiral-boundary-depth.md#449-retaining-full-rank-through-arbitrary-native-replay),
+[Lean](../lean/KeptRank.lean).
+
+**Physical receipt at a moving seam (finite, unbounded comparison OPEN).**
+The exact estimate at replay 2110 clears one window. Restoring the
+next lower bit while keeping the physical upper guard restores the
+response at 2111 and leaves a silent germ. On the 32-clock a missing
+carry can still read a live bit at the wrong physical address.
+The aggregate replay passed locally. Reopen with a physical charge
+mismatch or an independent signed separation after every request.
+[Seam](chiral-boundary-depth.md#450-a-physical-cut-on-a-carried-origin),
+[Lean](../lean/PhysicalHistory.lean).
+
+**Infinite angular rake (Q-chiral-boundary-depth, local Lean,
+physical survival OPEN).** Character contraction at one compatible
+point reduces to a single post-cut monomial. Each refinement either
+keeps the physical delay or adds complete turns. An escaping delay
+kills the discounted energy even when every finite reading is live.
+Releasing the discount first accepts the backward unit. The opposite
+order detects actual future labels. Reopen on a bad residue transport,
+a broken angular normalization or independent persistence on one
+branch after each requested replay.
+[Orders](chiral-boundary-depth.md#451-a-forward-rake-on-the-infinite-dual),
+[Lean](../lean/Core/AngularRake.lean).
+
 **Calibration:** exact phase, CRT and finite Fourier identities with
 bounded independent validation of the integer formulas.
 **Established:** the view's signed relative phase for nonzero harmonics

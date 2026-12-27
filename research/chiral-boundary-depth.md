@@ -6,7 +6,7 @@ status: PARTIAL
 todo: SHT
 parity: Exact fractional-part and finite Fourier algebra, with coprime CRT controls. No inequality for diagonal prime-pair occupancy is derived.
 question: What does the phase view's chiral boundary actually delimit, and does refinement in the modulus exponent introduce information beyond the existing width-only fold?
-verdict: The boundary is an exact half-phase threshold in a floor-difference/carry formula, with infinitely many repeated thresholds. At depth e on n^e and (n-1)^e the first threshold moves to t=(n(n-1))^e/(2(n^e-(n-1)^e)); negative phase pairs occur on both sides. The complete-period count is an exact floor sum. Prime-power oscillators are additive characters of conductor p^e, and the marked cylinders give nonzero primitive-conductor Fourier coefficients and exact energy 2(p-1)/p^(e+1) for odd p,e>=2. This carries precise self-factor information but supplies no estimate after restriction to the integer observation window. The absolute geometric/arithmetic connection remains OPEN. A nonconstant sine-weighted cosine test with a positive reading isolates a forward opening when the focused arc has sufficient height and precision. Forcing the sign remains OPEN. On the two-row chart walk with faithful seed, the sum of raw valuation charges determines both capped depths in aggregate, with one extra binary digit. A single primitive frequency recovers the clock modulo its conductor above four. Order four is blind. One visit repeats at fixed width. Recurrence at growing completed heights remains OPEN. In the repeated-root ring a single high angular coefficient after a lag-two transfer detects at least one later exposure. Unbounded angular order on the completed signal is an exact characterization whose existence is OPEN. A quadratic-conductor harmonic from the two marked orders rotates on arbitrary polynomial inputs. A binary tangent and these phases give one detector whose angular output on a dyadic launch has order above one exactly for a completed in-window return. The level of a future nonzero response may depend on the cutoff. Forcing cofinal nonzero readings remains OPEN. A primitive reading past the degree identifies one isolated time. For one integral bit word this fixes the same time across all primes and depths. Extending old histories to a new clock without resolution fails even on monomials. Fresh visits remain OPEN. Hasse selection and a corrected lag recover one response from any nonempty packet. A single returning direction with late departures is equivalent to cofinal completed launches. The existence of this direction is OPEN. The angular receiver acts on a single translated packet at each launch. A pair of independent prime readings can match the entire finite angular request while the physical +2 successor fails. Joint future activity remains OPEN. A binary angular direction with departures after every requested order can be tested before coupling on one clock tape. The upper projection must turn by two. A finite launch bank is eventually silent at that port. Obtaining one such returning direction is OPEN. Angular sections transport the turn internally with a carry that eventually stabilizes on each ray. One positive residual forces a loss to every deeper section. Equality of two complete residual states is equivalent to silence from the earlier section onward. Excluding termination on one ray is OPEN. A completed matching-phase ring modulo finite replay isolates one joint +2 product. All three complementary Boolean controls survive in each permitted finite chart. Nonvanishing of the joint product is OPEN. At each admissible direction three binary ring characters agree at every phase. One normalized additive reading is live on each arm and silent on their product. A simultaneous 11 character is OPEN. A single integer rotor squared at each launch supplies both arms even at a chart boundary. All-clock linear calibration can report 1,1 on that input and 0 on its product. One successful mixed comparison remains OPEN. Each completed multiplicative observation splits into countably many distinct observations with disjoint supports above the same angle. Obtaining one simultaneous 11 observation is OPEN. One additive projection on every finite family of affine readings respects fixed clocks and rotations but loses joint products of distinct rays. A full turn on the even digit of one lifted sum yields zero modulo four. Modulo eight the high half records the mixed word with factor four. Escape in relative order is equivalent to joint survival and remains OPEN. A second-angle reading of the same rotated sum isolates its spare digit through a directional alias at half period. One further dyadic guard beyond twice the width suffices for widths at least four. The relative top equals the last active origin for every finite word. A forced departure remains OPEN. The projection also respects variable precision on every fixed finite base at locally stable rows. Losing late singleton replay requires every stabilizing conductor to include the active prime there. A marked dual sequence can do this beyond every depth with no simultaneous upper response. The actual joint input remains OPEN.
+verdict: The boundary is an exact half-phase threshold in a floor-difference/carry formula, with infinitely many repeated thresholds. At depth e on n^e and (n-1)^e the first threshold moves to t=(n(n-1))^e/(2(n^e-(n-1)^e)); negative phase pairs occur on both sides. The complete-period count is an exact floor sum. Prime-power oscillators are additive characters of conductor p^e, and the marked cylinders give nonzero primitive-conductor Fourier coefficients and exact energy 2(p-1)/p^(e+1) for odd p,e>=2. This carries precise self-factor information but supplies no estimate after restriction to the integer observation window. The absolute geometric/arithmetic connection remains OPEN. A nonconstant sine-weighted cosine test with a positive reading isolates a forward opening when the focused arc has sufficient height and precision. Forcing the sign remains OPEN. On the two-row chart walk with faithful seed, the sum of raw valuation charges determines both capped depths in aggregate, with one extra binary digit. A single primitive frequency recovers the clock modulo its conductor above four. Order four is blind. One visit repeats at fixed width. Recurrence at growing completed heights remains OPEN. In the repeated-root ring a single high angular coefficient after a lag-two transfer detects at least one later exposure. Unbounded angular order on the completed signal is an exact characterization whose existence is OPEN. A quadratic-conductor harmonic from the two marked orders rotates on arbitrary polynomial inputs. A binary tangent and these phases give one detector whose angular output on a dyadic launch has order above one exactly for a completed in-window return. The level of a future nonzero response may depend on the cutoff. Forcing cofinal nonzero readings remains OPEN. A primitive reading past the degree identifies one isolated time. For one integral bit word this fixes the same time across all primes and depths. Extending old histories to a new clock without resolution fails even on monomials. Fresh visits remain OPEN. Hasse selection and a corrected lag recover one response from any nonempty packet. A single returning direction with late departures is equivalent to cofinal completed launches. The existence of this direction is OPEN. The angular receiver acts on a single translated packet at each launch. A pair of independent prime readings can match the entire finite angular request while the physical +2 successor fails. Joint future activity remains OPEN. A binary angular direction with departures after every requested order can be tested before coupling on one clock tape. The upper projection must turn by two. A finite launch bank is eventually silent at that port. Obtaining one such returning direction is OPEN. Angular sections transport the turn internally with a carry that eventually stabilizes on each ray. One positive residual forces a loss to every deeper section. Equality of two complete residual states is equivalent to silence from the earlier section onward. Excluding termination on one ray is OPEN. A completed matching-phase ring modulo finite replay isolates one joint +2 product. All three complementary Boolean controls survive in each permitted finite chart. Nonvanishing of the joint product is OPEN. At each admissible direction three binary ring characters agree at every phase. One normalized additive reading is live on each arm and silent on their product. A simultaneous 11 character is OPEN. A single integer rotor squared at each launch supplies both arms even at a chart boundary. All-clock linear calibration can report 1,1 on that input and 0 on its product. One successful mixed comparison remains OPEN. Each completed multiplicative observation splits into countably many distinct observations with disjoint supports above the same angle. Obtaining one simultaneous 11 observation is OPEN. One additive projection on every finite family of affine readings respects fixed clocks and rotations but loses joint products of distinct rays. A full turn on the even digit of one lifted sum yields zero modulo four. Modulo eight the high half records the mixed word with factor four. Escape in relative order is equivalent to joint survival and remains OPEN. A second-angle reading of the same rotated sum isolates its spare digit through a directional alias at half period. One further dyadic guard beyond twice the width suffices for widths at least four. The relative top equals the last active origin for every finite word. A forced departure remains OPEN. The projection also respects variable precision on every fixed finite base at locally stable rows. Losing late singleton replay requires every stabilizing conductor to include the active prime there. A marked dual sequence can do this beyond every depth with no simultaneous upper response. The actual joint input remains OPEN. One word with all adjacent +2 firings deleted retains simultaneous integral identity minors of every finite active affine panel beyond each cutoff. Its same-row contraction is silent. The lift comparison requires independent images in the target itself. Joint escape is OPEN. A single factorial differential on the rotated source has fractional angular terms only at the origin and the physical upper order on late rows. No fixed positive integer clearing its scalar primitive at every dyadic launch is equivalent to joint escape and remains OPEN. After proper dyadic sectioning a fixed first angular coefficient of the unary rational primitive tests exactly the tail n+2≥2^k on each guarded launch. Recalibrating at the section index gives both false signs. Forcing nonintegrality at every requested depth stays OPEN. One integral determinant with an odd offset never vanishes, even on the silent control. A cofinal half-unit archimedean saving on that same line would force a late common receiver response. The actual lit launch of width 64 fails the strict gate at depth five. The required cofinal saving is OPEN. A clean local Core build and kernel replay preserve the physical seam and both registered ports. Widths 64 and 128 differ at the conditional signed gate despite active readings in both. Only finite calibration is asserted. At depth at least five, a prefix clears the fixed comparison exactly when the whole packet has an unpaid first bank. Transport gives one character on both internal inputs conditionally. Prefix selection costs the full cofinal claim. At full dyadic width W the unscaled first carried order has no winding and records any unpaid label with precision 1/W. A fixed list of dyadic multipliers up to W/2 gives an absolute half-window comparison. The nonzero displacement needed at unbounded widths remains open. At a prime power comparison of the full repetition sum, all excess local depths pay automatically. Any finite initial list reports arbitrarily late false failures on the deleted input. Only the first physical unpaid label remains, with cofinal escape open. The signed pooled frame has a cyclic integral quotient of exact index equal to one factor per late unpaid physical label, independent of the number of higher orders. At the matched width the actual kernel is rectangular. A strict cofinal excess over the unit lattice is open. A fixed unit harmonic of the carried input admits an exact three-radius test with no selectable prefix. A positive divergence at the unit edge would give one common multiplicative receiver. On the calibrated complex series the equivalent singularity would occur on the entire circle. Forcing it stays open. The terminal scalar admits a single compatible phase unit making every future nonintegral packet visible after a prescribed finite clock. A second completion of the same prescription minimizes every phase and misses the middle half. Commutation with the physical turn would force identity. Fresh arithmetic is open. Full signed comparison on one odd register has value two raised to the register size divided by the true cyclic index. A logarithmic number of doublings cuts the unscaled height by at least half on any late unpaid packet. Taking powers before sectioning instead repays everything. Arithmetic gain is open. Any prescribed active terminal character lifts through every moving launch test to a single joint physical observer. Over that receiver the lift is unique exactly when it rejects index larger than width. Named-address tests require simultaneous finite requests on one row. Forcing activity is open. Coprime physical guards leave a spare bit in the common register budget. At every fixed inverse square integer radius from one quarter down, the launched unary fractional trace is irrational exactly when one internal character fires. Excluding exact rationality even at one value is open. A clean local replay through the height gate and a positive launch at 137 exclude clearing the quarter reading by a positive integer below two to power 255. This finite exclusion also holds for a rational truncation. At inverse square integer bases from four onward, every signed height with nonzero transported unary coefficient is irrational even under deletion. The only undecided direction is the pure mixed height. Every native finite history admits a two-coordinate control of full homogeneous rational rank with exactly matched calibration across the seam and vanishing joint replay class. Strict unary displacement after each requested cut would suffice, with explicit real bounds in both directions. Existence stays open. A strict displacement window is checked at the cut immediately before 2111, with carry at clock five and no carry at clock eleven on the same row. The upper bit alone can alias a dropped carry. All-cut separation remains open. The infinite character rake separates forward physical windings from surviving labels that escape on subdivision. Existence past each request remains open.
 -->
 
 **Reading the current dual test, 2026-12-26. Joint survival OPEN.**
@@ -2110,6 +2110,1309 @@ upper label as zero and the true mixed receiver as zero. These assertions
 use one observation throughout. Passing to a periodic phase quotient
 before observing the moving gate would erase the difference between the
 individual shells and their countable union.
+
+### 4.33. Unit minors and the same row
+
+**Local Lean check, joint survival OPEN.** A family of short
+independent columns can have a zero mixed image even if the family
+contains every translated view being tested. There is a one-input
+control on the same origin which passes **all** the late singleton
+minor tests at once. It strengthens the one-shell control of §4.32 in
+a different direction.
+
+Use \(H(n)=P(n)(1-P(n+2))\) as a control word before launching.
+It is a fixed rule on the source. Turn H internally, keeping both
+guards. Since \(b(1-b)=0\) on bits, the registered product at every row
+is zero. In any section the product uses the upper branch advanced
+by two and the *original* carry of §4.19. Its value is the section
+of zero. In particular the protected output vanishes at every
+relative order for every dyadic width at least four.
+
+For a finite set S of affine rays, a positive modulus M, a residue r
+and a replay cutoff B, suppose each requested column fires arbitrarily
+late in that phase. For example it suffices for
+\(r_i+m_i r\) to be coprime to \(m_iM\) for each i. There is a common
+set of rows past B on that phase on which both the P and H matrices
+are the identity. Indeed, adjoin each label's successor with intercept
+larger by two **before** isolating. On the singleton row for i,
+the successor of i must be dark. All other requested labels are
+already dark. An extra test may coincide with a different original
+column. Only equality with its own label would break the proof.
+The same pivot works at a row-chosen clock whenever the active label
+is free there. The true shadow character of §4.32 reads H as one
+because it reads the real input as one and its turn as zero.
+
+Interpret the entries as ordinary integers. Restricting to these rows
+gives a left inverse with entries zero and one. Thus the column
+lattice is primitive and the displayed minor has absolute determinant
+one at every place, even if S contains many related turns. A common
+dyadic window can contain the finitely many rows and both guards.
+The unit rows depend on S, M, r and B. This is a statement about a
+family of available minors, with no equality of the full two words.
+
+**Where the global comparison enters.** In the
+community Lean edition (GitHub leanprover-community/riemann-hypothesis, commit cd181234705059a5719c24808d66945e79a23cab, src/New)
+of the Alpöge argument, see the depth operator in
+§5.2 of [the subdivision note](prime-power-subdivision.md#52-marked-precision-and-the-compact-local-depth-step).
+The congruence on a constant pays a valuation cost and increases
+filtration by one. At a fixed prime,
+local divisibility in `UpperBound/Divisibility/LocalDivisibility.lean#L505-L520`
+bounds an index loss on source forms, uniformly for eligible twists.
+The comparison has further inputs. See
+ShortAndEnough in `Reduction/ShortAndEnough.lean#L343-L376`
+for spread of translated images,
+LongForms in `Determinant/Twist/LongForms.lean#L242-L274`
+for the product formula after completing one independent family, and
+MainInequality in `Reduction/MainInequality.lean#L89-L164`
+for the same-family comparison. The span and the index refer to the
+same target forms whose norms are bounded. The lower estimate charges
+the cost of the complement. The proof does not obtain a nonzero
+mixed minor by pairing separately spanning families.
+
+For the two registered labels the integer pivot minor
+\(\left(\begin{smallmatrix}1&0\\0&1\end{smallmatrix}\right)\)
+has different rows. The same-row map sends the two basis vectors
+to their coordinatewise product, zero. There is no product formula
+lower bound for the absolute value of this zero. A nonzero joint
+integral row after each finite truncation would survive at some
+relative order, by the last-order argument of §4.30. Assuming that
+mixed rank on the target already assumes the open implication.
+A transferable argument would need an independently constructed
+family with a **guaranteed rank after this contraction**, or an
+arithmetic comparison excluding the deleted control before taking
+the contraction. [Common minor proof](../lean/Core/CommonMinor.lean).
+The falsifiers are loss of a singleton in the enlarged panel, a
+nonzero carried section of the control, or a surviving protected
+coefficient for that control. All three are excluded in the local build.
+
+### 4.34. A unary differential at the moving origin
+
+**Local Lean check. Arithmetic escape OPEN.** Take the canonical integer lift
+of the one bit f. For s lower rows form the differential
+\[
+       U^2\left(\sum_{n<s} (n+1)! f_n U^n\right)\frac{dU}{U}.
+\]
+All weights use the original physical label. The transported label is
+q=n+2. A primitive normalized at U=0 has value
+\[
+       C_s(f)=\sum_{n<s}\frac{(n+1)! f_n}{n+2}
+\]
+at angular origin U=1. This is one rational number for the whole launch.
+The normalization comes before evaluating or reducing the primitive.
+In particular it gives a definite constant. A free constant for each
+launch would make the test vacuous. The integral at U=0 is only a
+normalization of the coefficient rule. The observation is still at U=1.
+
+For n>2 the residue of the factorial weight is either zero or minus
+one modulo q. If q is composite, write it as ab with a,b>1. For a and b
+different both occur in (q−1)!. For q=a², use a and 2a, since a≥3.
+For q prime use Wilson. Thus the fractional contribution is
+\(-f_n/q\) modulo one exactly when the upper arm is live.
+The simple row at q=4 needs the exception. This arithmetic applies
+to any lower word. Only on the stipulated rotor is the resulting
+upper bit exactly its own internal turn.
+
+In the angular variable Y with U=1+Y, each nonintegral monomial at
+label q has fractional terms only at orders zero and q. Indeed q
+divides every interior binomial coefficient for prime q. The order
+at the upper end is n+2. The relative response of §4.29 is at n.
+This normalization keeps the first two guard slots. In a depth k
+section of address x use n=place(x,k)+2^k j. The denominator remains
+n+2 and the companion index is j plus the carried digit on x+2.
+Decimating first and integrating against j+2 would lose the identity.
+
+**A single reading on the full launch.** Fix an integer D>0. A live
+row n>2 with q>D prevents integrality of D C_s for **every** s>n.
+Multiply a supposed integer by all the other denominators prime to q.
+Rows whose denominator is divisible by q but differs from q are
+already integral. All other contributions except the selected one
+now clear. Its numerator remains prime to q. This argument works
+even if the carrier (s+1)! contains many copies of q. In particular
+a nonintegral scalar on a large launch alone can still come from old
+replay. The test is the failure of any one common multiplier.
+
+Use \(A_s=\sum_{n<s} ((s+1)!/(n+2)) (n+1)! f_n\).
+Write T for the condition that for every D>0 some dyadic s has
+\((s+1)!\nmid D A_s\). If all dyadic readings clear with one D,
+then (D+4)! clears every row separately by the preceding calculation
+and the finite initial bank. Conversely one common row multiplier
+clears every sum. For the actual source T is therefore equivalent
+to a single later protected and complete-turn response at relative
+order past each cutoff and beyond each requested launch depth.
+The [Lean argument](../lean/Core/PhaseDebt.lean) checks this transfer
+without a second primality flag in the definition of the charge.
+The stationary control of §4.33 already clears with 24.
+
+**Gap.** The unconditional local arithmetic determines which unit
+a lit row would leave and prevents its cancellation. Unbounded
+denominators on the actual word have exactly the old cost. This
+specialization of Wilson is related to Clement's congruence, as
+discussed in P. A. Clement, *Congruences for Sets of Primes* (1949),
+pp. 23–25. No frequency or uniform delay is required. A global
+comparison on this unary launch would have to rule out one fixed
+integer multiplier after all finite replay, independently of joint
+occupancy. A false transfer can be detected by one composite charge
+at q≥5 with a nonintegral primitive, by loss of a real new prime
+from a later sum, or by a cleared response displaying late mixed
+output. The module rules these out at the stated scope.
+
+### 4.35. A fixed angular order after subdivision
+
+**Lean checked locally. Arithmetic lower input OPEN.** The local
+coordinate and the physical degree see different divisibility. There
+is a one-scalar reading with a replay cutoff adjustable independently
+of the width of the next successful launch.
+
+Apply the integral lift of §4.34 before sectioning. Put
+\(L_s=(s+1)!\), \(q=n+2\), \(b_n=(n+1)!f_n\), \(M=2^k\).
+Section the primitive in its physical basis
+\(U^q=U^a V^t\), with \(a=q\bmod M\), \(V=U^M\) and
+\(t=\lfloor q/M\rfloor\). Place all sections at V=1 and
+keep order i in V−1. The pooled reading has integer carrier
+\[
+   N(s,k,i)=\sum_{n<s}\frac{L_s}{n+2}
+              \left(24\binom{\lfloor(n+2)/2^k\rfloor}{i}\right)b_n.
+\]
+The Hasse coefficient is taken before pooling and keeps the outer
+address. No denominator uses a newly initialized upper signal. On
+leaving the section, the physical degree remains a+Mt. On entry at
+label r+Mj the exponent t is j plus the original carry, including
+when r=M−1 or M−2 for M≥2.
+
+**Exact window.** For every k>0 and every i including zero,
+\[
+ L_s\nmid N(s,k,i)
+ \quad\Longleftrightarrow\quad
+ \exists\,2<n<s,\quad 2^k i\le n+2,\quad f_n P_{n+2}=1.
+\]
+No free section count occurs in this condition. The right side
+describes the calibration. The receiver on the left is linear over
+the integer lift of the input. It uses the factorial, the physical
+turn and a clock weight.
+
+Proof. A late physical denominator q that survives the unary lift
+is prime and q≥5. In a proper subdivision t<q, so every binomial
+coefficient of order 0 through t is a unit at q. This follows by
+multiplying by the two factorials in the binomial formula. Higher
+orders vanish. The multiplier 24 clears q=2,3,4, and is invertible
+at every later possible prime. The no-cancellation argument of §4.34
+applies verbatim to **any** integer weights. For a finite launch the
+full scalar clears if and only if every live denominator divides
+its weight, after the initial rows have been paid.
+
+At depth zero the first positive Hasse order already absorbs q.
+After proper sectioning even order one reads q until the old exponent
+falls entirely into the residue. The Euler operator on a carried
+term in V has physical multiplier a+Mt. Its two terms add to q,
+so the full physical derivative still removes the denominator.
+The local derivative alone sees t. The distinction is integral
+and has no effect on the carry rule.
+
+**One fixed angular probe.** Choose any positive integer i(k) before
+asking for a launch. For the actual input the following are equivalent.
+
+* The two registered responses at one relative order occur beyond
+  every pair of requested cutoffs, as in §4.30.
+* For each k>0 and any launch cutoff D, there is a d>D with
+  \(L_{2^d}\nmid N(2^d,k,i(k))\).
+
+In particular with i=1, **one** launch at some depth for each positive
+section depth k suffices. The dyadic launches can be arbitrarily far
+apart. Given a requested relative cutoff B, take k=B+2. A nonintegral
+reading demands n+2≥2^k>B+2. Its last in-frame firing reaches
+both ports inside that one launch. Conversely any live row high enough
+for the chosen order is retained in every later packet including it.
+The stronger receiver statement uses relative order throughout.
+
+**Falsification.** A section of width eight at 71
+has carry one. The upper index is nine and the physical label is 73.
+Relifting with the local factorial would lose the pole. At 43 there is
+no carry and the local upper index is five. The physical label is 45.
+Relifting there would fabricate an opening. The two labels are checked by
+the [section proof](../lean/Core/SectionTorsion.lean), together with
+the original moving carry. The deleted word of §4.33 passes the late
+singleton tests and clears the whole bank at every proper depth and
+order. The unresolved input can now be posed as failure of one
+factorial divisibility at any later width for each first local order.
+This is equivalent to the target. A comparison depending on the
+ordinary first derivative of the full launch would be identically
+blind after replay.
+
+### 4.36. One nonzero comparison on the same family
+
+**Conditional comparison, local Lean check. Strict saving OPEN.**
+Write L=(s+1)! and A=N(s,k,1) from §4.35. Use k≥5 and the fixed
+dyadic multiplier \(h=2^{k-5}\). Both are chosen before a launch.
+For a nonnegative integer m compare the two columns (L,A) and
+(2h,2m+1). Keep their common determinant
+\[
+        R_m=(2m+1)L-2hA.
+\]
+The nonzero condition needed for a height argument here can be
+established without presuming any output, even for an arbitrary stream.
+
+Indeed, \(H=\prod_{j<s}(2j+1)\) is odd and L divides HA. In the
+scalar lemma every live late conductor has the form q=n+2 prime
+and occurs in H. The 24 already clears initial replay. If H A=Lz,
+the equality \(R_m=0\) would give H(2m+1)=2hz. This is impossible
+by parity. This argument concerns the offset column and the input
+column in the same packet. It does not assume independence after
+multiplying two translated source columns.
+
+Now if L divides A, the nonzero integer determinant is divisible
+by L. Hence \(|R_m|\ge L\) on exactly this line. The surviving
+comparison gives one explicit independent **sufficient input**
+on the unary differential. On a cofinal set of k ask for some
+d and m with s=2^d such that
+\[
+        2|R_m|\le L.
+\]
+Equivalently, test whether hA/L lands in the closed middle half
+of a unit cell. These are signed sums of one launch with no joint
+calibration needed to state the inequality. The estimate remains
+unproved. It imposes a real size condition even on packets with a joint
+response. A height bound of L without a strict saving is insufficient
+because the stationary silent word attains equality with a suitable m
+at every launch.
+
+**Why the scale is fixed.** At a single late physical unit q in the
+window put M=2^k. The change in hA/L is congruent to
+\(-\tfrac{3M}{4}\lfloor q/M\rfloor/q\) modulo one. Since q≥M
+its magnitude before wrapping is in (3/8,3/4]. Thus the probe pays
+the moving cutoff without imposing any fixed launch deadline.
+Several labels can wind past the window. A kernel reduction on
+the real source at s=64, k=5 gives a nonintegral bank whose reading
+lies in the first quarter of its cell. The top response alone cannot
+supply a half-unit gain at that launch.
+
+**Transfer check.** In the original source mirror of the Alpöge
+formalization, the twist and index comparison needs one family
+through the entire degree calculation. At the theorem
+`slope_sq_locLat` in `LatticeSlopeSqLocalMatricesEqDeterminants.lean`
+lines 146–162 the target matrices are invertible at **each** embedding.
+The proof chooses one clearing element, uses it for the finite index
+and the archimedean Gram determinant, and removes its contribution
+by the principal formula in the same normalization. See lines 167–171,
+195–212 and 235–276. In `CovolumeFromGramAndBounds.lean`, lines
+39–64, the Gram and cutoff hypotheses enter the slope comparison
+between the original and retained lattice. The retained component
+needs a nontriviality hypothesis there. These locators refer to
+`src/Development/AbelianVarietyTheory/Proofs/DivisorProofs` in
+the [release mirror](https://github.com/CocoSgt/riemann-hypothesis-lean/tree/7cbf7a0c32fca1badf05931879a37c3f8a2b03b4).
+They are readings of source at that revision. No verification of
+the whole upstream proof is claimed.
+
+Here the transferable argument is the rank-one integer comparison.
+It leaves a sharply specified archimedean obligation. The charge
+modulus measures the registered row internally. Estimating the norms
+of the arms before contraction gives no upper estimate for this signed
+distance from an odd offset. The [Lean test](../lean/Core/OddProbe.lean)
+proves nonvanishing, the silent lower bound, the implication with
+the original two cutoffs, and the launch where a genuine response
+fails this stronger comparison. To reopen, force a signed saving on
+the actual input at cofinal apertures, or replace the upper estimate
+by a less expensive one that still beats L. The conjecture stays open.
+
+### 4.37. Tracing the registered row through a full build
+
+**Calibration, local Lean replay. No cofinal assertion.** The
+[calibration file](../lean/SeamCalibration.lean) imports the whole Core
+target. It keeps the common native word, the top two guard places and
+the internal two-step turn. Each comparison is about the same family.
+
+Take a section of modulus eight with residue seven. Its lower label
+in section row eight is 71. The upper arm is the next row on residue
+one, hence 73. Product one occurs at this address. Deleting the lower
+firing before launching gives zero even through this carry. At 43,
++2 stays in the original section row. The launch is dark there.
+The two cases of §4.35 therefore check the label origin against the
+physical rotor with its ordinary two guard values preserved. In the
+width 128 bank at section depth three, order nine includes the row
+at 71 precisely because of the carry at the seam. This example tests
+the coordinate rule. It does not require uniqueness of the aggregate
+summand there.
+
+**Two distinct finite launches.** At width 64 the last live lower row
+of the registered product is 59. The protected receiver reads 4
+at order 61 and the upper-half receipt reads 4 at absolute order
+123. The k=5 first bank is live but misses the half window of §4.36.
+At width 128 the last live lower row is 107. The protected and full-turn
+orders are 109 and 235 with reading 4 at both. Here k=6 does admit
+the short comparison and the fixed deletion rejects it for every
+offset. The last-row checks exclude every larger in-launch joint value,
+including rows drawing the last upper guard. These are tests of following
+one physical row through the same setup. The launch index six of a
+width 64 packet is a different parameter from section depth five there.
+
+**Custody.** All 64 modules of the local Core import closure including the
+root were built from source in topological order in a private empty object
+tree. The run reused external package objects, checked the nine pinned
+revisions and spot-checked source and object hashes of the direct
+Mathlib imports. The bundled checker replayed the imported declaration
+map from a fresh environment on Core and separately checked the six
+extra calibration declarations against the fresh Core target. The
+local axiom requests and the calibration declarations stayed within
+the standard Lean allowance. This is a local check, with no separate
+platform certificate. It does not make either launch cofinal. A seam
+change, a conflicting late label, an axiom outside the allowance,
+or a full replay failure would require reopening this check.
+
+### 4.38. The first signed crossing in a guarded packet
+
+**Exact finite and cofinal reductions. Arithmetic access OPEN.**
+Fix \(M=2^k\) with \(k\ge5\) before reading the packet, so
+\(h=M/32\). Test the first bank of §4.35 on each prefix of the
+same physical launch, keeping both guards and its original harmonic.
+The test of §4.36 enters the half window if the fractional part of
+\(hA/L\) belongs to \([1/4,3/4]\).
+
+When n is appended, the new L is q times the old L, for q=n+2.
+The earlier integer contribution scales by q. The additional term
+is \(24\lfloor q/M\rfloor c_n L_{\rm old}\). Until the first live
+denominator with \(q\ge M\), each accumulated A is divisible by L.
+That first response has \(c_n+1=qw\). The signed change to \(hA/L\)
+modulo one is therefore
+\[
+        -a/q,\qquad a=24h\lfloor q/M\rfloor,\qquad
+        3/8<a/q\le3/4 .
+\]
+This follows from \(Mt\le q<M(t+1)\le 2Mt\) with positive t. The
+carried t includes the crossing of the upper guard. The height now
+clears the stated comparison, regardless of the length of the
+intervening silent segment.
+
+**Exact price of prefix choice.** In a given width N, some prefix
+through s≤N clears the comparison exactly when L at N fails to divide
+the original bank at N. The first short prefix ends immediately after
+the first live late row. At depth five this is row 41, giving prefix
+length 42. The complete packet of width 64 misses. Later firings can
+move the phase out of the window. The silent control clears every
+denominator and never reaches the window.
+
+For each containing dyadic launch a short prefix supplies the same
+two physical ports at a common relative order j with \(j+2\ge M\).
+Its last registered firing may be later than the first. For all k the
+prefix condition is equivalent to a single multiplicative character
+above finite replay. Move the entire character from x to x+2 by
+precomposition with forward evaluation. Its readings on the input,
+its internal turn by two and the turned product are all one. Every
+periodic gate moves with that origin.
+
+Thus selection can be deferred until after the section depth is
+fixed, but access at unbounded depths already costs the desired
+cofinal statement. The global comparison for whole launches in §4.36
+remains sufficient and unproved. Reopen if any paid denominator
+enters first, a real first flight misses, or a common gate drops
+under transport.
+
+### 4.39. A terminal estimate with both guards
+
+**Exact packet height comparison, local Lean. Global gain OPEN.**
+At section depth \(k\ge5\), write \(M=2^k,\ W=2M,\ L=(W+1)!\).
+Use launch W with both final upper addresses, one origin and
+\(t=\lfloor(n+2)/M\rfloor\) from the actual carry. Take the primitive
+of §4.34 with the first section weight of §4.35, this time without 24,
+\[
+   A=\sum_{n<W}\frac L{n+2}\ t\,c_n .
+\]
+All early replay is multiplied by zero. Reading the input directly
+from the launch therefore gives exactly the same integer A. All
+choices in this comparison precede reading the launch. No prefix
+can be selected.
+
+**A global bound on this one column.** For the proof only, assign
+\(D_n=0\) if \(q=n+2\) pays its charge, and \(D_n=tL/q\) otherwise.
+Let \(b=\sum D_n\). The sign identity gives \(L\mid A+b\).
+The following bounds include the last two addresses q=W and W+1.
+Set \(H=M/2\). On the H addresses from 2H through 3H−1,
+\(2HD_n\le L\). On the H addresses from 3H through 4H−1,
+\(3HD_n\le L\). On each final address, \(2HD_n\le L\) since the
+weight is two there. All earlier terms vanish. Charging every
+available address gives
+\[
+       b/L\le1/2+1/3+1/H\le11/12.
+\]
+A single contributing address gives \(Wb\ge L\) since \(Wt\ge q\).
+There is no hypothesis on the pattern of active addresses.
+
+**Two costs at the fixed endpoint.** Write \(x=A/L\). On this whole
+packet the following are equivalent.
+
+1. L fails to divide A.
+2. \(m+1/W\le x\le m+1-1/W\) for an integer m.
+3. Some \(0\le i\le k\) puts \(2^ix\) between \(m+1/4\) and \(m+3/4\)
+   for an integer m.
+
+Indeed if unpaid then \(x+b/L=m+1\) and the size bounds give the
+second comparison. To obtain the third, start with the least i for
+which \(4\cdot2^i b\ge L\). If i is positive the step is smaller than
+\(2L\) at first entry. The correct cell number is
+\(2^i(m+1)-1\), including its offset. At i=0 a displacement bigger
+than 3/4 may occur. One or two doublings suffice there since it is
+at most 11/12. Conversely both windows exclude integral payment.
+Thus a single predetermined probe works at resolution \(1/W\).
+A predetermined family of k+1 harmonics works at absolute resolution
+1/4. At W=64 harmonic eight succeeds and harmonic one misses that
+absolute comparison. The 24-weighted comparison of §4.36 also misses.
+
+**Where forcing stops.** Such a terminal saving at unbounded k is
+equivalent to the required common character. In one direction the
+registration is at least M on the transported label. In the other
+direction put the next requested late physical q into its own dyadic
+packet by choosing the first width strictly above q. No calendar
+bound on that width occurs. The deletion pays identically, while the
+real upper bound of 11/12 was proved independently of the input.
+The global upper bound now excludes winding without selecting any
+prefix. The positive lower bound on b remains conditional. An
+independent strict saving from the unary terminal scalar at unbounded
+scales is missing. This says nothing about a prescribed rate of
+firings.
+
+### 4.40. A physical power trace and its missing repetitions
+
+**Arithmetic transfer and negative control. Local Lean. Freshness OPEN.**
+Fix k before reading, \(M=2^k\). Keep the first carried order of
+§4.39 at physical label q, with the same two-step registration.
+The coefficient \(C_q=\lfloor q/M\rfloor c_{q-2}\) for \(q\ge2\)
+is zero earlier. It can be read from the lower launched word for
+k≥5. Form the full trace
+\[
+        G(m)=\sum_{q\mid m} C_q,\qquad
+        G_R(m)=\sum_{q\mid m,\ m/q\le R} C_q .
+\]
+On the angular ring a repetition d sends the already registered
+label q to dq. It retains its section weight and physical charge.
+These are the coefficient sums of the original form under the
+substitutions \(U\mapsto U^d\), with the coefficient of the logarithmic
+differential held fixed. Equivalently a pullback of the differential
+would need weight \(1/d\) before summation. The rotation of the source
+by two occurs before the repetition. A fresh test at the new label
+dq−2 would read a different row.
+
+**Exact local accounting.** For each prime p>4, m positive, k positive,
+\[
+ p\nmid G(pm)-G(m)\quad\Longleftrightarrow\quad
+ p\nmid m,\quad M\le p,\quad P_{p-2}P_p\ne0 .
+\]
+Indeed the divisors already present at m cancel as integers. Each
+remaining q has \(p\mid q\) and every q distinct from p is composite,
+hence paid by its physical factorial. The label p enters only if
+\(p\nmid m\). Inside that one row the charge and carried order law
+of §4.35 apply without changing origin. If \(p^a\mid m\) for \(a>0\),
+every new q contains \(p^{a+1}\), since its cofactor must be prime to p.
+The complete difference is then divisible by \(p^{a+1}\). All higher
+levels are free of any new cost, irrespective of the lower word.
+
+**A false global reading on the deletion.** Fix any positive depth,
+any finite turn cap R≥1 and any old cutoff. Above it choose a label r
+with positive lower charge on the same silent control, using the
+single observer of §4.32. Its direct term is present at r. For every
+prime \(p>\max(4,R,G_R(r))\), each term allowed at pr has physical
+label divisible by p. The deletion pays even the possible label p.
+Thus \(G_R(pr)\) is zero modulo p while \(G_R(r)\) is strictly
+between zero and p. The capped comparison fails at every such p,
+including R=1 with no completion. The full comparison succeeds at
+all these primes on that very word. The same argument works for any
+fixed subset of the orders 1 through R containing 1.
+
+**Cost of calibration.** Demanding one failed full comparison per
+depth simultaneously for all m from one to the requested panel size
+is equivalent to the same common character of §4.38. Any new response
+can be taken beyond the entire panel. Conversely, order one already
+requires an actual late firing. The completion removes a false
+arithmetic contradiction. Its fresh part still needs an independent
+failure of payment. The calculation uses the indicated integer sums
+only, with no integrality assertion for an infinite exponential.
+
+### 4.41. One pooled index and the height of a common frame
+
+**Exact finite quotient. Local Lean. The sign comparison is OPEN.**
+Take one section depth k>0 and one physical packet of width s. For
+any d≥0 let \(B_i\) be the pooled order i bank of §4.35 including its
+24 and both guards. Let \(L=(s+1)!\) and contract the launched rows
+before imposing any divisibility. The actual signed lattice is
+\[
+   \Lambda=\{x\in\mathbb Z^{d+1}: L\mid\sum_{i=1}^{d+1}B_i x_i\}.
+\]
+The earlier unit minors were computed before the mixed contraction.
+The present lattice uses the scalar charges on the same row after
+registration. These lattices answer different questions.
+
+For each n<s with n>2, let \(q=n+2\). Retain q when \(M=2^k\le q\)
+and its unary physical charge is unpaid. Write D for the product of
+those distinct labels, with empty product one. The checked calculation is
+\[
+  \mathbb Z^{d+1}/\Lambda \simeq \mathbb Z/D,\qquad
+  [\mathbb Z^{d+1}:\Lambda]=D.
+\]
+Indeed the least scalar paying the first order is exactly D. Isolate
+each old denominator in turn as in §4.35, now multiplying by an
+arbitrary a. The nonzero order factors are units at their own late
+label. Thus \(L\mid aB_1\) exactly for \(D\mid a\). Also
+\(L\mid D B_i\) for every positive i. Consequently the common content
+\(g=(B_1,L)\) divides every column and \(L/g=D\). Divide the entire
+functional and its modulus by g. The first coefficient of the reduced
+functional is a unit modulo D, so that the map onto the cyclic quotient
+is surjective. Each physical conductor costs exactly one factor even
+in arbitrarily high dimension.
+
+**Real frame.** For an integral square matrix of paid columns the
+adjugate recombines the first axis multiplied by the determinant. The
+axis has order D so every such determinant is divisible by D. Any paid
+nonzero determinant of absolute value below M certifies complete
+clearance on this band. Low height alone therefore points toward
+silence. On the deleted word every standard basis vector is paid.
+
+There is an exact shape comparison at the actual terminal width 2M
+and k≥5. The orders starting at two can see only physical labels
+2M and 2M+1. The first denominator is composite. For the last guard
+one of 2M−1 and 2M+1 has proper factor three, checked at that physical
+address. Both guards are retained. All higher columns consequently
+pay on the actual launch, giving
+\[
+       \Lambda=D\mathbb Z\times\mathbb Z^d .
+\]
+The usual coordinate metric gives an orthogonal paid basis with
+squared Gram determinant \(D^2\) in either outcome. The d short
+directions are common to both controls. There is no saving from
+repeatedly charging one physical factor. A silent label here means a
+vanishing mixed response beyond the moving base, with no absolute
+order assumption.
+
+**Comparison with the source.** Return to the revision and source
+links of §4.36. In the proof of the lattice slope formula, lines
+167–205, the clearing multiple is applied to a basis inside the exact
+retained lattice. Its rank is proved there, and the finite log index
+on that same frame and the infinite Gram determinant are both
+identified before cancellation. In the assembly comparison
+\(\texttt{covolX_of_steps}\) the linear cost estimate also needs the
+growth bounds on that family. Here D is an exact integer index and
+the metric is the ordinary coordinate metric. No identification of
+our lattice with the source's adelic object enters the argument.
+
+Nonunit indices at terminal launches of arbitrarily late depth are equivalent
+to the common observer even if d varies arbitrarily with k. For
+arbitrary later launch widths and section chosen first, one can also
+ask just for nontrivial index after any prescribed delay. The
+arithmetic task is to rule out the entire standard lattice on some
+future packet. A bound asserted only on separate source vectors,
+or an increase in the number of orders without an additional price,
+leaves precisely this task open.
+
+### 4.42. A fixed character and a signed radial comparison
+
+**One unscaled reading. Local Lean. A lower estimate is OPEN.**
+Use the same angular coordinate and labels as in §4.39. For each k≥5,
+put \(M=2^k,\ W=2M,\ L=(W+1)!\). Apply the same unit Fourier character
+to the unary A before asking which launches pay. Define
+\[
+ c_k=\sin^2(\pi A/L),\qquad
+      F(r)=\sum_{k\ge5}c_k r^{M},\qquad
+      T(r)=4\,\frac{F(r)-2F(r^2)+F(r^3)}{(1-r)^2}.
+\]
+There is one physical input. The integer phase uses the carried
+upper order from the original lower launch. The exponent M of the
+readout is the relative base frequency with the moving half period
+removed. It is fixed by the launch before reading any response.
+The scalar tilt is the squared half chord of the unit character.
+Both real series converge absolutely on the open radius from zero to one.
+
+**Calibration.** The real comparison of §4.39 puts each nonintegral
+phase at least \(1/W\) from either edge of the cell. The straight
+chord bound for the sine on each half gives \(W^2 c_k\ge4\) there.
+On a paid packet the harmonic is zero. The real aperture is fixed
+even at the first admissible width. Termwise the signed comparison
+reads exactly
+\[
+   4 c_k r^M (1+r+\cdots+r^{M-1})^2.
+\]
+In particular its limit from the left at one is \(W^2 c_k\).
+Every term is nonnegative on the real radius. This use of a signed
+difference needs no choice of offset, no rounding of an observed real
+phase and no terminal subpacket. Any finite group of contributions
+can be brought arbitrarily near its limit simultaneously. Thus
+\(T(r)\to+\infty\) as \(r\uparrow1\) is equivalent to a single
+character on the finite replay quotient reading both physical input
+and its internal turn. If only finitely many terms appear the curve
+is a polynomial. The divergence test ignores a finite group of
+old nonzero readings since they can add only a bounded comparison.
+
+**Circle.** On the same frequency family the calibrated complex series
+\[
+   J(U)=\sum_{k\ge5} W^2 c_k U^{2^k}
+\]
+converges absolutely in the unit disk by the ordinary square-weighted
+geometric series. On the radius of a \(2^d\)-th root, all terms from
+d onward have the same phase as on the positive radius. Changing the
+old launch orders costs at most twice their finite energy. The dyadic
+roots approximate every unit direction by rounding down the argument
+in turns. Thus the arithmetic criterion is also equivalent to J being
+unbounded inside every disk neighborhood of every unit point. Such
+a boundary rules out even a continuous local extension. In the other
+case J has a common finite bound throughout the disk.
+
+**Failure of the proposed transfer.** The real cost calculation controls
+a fired row. The deletion of §4.33 has the same common input wiring,
+clock tests and uniform upper displacement allowance, and its entire
+response is zero. Positivity of T and a bound on J at any compact
+interior radius both survive this deletion. A new source-specific
+lower estimate on T is required. The series can be asked at the one
+predetermined ray after all finite replay. No uniform rate of
+divergence is part of the test.
+
+### 4.43. A single compatible calibration above the old clocks
+
+**Cyclic completion at the output. Lean local. Lower response OPEN.**
+Write \(A_k,L_k,W_k,M_k\) as in §4.39. Let \(D_k\) be the integer price
+of §4.41 at the same launch. Use M for the physical half period and
+reserve the symbol B for an old finite constraint. An output unit
+\(v\) has a representative \(v(l)\) at every positive modulus l,
+prime to l, and compatible under every reduction. Its one reading
+at the k-th launch is \(v(L_k)A_k/L_k\bmod1\). This action applies
+to the scalar **after** the internal turn and its section carry.
+
+**Physical support and the register.** The price retains its exact
+value without 24. Every late physical label q in it is prime and
+\(M\le q<2M\). This uses both guards of §4.41. In particular a new
+prime component occurs in at most one of these terminal launches.
+If two multipliers agree modulo those physical labels, their launch
+phases agree. The proof uses \(L_k\mid D_k A_k\), even though the
+register itself contains powers of all earlier labels. In fact with
+\(g_k=(L_k,A_k)\) one has \(L_k/g_k=D_k\). Every multiplicative
+component of a carried turn is read at the original physical label.
+The coefficients at local power zero and at older replay have
+already cleared.
+
+**One word of compatible units.** Given any prescribed residue unit
+u on B>0, all new choices below can extend u at once. Supply one
+residue at each prime p and use the same integral representative
+modulo every power of that prime. At a composite conductor assemble
+these representatives by the Chinese remainder formula. Uniqueness
+on the prime powers proves reduction of the representatives over
+every old register. The output word is one fixed compatible unit.
+
+For the first completion use the finite window test of §4.39, choosing
+a power of two for each dyadic band including a default value at a
+paid band. Apply this assignment at every eligible prime above B
+before forming the register value. Even the schedule on infinitely
+many later launches is realized by the same word. At every k≥5
+with M>B the observed phase lies in the middle half of a cell
+exactly if \(L_k\nmid A_k\). The squared half chord is at least 1/4
+on that entire set. The price of the calibration is use of the
+completed scalar to choose the band assignment. No estimate on
+activity or vacancies occurs.
+
+For a second completion keep the same old u. Choose the inverse of
+\(A_k/g_k\) modulo \(D_k\) on its own prime factors and use one on
+unused fresh components. Then
+\[
+ v(L_k)A_k \equiv g_k \pmod {L_k}.
+\]
+For a nontrivial packet this phase is exactly \(1/D_k\le1/M\).
+It is the smallest positive residue in the calibrated cyclic quotient.
+On an integral packet it is zero. Thus the second completion misses
+the middle half at **every** eligible future packet, even if the
+first one works infinitely often. Both constructions permit an old
+prescription of −1. This fixes a finite cylinder and gives no new
+bit to the marked observer over the entire backward unit.
+
+**Which action survives.** If a unit were used on the physical label
+before observing, commutation with the old internal turn would require
+\(2v(l)\equiv2\bmod l\) at all clocks. At 2l one can cancel two on
+both sides while reducing to l. This forces the identity everywhere.
+The permitted units act only on scalar phases. Producing them is
+unconditional, while arbitrarily late illumination above every old
+finite constraint is equivalent to the single joint character on the
+replay quotient. The silent word rejects every such unit. The
+arithmetic step is still a response in the scalar before tuning.
+
+### 4.44. The closed height and the cost of timing the harmonic
+
+**Exact signed comparison on the checked launch. Forcing OPEN.**
+Keep the literal input and the internal turn. Write q for the carried
+physical label n+2 and M and W for the moving base and full width 2M.
+Take the raw scalar A and clearing number L from §4.39. Before taking
+the reading, declare the odd register and a unit on the circle
+\[
+        Q=\prod_{0\le i<W}(2i+1),\qquad
+        z=\exp(2\pi i A/L).
+\]
+There is no maximization in this test. The price D of §4.41 is the
+order of z by the unscaled identity of §4.43. Every physical label
+in D is distinct, odd and divides the declared register. In particular
+Q is the same on deletion.
+
+**Real height for one physical phase.** For j successive doublings
+form the signed product
+\[
+   B_j(z)=\prod_{a=0}^{j-1}(1+z^{2^a}),\qquad
+   (1-z)B_j(z)=1-z^{2^j}.
+\]
+At the predetermined \(j=\varphi(Q)\) the twist returns to z. The
+closed product is **one** if D>1, and **\(2^j\)** if D=1. Cancelling
+the first displacement requires a nonzero displacement and is exactly
+the illegitimate inference on the deleted word. Its product equals
+\(2^j\) at every length. The long circuit is an identity in Lean,
+without a numerical traversal of its register.
+
+The shorter comparison at j=k+1 also has a constant margin.
+If the displacement of the real phase is nonzero, the chord estimate of §4.42
+gives \(W|1-z|\ge4\). The numerator of the telescope is at most two.
+Thus \(2|B_{k+1}(z)|\le W\). Conversely if the payment clears,
+\(B_{k+1}=W\). This uses the whole harmonic frame deterministically
+at a common origin.
+
+**Pooled finite index.** At the same physical row define
+\(H(z,Q)=\prod_{0\le i<Q}(1+z^i)\). The exact complex equality is
+\[
+        H(z,Q)=2^{Q/D},\qquad
+        D=[\mathbb Z^{d+1}:\Lambda]
+\]
+for the paid lattice of §4.41 in every dimension there. Over one
+period remove the zero address, multiply by the nonzero factors
+\(1-z^i\) and reindex by doubling. Oddness makes doubling a permutation
+of the original addresses. Cancellation leaves two from the zero
+address. Repeat the calculation Q/D times. There is no new index
+per conjugate. Deletion has the full value \(2^Q\).
+A strict real inequality \(|H(z,Q)|<2^Q\) at arbitrarily late depths
+is sufficient even with unbounded silent segments in between.
+
+**Where the operator changes.** All those multipliers act on the
+angular scalar. If the entire carried polynomial is instead raised in
+frequency by M before taking the same first section order, each
+weight becomes \(\lfloor M q/M\rfloor=q\). Payment then holds on
+every row, on every word. The difference with M times the original
+post-section reading has the exact physical weight \(q\bmod M\).
+Its aggregate pays if and only if A pays, since D is odd. Losing the
+outer residue while sliding from a scalar doubling to an input power
+therefore deletes the entire obstruction. Neither operation replays
+the turn on another word.
+
+**Global comparison.** The cost of §4.36 is now expressed on a
+fixed full family whose price is known as an integer index. Here the
+real charge of the complete family divided by Q in base-two log units
+equals \(1/D\). The unconditional upper value one is attained on
+deletion. Every genuine row would drop it to at most 1/M. The missing
+arithmetic input is an independent strict upper bound at arbitrarily
+late launches. Applying the nonzero-displacement cancellation to prove
+this bound borrows exactly that input.
+
+### 4.45. The entire fibre over a prescribed receipt
+
+**Exact lifting and uniqueness law, local Lean. Activity OPEN.**
+Use two copies of the ring modulo finite replay. The launch copy has
+coordinate k. The physical copy uses the carried address q=n+2.
+Pull back any completed launch bit g by
+\[
+      \Pi g(q)=g(\lfloor\log_2 q\rfloor).
+\]
+This is a unital ring map since the stamp tends to infinity.
+Let b be one if the launch scalar from the native lower word
+does not pay at that depth, and zero otherwise. Keep both guards.
+
+**A prescribed character.** Fix a multiplicative launch reading
+\(\beta\). Then \(\beta(b)=1\) iff there is a multiplicative
+observation \(\chi\) upstairs satisfying
+\[
+   \chi\Pi=\beta,\qquad
+   \chi(P)=\chi(U^2P)=\chi(U^2 J)=1 .
+\]
+The turn is internal at the upper label q and J is the wired mixed
+return at its native origin. The equality holds on every launch germ,
+including gates whose resolution is chosen after examining each
+packet. Choose a responding physical q within each active band and
+the base address in inactive bands. At depth at least five both final
+slots are retained but cannot fire by §4.41. Each selected address
+therefore projects to its original band. These choices define one
+growing sampling map. Pullback of physical readings by this map is
+a left inverse of \(\Pi\), and the joint gate pulls back to b.
+Conversely the physical joint gate absorbs \(\Pi b\).
+Finite old occurrences have no effect on either assertion.
+
+**All clocks on that very lift.** Given a sequence of physical binary
+requests \(F_i\), let \(E_a(k)\) ask for one physical row of k realizing
+every request through a. There is such a lift reading all the
+requests as one iff \(\beta(E_a)=1\) for every a. For sufficiency in
+packet k take the largest feasible a≤k, with a silent fallback if
+even zero is infeasible. On the launch gate for the requests through j
+with k≥j that choice pays request j as well. The launch gate has
+value one at the given β. Necessity follows by multiplication inside
+the physical ring. With the tests for \(q\bmod(i+1)\) this prescribes
+one common direction. Moving tests can also depend on both the stamp
+and q. The construction does not prescribe a date for any packet.
+
+**The fibre can split.** Fix \(\beta(b)=1\). Uniqueness of the
+successful lift is equivalent to
+\[
+  \beta\bigl({\bf 1}_{D_k>W_k}\bigr)=0
+\]
+for the physical price and launch width. Locally a single remaining
+prime costs less than W. Two distinct remaining rows cost at least
+\(M^2>W\). If β sees the two-row gate, choose two disjoint compliant
+sections there. Testing equality with the first selected address
+splits their character values. If β rejects this gate, multiply every
+physical test by the joint gate and by the pulled complement of the
+two-row gate. This is invisible to any successful lift and forces
+evaluation at one and the same row. The comparison proves uniqueness
+even among lifts given without a selection rule. In the finite
+width-64 launch q=43 and q=61 have the same stamp but different
+residues modulo eight. A single sample cannot decide the tail class.
+Every inserted common mask still gives a zero mixed reading on the
+deletion of §4.33.
+
+The prescribed launch character need not be renewed after each finite
+probe. Extension has no further cost even with all clocks already
+named when the common tests pass. What is missing is an actual β
+reading b as one, or the stronger family of same-row payments for a
+particular prescribed direction. A height bound that provides separate
+old receipts for each test does not meet this condition.
+
+### 4.46. A height comparison at one interior point
+
+**New cost and analytic reduction. Locally checked. Irrationality OPEN.**
+Keep the scalar on the primitive from §4.39 exactly as received,
+before any response is selected. For each
+\(k\ge7\), \(M=2^k,\ W=2M,\ L=(W+1)!\), take
+\[
+  y_k=\frac{A_k(P)\bmod L}{L},\qquad
+  \mathcal V(z)=\sum_{k\ge7} y_k z^{2^k}.
+\]
+The LaunchPrice implementation uses P from the physical lower source.
+Its +2 is the charge at physical label q=n+2. The order used in this
+single integral phase is \(\lfloor q/M\rfloor\), including its carry.
+The outer power M is relative to the moving base. Each coefficient
+has only the unary launched scalar in its definition. Every k enters
+with its registered order, including zero readings. There is no
+permission to take a different launch after reading \(y_k\).
+
+**Physical height budget.** Let \(D_k\) denote the exact price of
+§4.43 and let \(E_k\) be the product of the original labels n on the
+same unpaid rows. The common charge and the seam calculation at this
+depth and at k−1 give
+\(M<n<n+2<2M\) for every such row. The two endpoint labels of a row
+are distinct primes. No terminal label can coincide with another
+initial label, since three successive labels at step two above three
+cannot all be prime. Thus the pooled product \(D_k E_k\) divides the
+single central integer \(\binom{2M}M\). Each label divides the top
+factorial and neither bottom factorial. This uses the two physical
+images of a single address solely to budget clearing costs.
+
+Moving each factor n to n+2 costs at most two in the *whole* product.
+For a finite launch let i be the largest old label. Every previous
+angular label terminates no later than i by the odd origins. Induct
+with the shortened ceiling i before reinserting that row, obtaining
+\(M D_k\le2M E_k\). For \(M\ge128\) the finite base check
+\(16\binom{256}{128}\le4^{128}\) propagates by the adjacent coefficient
+recursion. Together these facts give the spare bit
+\[
+       2D_k\le 2^M.
+\]
+Using L as the clearing cost instead would be too expensive. Nothing
+bounds the time to the next nonzero residual here.
+
+**Real comparison on a fixed interior radius.** For any integer B≥2
+write \(v=\mathcal V(B^{-2})\), \(M_i=2^{7+i}\) and
+\(s_n=\sum_{0\le i<n} y_{7+i} B^{-2M_i}\). Define
+\[
+   J_n=\prod_{0\le i<n} D_{7+i},\qquad R_n=B^{M_n}J_n .
+\]
+Then \(R_n s_n\) is an integer from the signed launch expression,
+because \(D_k y_k\) is integral and every old exponent is at most
+\(M_n\). The checked bounds, put in this order, are
+\[
+    2^n J_n\le 2^{M_n},\qquad
+    2^n R_n\le B^{2M_n},\qquad
+    0\le v-s_n\le2B^{-2M_n}.
+\]
+The first comparison is induction from the packet price. The last
+uses only the unit cell and the clock. It holds across any number
+of intervening paid widths. If \(dv=a\in\mathbb Z\), d>0 and
+\(2d<2^n\), the nonnegative integer \(R_n a-dR_n s_n\) is strictly
+below one. Hence \(v=s_n\). Positivity of the remaining series then
+forces every subsequent scalar to pay. A single late response at
+depth 7+n would conversely demand \(2d\ge2^n\) for any such putative
+rational height. Silence beyond one cutoff gives a finite rational
+sum. Removing the first seven sections changes no arithmetic verdict.
+
+**One new interface, same open input.** The Lean result gives the
+equivalence
+\[
+    \mathcal V(1/4)\notin\mathbb Q
+      \quad\Longleftrightarrow\quad
+    \exists\chi\text{ on the replay quotient with }
+        \chi(P)=\chi(U^2P)=\chi(U^2J)=1 .
+\]
+Indeed the same equivalence holds independently at every
+\(B^{-2}\) with integer B≥2. This calculation gives a single interior
+height comparison without choosing sites and a denominator cutoff
+for any attempted rational equality. All old launches contribute a
+fixed rational under these specializations. The unary deletion of
+§4.33 gives the zero scalar for every such reading. The argument
+supplies the height and tail budgets unconditionally. It cannot
+exclude exact rational equality for the actual source. An independent
+nonrationality input would force joint escape. A finite
+nonzero real reading gives only a rational prefix and a tail error.
+
+### 4.47. Replay and a finite floor for the real register
+
+**Local validation. Global lower bound OPEN.** A finite
+payment cannot distinguish the first several numerators from a
+rational tail. The new test exercises this limitation without
+removing the angular carry or using another upper source.
+
+**An actual height exclusion.** The labelled charge at n=137 with
+q=139 belongs to the launch k=7. The kernel check uses the physical
+identity at this label and the exact launch criterion. Every entry is
+nonnegative and the real tail at the empty prefix is at most
+\(2/B^{256}\). Thus \(0<V(1/4)\le2^{-255}\). Any positive integer d
+with \(d V(1/4)\) integral must be at least \(2^{255}\). This excludes
+a finite set of prices unconditionally. Exactly the same reasoning
+works for the register stopped after the first nonzero term. Such a
+register has a rational value, so the inequality makes no comparison
+at unbounded prices. The control also checks the equivalence between
+the missing real inequality against all rational values and the
+cofinal signed pressure of §4.44.
+
+**Independent finite check.** LedgerPrecision.py performs integral
+Horner accumulation through full widths 64 up to \(2^{13}\), incl. both
+guard addresses and both half-period seams. It compares two Euclidean
+carry computations, one reciprocal ledger, a transported first
+coefficient and a direct physical conjunction after the read. It
+deletes the joint rows, reruns the primitive, and checks exact
+rational prefixes at B=2,3,5 beginning at k=7. The measured controls
+include 71 to 73 crossing the 8-clock, and 43 to 45 missing after
+a section of order five. Requiring the reduced prefix denominator to
+equal the common budget would be spurious. A power of the base can
+cancel. Divisibility by the common budget and persistence of the
+registered odd factors were checked separately.
+
+**Local check scope.** The 73-unit aggregate Core closure was
+elaborated into a fresh object directory on cached external imports.
+The declaration list combines prior requests and the new scoped lists.
+All selected names were deduplicated and matched in request order.
+Four of 830 queries reported no axioms, the rest only the standard
+dependencies. The kernel replay, old seam control and new height
+control use that object tree. Regeneration would fail on a stale
+import, a missing requested declaration, a wrong signed floor or an unpaid
+term without its original charge. All numerical checks have a finite
+endpoint. Irrationality and escape beyond arbitrary replay are open.
+
+### 4.48. Signed heights of the two carried arms
+
+**Failed transfer with unconditional arithmetic separation. Local Lean.
+Mixed escape OPEN.** Start both channels at row n with its carried
+physical address \(q=n+2\), weight \(\lfloor q/2^k\rfloor\), and primitive
+of §4.39. For a bit stream f write \(T_B(f)\) for the reading in §4.46
+with f in the launch slot. Use
+\[
+ X=T_B(U^2P),\quad Y=T_B(P)=\mathcal V(B^{-2}).
+\]
+Both channels use P from the single native launch. The angular turn
+is registered before evaluating the charge. The bit at the physical
+address q occurs twice in the test for X and is idempotent. Thus X
+calibrates one arm of the actual receiver. Y is the mixed test.
+The displacement at the seam survives in both. Launch k means relative
+order M and full width \(2M\), including the last address \(2M+1\).
+
+**Arithmetic statement.** At every integer \(B\ge4\), for all signed
+integers a,b with \(a\ne0\), the number \(aX+bY\) is irrational.
+This includes the positive sum and negative difference. The reading is
+evaluated at the same radius and with the same cutoff for both signs.
+A rational value for *any* nontrivial integer comparison is possible
+exactly when the quarter test of §4.46 is rational. That individual
+direction remains undecided. In particular the entire list of strict
+nonrationality comparisons with nonzero a holds unconditionally on
+the deletion control too. Its mixed arm is identically zero.
+
+**Common clearing before taking signs.** Let \(M_i=2^{7+i}\).
+For the first n launches use
+\[
+ F_n=(M_n+1)\prod_{i<n}\binom{2M_i}{M_i},
+ \qquad S_n=B^{M_n}F_n .
+\]
+For any bit stream f the exact primitive price is still the product
+over its unpaid rows. A prime q in a complete launch with
+\(M<q\le 2M\) divides the central factor by the two factorials
+comparison. The lower seam q=M is composite. If \(q=2M+1\), charge
+it to the next frontier. Each old frontier \(M+1\) divides the next
+central binomial by Catalan integrality. This handles consecutive
+occurrences of one physical prime without a per-frame endpoint loss.
+The kernel control at 257 is essential. This label enters the
+translated price at both k=7 and k=8, misses the paired price in
+both, and cannot be cleared at the first prefix by the original
+central factor alone. Moving the end or suppressing the guard would
+change the comparison.
+
+The central recursion of §4.46 spares a factor 16 per uncontrolled
+cost. Since \(2^n(M_n+1)\le256\,16^n\), this gives
+\(2^n F_n\le4^{M_n}\) and \(2^n S_n\le B^{2M_n}\). All unary
+prefixes of this length clear on that one integer. After clearing
+any proposed rational equality, write its coefficients as a,b and
+its right side as an integer. Each individual signed remainder
+times \(S_n\) has magnitude below one half as soon as
+\(2^n>4\max(|a|,|b|)\). The difference of the cleared total and
+the cleared prefix is therefore an integer of magnitude below one.
+Consecutive prefixes yield exact signed cancellation at *each*
+sufficiently late carried coefficient. This allows cancellation
+inside the launch and throughout the tail.
+
+**Where the old observer helps.** Take the selected physical primes
+q of §4.32, past both the requested scale and \(|a|\).
+The radius divisible by three gives \(q\equiv-1\bmod3\) and hence
+\(P(q-2)=0\). Also \(P(q)=1\) and \(P(q+2)=0\). The test uses the
+old row \(n=q-2\) in the complete launch \(k=\lfloor\log_2 q\rfloor\).
+The prime q divides the price of the transported calibration and
+cannot divide the paired price D. If the signed launch sum were
+zero, multiplying by D would make the unary angle times aD integral.
+Primitivity requires \(q\mid |a|D\), impossible. The backward
+observer has supplied a separating divisor in the *wrong* column.
+
+For the exact deletion \(f=P(1-U^2P)\), the same q still has
+\(f(q)=1\), \(f(q-2)=0\). All signed exclusions with nonzero
+unary coefficient therefore survive. But \(T_B(f)=0\), since its
+old native values agree with the shadow after replay. In particular
+testing arbitrary signed independence whenever the calibration
+participates is too weak. The only line left by the same-origin test
+has zero unary coefficient. The missing source input is a comparison
+acting on that line alone. An unconditional sequence escaping every
+fixed replay there remains open. A wrong common guard, signed
+termination estimate, or a selected q dividing the paired price
+would invalidate this test. The exact checks include the physical
+guard, signed cancellation and the silent register.
+
+### 4.49. Retaining full rank through arbitrary native replay
+
+**Homogeneous rank fails to transfer. Actual affine separation OPEN.**
+Here rank means linear independence over the rationals of two real
+coordinates. No claim about independence over the reals is intended.
+For every prescribed history h, leave the native row through h intact.
+Beyond h form a unary control by
+\[
+ F_h(q)=P_q\,\bigl(1-P_{q+2}\bigr).
+\]
+This is one read on the same rotor with its internal turn. Its value
+at q uses the same section carry as the original lower row at q.
+The two coordinates are
+\(X_h=T_B(U^2F_h),\,Y_h=T_B(F_h)\), with \(X,Y\) native as in §4.48.
+All comparisons below are formal locally, at integer \(B\ge4\).
+In this section assume \(h\ge 2^{11}\) unless a smaller domain is given.
+
+**Both guards of the cut.** At every native n,
+\(F_h(n)F_h(n+2)=F_h(n)P(n+2)\).
+Above the cut both vanish. Below it, when the upper label is
+retained the two products agree term by term. If only the lower
+address is retained, loss of a formerly active upper bit while
+the original lower one is on would demand three active consecutive
+step-two labels. The offset-three obstruction of §4.46 excludes
+exactly that event in this domain. Thus the actual joint rows and
+both controls agree up through the old lower cutoff. The old prefix
+does not supply a second calibration or a different birth clock.
+
+**The attempted transfer.** Already the retained q=139 anchor makes
+\(Y_h>0\). It clears at a finite common prefix since every older
+row has zero weight once the new half-width passes h+2. So \(Y_h\) is
+a positive rational, while every integer combination \(aX_h+bY_h\)
+with \(a\ne0\) is irrational by the same backward labels in §4.48.
+Consequently \(X_h,Y_h\) have full homogeneous rank, as do X,Y.
+The control even has a finite lower bound on any clearing price
+through its first live entry. One old character above the backward
+unit sees every one of the controls as lower-live and upper-silent
+simultaneously. There is no character paying both on any one control.
+This tests rank as a proposed sufficient input. The changed bit stream
+is a unary comparator and is not claimed to satisfy the prime launch
+calibration after the cut.
+
+**Accuracy at the same physical frontier.** For a prefix of length i
+use \(M_i=2^{7+i},\ W_i=2M_i,\ R_i=B^{W_i}\).
+If \(h\ge W_i+1\) the two components match their native partial
+registers and each real discrepancy is at most \(2/R_i\). The
+right guard is required for the translated comparison. In particular
+finite history, pointwise integral costs, positive earlier firings,
+nonzero homogeneous rank and arbitrarily small simultaneous errors
+can all hold with a completely extinguished product after replay.
+
+**A sufficient strict comparison on a single arm.** Write
+\(\Delta_h=|X-X_h|\). The algebra makes this a fully calibrated test
+even in the case of a single future firing. At a physical response
+q>h (lower coordinate of the actual carried product), put
+\(k=\lfloor\log_2 q\rfloor,\ i=k-7\). Then
+\[
+ \Delta_h\ \ge\ \frac1{2 S_{i+1}} ,
+\]
+where S is the *common* register of §4.48. Indeed a smaller distance
+would equate both cleared prefixes through lengths i and i+1. Multiply
+by each integer price, charging below one quarter for each real tail
+and below one half for the total difference. Price monotonicity
+allows the same strict comparison on the older prefix. Subtraction
+equates the two launch angles. At the physical row q−2 the prime q
+divides the transported native price but misses the transported
+control price. This contradicts primitivity at that very address.
+The comparison uses the same physical q which is a lower origin in
+the native joint product. The calibration at q−2 is only an account
+of q. It gives no permission to contract arms on different rows.
+
+Conversely a single strict bound \(\Delta_h>2/R_i\) buys an actual
+firing at some \(h<n<W_i+2\). Replacing h in that bound by
+\(h+2^r(J+1)\) yields a response at relative row \(j>J\) with
+native label \(\rho+2^r j\). The upper index in the transported
+section is still \(j+\lfloor(\rho+2)/2^r\rfloor\).
+No value of i as a function of the request is imposed. The unresolved
+transfer now has two exact forms. Nonzero displacement for every
+requested physical cutoff is equivalent to one successful common
+character on the finite replay quotient. At any **one fixed** cut
+\(h\ge7\), the signed affine gap \(X-X_h\) is irrational exactly
+when the original mixed germ survives. A last response after h
+can give a nonzero rational gap there. This is why positivity once
+is insufficient and positivity after each request would suffice.
+The comparison gives a finite witness interval if a strict separation
+is supplied, but offers no independent proof of that separation.
+Falsifiers include a mismatched joint bit at the historical seam,
+a surviving mixed price after deletion, or cancellation by a later
+register beyond the common height wall. The Lean checks cover all
+three with symbolic cut parameters.
+
+### 4.50. A physical cut on a carried origin
+
+**Finite control and local kernel replay. Future response OPEN.**
+This checks the strict height comparison of §4.49 at a fixed
+registered origin. Write \(H=2110\), read \(r=5\) first, and retain
+the transported q which belongs to that launch. The native lower
+label \(2111=31+32\cdot65\) has an active upper coefficient at
+\(2113=1+32\cdot66\). Thus the advance of two changes the order by
+one. At clock 11 the same lower label has residue 63 and relative
+order one, and the transported residue is 65 at the original order.
+Both products read one on the native source.
+
+**The historical comparison.** The one-source control retaining
+through 2110 erases that lower signal. With retention through 2111,
+the joint read at precisely this row is restored even though its
+upper endpoint is beyond the retention boundary. This is an actual
+instance of the cross-boundary calculation of §4.49. At both scales
+the two transported tests on the latter control give one. Its mixed
+germ still vanishes at every observer. The prime 2111 divides the
+native translated price at launch 11 and misses the price with
+cutoff 2110. At base \(B\ge4\), the same archived charges give
+\[
+   \frac{2}{B^{2^{13}}}
+   < \Delta_{2110}
+   \le \frac{2}{B^{2^{12}}}.
+\]
+The lower comparison uses the actual displacement floor and the
+fifth prefix price of §4.49. For the upper comparison the same two
+arms agree through launch 10 even with its final guard. The strict
+inequality buys a physical response before the corresponding final
+receipt boundary. The old observer calibrations and this billed
+response coexist. No comparison here goes above arbitrary replay.
+
+**Independent finite challenge.** In the companion
+[KeptLabels.py](../lean/KeptLabels.py) each turned address is assembled from the residue,
+relative order and carry. The primitive itself uses no second-arm
+membership lookup. The [angular control](physical-history.js) translates the whole
+polynomial over the binary ring by the involution, multiplies by
+the square of the internal unit, translates back, and verifies
+the same retained labels. Its two final cells are padded. The
+controls include eight histories at seven
+launches, both ends of the register and a deliberate omitted carry.
+In the 32-clock at 2111 the wrong upper site 2081 also returns one.
+Testing the bit without its address therefore misses the error.
+The 32-clock at 2591 and the 64-clock at 2111 instead detect that
+error on the bit. At the right guard the relative multiplier is
+two. Requiring a negative unit residue there failed, and was replaced
+by the actual carried negative order modulo the physical price.
+The rational test charges the full remaining absolute real error.
+
+**Scope.** The current Lean aggregate was replayed in a fresh kernel.
+This reused the 72 pinned nonaggregate local objects in §4.47 and
+rebuilt the two signed extensions and the root on those objects.
+The declaration list uses 903 distinct checks, of which four are
+axiom free and the others use standard dependencies only. Ten
+additional calibration queries and a separate kernel check of
+the physical control passed. This tests the latest local declarations,
+then the actual upper seam. A later observer after every requested
+history still requires the strict comparison of §4.49 without a
+prepaid response. The seam computation above supplies one such
+certificate at a specified history only.
+
+### 4.51. A forward rake on the infinite dual
+
+**Exact reduction. Existence OPEN.** Take the full surviving set K
+first. A point x assigns compatible phase numerators \(x_M\) to all
+clocks, as in §4.2. The input conditions defining K use the two marked
+ports of [the depth test](prime-power-subdivision.md#2-refine-the-self-factor-branch),
+at x and its own advance by two, through every precision. In particular
+the self label stays permitted. Without that calibration even a genuine
+physical prime would eventually be deleted by its own clock.
+
+The characters of the discrete group of rational angles give the
+whole compact set of branches before marking. The characters of the
+usual circle are ordinary integer windings. For the former statement
+record the value at each primitive reciprocal angle. Its numerator is
+compatible by powering, and conversely the numerators determine the
+character by reduction. For the latter, lift the pulled-back real
+one-parameter character to a continuous real phase starting at zero.
+Its additive defect is integer-valued, continuous and zero at the
+origin, hence zero throughout. The lift is linear and period one of
+the character makes the slope integral. The physical rake keeps the
+positive orientation and removes the specified old times.
+
+**One angular sweep.** Put \(e(u)=\exp(2\pi i u)\). Use one
+\(\chi_x(a/M)=e(ax_M/M)\), so the companion observation is
+\(e(2a/M)\chi_x(a/M)\), with the same multiplicative input.
+The registered address moves with its own carry. After a cutoff B
+apply the following fixed dual filter on a complete clock M:
+\[
+ F_{B,M}(x;r)=\frac1M\sum_{a\bmod M}\chi_x(a/M)
+      \sum_{j=1}^M r^j e(-(B+j)a/M),\qquad 0<r<1 .
+\]
+The j sweep is one full forward turn after B. It is the expansion of
+one geometric kernel, not a second choice of physical input. Let
+\(d_M\in[1,M]\) be the positive representative of \(x_M-B\).
+Character orthogonality gives \(F_{B,M}=r^{d_M}\), including
+\(d_M=M\) at exact replay. In particular, no finite angular reading
+is zero. On doubling the next exponent is either \(d_M\) or \(d_M+M\).
+
+**Which infinity is preserved?** Order all positive conductors by
+divisibility. On every refinement the exponents reduce in the same
+one-based convention. They cannot decrease. If bounded, a maximum
+is attained and all further multiples hold that very address.
+Taking a common multiple with any other conductor shows that
+\(t=B+\max_M d_M\) realizes x everywhere. Conversely at such a
+forward integer they are bounded by t−B. Otherwise, for each D and
+each old request, go to a common refinement with one exponent
+exceeding D. All multiples then exceed D. The two orders of reading
+the spectral energy therefore give
+\[
+ \lim_{r\uparrow1}\inf_M |F_{B,M}(x;r)|^2
+   =\mathbf1_{\{x\text{ represents an ordinary }t>B\}},
+ \qquad
+ \inf_M\lim_{r\uparrow1}|F_{B,M}(x;r)|^2=1 .
+\]
+An arbitrarily late physical response still reads one in the first
+test. No prescribed waiting law is needed. The second test gives
+one even on the backward unit, where \(d_M=M-B-1\) once M exceeds
+B+1. A binary tower alone can be fooled by the mixed-clock example
+in §4.2. The same branch must be kept on every subdivision.
+
+**Exact location of the gap.** The full K cannot be exhausted.
+The backward unit itself belongs to K. But if the actual mixed tail
+vanishes, its entire surviving set passes the second reading and
+fails the first. In fact at fixed B with no physical hit beyond it,
+for any finite number of initial forward slots choose a clock which
+distinguishes the two arms at each of those failing labels by the
+completed native test. A common refinement excludes all of those
+slots from K simultaneously. This gives uniform escape over K
+at that fixed request; the original failure assumption paid for it.
+A source argument would need to rule out this loss on at least one
+compatible phase per request.
+
+[AngularRake](../lean/Core/AngularRake.lean) checks the finite complex
+sum, the fixed turn, subdivision transport of the exponent, exact
+squared response, escape on refinements and the equivalence of a
+nondark compatible branch per cutoff with the actual unbounded
+physical claim. It also checks the backward control. Here dark means
+arbitrarily small on all subsequent multiples. The two limit orders
+above follow from the monomial identity. No existence of a nondark
+survivor is claimed.
 
 ## 5. Finite falsification and scope
 
