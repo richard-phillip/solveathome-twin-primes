@@ -390,6 +390,39 @@ is S-0905-04 and its subsequent residual reductions.
 **Limit:** the original weight has the penalty in S-0905-03 and F-0905-05.
 Neither the signed premise nor its needed improvement is established.
 
+### Finite comparisons and their proof limits
+
+#### Independent checks of submitted prime statistics and search evidence
+
+**Question:** Q-return-review-limits. **Grade:** MEASURED for the eight
+fresh-height checks, the two finite reflected-window grids and eight
+old-domain build comparisons. HEURISTIC for the residue averaging step
+in the rough-cofactor correction. Four other assigned claims remain
+ungraded here after screening.
+**Limits:** the finite-cutoff pair sum has bounded partial sums on the
+wheel progression. A logarithmic asymptotic needs a change of limits.
+The width-172 counterwindow at centre 86 misses three. Exact exclusion
+of zero leaves uniformity among units open. The populated checkpoint
+exercise addresses key selection only.
+**Evidence and conditions for reuse:** [checks grouped by test](return-review-limits.md).
+
+### Signed rows on shifted prime products
+
+#### Fixed-power paired least factors
+
+**Question:** Q-rough-pair-rows. **Grade:** DERIVED unsigned brackets and a
+CONDITIONAL variance comparison, submitted for review in [return #11586](https://solveathome.org/projects/twin-primes/return/11586).
+With three balanced prime labels, shift two and cutoff X^(1/128000),
+the separated, coprime cofactor test (H) at 1/20 would give variance
+coefficient 0.28. A joint block expansion charges simultaneous hits
+and removes the cofactor cutoff from the test. Taking absolute values
+of the divisor terms costs over 0.95 against a budget of 0.05 in the
+survivor-pair units.
+**Limit:** (H) remains OPEN. No prime-only lower bound follows from
+the unsigned comparison. Revisit with cancellation on the stated
+prime samples, including the common product and the two moduli.
+**Evidence:** [reduction and error budget](rough-pair-rows.md).
+
 ### Positive prime detector and arithmetic inputs
 
 #### S-0905-04 — Matched a positive prime detector to available inputs
@@ -3561,6 +3594,425 @@ a broken angular normalization or independent persistence on one
 branch after each requested replay.
 [Orders](chiral-boundary-depth.md#451-a-forward-rake-on-the-infinite-dual),
 [Lean](../lean/Core/AngularRake.lean).
+
+**Two limit orders and a mixed input (Q-chiral-boundary-depth,
+local Lean, physical existence OPEN).** Refining all clocks before
+approaching unit radius gives the forward indicator. Approaching the
+edge first gives one on every branch. The branch equal to 11 away
+from 5 and to the backward unit at 5 survives both ports and reads
+exactly the physical discounted energy on the binary ray past 10.
+The full directed response vanishes. Reopen with an independent
+native continuation condition or a discrepancy in conductor reduction.
+[Checked orders and splice](chiral-boundary-depth.md#452-a-full-clock-test-and-a-mixed-branch),
+[limits](../lean/Core/AngularLimits.lean),
+[control](../lean/Core/MixedClock.lean).
+
+**All depths on a fixed prime family (Q-chiral-boundary-depth, local
+Lean, native supply OPEN).** One survivor with no natural address
+can duplicate the entire prime-power history over any requested
+finite family, with all common turns, both quotients and every complex
+rake on its products. A factorial sequence of such copies eventually
+matches every fixed family. No alarm certified by such local agreement
+at a positive input can force that branch's forward response. Reopen
+with an input law coupling unboundedly many primes on the actual
+physical row, or an error in the simultaneous transport.
+[Scope](chiral-boundary-depth.md#453-what-a-missing-prime-component-can-hide),
+[proof](../lean/Core/PrimeShadow.lean).
+
+**Exact image and selection over K (Q-chiral-boundary-depth, local
+Lean, forward supply OPEN).** One conductor input and its fixed
++2 recognize exactly the projection of K when the first binary
+self test is completed through 4. An even row at clock two refutes
+the uncompleted gate. Although a least-delay witness can vary, a
+bounded least delay attains its highest value and yields one
+compatible ordinary successor. Failure gives uniform escape over
+all survivors at this cutoff. Reopen on lost carry, failed lifting
+or a native obstruction to this escape.
+[Full register](chiral-boundary-depth.md#454-the-first-nonempty-row-of-the-full-register),
+[projection](../lean/Core/NativeClock.lean),
+[selection](../lean/Core/NativeEnvelope.lean).
+
+**Complete angular contraction (Q-chiral-boundary-depth, local Lean,
+native persistence OPEN).** One angular input, internal +2 and the
+common timing character recover the entire forward packet. At every
+fixed interior radius the register converges to the physical forward
+series. Its positivity is equivalent to one physical visit past the
+cutoff. Radius one prematurely accepts every finite packet. Omitting
+the internal turn misreads 23 at clock 25. Transported 7 at clock
+nine still loses its upper mark. Reopen with carry or contraction
+failure, or a source forcing response past arbitrary removed labels.
+[Packet](chiral-boundary-depth.md#455-read-the-whole-angular-input-before-observing-a-row),
+[common origin](../lean/Core/SingleSweep.lean),
+[limit](../lean/Core/DiscountSweep.lean),
+[controls](../lean/Core/SweepControls.lean).
+
+**Joint release law (Q-chiral-boundary-depth, local Lean,
+persistence OPEN).** A cheap conductor-only removal revives all
+branch responses, including both controls. A single law on the
+whole packet extinguishes it exactly when the physical tail is
+silent. Reopen with a transport failure or fresh native reason
+excluding such full-register extinction.
+[Edge](chiral-boundary-depth.md#456-the-moving-radial-edge-pays-every-wrap),
+[proof](../lean/Core/ReplayEdge.lean), [bench](../lean/Core/SharedEdge.lean).
+
+**Shared arc criterion (Q-chiral-boundary-depth, local Lean checks,
+source OPEN).** Avoiding the closed middle third at all multiples of
+one conductor fixes a signed integer by doubling and projection. The
+self label rules leave only one negative exception. After removing
+that and finite replay, even avoidance of simultaneous middle-half
+occupation by the two ports on one refinement tail suffices. Every
+escaped fresh branch produces cofinal common blocks. Two unused
+prime components still preserve all selected family data while
+breaking the angular condition. Revisit with a native obstruction
+to the cofinal common turns on one fresh phase per cutoff.
+[Angular proof](chiral-boundary-depth.md#457-a-direction-free-angle-that-cannot-keep-changing-sides),
+[orientation](../lean/Core/PhaseLock.lean),
+[crossings](../lean/Core/CommonCrossing.lean),
+[controls](../lean/Core/SharedArc.lean).
+
+**Angular cancellation of the backward row (Q-chiral-boundary-depth,
+native self marks locally checked, positive tail OPEN).** The input
+read at the shifted pair minus its reverse about the same midpoint
+is supported on resolved self components. It kills the backward
+unit at every conductor. The exact discounted physical register
+persists with the same value. A mixed branch carries 11 and 13 self
+marks at every precision yet fails the address test. Reopen when a
+joint rule binds those names to the same integer on all other clocks.
+[Scope](chiral-boundary-depth.md#458-a-native-difference-that-deletes-negative-replay),
+[ports](../lean/Core/Midpoint.lean),
+[control](../lean/Core/NativeTurn.lean),
+[packet](../lean/Core/SignedPacket.lean).
+
+**A translated word with one scar (Q-chiral-boundary-depth, negative
+control Lean, native continuation OPEN).** One compatible input
+can agree with an actual physical prime launch on all completed unary
+turns except exactly its own offset two. Both transported registers
+are identical in completed bits at all common times after two, even
+when the claimed launch is arbitrarily late and checked through every
+depth in any prescribed finite unit chart. A finite native unread
+self mark is detectable at an arbitrarily late dark time. Reopen on
+a transport fault or forced recognition of the hidden mark in the
+early angular record. [Chronology](chiral-boundary-depth.md#459-the-false-tape-differs-at-one-ordinary-turn),
+[completion](../lean/Core/ClockSurgery.lean),
+[late rotations](../lean/Core/PulseControl.lean),
+[launch](../lean/Core/PostCutControl.lean).
+
+**Subdivision losses at completed zeroes (Q-chiral-boundary-depth,
+Lean partial, transfer OPEN).** Simultaneous cuts of the lower signal
+on every prescribed finite family at every requested precision are
+equivalent to the ordinary address. One shared first-split loss per
+prime in every finite family, with agreement of every completed later
+bit, still admits the late alias of §4.59. Reopen on a native reason
+for exact higher-precision transport or a calibration error at a
+proper component. [Losses](chiral-boundary-depth.md#460-one-common-loss-turn-on-the-silent-lower-tape),
+[proof](../lean/Core/CommonLoss.lean),
+[control](../lean/Core/ShallowLoss.lean).
+
+**Historical erasures of the input (Q-chiral-boundary-depth,
+Lean partial and exact control, survival OPEN).** A late calibrated
+release at a composite spends the earlier unary self of every prime
+divisor. The false launch realizes exactly those compulsory erasures
+and can place every one between an arbitrary prefix and a prescribed
+recent window. Origin transport preserving all earlier lower prime
+marks and late solitary lower releases suffices conditionally. Reopen
+on a transport fault or a supply argument for one such launch per cut.
+[Origin law](chiral-boundary-depth.md#461-what-the-earlier-unary-marks-cost),
+[self rule](../lean/Core/EarlierSelf.lean),
+[sharp word](../lean/Core/HistoryControl.lean).
+
+**All words of one aligned input (Q-chiral-boundary-depth, Lean
+theorem for the completion, ordinary supply OPEN).** Labels from 2
+onward can be prescribed exactly on one aligned infinite branch iff
+distinct lit labels are pairwise coprime. Earlier forced deletions
+are sharp for any schedule. Each old prime self retained fixes all
+depths there. Missing one makes every later address refinement-first
+dark. Reopen on a component projection error or a phase law enforcing
+all the marks that distinguish an ordinary launch.
+[Record](chiral-boundary-depth.md#462-which-complete-words-one-origin-can-carry),
+[criterion](../lean/Core/SourceWord.lean),
+[history](../lean/Core/StoredInput.lean).
+
+**One dark angular orbit (Q-chiral-boundary-depth, Lean verified
+control, actual supply OPEN).** A fixed completed source, ordinary
+through all powers of an old chart, has arbitrarily late joint
+returns in every unit-pair angle with true ordinary lower prime times
+and true lower prime self, composite translate and no bright shift.
+Reopen on failed calibration, failure to preserve a component, or an
+ordinary-origin constraint ruling out perpetual mark displacement.
+[Returns](chiral-boundary-depth.md#463-one-dark-orbit-revisits-every-joint-unit-angle),
+[construction](../lean/Core/AngularBook.lean),
+[observation](../lean/Core/RecurringAlias.lean).
+
+**Strict unilateral angular maximum (Q-chiral-boundary-depth,
+checked calibration and dark nonattainment control, true attainment
+OPEN).** A single interior radial value selects the ordinary input
+uniquely on aligned phases. Requiring the common pair at a genuine
+prime time has a unique best price and explicit prime-label debit.
+Composite translates alone approach the unrestricted optimum past
+every cut. Reopen on a proof of actual attainment or an error in
+the tickets, the angular pullback or the physical self labels.
+[Peak](chiral-boundary-depth.md#464-one-radial-value-fixes-the-ordinary-input),
+[unique origin](../lean/Core/OriginMaximum.lean),
+[launch](../lean/Core/FixedDebit.lean),
+[nonattainment](../lean/Core/UnattainedTest.lean).
+
+**All late internal turns on the same maximizing phase
+(Q-chiral-boundary-depth, Lean peak law, positive excess OPEN).**
+The ordinary origin uniquely maximizes the positive angular mixture
+of full unary calibration and every late internal product. Overlapping
+insertions can spend a unary debit in two windows only. The exact
+increase over the ordinary unary baseline is the physical two-turn
+discounted response times its known positive coefficient. Reopen on
+a coupling error or a source law producing a strict lift past a cut.
+[Maximum](chiral-boundary-depth.md#465-the-physical-source-still-wins-after-internal-translation),
+[accounting](../lean/Core/FullTurnMaximum.lean),
+[observation](../lean/Core/MovedRegister.lean),
+[residual](../lean/Core/AngularLift.lean).
+
+**Optimization on native finite input before refinement
+(Q-chiral-boundary-depth, Lean partial and dark control, residual
+OPEN).** At one-third radius each finite clock has the exact ordinary
+registered residue as its unique best angular response, uniformly
+across cuts. Every old-displaced proposal pays a strictly positive
+cost on that old chart through all refinements. A cofinal family of
+optimal clocks still has internally lit dark aliases with both marks
+strictly before wrap. Reopen on an origin inconsistency or a mechanism
+converting finite peak light into physical positive residual.
+[Finite law](chiral-boundary-depth.md#466-finite-optimization-already-fixes-the-measured-origin),
+[fixed chart](../lean/Core/FiniteLock.lean),
+[selection](../lean/Core/EarlyMaximum.lean),
+[dark row](../lean/Core/FiniteMiss.lean).
+
+**All phases at the same native origin (Q-chiral-boundary-depth,
+Lean registration and exact negative control, physical lift OPEN).**
+One dark phase shifted by −4 at 3 beats the ordinary unregistered
+turn on every multiple of 36 and at completion. A time-zero reading
+of that same input over its square projections fixes the measured
+optimizer on all clocks, also for moving controls. Reopen if a
+projection or first-contact argument breaks, or a new physical sign
+law appears after calibration.
+[Control](chiral-boundary-depth.md#467-the-same-unary-source-can-register-its-own-zero),
+[origin](../lean/Core/SelfRegistration.lean),
+[complete alias](../lean/Core/ColdControl.lean).
+
+**Source-only production closure through calibration
+(Q-chiral-boundary-depth, fresh local Lean replay and exact instrument
+controls, conditional).** Empty local proof stage from pinned project
+inputs through §4.67, 127 units, 1943 named dependency checks, ordinary
+logical basis only. A fresh root replay and exact cyclotomic controls
+agree on one transported turn. Recheck if any source or tool pin moves.
+The physical supply question remains OPEN.
+[Acceptance](chiral-boundary-depth.md#468-the-measured-root-rebuilt-from-source),
+[registered input](../lean/Core/SelfRegistration.lean),
+[dark control](../lean/Core/ColdControl.lean).
+
+**Every common turn after projection (Q-chiral-boundary-depth, Lean
+classification and negative control, supply OPEN).** Even inclusion
+of arbitrarily late joint words recovers parity and all odd components
+on cofinal charts. A surviving lower label can lose its forward
+reading by replacing only its binary component by the backward unit,
+without changing a single projected joint sample. Reopen for a failure
+of the contact argument or a physical source of one common later
+ordinary name in the observable components.
+[Scope](chiral-boundary-depth.md#469-which-digits-survive-the-joint-angular-turn),
+[detector](../lean/Core/JointPeriod.lean),
+[dark collision](../lean/Core/JointAlias.lean).
+
+**Raw input before the joint contraction (Q-chiral-boundary-depth,
+Lean identification and binary control, supply OPEN).** One-way
+inclusion of raw unary samples on arbitrarily late turns of cofinal
+finite clocks determines every component. A joint match to an ordinary
+name needs only its registered unary self 2 to recover the particular
+branch. Quiet origin squares and the whole completed tape after two
+can still miss it. Reopen on a failure of the common registration or
+a new source of an ordinary late joint name.
+[Scope](chiral-boundary-depth.md#470-one-binary-contact-on-the-registered-source),
+[reconstruction](../lean/Core/EvenSelf.lean),
+[control](../lean/Core/OneBinary.lean).
+
+**Joint comparisons on ordinary silences (Q-chiral-boundary-depth,
+Lean identification, physical supply OPEN).** Restrict to turns with
+ordinary lower prime and upper composite. One-sided transmission of
+the two-turn word there still sees every observable digit if tested
+before completion. Completing each turn first makes all these tests
+vacuous, even on the backward and mixed controls. Reopen on a failed
+unit lift or a common late label supplied by the physical input.
+[Result](chiral-boundary-depth.md#471-probe-only-the-ordinary-joint-silences),
+[finite contact](../lean/Core/ProbePeriod.lean),
+[ordering](../lean/Core/SilentOrder.lean).
+
+**One prescribed dual probe (Q-chiral-boundary-depth, Lean identification
+and carry obstruction, supply OPEN).** Set the upper contact to its
+own prime on all odd components and the lower to −1 at two. With
+the zero-turn odd square samples this one joint address replaces all
+ordinary silent comparisons. Without registration the mixed control
+at 11 passes. Changing even real prime names at refinement lets the
+backward unit fool the entire calibrated check. Reopen on a broken
+projection or a common surviving physical registration beyond each cut.
+[Statement](chiral-boundary-depth.md#472-a-registered-joint-test-at-one-fixed-dual-address),
+[criterion](../lean/Core/ContactEcho.lean),
+[false control](../lean/Core/MovingName.lean).
+
+**Every fixed finite bright list (Q-chiral-boundary-depth,
+Lean obstruction, physical supply OPEN).** One actual prime n
+with ordinary composite translate and one dark surviving launch can
+retain every positive port in any prescribed finite family of complete
+test phases on all clocks and the historical two mark. Old components
+can be retained to arbitrary fixed scope. A new native square at zero
+detects it. Reopen on a common shift defect or a new cross-clock demand.
+[Scope](chiral-boundary-depth.md#473-every-fixed-finite-list-of-positive-launches-can-pass),
+[law](../lean/Core/PositiveLaunch.lean),
+[control](../lean/Core/FiniteLights.lean).
+
+**Measured root through the full positive-list test
+(Q-chiral-boundary-depth, local validation, arithmetic supply OPEN).**
+Second source-only snapshot, 145 units including aggregate with
+all 70 angular inputs. Compiler and fresh replay accept the measured
+project root. Every one of 2072 named requests uses at most the
+ordinary three foundations. Exact one-head controls separate the
+five splice at its square and test the ordinary composite alias at 47.
+Rebuild if a source identity or package pin moves.
+[Measurement](chiral-boundary-depth.md#474-replay-the-full-root-through-the-finite-launch-obstruction),
+[control](../lean/Core/FiniteLights.lean).
+
+**One common induced turn (Q-chiral-boundary-depth, Lean exact angular
+reduction, ordinary supply OPEN).** Reading again at t+(t+1)y on the
+same input forces every first odd digit. The first upper self then
+identifies every charged odd component. A fixed list can miss this
+launch-dependent time. The specified 11 splice fails the repeat on
+every refinement of 25. Reopen on a broken projection or a supply law
+for one registration through arbitrarily late cuts.
+[Law](chiral-boundary-depth.md#475-the-second-turn-that-pays-its-own-registration),
+[calibration](../lean/Core/ForcedReturn.lean),
+[transfer](../lean/Core/RegisterPair.lean).
+
+**Full sign above one cylinder (Q-chiral-boundary-depth,
+local Lean check, ordinary supply OPEN).** Both signs can lift from
+one zero register reading even when no same-address light survives
+in both orientations. On a fixed branch finite signs stabilize exactly.
+One paid mark and all registered tapes over any fixed finite family of
+primes admit a coherent escaping copy. Revisit with a common-motion
+input fixing one ordinary label on every subdivision per request.
+[Law and controls](chiral-boundary-depth.md#476-subtracting-at-a-whole-address-and-reading-its-cylinders),
+[projection](../lean/Core/SignedCylinder.lean),
+[transfer](../lean/Core/ChargedShadow.lean).
+
+**One signed feedback (Q-chiral-boundary-depth, local Lean check,
+forward supply OPEN).** The lower survivor bit costs one fewer digit
+on every odd component. The opposite pays the name displaced by two.
+The two signs are the exact difference of the corresponding indicators
+on every clock and on the whole address. One signed response recovers
+the proposed label up to the invisible binary history. The alias copies
+the entire response word, while the false row at 47 loses both proposed
+readings. Reopen on a genuine common registration source.
+[Derivation](chiral-boundary-depth.md#477-the-two-signs-of-a-single-feedback-reading),
+[motion](../lean/Core/EchoBalance.lean),
+[controls](../lean/Core/EchoControls.lean).
+
+**Adjacent isolated contacts (Q-chiral-boundary-depth,
+local Lean check, physical supply OPEN).** On each odd tower the
+two neighboring positive signs recover every visible odd digit of the
+registration. One true self on the full launch gives parity. Every finite
+set of completed signed controls, including reversed and dark phases,
+admits an escaping fixed false name with all old components, the
+historical two test and loss at a hidden square. Require a transfer law
+preserving every isolated sign on one launch and ordinary name.
+[Criterion](chiral-boundary-depth.md#478-read-the-sign-where-the-shared-contact-is-due),
+[bank](../lean/Core/SignedPresets.lean),
+[transfer](../lean/Core/PaidParity.lean).
+
+**Two actual contacts under one false name (Q-chiral-boundary-depth,
+local Lean derivation, ordinary transfer OPEN).** A late true prime
+lower, another genuine upper self later, no other charge and exact
+completed subtraction on every fixed finite probe list all coexist
+on one escaping branch. The copied contacts can keep every prior
+odd component at every depth. The single failure at the claimed upper's
+self square blocks registration. Revisit with arithmetic forcing this
+one common-origin payment.
+[Law](chiral-boundary-depth.md#479-two-ordinary-selves-can-disagree-about-the-physical-launch),
+[formal escape](../lean/Core/OrderedCopies.lean),
+[one test](../lean/Core/SelfRelay.lean).
+
+**One common orbit with arbitrarily late false receipts (Q-chiral-boundary-depth,
+local Lean derivation, arithmetic OPEN).** One fixed input keeps any
+preset completed signed bank and old components. It gives cofinal paid
+ordered lower and upper selves approaching the backward unit through
+every fixed clock. Every forward reading on its entire orbit is zero.
+The registered upper misses its first feedback at every such request.
+Revisit via a law on the actual ordinary origin enforcing that transfer.
+[Construction](chiral-boundary-depth.md#480-the-paid-names-can-escape-on-a-single-orbit),
+[formal statement](../lean/Core/PersistentSign.lean).
+
+**Reflection can hold at every ordinary turn on one false orbit
+(Q-chiral-boundary-depth, local Lean derivation, arithmetic OPEN).**
+Exact D periods are zero on all odd components with even binary digit.
+A whole reflection about the registered center determines the odd
+origin. The complete ordinary signed tape can obey reflection forever,
+copy any requested initial history and have cofinally many charged
+positive launches with composite ordinary uppers. Repeating the common
+displacement at the booked upper kills the sign. Revisit only with a
+law at addresses beyond ordinary turns or a true arithmetic payment.
+[Whole law](chiral-boundary-depth.md#481-repeat-a-common-displacement-on-the-full-subtraction),
+[recorded orbit](../lean/Core/ReflectionTape.lean),
+[loss and proof](../lean/Core/UpperReturn.lean).
+
+**One internal return and simultaneous false scalar samples
+(Q-chiral-boundary-depth, local Lean, ordinary supply OPEN).** A whole
+upper motion registered at an ordinary prime, with a genuine upper
+paid somewhere and a preserved positive sign, forces the ordinary
+pair. Any preset finite repetition bank can have distinct paid actual
+prime names on the upper at every test and the same lower through
+all powers. A single source gives a dark arithmetic translate and
+return zero. Revisit with a production law for the whole common turn.
+[Transfer](chiral-boundary-depth.md#483-the-upper-sets-its-own-common-return),
+[finite copies](chiral-boundary-depth.md#484-a-false-launch-with-an-arbitrary-finite-run-of-paid-returns),
+[proof](../lean/Core/FinalRegistration.lean).
+
+**Price of a second signed sample (Q-chiral-boundary-depth, local Lean,
+ordinary payment OPEN).** A silent two-port calibration is equivalent
+to all first digits zero. Arbitrarily long unsigned runs at arbitrary
+pilots force it on the same displacement. Then two occupied ordinary
+opposite times or two distinct positive displacement coefficients of
+either signed orientation at one name already pay the ordinary pair.
+An arbitrarily long old signed tape and every late unit request survive
+one at a time on a fixed source. A scalar square is one exact probe.
+False 47 with an actual self at seven passes calibration and history
+but loses every other count. Reopen on an actual cofinal echo supply.
+[Costs](chiral-boundary-depth.md#485-a-silent-input-and-two-unsigned-receipts-can-calibrate-the-source),
+[physical clause](../lean/Core/NativeTransfer.lean),
+[full scalar classification](../lean/Core/UniqueSign.lean),
+[the paid control](../lean/Core/PaidFortySeven.lean).
+
+**Whole periods and ordinary names (Q-chiral-boundary-depth, local
+Lean check, ordinary supply OPEN).** At a positive calibrated address the
+completed times retaining the sign are exactly the simultaneous periods
+of the two products at every scalar reading. At any given bank of primes
+they can copy every requested time on all powers, outside at most twice
+the prime cutoff many positive labels. One source has cofinal false
+launches with all those periods. No positive ordinary or compatible
+scalar pays a single one of those launches. One nonzero displacement
+can even preserve both products on the whole ordinary history up to
+eight exceptions per fixed scalar. Reopen on supply of a registered
+late positive preserving one compatible displacement or its
+name-dependent restriction through n+2.
+[Derivation](chiral-boundary-depth.md#489-a-full-difference-return-preserves-the-two-products-separately),
+[ordinary history](../lean/Core/HistoryInvariance.lean),
+[cofinal aliases](../lean/Core/FixedOrChanging.lean),
+[exact coverage](../lean/Core/PaidCoverage.lean).
+
+**Paid seven and terminal supply (Q-chiral-boundary-depth, local Lean
+check, physical arithmetic OPEN).** For ordinary n from two the calibrated
+seven-component edit erases exactly the positive 5 and adds exactly 47.
+Both opposite products remain dark. At a bright launch all scalar
+periods pay away from 47. The true expense at 47 is the whole seven
+component. A fixed period can miss a fixed finite list of active
+components and still force every sufficiently late registered return
+to pay both ordinary names. The late false controls evade each fixed
+list on a single history. Reopen on an actual cofinal signed
+return with one such scalar or a name-dependent full receipt.
+[Two readings](chiral-boundary-depth.md#493-the-entire-ordinary-tape-of-the-paid-correction-at-47),
+[exception criterion](../lean/Core/FiniteBlindness.lean),
+[history and payment](../lean/Core/SevenLedger.lean).
 
 **Calibration:** exact phase, CRT and finite Fourier identities with
 bounded independent validation of the integer formulas.

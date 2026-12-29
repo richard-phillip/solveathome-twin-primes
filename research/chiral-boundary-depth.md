@@ -6,7 +6,7 @@ status: PARTIAL
 todo: SHT
 parity: Exact fractional-part and finite Fourier algebra, with coprime CRT controls. No inequality for diagonal prime-pair occupancy is derived.
 question: What does the phase view's chiral boundary actually delimit, and does refinement in the modulus exponent introduce information beyond the existing width-only fold?
-verdict: The boundary is an exact half-phase threshold in a floor-difference/carry formula, with infinitely many repeated thresholds. At depth e on n^e and (n-1)^e the first threshold moves to t=(n(n-1))^e/(2(n^e-(n-1)^e)); negative phase pairs occur on both sides. The complete-period count is an exact floor sum. Prime-power oscillators are additive characters of conductor p^e, and the marked cylinders give nonzero primitive-conductor Fourier coefficients and exact energy 2(p-1)/p^(e+1) for odd p,e>=2. This carries precise self-factor information but supplies no estimate after restriction to the integer observation window. The absolute geometric/arithmetic connection remains OPEN. A nonconstant sine-weighted cosine test with a positive reading isolates a forward opening when the focused arc has sufficient height and precision. Forcing the sign remains OPEN. On the two-row chart walk with faithful seed, the sum of raw valuation charges determines both capped depths in aggregate, with one extra binary digit. A single primitive frequency recovers the clock modulo its conductor above four. Order four is blind. One visit repeats at fixed width. Recurrence at growing completed heights remains OPEN. In the repeated-root ring a single high angular coefficient after a lag-two transfer detects at least one later exposure. Unbounded angular order on the completed signal is an exact characterization whose existence is OPEN. A quadratic-conductor harmonic from the two marked orders rotates on arbitrary polynomial inputs. A binary tangent and these phases give one detector whose angular output on a dyadic launch has order above one exactly for a completed in-window return. The level of a future nonzero response may depend on the cutoff. Forcing cofinal nonzero readings remains OPEN. A primitive reading past the degree identifies one isolated time. For one integral bit word this fixes the same time across all primes and depths. Extending old histories to a new clock without resolution fails even on monomials. Fresh visits remain OPEN. Hasse selection and a corrected lag recover one response from any nonempty packet. A single returning direction with late departures is equivalent to cofinal completed launches. The existence of this direction is OPEN. The angular receiver acts on a single translated packet at each launch. A pair of independent prime readings can match the entire finite angular request while the physical +2 successor fails. Joint future activity remains OPEN. A binary angular direction with departures after every requested order can be tested before coupling on one clock tape. The upper projection must turn by two. A finite launch bank is eventually silent at that port. Obtaining one such returning direction is OPEN. Angular sections transport the turn internally with a carry that eventually stabilizes on each ray. One positive residual forces a loss to every deeper section. Equality of two complete residual states is equivalent to silence from the earlier section onward. Excluding termination on one ray is OPEN. A completed matching-phase ring modulo finite replay isolates one joint +2 product. All three complementary Boolean controls survive in each permitted finite chart. Nonvanishing of the joint product is OPEN. At each admissible direction three binary ring characters agree at every phase. One normalized additive reading is live on each arm and silent on their product. A simultaneous 11 character is OPEN. A single integer rotor squared at each launch supplies both arms even at a chart boundary. All-clock linear calibration can report 1,1 on that input and 0 on its product. One successful mixed comparison remains OPEN. Each completed multiplicative observation splits into countably many distinct observations with disjoint supports above the same angle. Obtaining one simultaneous 11 observation is OPEN. One additive projection on every finite family of affine readings respects fixed clocks and rotations but loses joint products of distinct rays. A full turn on the even digit of one lifted sum yields zero modulo four. Modulo eight the high half records the mixed word with factor four. Escape in relative order is equivalent to joint survival and remains OPEN. A second-angle reading of the same rotated sum isolates its spare digit through a directional alias at half period. One further dyadic guard beyond twice the width suffices for widths at least four. The relative top equals the last active origin for every finite word. A forced departure remains OPEN. The projection also respects variable precision on every fixed finite base at locally stable rows. Losing late singleton replay requires every stabilizing conductor to include the active prime there. A marked dual sequence can do this beyond every depth with no simultaneous upper response. The actual joint input remains OPEN. One word with all adjacent +2 firings deleted retains simultaneous integral identity minors of every finite active affine panel beyond each cutoff. Its same-row contraction is silent. The lift comparison requires independent images in the target itself. Joint escape is OPEN. A single factorial differential on the rotated source has fractional angular terms only at the origin and the physical upper order on late rows. No fixed positive integer clearing its scalar primitive at every dyadic launch is equivalent to joint escape and remains OPEN. After proper dyadic sectioning a fixed first angular coefficient of the unary rational primitive tests exactly the tail n+2≥2^k on each guarded launch. Recalibrating at the section index gives both false signs. Forcing nonintegrality at every requested depth stays OPEN. One integral determinant with an odd offset never vanishes, even on the silent control. A cofinal half-unit archimedean saving on that same line would force a late common receiver response. The actual lit launch of width 64 fails the strict gate at depth five. The required cofinal saving is OPEN. A clean local Core build and kernel replay preserve the physical seam and both registered ports. Widths 64 and 128 differ at the conditional signed gate despite active readings in both. Only finite calibration is asserted. At depth at least five, a prefix clears the fixed comparison exactly when the whole packet has an unpaid first bank. Transport gives one character on both internal inputs conditionally. Prefix selection costs the full cofinal claim. At full dyadic width W the unscaled first carried order has no winding and records any unpaid label with precision 1/W. A fixed list of dyadic multipliers up to W/2 gives an absolute half-window comparison. The nonzero displacement needed at unbounded widths remains open. At a prime power comparison of the full repetition sum, all excess local depths pay automatically. Any finite initial list reports arbitrarily late false failures on the deleted input. Only the first physical unpaid label remains, with cofinal escape open. The signed pooled frame has a cyclic integral quotient of exact index equal to one factor per late unpaid physical label, independent of the number of higher orders. At the matched width the actual kernel is rectangular. A strict cofinal excess over the unit lattice is open. A fixed unit harmonic of the carried input admits an exact three-radius test with no selectable prefix. A positive divergence at the unit edge would give one common multiplicative receiver. On the calibrated complex series the equivalent singularity would occur on the entire circle. Forcing it stays open. The terminal scalar admits a single compatible phase unit making every future nonintegral packet visible after a prescribed finite clock. A second completion of the same prescription minimizes every phase and misses the middle half. Commutation with the physical turn would force identity. Fresh arithmetic is open. Full signed comparison on one odd register has value two raised to the register size divided by the true cyclic index. A logarithmic number of doublings cuts the unscaled height by at least half on any late unpaid packet. Taking powers before sectioning instead repays everything. Arithmetic gain is open. Any prescribed active terminal character lifts through every moving launch test to a single joint physical observer. Over that receiver the lift is unique exactly when it rejects index larger than width. Named-address tests require simultaneous finite requests on one row. Forcing activity is open. Coprime physical guards leave a spare bit in the common register budget. At every fixed inverse square integer radius from one quarter down, the launched unary fractional trace is irrational exactly when one internal character fires. Excluding exact rationality even at one value is open. A clean local replay through the height gate and a positive launch at 137 exclude clearing the quarter reading by a positive integer below two to power 255. This finite exclusion also holds for a rational truncation. At inverse square integer bases from four onward, every signed height with nonzero transported unary coefficient is irrational even under deletion. The only undecided direction is the pure mixed height. Every native finite history admits a two-coordinate control of full homogeneous rational rank with exactly matched calibration across the seam and vanishing joint replay class. Strict unary displacement after each requested cut would suffice, with explicit real bounds in both directions. Existence stays open. A strict displacement window is checked at the cut immediately before 2111, with carry at clock five and no carry at clock eleven on the same row. The upper bit alone can alias a dropped carry. All-cut separation remains open. The infinite character rake separates forward physical windings from surviving labels that escape on subdivision. Existence past each request remains open.
+verdict: The boundary is an exact half-phase threshold in a floor-difference/carry formula, with infinitely many repeated thresholds. At depth e on n^e and (n-1)^e the first threshold moves to t=(n(n-1))^e/(2(n^e-(n-1)^e)); negative phase pairs occur on both sides. The complete-period count is an exact floor sum. Prime-power oscillators are additive characters of conductor p^e, and the marked cylinders give nonzero primitive-conductor Fourier coefficients and exact energy 2(p-1)/p^(e+1) for odd p,e>=2. This carries precise self-factor information but supplies no estimate after restriction to the integer observation window. The absolute geometric/arithmetic connection remains OPEN. A nonconstant sine-weighted cosine test with a positive reading isolates a forward opening when the focused arc has sufficient height and precision. Forcing the sign remains OPEN. On the two-row chart walk with faithful seed, the sum of raw valuation charges determines both capped depths in aggregate, with one extra binary digit. A single primitive frequency recovers the clock modulo its conductor above four. Order four is blind. One visit repeats at fixed width. Recurrence at growing completed heights remains OPEN. In the repeated-root ring a single high angular coefficient after a lag-two transfer detects at least one later exposure. Unbounded angular order on the completed signal is an exact characterization whose existence is OPEN. A quadratic-conductor harmonic from the two marked orders rotates on arbitrary polynomial inputs. A binary tangent and these phases give one detector whose angular output on a dyadic launch has order above one exactly for a completed in-window return. The level of a future nonzero response may depend on the cutoff. Forcing cofinal nonzero readings remains OPEN. A primitive reading past the degree identifies one isolated time. For one integral bit word this fixes the same time across all primes and depths. Extending old histories to a new clock without resolution fails even on monomials. Fresh visits remain OPEN. Hasse selection and a corrected lag recover one response from any nonempty packet. A single returning direction with late departures is equivalent to cofinal completed launches. The existence of this direction is OPEN. The angular receiver acts on a single translated packet at each launch. A pair of independent prime readings can match the entire finite angular request while the physical +2 successor fails. Joint future activity remains OPEN. A binary angular direction with departures after every requested order can be tested before coupling on one clock tape. The upper projection must turn by two. A finite launch bank is eventually silent at that port. Obtaining one such returning direction is OPEN. Angular sections transport the turn internally with a carry that eventually stabilizes on each ray. One positive residual forces a loss to every deeper section. Equality of two complete residual states is equivalent to silence from the earlier section onward. Excluding termination on one ray is OPEN. A completed matching-phase ring modulo finite replay isolates one joint +2 product. All three complementary Boolean controls survive in each permitted finite chart. Nonvanishing of the joint product is OPEN. At each admissible direction three binary ring characters agree at every phase. One normalized additive reading is live on each arm and silent on their product. A simultaneous 11 character is OPEN. A single integer rotor squared at each launch supplies both arms even at a chart boundary. All-clock linear calibration can report 1,1 on that input and 0 on its product. One successful mixed comparison remains OPEN. Each completed multiplicative observation splits into countably many distinct observations with disjoint supports above the same angle. Obtaining one simultaneous 11 observation is OPEN. One additive projection on every finite family of affine readings respects fixed clocks and rotations but loses joint products of distinct rays. A full turn on the even digit of one lifted sum yields zero modulo four. Modulo eight the high half records the mixed word with factor four. Escape in relative order is equivalent to joint survival and remains OPEN. A second-angle reading of the same rotated sum isolates its spare digit through a directional alias at half period. One further dyadic guard beyond twice the width suffices for widths at least four. The relative top equals the last active origin for every finite word. A forced departure remains OPEN. The projection also respects variable precision on every fixed finite base at locally stable rows. Losing late singleton replay requires every stabilizing conductor to include the active prime there. A marked dual sequence can do this beyond every depth with no simultaneous upper response. The actual joint input remains OPEN. One word with all adjacent +2 firings deleted retains simultaneous integral identity minors of every finite active affine panel beyond each cutoff. Its same-row contraction is silent. The lift comparison requires independent images in the target itself. Joint escape is OPEN. A single factorial differential on the rotated source has fractional angular terms only at the origin and the physical upper order on late rows. No fixed positive integer clearing its scalar primitive at every dyadic launch is equivalent to joint escape and remains OPEN. After proper dyadic sectioning a fixed first angular coefficient of the unary rational primitive tests exactly the tail n+2≥2^k on each guarded launch. Recalibrating at the section index gives both false signs. Forcing nonintegrality at every requested depth stays OPEN. One integral determinant with an odd offset never vanishes, even on the silent control. A cofinal half-unit archimedean saving on that same line would force a late common receiver response. The actual lit launch of width 64 fails the strict gate at depth five. The required cofinal saving is OPEN. A clean local Core build and kernel replay preserve the physical seam and both registered ports. Widths 64 and 128 differ at the conditional signed gate despite active readings in both. Only finite calibration is asserted. At depth at least five, a prefix clears the fixed comparison exactly when the whole packet has an unpaid first bank. Transport gives one character on both internal inputs conditionally. Prefix selection costs the full cofinal claim. At full dyadic width W the unscaled first carried order has no winding and records any unpaid label with precision 1/W. A fixed list of dyadic multipliers up to W/2 gives an absolute half-window comparison. The nonzero displacement needed at unbounded widths remains open. At a prime power comparison of the full repetition sum, all excess local depths pay automatically. Any finite initial list reports arbitrarily late false failures on the deleted input. Only the first physical unpaid label remains, with cofinal escape open. The signed pooled frame has a cyclic integral quotient of exact index equal to one factor per late unpaid physical label, independent of the number of higher orders. At the matched width the actual kernel is rectangular. A strict cofinal excess over the unit lattice is open. A fixed unit harmonic of the carried input admits an exact three-radius test with no selectable prefix. A positive divergence at the unit edge would give one common multiplicative receiver. On the calibrated complex series the equivalent singularity would occur on the entire circle. Forcing it stays open. The terminal scalar admits a single compatible phase unit making every future nonintegral packet visible after a prescribed finite clock. A second completion of the same prescription minimizes every phase and misses the middle half. Commutation with the physical turn would force identity. Fresh arithmetic is open. Full signed comparison on one odd register has value two raised to the register size divided by the true cyclic index. A logarithmic number of doublings cuts the unscaled height by at least half on any late unpaid packet. Taking powers before sectioning instead repays everything. Arithmetic gain is open. Any prescribed active terminal character lifts through every moving launch test to a single joint physical observer. Over that receiver the lift is unique exactly when it rejects index larger than width. Named-address tests require simultaneous finite requests on one row. Forcing activity is open. Coprime physical guards leave a spare bit in the common register budget. At every fixed inverse square integer radius from one quarter down, the launched unary fractional trace is irrational exactly when one internal character fires. Excluding exact rationality even at one value is open. A clean local replay through the height gate and a positive launch at 137 exclude clearing the quarter reading by a positive integer below two to power 255. This finite exclusion also holds for a rational truncation. At inverse square integer bases from four onward, every signed height with nonzero transported unary coefficient is irrational even under deletion. The only undecided direction is the pure mixed height. Every native finite history admits a two-coordinate control of full homogeneous rational rank with exactly matched calibration across the seam and vanishing joint replay class. Strict unary displacement after each requested cut would suffice, with explicit real bounds in both directions. Existence stays open. A strict displacement window is checked at the cut immediately before 2111, with carry at clock five and no carry at clock eleven on the same row. The upper bit alone can alias a dropped carry. All-cut separation remains open. The infinite character rake separates forward physical windings from surviving labels that escape on subdivision. Existence past each request remains open. Lean checks both orders of limits on the full divisibility filter. Replacing just the 5 component preserves the binary future of 11 but loses all forward readings. Physical existence stays open. One escaping compatible branch copies arbitrary turns and depths over any fixed finite set of conductor primes. A physical joint firing remains open. The marked finite input with the two-to-four correction projects the full survivor set exactly. A bounded first live delay forces a single physical address. Escape remains possible under every checked transport rule. One complex packet with a common time and internal turn has the native forward joint series as its divisibility limit. Forcing a positive response at one fixed radius past arbitrary cuts is open. A moving radius can hide every escape. A release darkening the entire register exists precisely for an empty physical future. A single eventual signed angular gap forces an ordinary winding, with only the backward unit as negative survivor. False fresh inputs reach joint central blocks on cofinal subdivisions. Native avoidance remains open. Subtracting the native reverse image removes the backward replay at every level and leaves the physical discounted tail intact. Both self markers can still persist on a mixed escape. A genuine ordinary prime label and a nonordinary surviving joint phase can agree on every complete later clock-word sample except exactly the queried second turn. A sufficiently deep silent register distinguishes them. Common subdivisions can recover an ordinary address on silent turns alone. A first loss at every prime still admits a false launch. A late isolated calibration makes every false composite release erase earlier prime labels. The erased labels can all evade any fixed early and recent windows. The entire completed unary word on a first-residue calibrated origin is characterized by pairwise coprimality of distinct lit labels. Every missing prime self darkens the whole orbit. One fixed dark orbit can revisit every joint unit angle arbitrarily late at true lower prime times. Each witnessed translate is physically composite. One discounted unary value fixes the physical origin uniquely on aligned phases. Dark joint launches with ordinary prime lower names already reach its exact supremum without attaining it. Adding every late internal two-turn response with positive coupling preserves the unique angular maximum. The difference from its ordinary unary baseline still needs a strict sign. At radius one third every native angular maximum already fixes the measured origin. An internally lit false row can persist on all powers of such a clock with both samples before wrap. A coherent 3-component shift beats the raw ordinary input even on full refinement. Its own unary zero-turn read restores the physical optimum over unrestricted phases when included. The source-only import-root audit through §4.67 passes on the recorded toolchain, with the calibrated joint signal still requiring physical late supply. The joint native angular word recovers the odd components and parity on cofinal clocks. A binary substitution can preserve it at every turn and destroy the forward reading. The raw unary head reads all component digits. One registered self 2 fixes the chosen branch after a joint match. Completed readings after two can miss it. Prime turns with a dark physical upper arm still identify every observable joint digit on finite refinements. Pointwise completion erases the test. One coherent probe bearing every odd upper self plus the old cold readings replaces the entire silent comparison set. Moving ordinary primes pass it on the backward unit. Any preselected finite list of positive coherent samples can be preserved across every conductor by one dark survivor with a genuine late prime label and physically dark upper. Fresh source audit through the finite positive-list test passes across 145 project units. Ordinary supply remains open. Two common readings with the second time determined by the first and the registered origin replace the old cold tests. Ordinary candidate supply stays open. Subtracting at the entire dual address gives both signed supports and their exact images, with nonphysical positive copies over every finite clock family. Ordinary supply remains open. One launch-dependent signed observation on the full branch registers an ordinary name up to the historical binary check. Both finite and full currents telescope. Supplying a name remains open. Two adjacent oriented self responses on each odd prime tower register the name on that component. Any preset finite bank of completed signed tests admits an escaping coherent copy. Physical supply is open. Even two genuine paid self labels in order, no other charges, and an arbitrary preset finite signed word survive a nonphysical alias. At a marked upper the one square echo tests a common name. Its supply remains open. Even on one fixed orbit, cofinal ordered signs converging to the backward unit can miss every ordinary name. Common registered feedback remains the unpaid step. Exact ordinary reflection through all turns can miss a whole reflection and forward supply. A period seen on the entire dual pays the odd digits. Obtaining it at a late launch is open. One full endogenous upper return with a real upper charge suffices arithmetically. Every fixed finite repetition demand can carry different actual receipts on a dark translate. Late common payment remains open. First digits and an unrestricted old probe can coexist with cofinal isolated false signs. A second scalar sign with native calibration would force each requested pair. Actual late recurrence stays open. Every old completed scalar can be a period on cofinally many false labels. A whole two-product period covering all charges of the fixed ordinary label would suffice. Late supply stays OPEN. The entire registered paid-seven tape changes exactly twice above one. A single fixed period missing only finitely many active components would suffice with actual late returns. Supply stays OPEN.
 -->
 
 **Reading the current dual test, 2026-12-26. Joint survival OPEN.**
@@ -3413,6 +3413,2219 @@ physical claim. It also checks the backward control. Here dark means
 arbitrarily small on all subsequent multiples. The two limit orders
 above follow from the monomial identity. No existence of a nondark
 survivor is claimed.
+
+### 4.52. A full clock test and a mixed branch
+
+**Local Lean check. Supply OPEN.** The project root attached to
+return #10430 is recovered exactly by dropping the single angular
+rake import from the pre-limit root (LF). Its source inventory pins
+[ForwardPhase](../lean/Core/ForwardPhase.lean). The attachment
+covers the physical seam checks. Section 4.51 adds the rake. This
+section checks the actual order of observation and the mixed control.
+
+For a fixed cutoff \(B\) and fixed branch \(x\), let
+\(E(M,r)=|F_{B,M}(x;r)|^2\). A property holds eventually on clocks
+if some positive \(N\) makes it hold on **all positive multiples**
+of \(N\). Two such tails have the common subtail of their product.
+The filter is proper because each of those positive generators
+belongs to its own tail.
+
+If \(x\) represents \(n>B\), every \(M>n\) reads displacement
+\(n-B\) exactly. Hence \(E(M,r)\) tends to \(r^{2(n-B)}\) by
+refinement. Otherwise the delay escapes by §4.51, so for each
+\(0<r<1\) the same limit is zero. At fixed positive M the energy
+is a monomial with finite exponent and its limit from the left at
+one is one. Consequently
+\[
+ \lim_{r\uparrow1}\lim_{M\text{ by divisibility}}E(M,r)
+   =\mathbf1_{\{\text{ordinary row after }B\}},\qquad
+ \lim_{M\text{ by divisibility}}\lim_{r\uparrow1}E(M,r)=1.
+\]
+[AngularLimits](../lean/Core/AngularLimits.lean) proves the
+inner convergences before using the two limit values. The
+backward unit reads zero then one in the respective experiments
+for every B. A forward prime pair per cutoff in the first test is
+equivalent to the outstanding arithmetic assertion.
+
+[MixedClock](../lean/Core/MixedClock.lean) replaces one entire
+prime component of a compatible input. Split \(M=p^e d\)
+with \(p\nmid d\). Put the second value on \(p^e\), the first
+on \(d\), and take the unique common residue. Reduction gives
+one branch through all moduli. When both inputs pass, every
+prime-power row of the combined input passes. The +2 read is
+internal to that residue. In particular start at 11 and substitute
+the backward unit at 5. At every binary depth we see the actual
+11 and 13 residues. Even retaining the discount at \(B=10\)
+the energy on every binary turn is \(r^2\). Yet at 5 the lower
+port reads 4 and its own turn reads 1. For each proposed natural
+n a sufficiently high power of 5 has lower value \(5^j-1>n\).
+The complete forward reading is zero at every cutoff. The mixed
+control uses one fixed choice of input, including at clocks that
+are multiples of both factors.
+
+The missing step is a forward response of the native paired input.
+Neither exact carry nor interchanging the limits supplies it.
+
+### 4.53. What a missing prime component can hide
+
+**Checked in Lean at the single-branch scope.** Pick any \(x\in K\)
+and fix a positive product H. There is a branch \(y\in K\) with zero
+forward reading for every cutoff that copies x on every positive
+\(M\mid H^k\), for all k. Take a prime \(p>H\) and use §4.52 with
+the backward unit only at p. In fact the emulator agrees on the
+larger family \(p\nmid M\). Compatibility follows separately at each
+prime power. An ordinary representative n would give \(n+1=0\)
+modulo \(p^j\) for every j, impossible.
+
+The choice precedes all turns. With \(u=(x_M+t)\bmod M\) both
+\(\lfloor(x_M+t)/M\rfloor\) and \(\lfloor(u+2)/M\rfloor\) are copied
+exactly, as are the two registered rows, the slots and the entire complex
+rake at every cutoff and angular argument. This permits arbitrary
+inspection of the complete data over the selected primes. No averaging
+or separate upper input occurs. This uses the same port tests on the
+two branches. It gives no identification of the physical labels at
+the hidden prime.
+
+Take \(H_j=(j+1)!\). Any fixed H divides every sufficiently late
+\(H_j\), hence every one of its powered clocks is copied from then
+on, simultaneously. Each input in this sequence has zero forward
+reading. Thus even a test certified by agreement on a whole H family
+chosen *after seeing a positive answer* cannot soundly announce that
+particular branch as forward. At B=10 the actual 11 contradicts local
+stability of the forward test. See [PrimeShadow](../lean/Core/PrimeShadow.lean),
+especially `unobservedPrime`, `sequenceShadow` and `noAlarm`.
+
+This statement concerns a **branch detector** on all of K. It leaves
+open a global existence argument on the native input. A test using
+each conductor somewhere can still fail by exchanging its witnesses.
+A positive result needs control that depends on that whole input
+through the same row beyond the requested cutoff.
+
+### 4.54. The first nonempty row of the full register
+
+**Local Lean proof of projection and selection. Unbounded supply OPEN.**
+Define a single finite input \(P_M(n)\) as follows. When M is even
+require n odd. For each \(p^{k+1}\mid M\), p prime, accept if p misses n
+or if \(n\equiv p\bmod p^{k+1}\). The second port is
+\(P_M(n+2)\), including its own quotient. This tests only the shadow;
+it attaches no horizon to a physical visit.
+
+[NativeClock](../lean/Core/NativeClock.lean) proves that
+\(P_M(n)P_M(n+2)=1\) iff one x in K reads the residue n at M.
+The odd-input correction is necessary on the bottom binary conductor:
+the even row passes both visible self tests at 2, but neither lift can
+pass both at 4. Conversely, on each exact prime-power factor install n
+if neither port is divisible there. If a port is touched, put the
+ordinary value p at that port on the entire component. The other
+address is then determined by the internal turn. The rule at 2 has
+already excluded a double touch. Induct on M, transporting by the
+prime splice. Outside the requested conductor keep the backward unit.
+This gives an actual member of K, not an independent choice for two
+arms. Even a perfectly extendible finite reading can come from
+a nonphysical row.
+
+Now let \(h_M\) be the least zero-based delay after B in this marked
+one-turn word. It exists because the backward unit survives. Let
+\(E\) be the energy of §4.52. For fixed \(0<r<1\),
+\[
+ A_M(r)=\max_{x\in K} E(M,r) = r^{2(h_M+1)} .
+\]
+The row that attains this maximum can initially change. Projection of
+its displacement gives \(h_D\le h_M\) for \(D\mid M\), even if
+the minimizers disagree. If the delays are bounded, choose a clock
+H attaining their largest value. Every multiple reads the same
+label \(n=B+1+h_H\) in both ports. In particular every prime-power
+request can be joined to H. Thus the ordinary branch n passes both
+ports at *all* depths. It attains the optimum on every multiple of H.
+Otherwise one clock and all its multiples push **all** the paired
+delays past any specified cap. This is uniform escape with a clock
+chosen for that cap, not a required waiting bound on a firing.
+
+[NativeEnvelope](../lean/Core/NativeEnvelope.lean) proves the
+finite maximum, the discount limit and its radial release. In
+particular
+\[
+ \lim_{r\uparrow1}\lim_{M\text{ by divisibility}} A_M(r)
+   =\max_{x\in K}\lim_{r\uparrow1}
+      \lim_{M\text{ by divisibility}} E(M,r).
+\]
+These maxima are unweighted existence tests, no sampling law. The
+right hand side has the same branch throughout subdivision. This
+licenses optimizing the finite register **only with a persistent
+response**. Mere nonemptiness of each chart says nothing about
+the largest discount after complete refinement. Forcing the left
+side to be one for every B is exactly the open assertion.
+
+### 4.55. Read the whole angular input before observing a row
+
+**Local Lean check. Forward supply OPEN.** Section 4.54 identified
+the projected port. Transform its single word \(P_M\) once:
+\[
+ A_M(a)=M^{-1}\sum_{u\bmod M}P_M(u)e(ua/M),\qquad
+ (U^t A_M)(a)=e(-ta/M)A_M(a).
+\]
+The sign is that of a forward pullback. The second read is \(U^2 A_M\).
+The two angles a,b are summation indices. Their observation phase
+is tied to one t by the **sum** a+b. The calculated packet is
+\[
+ W_M(B,r)=\sum_{a,b}A_M(a)(U^2 A_M)(b)
+    \sum_{j=0}^{M-1} e(-(B+1+j)(a+b)/M)\,r^{j+1}
+  =\sum_{j<M} P_M(B+1+j)P_M(B+3+j)\, r^{j+1}.
+\]
+[SingleSweep](../lean/Core/SingleSweep.lean) proves this on the actual
+complex sum by restoring both copies of one port. Row 23 at clock 25
+would light if the turn were omitted. Its translated row 25 fails.
+At 7 the upper row 9 initially turns through zero on clock 3. The
+same upper label fails on clock 9 while the lower label remains live.
+The carry is one at 9. At exact replay the first displacement is M.
+[SweepControls](../lean/Core/SweepControls.lean) checks the mixed
+turn, the carry and the full wrap.
+
+Fix \(0<r<1\). For each **fixed** j the coefficient settles through
+subdivision. A failing completed address has one killing conductor.
+A passing one projects everywhere and the address eventually fits in
+the sweep. If \(J(n)\) reads the completed input at n and its own
++2 turn, [DiscountSweep](../lean/Core/DiscountSweep.lean) gives
+\[
+ W(B,r)=\lim_{M\text{ by division}}W_M(B,r)
+       =\sum_{j\ge0} J(B+1+j)\,r^{j+1}.
+\]
+Domination here is pointwise by the geometric envelope. The check
+compares finite settled subsums on both the occupied packet and the
+unused portion of the same envelope. One clock suffices for each
+finite comparison. An energy norm estimate cannot replace this
+same-row contraction.
+
+At the boundary every M still pays at least one. At interior radius
+one has strictly positive limiting reading iff one x in K represents
+an actual input beyond B. One may choose the same radius for every
+request. The exact transport identity
+\(W(B,r)=rJ(B+1)+rW(B+1,r)\) retains the removed coefficient.
+If the input is eventually silent it satisfies the entire identity
+with a zero continuation. Forcing a nonzero continuation beyond
+every request remains the unsettled part.
+
+### 4.56. The moving radial edge pays every wrap
+
+**Lean-checked detector. Supply OPEN.** Let one release law R on positive
+conductors approach one from below along divisibility. On the actual
+one-turn packet set \(q_M=1-(M+1)^{-2}\). Bernoulli's inequality gives
+\(q_M^M\ge1-1/(M+1)\). Since every turn has exponents at most M,
+this law makes **every branch** read energy tending to one. It also
+keeps the whole packet above the same monomial. This happens strictly
+inside the circle on each finite register.
+
+A single release extinguishing the entire angular packet past B exists
+exactly when no actual firing follows B. For any F dark at every
+fixed radius, at M take the greatest \(k\le M\) satisfying
+\[
+ |F_M(1-1/(k+2))| <1/(k+1),
+\]
+default zero. Every fixed k eventually works. Hence the winning index
+tends to infinity and is valid on a tail. The discount schedule is
+chosen for the contracted packet, never per port. Conversely one
+live fixed label pays a reading tending to one on every release.
+[ReplayEdge](../lean/Core/ReplayEdge.lean) checks this result.
+Apply the selection also to the sum of the backward and mixed
+energies. [SharedEdge](../lean/Core/SharedEdge.lean) darkens both
+with one common schedule while keeping 11 on that very schedule
+at cutoff 10. Exclusion of native extinction remains open.
+
+### 4.57. A direction-free angle that cannot keep changing sides
+
+**Local Lean criterion. Native locking OPEN.** At the elementary
+frequency \(1/M\) write \(v_M=x_M\) in the initial row. Delete only
+the ordinary rows through B and the backward unit. A compatible x is a
+physical visit after B exactly if some conductor N has this property
+at every positive multiple M:
+\[
+  \text{the two readings at } x_M,\ (x_M+2)\bmod M
+  \text{ are never both in }[M/4,3M/4].
+\]
+No sign, amplitude, time of first firing or chosen return width occurs
+in this angular test. The one N can depend on x. It quantifies over a
+whole open neighborhood in the order of refinement. One finite lookup
+cannot certify that clause.
+
+Here is the rigidity argument. First suppose the **lower** reciprocal
+reading misses the closed middle third on all multiples of a given N.
+At a clock L divisible by N, doubling supplies the lift v or v+L.
+In the lower outer third the second choice falls in the forbidden
+middle of the doubled clock. In the upper outer third the first
+choice falls there. From that clock on, every doubling preserves
+the same signed integer, either v or \(v-L\). This allows different
+initial signs at different conductors. Compare the claims from N
+and DN at equal doubling depths. Both signed costs agree modulo
+\(N2^j\) for every j, so are identical. Project back to D. One signed
+address accounts for every D. Conversely ordinary signed windings
+eventually stay in the outer thirds on every refinement.
+
+At a negative address −h with h>1 take any prime divisor p of h.
+At a power \(Q=p^k>h+p\) its row \(Q-h\) is divisible by p and
+strictly exceeds the required self row p. This is impossible even
+before checking the translated arm. The negative exception −1 really
+passes both tests. See [phase lock](../lean/Core/PhaseLock.lean).
+
+Consequently each remaining false branch reaches the closed middle
+third on a multiple of **every** previous request. Force the same M
+to be divisible by \(12(T+2)\) as well. Then all lower positions
+and their own upper positions at times \(0\le t\le T\) lie in the
+closed middle half with the correct two quotients, here zero. The
+motion never leaves that same clock during the test. One may set
+\(T=0\) after any previous observation. Conversely a physical row n
+eventually keeps its lower reading below M/4. This proves the
+joint law in [SharedArc](../lean/Core/SharedArc.lean).
+
+**Controls.** The 11 and 5 splice looks forward at every sufficiently
+fine binary clock and escapes into those joint arcs on mixed refinement.
+The signed test before the exclusions even accepts −1. More generally
+any x in K and positive H have a copy dark to this criterion, agreeing
+at all divisors of all powers of H, with every shared motion and carry.
+Use two hidden primes \(q>p>H+2\). Put the legitimate lower self p
+at p and the backward component at q. The first change prevents
+confusion with −1, the second excludes every ordinary nonnegative row.
+See [CommonCrossing](../lean/Core/CommonCrossing.lean). These controls
+test the same full chart, not a singleton root chosen at each clock.
+
+A contradiction would require an actual source law preventing the
+repeated common crossings on at least one fresh x for the request.
+Each crossing may use a different conductor and its own bound on the
+length of the readout. This proves a detector of loss and leaves the
+existential arithmetic step open.
+
+### 4.58. A native difference that deletes negative replay
+
+**Physical identity checked in Lean. Supply OPEN.** Use the single
+register of §4.54. At row n put \(R(n)=-(n+2)\) modulo M, so
+\(R(n)+2=-n\) there. Read
+\[
+ D_M(n)=P_M(n)P_M(n+2)-P_M(R(n))P_M(R(n)+2).
+\]
+One input supplies both evaluations. The relation
+\(R(n+t)+t\equiv R(n)\) holds through wrap and over subdivision.
+The inverse reading is determined by n. This introduces no additional
+orientation choice on a surviving branch.
+
+Here is an actual native exception. At a forward-marked row the
+difference is 1 precisely when some p with \(p^2\mid M\) touches
+one of the two marks, meaning p divides that label. Otherwise it is
+zero. At first precision p and its negative agree whenever charged.
+At two or more digits retaining the two opposite marks would require
+\(p^2\mid 2p\), so p would be 2, already excluded by the binary gate.
+This proof uses prime billing at the ports of the actual source.
+The bare rotor rules would not yield it. See [Midpoint](../lean/Core/Midpoint.lean).
+
+Every fixed nonnegative lower n loses the reverse upper history
+under complete refinement. Take a prime p dividing n+2. The reverse
+lower mark at sufficiently high precision \(Q=p^e>n+2+p\) would
+have to read p. Adding it back to n+2 gives a strictly positive
+label smaller than Q yet divisible by Q. Thus the reversed arm dies
+on all multiples of Q. Apply the common geometric cap of §4.55
+to the reflected sum. Its limit at every fixed interior radius is
+zero, so the entire signed forward packet retains exactly the native
+one. [SignedPacket](../lean/Core/SignedPacket.lean) checks this
+before taking the radial edge. No assertion about uniformly small
+readings on a moving launch is implicit.
+
+The backward unit cancels at every positive conductor before taking
+any limits. A physical lower input has a charged component because
+its own +2 label has a prime divisor. This allows the mark to replace
+the explicit deletion of the backward unit in §4.57. But the same
+mixed input as in §4.52 passes the charged condition. At 11 to
+every depth its lower address is the self mark 11. The internal +2
+retains its own 13 label through every power of 13. Nevertheless the
+phase runs away on completion. [NativeTurn](../lean/Core/NativeTurn.lean)
+checks the shared positive control and the obstruction. The native
+defect records that a self component is present. Its name need not
+give an ordinary address on the other components.
+
+### 4.59. The false tape differs at one ordinary turn
+
+**Lean-checked negative control. Physical supply OPEN.** There is
+a stronger completed input test than the mixed alias of §§4.52
+and 4.58. Keep the ordinary unary bit and look at *every* subsequent
+common turn. Can any surviving branch imitate this chronology outside
+the unresolved translated bit? It can, past every requested cutoff.
+
+Choose a true ordinary prime \(n>3\) for which n+2 is composite. For
+the branch x set
+\[
+       x_{(p)}=\begin{cases}
+         p-2,&p\mid n+2,\\
+         n,&p\nmid n+2 .
+       \end{cases}
+\]
+These are whole component prescriptions at every precision. Use
+one common CRT extension at the outset. The upper port is its same
++2. The lower at each changed p remains a unit, the upper sees the
+actual self mark p. All lower and upper local tests pass. The n
+component is fixed at its true self, and at every touched p the
+upper row is exactly p through all depths. These are *all* the
+prime divisors of the upper physical label, including repeated ones
+with one common phase. They can give different names. A physical
+lower representative would have to be n by its own component,
+but n+2 is composite. Thus the rake escapes, and the native
+reflection test eventually pays one.
+
+Let L read the completed unary self port after translating the same x.
+At every nonnegative integer time
+\[
+              L_x(t) = P(n+t)\ \lor\ [t=2].
+\]
+This is one co-rotating register. At an altered p, divisibility of the
+translated address agrees with divisibility of n+t. Whenever that
+divisor is present the altered self label can pay only at t=2. The
+ordinary label cannot be the self p at any nonnegative t, since
+\(p<n+2\) and \(p\nmid n\). More precisely the only intervening
+candidate \(p=n+1\) cannot divide n+2. The unchanged components
+test ordinary rows as usual. Consequently the **whole unary word**
+agrees except for the single translated mark in question. From
+every common t>2 the full pair word agrees too. The 11/5 control
+fails this stronger test at 26: the ordinary lower label is 37,
+while the hidden 25-clock hits a proper multiple.
+
+For every requested family H and residue u with both u and u+2
+units there, the ordinary lower prime can be taken past any cutoff
+with that phase and a composite companion, by the one-port
+calibration of §4.23. In particular one can keep all address data
+and all common launch and radial observations on all powers of H
+simultaneously. This uses *one* unary input and elementary CRT
+for the control label. At n=7 an example edits only the 3 component
+to 1. The upper row 9 is replaced there by its own self 3.
+
+**Independent check that can still distinguish the histories.**
+At a touched p take \(Q=p^{k+1}>n+p+T+3\) and \(t=Q+p-n>T+2\).
+The ordinary unary response at p temporarily reads self, while
+the moved x at that same p and same t has already lost it. Both
+completed unary readings are zero. Infinitely many individual
+precision readings remain informative on the silent portion of
+the tape. A transfer that discards silent angular decisions and
+then tries to infer the missing time from every other native bit
+cannot work in this class. The obstruction concerns trajectory
+comparison. It supplies no assertion about a physical future.
+[Shift](../lean/Core/SingleScar.lean),
+[surgery](../lean/Core/ClockSurgery.lean),
+[tape](../lean/Core/PulseControl.lean),
+[calibration](../lean/Core/PostCutControl.lean).
+
+### 4.60. One common loss turn on the silent lower tape
+
+**Exact Lean criterion and negative control. Supply OPEN.** Keep n as
+a proposed ordinary origin, x fixed, and the physical clock time t
+common. Use the raw lower self test at Q = p^(k+1), including its
+ordinary self 2 at p = 2. The local loss is a pass at Q followed by
+a failure at pQ, on that same translated row. In symbols
+\[
+  x_Q+t\equiv p\pmod Q,\qquad x_{pQ}+t\not\equiv p\pmod{pQ}.
+\]
+Indeed the failure entails divisibility, hence a unit cannot cause
+the parent pass. A simultaneous loss of the ordinary source and x
+forces x_Q = n mod Q by common rotation cancellation. The completed
+unary signals of *both* are off. The bits alone discard this event.
+
+**Quantifiers.** For fixed x and n the following are equivalent.
+
+* x is the lower physical address n.
+* For each prime p and requested precision D, at some k ≥ D and
+  some t > 2 on a composite source row there is a common loss.
+* For each finite nonempty set S of primes, each precision prescription
+  k(p), and each T, at **one** t > T+2 there are common losses for
+  all p in S. No independent observation time survives in this test.
+
+For the converse construction take n+t = p+Q L with L large and
+1 modulo p. The ordinary row is composite. The two tests depend on t
+only modulo pQ, so the finite list of prescriptions has one CRT time
+and all subsequent common period lifts. For recovery, project each
+shared parent down, then assemble by divisibility through prime powers.
+Equality of addresses transports the whole tape, joint turn, quotient
+and angular rake via §4.53. On K with n beyond the cut this gives
+forward reading one. Existence for each cut is exactly the open step.
+
+**Control at the first split.** Even every prime in every finite
+batch, at one arbitrarily late t, can pass the existential common loss
+test with all k(p) = 0. Use §4.59. Every residue mod p is right,
+including through 4 at the binary place. Start where the ordinary
+label is 0 modulo p². If x is at p there, advance the two by 2p.
+For odd p the ordinary label is then 2p and the other 3p modulo p²,
+both different from p. At 2 no adjustment was needed. Combine the
+turns before observing. The complete later tape is exact and forward
+energy zero. At deeper precision a displaced component misses *all*
+losses of its ordinary reference once the parent carries the discrepant
+digit. This is a distinction between existence of some shared loss
+and preservation of prescribed turns.
+
+[Single turn](../lean/Core/PulseLoss.lean),
+[projection](../lean/Core/EchoTest.lean),
+[common observation](../lean/Core/CommonLoss.lean),
+[first-split counterexample](../lean/Core/ShallowLoss.lean).
+
+### 4.61. What the earlier unary marks cost
+
+**Lean-checked transport theorem. Supply OPEN.** Use y at time
+zero and x = U^n y at launch. Every label below is an ordinary
+forward turn s from that same y. Launch at n consumes s=n and s=n+2
+on the one signal. Inverse registration of a given x is done once
+by R U^n R with R(z) = -z-2. Then U^n R U^n R x = x. An earlier
+mark never resets a clock or selects a second source.
+
+**Late calibration.** Assume only that for s>N, every ordinary unary
+prime s with composite s+2 also fires at y+s. For each prime p this
+forces y_p = 0. Otherwise the class -y modulo p² is a unit. There is
+a late ordinary prime in that class with dead translate. If its
+translate class is already nonunit take the ordinary unary progression
+directly, late enough. Otherwise use §4.59's auxiliary congruence.
+At that s the y record is zero modulo p², impossible for a release.
+
+**Earlier self.** Whenever p divides y_p+s a completed release must
+have y+s = p on the whole p-component. Two ordinary times in that
+contact class sharing a release would coincide modulo all powers and
+hence coincide as ordinary labels. Thus:
+* Under late calibration the prime row p emits precisely when the
+  p-component of y is exactly zero.
+* The full positive prime support above N is retained iff all first
+  residues are zero and every component p>N is exactly zero.
+* Any lit composite m erases every earlier prime p dividing m.
+  This statement needs only the weaker isolated late calibration.
+
+For n>3, survival at n with every ordinary prime label through n
+preserved and isolated late calibration above n+2 forces the ordinary
+pair. Any proper prime divisor of either lit label was already due.
+Conversely the ordinary source witnesses all these conditions whenever
+the physical pair is real. Preserving **all** ordinary prime labels
+except n+2 plus survival even fixes y to zero: all components have
+their own marks, including n+2 if it is prime. This is conditional
+rigidity, with no rule here supplying such a launch on every tail.
+
+**Sharp erased record.** For the false launch in §4.59 one obtains,
+for every ordinary s≥2 including the prelaunch turns,
+\[
+    P(y+s)=1\quad\Longleftrightarrow\quad
+    (\mathrm{Prime}(s)\ \land\ s\nmid n+2)\ \lor\ s=n+2 .
+\]
+An earlier prime outside the touched components retains its mark.
+A different new composite would have a prime divisor which either
+still pays its own earlier label or is already committed to n+2.
+Thus exactly the forced deletions occur. For any fixed W take the
+unit -1 on (W+2)! and launch beyond B and 2W+5 with the composite
+translate control. Every erased prime is greater than W and at most
+(n+2)/2. This gives full agreement through W and from n-W forever
+apart from the queried turn, and agreement on every power of the
+prescribed old factorial chart. The survivor is still dark.
+
+[Origin](../lean/Core/SourceTime.lean),
+[self uniqueness](../lean/Core/EarlierSelf.lean),
+[historical control](../lean/Core/HistoryControl.lean).
+
+### 4.62. Which complete words one origin can carry
+
+**Lean iff on the infinite dual. Arithmetic supply OPEN.** Restrict
+to the branch calibration y_p = 0 at first residues for every prime.
+Section 4.61 imposed that condition from late solitary lower releases.
+For this test only positive labels s≥2 are read. Labels 0 and 1 are
+outside the claim. A proposal W specifies the entire completed unary
+support, zeroes included.
+
+There exists one such origin reading precisely W iff distinct active
+labels of W are pairwise coprime. The same equivalence holds without
+a residue hypothesis on y if W contains all ordinary isolated prime
+releases beyond some fixed threshold. Necessity is §4.61's uniqueness
+of the time of a full contact. Here is the converse, also for infinite
+prescriptions.
+
+Give each p the unique requested label a(p) divisible by it, and put
+a(p)=0 if there is none. On the full component take y = p-a(p). For
+any clock compute a temporary branch on its finitely many components
+by successive full-component replacements. Equality on all powers
+dividing a subclock forces equality of the projected value there.
+Thus the temporary projections define one branch on the full directed
+system. This construction precedes any observation or common launch.
+All its first residues vanish. At a requested time each incident
+self reads p at every precision, and every other place is a unit. A
+lit time s≥2 has some prime divisor p. It must coincide with a(p) at
+all powers. That forces equality of the ordinary labels, so s belongs
+to W. The two-bit reader at n consequently emits W(n) AND W(n+2).
+
+**Historical cost and old angles.** Begin with any pairwise coprime
+proposal, then put back every free ordinary prime. The only prime
+deletions are proper factors of proposed labels, simultaneously for
+the entire schedule. For aligned y, agreement with zero through *all*
+powers of H is equivalent to retaining each prime label dividing H.
+The clock tape includes both ports, the common turn and both carries.
+This gives the exact feasibility test with an old chart prescribed.
+
+**Darkness.** If any prime self is missing then every forward translate
+of the origin reads zero at every cut. An ordinary m for the phase at n
+would imply m=n by reducing at any prime larger than both labels.
+Cancelling the common turn on all clocks would fix the origin to zero,
+restoring all missing labels. Thus the exact word criterion covers
+strictly more than the ordinary prime chronology. In particular no
+word classification without the old-mark transport law supplies the
+arithmetic launch.
+
+[Assembly](../lean/Core/WholeSource.lean),
+[complete word](../lean/Core/SourceWord.lean),
+[old charts](../lean/Core/StoredInput.lean),
+[required deletions](../lean/Core/FullSchedule.lean).
+
+### 4.63. One dark orbit revisits every joint unit angle
+
+**Lean negative control. Physical supply OPEN.** Fix any old
+positive clock H first. There is one aligned y, agreeing with the
+ordinary zero origin through all depths of H, with the following
+properties simultaneously. For each cut T and joint unit class u
+on a positive M there is an ordinary n>T with
+\[
+  n\text{ prime},\quad n+2\text{ composite},\qquad U^n y\in K ,
+  \qquad (U^n y)_{n^j}=n\bmod n^j\quad(\forall j).
+\]
+We may ask for the class u of the actual label n. We may also ask,
+in a separate test on that same installed source, for the angle u
+of the launch branch. Here joint unit means both u and u+2 coprime
+to M. These requests coincide on old chart powers. The launched
+observation in the angle test includes the full angular tape with
+both carries, the common turn, the raked packet and its discounts.
+Every forward translate of this one y is refinement-first dark at
+every cut, even one on which no pulse has been requested.
+
+**Proof.** Enumerate clock, angle and cutoff requests before installing
+the branch. Store in L the old H and the product of all the previously
+used labels and translates. For a valid request u mod M lift u to
+a class mod ML with both marks units. At a prime already present use
+the old class. At a new component add -1 by CRT. Increasing the power
+of an existing prime requires no new unit condition. Section 4.59
+gives a new ordinary prime in that class with dead translate. Multiply
+L by the two new labels. Invalid requests use the harmless class
+1 mod 2. Never discard a previous label.
+
+The proposed completed word adds precisely the constructed composite
+translates and retains all ordinary primes free under §4.62. Distinct
+rows use disjoint contact sets. A true prime launch shares no factor
+with its own translate since it exceeds 3. All those lower marks
+therefore remain, including complete self precision. The construction
+protects all old chart marks. One composite insertion already excludes
+physical readings on the entire orbit.
+
+For an angular prescription use the time class u-y_M on the **same**
+schedule. Its two-unit status follows from y_p=0 on every first
+digit. This last change preserves the set of requests and does not
+replace n by another row inside a test. There is no claim that every
+late turn is a joint firing. Even as every unit angle is revisited,
+neither arm can choose a separate origin, and each exhibited upper
+mark is physically false. Unit class recurrence alone gives no
+historical protection.
+
+[Extension of old unit requests](../lean/Core/FreshLaunch.lean),
+[schedule](../lean/Core/AngularBook.lean),
+[fixed orbit and physical lower labels](../lean/Core/RecurringAlias.lean).
+
+### 4.64. One radial value fixes the ordinary input
+
+**Lean extremum and negative limit control. Launch supply OPEN.**
+Use the full input from the origin, with y_p = 0 on every first
+residue as in §4.62. Those are digit conditions on one phase,
+satisfied by the ordinary origin. They also follow from §4.61's
+isolated unary calibration. For one fixed interior radius write
+\[
+ L_r(y)=\sum_{s\ge2} r^s P(y+s).
+\]
+Retain the true unary self at 2. The joint test is still the native
+two-port test including its transported binary rule. On each clock
+take the inverse discrete transform of the full unary self row. Move
+that one angular word by y_M, then by the common s. Its unary sum
+on the first turn, discounted from label 2 through M−1, tends on
+divisibility to L. For the joint sample use the internal turn of that
+same word by two. Its product settles at each fixed time to the joint
+bit. The unary convergence proof uses the geometric complement to
+control the unseen tail in both directions.
+
+**Prefix conservation.** Fix any set A of compulsory unary samples,
+finite or infinite, with the disjoint contact property in §4.62.
+Among all aligned origins honoring A the unique maximum of L occurs
+on the source for A completed by every free ordinary prime. To compare
+a prefix, send each required hit to itself and every other hit to a
+prime dividing its time. That prime is free and is already inside the
+same prefix. Distinct hits cannot take the same ticket. The target
+weight dominates the charged weight. A missing allowed label q costs
+at least \((1-r)r^q\) at every later prefix: any use of its ticket
+arrives strictly later. Passing to the angular limit preserves this
+strict loss. Equality forces the canonical full origin because every
+prime component has a prescribed self time. With empty A the unique
+maximizer for **any one** interior radius is the ordinary origin.
+
+**Exact constraint at an ordinary prime lower n>3.** Ask that the row
+at n pass jointly. Abbreviate m=n+2. Requiring m alone gives a maximum
+that also retains n because n does not divide m. This proves a sharp
+comparison against the larger single constraint and solves the joint
+optimization. Write C_n for the resulting unary value and L for the
+ordinary optimum. If m is prime then C_n=L. If m is composite then
+\[
+       C_n+\sum_{p\mid m,\ p\ {\rm prime}} r^p = L+r^m .
+\]
+Each displaced mark is charged once, also for repeated factors. The
+maximizer is unique. An exact historical debit certifies a false row.
+
+**Cofinal nonattainment control.** At every B the supremum of the
+constrained values for eligible n>B is L. Already its restriction to
+composite translates has this same supremum and omits L. Indeed fix
+any unary prefix D first. Section 4.59 on the old (D+2)! chart gives
+an arbitrarily late prime launch with composite translate owing no
+earlier label in that prefix. Its best source transmits that prefix
+exactly. Pass to the ordinary radial sum. Thus every tolerance test
+can be met by refinement-first dark proposals even with prime lower
+labels. Actual attainment for one proposal beyond each cut is exactly
+the remaining pair assertion. The common radius can be held fixed
+throughout.
+
+[Conserved charges](../lean/Core/RotationBudget.lean),
+[unary peak](../lean/Core/OriginMaximum.lean),
+[fixed joint launch](../lean/Core/FixedDebit.lean),
+[unattained ceiling](../lean/Core/UnattainedTest.lean),
+[angular calibration](../lean/Core/UnaryRotor.lean).
+
+### 4.65. The physical source still wins after internal translation
+
+**Exact Lean maximum. Positive residual OPEN.** The strict calibration
+in §4.64 survives a simultaneous joint read over the entire late tape.
+Let \(0<r<1\). On a single first-residue aligned origin y put
+\[
+ \begin{aligned}
+ C(y)&=\sum_{s\ge2}r^s P(y+s)[s\text{ composite}],\\
+ J_B(y)&=\sum_{s\ge2,\ s>B}r^{s+2} P(y+s)P(y+s+2),\\
+ R_B(y)&=rL_r(y)+(1-r)J_B(y)/4 .
+ \end{aligned}
+\]
+The two-turn displacement in the exponent pays for reading the second
+sample on the same clock.
+
+For each extra unary release s the prime ticket in §4.64 is strictly
+earlier. Thus the finite assignments pay for its original amount r
+times the unary weight, plus an additional (1−r) times that weight.
+On passing to the completed response
+\[
+ rL_r(y)+(1-r)C(y)\le rL_r(0).
+\]
+Any new joint event has a composite at s or at s+2. A displaced bit
+can appear in both adjacent windows. Charge each role separately:
+the completion weight fits its s bill and fits its s+2 bill as well.
+The absent first two slots in the shifted debit are zero. Consequently
+\[
+    J_B(y)\le J_B(0)+2C(y),\qquad
+    R_B(y)+\tfrac r2(L_r(0)-L_r(y))\le R_B(0).
+\]
+So the source y=0 uniquely maximizes this *coupled* functional,
+including when the actual tail is silent. The factor 1/4 is a
+convenient positive coupling for strictness. No optimality of this
+coefficient is asserted.
+
+**Angular implementation.** At each M form the sum over one turn
+of the very same inverse character input used in §4.64. In each slot
+add the weighted unary evaluation and the weighted value of its
+internal two-turn product. All real parts are taken on completed
+finite evaluations; the second mark is moved by the common time.
+The finite sums on each clock converge to R along divisibility.
+This is one evaluation at one radius on one cofinal family.
+
+**What a strict increase would prove.** For B≥1 the exact optimum is
+\[
+   rL_r(0)+\tfrac{1-r}{4}\,r^{B+2}\operatorname{glow}(B,r)
+\]
+where glow is the physical series of §4.55 (the latter uses offsets
+from B). This maximum is attained even when the increment vanishes.
+Hence *any* aligned origin with R strictly above the ordinary baseline
+at that cut forces a genuine physical hit somewhere beyond it.
+A proposal can vary with B, and the actual time need not equal any
+highlighted alias on that proposal. The equivalence in
+[allCuts](../lean/Core/AngularLift.lean) leaves the strict increase
+open. The composite price paths of §4.64 can approach the unary
+ceiling. They cannot produce a spurious increase.
+
+[Unary allowance](../lean/Core/UnarySlack.lean),
+[coupled charge](../lean/Core/FullTurnMaximum.lean),
+[finite register](../lean/Core/MovedRegister.lean),
+[exact increment](../lean/Core/AngularLift.lean).
+
+### 4.66. Finite optimization already fixes the measured origin
+
+**Exact finite law at r=1/3. Supply OPEN.** Evaluate the complete
+finite mixed register of §4.65 before any clock limit. Admit *all*
+conductors M>0, with residue b in [0,M). Registration asks solely that
+p divides b whenever p divides M, using the old first digits. On these
+rows the exact finite maximum occurs at b=0 alone, on each M, for
+every cut. The optimizer can therefore be chosen coherently on the
+full directed family.
+
+**Historical test.** If b is wrong at D dividing M, some p^j
+dividing D detects the difference. Registration forces j≥2. At its
+own time p the input cannot be a unit, and fails its self through that
+depth. Thus a prime label p<M is erased. Take the earliest erased
+prime across the row. It is no larger than D. Conversely every newly
+lit label s on an ordinary dead row is a multiple of a prime q whose
+old mark has been erased. Indeed project the disputed local cell. A
+retained self at q would make b zero on that cell, so the ordinary
+failure would persist. The label s is a proper multiple, hence
+s≥2q≥p+2. This is a temporal order on transported marks.
+
+Every earlier unary mark and every joint read *starting* earlier than
+p can thus be lit only if the standard read was lit, even when the
+internal shift crosses p. At p the finite loss is at least r^(p+1).
+The future slot at j costs at most
+\[
+   \tfrac23(r^j-r^{j+1})
+\]
+for the sum of its two possible positive awards. On the full remaining
+register these differences telescope. This gives, whenever the
+proposal differs on D,
+\[
+    R_{B,M}(y)+\tfrac13 r^{D+1}\le R_{B,M}(0).
+\]
+No precision in a subsequent clock can restore a wrong old receipt.
+In particular any moving registered proposals whose gap to the exact
+finite peak vanishes must agree eventually with the ordinary input on
+every fixed D, including its whole rotating tape and both carries.
+The stress test allows a different proposed origin per conductor.
+The actual maximizers already have the consistent origin 0.
+
+**Finite peak versus a named launch.** Given an old joint unit request
+u mod H and any cut, take an ordinary prime n in that class with dead
+translate and both labels free on H. Set M=H(n+1)^2. Then n+2<M. The
+unique registered optimum at M displays a lit product at this row
+with exact completion price r^(n+2). The very same n works at every
+power of M. A single compatible comparison phase from §4.59 reads
+the same tape there through all precisions and is dark on full
+refinement. On the physical origin the proposed launch fails on its
+completed translate. The comparison is performed without wrapping
+even the upper reading. This is a cofinal defect because H and the
+angular unit request were arbitrary.
+
+**Residual.** The limit of finite maxima, or of asymptotically best
+registered profiles, equals the §4.65 physical peak. A strict excess
+over the ordinary unary baseline *after* full refinement is equivalent
+to a forward reading past B. Attaining each finite peak and finding
+a peak with a joint row on arbitrarily fine clocks do not settle the
+excess. The false control permits both simultaneously.
+
+[First erasure](../lean/Core/FirstDebit.lean),
+[finite register](../lean/Core/FiniteLock.lean),
+[moving controls](../lean/Core/EarlyMaximum.lean),
+[exact lit alias](../lean/Core/FiniteMiss.lean).
+
+### 4.67. The same unary source can register its own zero
+
+**Unrestricted finite law after adding a source reading. Raw extension
+refuted. Supply OPEN.** Remove the first-digit restriction of §4.66.
+The raw peak fails even after full refinement. The input already has
+a time-zero reading that can restore it, but it must actually be used.
+
+**One alias on the entire dual.** Take all components zero except
+the full 3-component at −4. At time 7 it pays the self 3, at 9 it
+passes as a unit. The lower ordinary inputs 2,3,5,7 are retained.
+From any clock divisible by 36 onwards the ordinary sector is dark at
+4,6,8 and 9. The false tape has no loss on the earlier marked rows,
+including both samples at shared rotations. Its extra unary mark at 9
+pays r^10. At radius one third the whole remaining ordinary tape costs
+at most two thirds of that increment. Thus
+\[
+ R_{B,M}(y)-R_{B,M}(0)\ge r^{10}/3>0
+ \qquad (36\mid M,\ M>0),
+\]
+also on the completed dual by taking the angular limit. The joint phase
+at seven is live at all subdivisions. Every advance has a dark forward
+reading at every cut. Its entire binary address is ordinary, but
+the 9-clock rejects that ordinary name.
+
+**The physical input is quiet at registration.** Write C_d(y) for
+the original raw unary reading at *turn zero* on clock d². This includes
+the unary self 2. The registered common input may be recorded at M²,
+and the whole subsequent response on M and every C_d for d dividing M
+use the projections of precisely the same phase. Section 4.64's
+inverse angular evaluator reads each such cold cell directly. For d≥2
+a prime dividing d makes C_d(0)=0. A shifted first digit at p on M
+forces C_p(y)=1 through the unit option.
+
+**One adjusted measurement.** Keep the entire old translated register.
+Before the first movement apply the fixed time-zero term and read
+\[
+ F_{B,M}(y)=R_{B,M}(y)-
+       \sum_{d\mid M,\ d\ge2}r^d C_d(y).
+\]
+This is an extra calibration functional of the same source, with no
+prior restrictions on y. The translated mark remains internal. There
+is no second source, free phase, or choice of how to register at a
+given old subclock.
+
+If any old D dividing M is wrong, choose the smallest prime q with
+some wrong component on M. It is ≤D. No new light through q+1 can
+arrive because every ordinary dead label gaining light must be a
+proper multiple of a changed component prime. If the first digit
+shifted, C_q pays r^q, enough to cover the entire remaining register
+starting at q. If the first digit was correct but a deeper one shifted,
+the earlier self q itself is lost at q as in §4.66. In either case
+the loss at the old projection is at least \(r^{D+1}/3\). The proof
+also covers q=M when that last contact is a unit.
+
+**Result.** At every native M the unrestricted corrected peak is
+exactly the same ordinary response as §4.66. All winners have zero
+origin on M. Every moving near-winner with deficit tending to zero
+has the entire ordinary tape on each old conductor eventually. This
+does not give uniqueness of unmeasured digits at a fixed clock.
+Maximizing first and then refining recovers the physical peak in
+§4.65. Its positive excess is still the open arithmetic step.
+
+[Initial angular contacts](../lean/Core/InitialContact.lean),
+[phase and measurement](../lean/Core/SelfRegistration.lean),
+[unaligned leak](../lean/Core/EarlyLeak.lean),
+[completed dark control](../lean/Core/ColdControl.lean).
+
+### 4.68. The measured root rebuilt from source
+
+**Local acceptance control. Forward supply OPEN.** This test freezes
+the root through §4.67. Later extensions belong to later source
+identities. For this snapshot the tested closure has 124 direct
+project imports, 126 distinct transitive project imports and one
+aggregate named Core. Six additional project files lie outside that
+closure. No earlier project object was admitted. The source schedule
+pins every input before compilation. Each unit was
+introduced from the pinned source only after all its local parents
+rebuilt. The historical compiler, packages and foundational library
+objects are the trust floor. The 52 angular run inputs agree with the
+published receipts and 74 inherited input hashes agree with the
+previous physical root. This compares a whole new proof environment
+against the staged extensions above.
+
+**Observed.** All 127 source commands, the aggregate declaration
+query and a fresh aggregate kernel replay passed. The inventory
+requested 1943 distinct named declarations with 468 in the 52 run
+units. Of the full list, 80 were independent of any axioms, the
+others used only subsets of the standard foundational three. This is
+an explicit named list. Generated auxiliaries are covered by the
+import replay. Replay was local with the pinned toolchain.
+
+**One direct register test.** Lift the native packet coefficients to
+integer polynomials and reduce them exactly modulo the cyclotomic
+polynomial. Form the translated packet by the internal phase −2a
+on the very same coefficients and move both by the common angle.
+After normalization the readings agree cell for cell with evaluation
+on one carried time label. The binary self convention and the
+corrected common-input register were both exercised. Over 16 selected
+clocks and four fixed compatible origins at seven different cuts,
+the test covered 448 rows and 17640 shared slots including the final
+replay endpoints. The unregistered alias of §4.67 scores higher
+on its raw input. Its same turn-zero clock-nine observation alone
+reverses the comparison on all 28 named controls. The infinite statement
+comes from §4.67. These finite checks are sign and chronology controls.
+
+**Unpaid step.** Validating the whole root removes a stale local input
+as a possible explanation for the false aliases. The project still
+needs a strict completed physical increment beyond every requested
+cut. No claim of an unbounded arithmetic supply is included.
+
+### 4.69. Which digits survive the joint angular turn?
+
+**Exact native output law. Branch identification fails. Supply OPEN.**
+Take the projected word of §4.54 on a positive M. Write J_M for
+the common angular output with the internal +2 of §4.55. Compare
+two integer launches a,b. Discard a prefix of arbitrary length T.
+The condition
+\[
+ \forall t>T,\quad J_M(a+t)=1\ \Longrightarrow\ J_M(b+t)=1
+\]
+is equivalent to agreement of a,b modulo 2 if M is even, and modulo
+every odd prime power \(p^j\mid M\) with \(j\ge2\). It then implies
+equality of the projected lower word and joint output at **all** turns.
+
+To verify necessity lift the comparison into preservation of lit
+rows by one additive step d representing b−a. On a charged odd
+component use its own p at full precision and the backward unit
+elsewhere. This row survives. Its +2 is a p-unit. After p steps
+the lower mark remains divisible by p. It must carry the same
+self p, so \(p^j\mid pd\). Thus \(p\mid d\), and a single step
+from the original row forces \(p^j\mid d\). Parity follows from
+one live row. For sufficiency the first unary digit at p is free,
+and at two the joint projection already excludes every even row.
+This reasoning uses the simultaneous input at M throughout.
+
+**All refinements.** One-way comparison on cofinally many clocks,
+with arbitrary clock-dependent discarded prefixes, determines precisely
+parity and the full odd components. Consequently two different
+controls have different outcomes. The 11/−1 test at 5 disagrees
+with ordinary 11 already on the visible 25-clock, despite their
+agreement at 5 in the output. The backward unit differs from every
+ordinary natural in its visible 3-component. But replacing the
+entire binary component of any survivor by −1 preserves every
+joint sample and angular packet while killing the forward rake
+at every cutoff. In particular the ordinary pair 11,13 and this
+one dark address give equal joint words through all times and clocks.
+The rake still reads the full branch before sampling.
+
+**A possible transfer with exact quantifiers.** If one survivor
+has joint tail inclusion into the same ordinary label n above B
+cofinally, then the ordinary label itself survives both ports.
+Every projected gate includes its turn-zero image. This recovers a
+physical branch even if the proposed one is dark. Such a label
+for each B is equivalent to the original open target.
+The argument concerns the projected joint output. Raw unary
+observations before binary correction are a different test.
+
+[Self tracking](../lean/Core/WordPeriod.lean),
+[finite angular law](../lean/Core/JointPeriod.lean),
+[cofinal trace](../lean/Core/OutputTrace.lean),
+[exact collision](../lean/Core/JointAlias.lean).
+
+### 4.70. One binary contact on the registered source
+
+**Exact source detector. Completed late calibration can miss it.
+Physical supply remains OPEN.** Start with the uncorrected unary
+head of §4.64 on M. Its internal +2 is still the same turn of that head.
+Inclusion of all lit angular values from a to b after any finite
+prefix has exact condition
+\[
+ a\equiv b \pmod{p^j}\qquad
+     \text{for every }p^j\mid M,\ j\ge2 .
+\]
+All primes, including two, have a lit self row p here. The p steps
+and one step of §4.69 now see the whole binary component. A prime
+appearing just once in M costs zero. One-way observations on any
+cofinal family therefore determine the full branch. The discarded
+prefix may depend on M.
+
+**Recover the original branch.** Suppose the projected joint trace
+of x in §4.69 transmits to a fixed ordinary n. Undo the common n
+turn on x, giving y. All odd components of y are zero and the low
+binary bit is zero. Read the original unary head at the single
+historic turn 2 on arbitrarily fine clocks in divisibility order.
+There the binary input is even, so the only surviving contact at
+each depth is the exact self 2. Thus
+\[
+ x=\iota(n)\quad\Longleftrightarrow\quad \text{the registered
+ unary reading at two survives}.
+\]
+This supplies an exact criterion for the clock-first response of x
+above B by requesting one such n>B. In §4.69 a separate physical
+branch could already be recovered without this extra measurement.
+
+**Control with a single missing historic label.** Launch the dark
+binary replacement of 11 at the registered label 11. Its fixed origin
+is −12 on the binary component, zero on all odd components. In
+particular it is zero modulo four and four modulo eight. Every
+square cold sample at label zero in §4.67 is quiet. For each
+ordinary label s>2 the completed unary input is lit exactly at the
+primes. An odd prime divisor of s would require s to equal that prime.
+The residual all-binary case is excluded by four. The completed
+label 2 alone fails among the ordinary primes. The physical upper
+turn still comes from the same origin and both ports light at 11
+and 13 on this dark control.
+
+There is a distinction in the order of observation. Every completed
+late sample agrees, but one-way late comparison on cofinal **finite**
+clocks would recover the branch and fails here.
+
+[Unary history](../lean/Core/HeadPeriod.lean),
+[registered reconstruction](../lean/Core/EvenSelf.lean),
+[the control](../lean/Core/OneBinary.lean).
+
+### 4.71. Probe only the ordinary joint silences
+
+**Finite angular rigidity, transfer and order control.
+Physical supply OPEN.** Keep the uncorrected head of §4.70 and
+its own +2. Use a positive clock M with four dividing M. With both
+ports measured, an even live label would require two labels that
+differ by two both equal to two modulo four. Hence this raw
+contraction gives exactly the native joint gate at such M.
+
+**A restricted comparison suffices.** Launch one copy at ordinary
+zero and compare with the same input rotated by b. For an arbitrary
+threshold T keep only ordinary turns t>T where the lower label is
+prime and its +2 translate composite. Test the implication
+\[
+ J_M(t)=1\ \Rightarrow\ J_M(b+t)=1 .
+\]
+Even on these turns alone, this is equivalent to b being zero
+modulo two and modulo every odd prime power in M with at least two
+digits. It recovers the whole joint word on that clock.
+
+**The prime-contact test.** Use an odd component p, and the backward
+unit away from p. Require the test lower address to be a p-unit.
+The upper may be a unit or its own p at full precision. This gives
+a lit coherent address with lower coordinate coprime to M.
+The ordinary one-port progression lemma of §4.61 realizes that
+**whole** row at arbitrarily late primes t with t+2 composite.
+
+If p does not divide b, try u equal to −(b+2) on the p-square.
+When this launch is a unit its upper is a unit too. The shifted
+upper is zero on the square and fails. When the launch is a
+nonunit, use −b. The lower and upper now have residues two and
+four modulo p, and the shifted lower fails on the square. This
+forces the first digit. Launch next at p−2. Its translated arm
+must retain p on every visible digit. That forces b itself to be
+zero on the entire visible component. Parity uses the backward row.
+
+**Exact remaining step.** Take x surviving and undo the same
+ordinary n on all components, giving y. The restricted implication
+on cofinal finite clocks from ordinary zero to y, allowing arbitrary
+late starting thresholds per clock, is equivalent to joint agreement
+of x and n in §4.69. An ordinary firing at n follows, even if x was
+the dark binary replacement. The actual x is physical there precisely
+when the historical self of §4.70 also passes.
+
+**Where completion erases the information.** For each fixed permitted
+t, completion kills the ordinary upper label. The implication then
+holds on all sufficiently fine clocks for every proposed origin.
+By contrast, the mixed launch registered at 11 fails on one old
+clock and on **every** refinement, arbitrarily late on each. The
+backward unit fails at every ordinary registration. The missing
+input is a common surviving phase and a single ordinary label past
+each request with the restricted implication before completion.
+No existence of such labels has been established.
+
+[Whole-row probe](../lean/Core/SingleProbe.lean),
+[finite law](../lean/Core/ProbePeriod.lean),
+[the common head](../lean/Core/SilentTrace.lean),
+[quantifiers and controls](../lean/Core/SilentOrder.lean).
+
+### 4.72. A registered joint test at one fixed dual address
+
+**One prescribed phase after native registration. Physical supply OPEN.**
+Use the branch e which is −1 at two and p−2 on each whole odd
+p-component. It survives, with a lower unit on every chart and upper
+self p at every odd p. This phase is selected before the launch,
+cutoff and clock. Its lower projection is coprime to every clock.
+Hence on every positive M with four dividing M it can be sampled
+arbitrarily late by one common ordinary prime time t with t+2
+composite. The time projects to e throughout the old conductors.
+One such realization works simultaneously for every proposed launch.
+
+Read y at its own turn zero through the old raw unary square clocks
+\(p^2\mid M\) for odd p. Require those observations to be quiet.
+Then make just **one joint observation**, at the address e on M,
+using the common source and +2. The two requirements together are
+equivalent, clock by clock, to the visibility condition of §4.69
+at y relative to zero.
+
+Indeed, a nonzero first digit would release its own raw square.
+So at every charged odd p the translated upper p+y is divisible
+by p. For that arm to remain lit, it must equal p through the
+entire present component. Parity is measured by the native joint
+read. Conversely these retained digits preserve that joint word,
+and every charged odd square now starts at zero.
+
+Thus on cofinal clocks this single prescribed address plus calibration
+has exactly the power of **all** the comparisons of §4.71. Undo a
+common n on one x in K. A pass recovers the ordinary pair at n.
+For x itself also require label two as in §4.70. Without the square
+readings the requested 5-splice at 11 passes the new joint sample on
+every clock. At 5 the origin is three and the test lower is three.
+After translation the two values are six and eight, both units.
+The native square at five sounds. With the square readings the deep
+binary alias still passes but label two refuses it.
+
+**Carry control with a physically true lower.** Keep x fixed at −1,
+keep the test phase e fixed, and let the name n change. On each M,
+arbitrarily late true lower primes with composite +2 can represent
+−1 on M. Undoing n makes y exactly zero there and on **every divisor**.
+All current measurements pass, yet the forward reading is zero
+at every cutoff and no single n passes cofinally. Keeping n as well
+as x through subdivision is the outstanding supply requirement.
+
+[Fixed turn](../lean/Core/FixedContact.lean),
+[finite and complete criteria](../lean/Core/ContactEcho.lean),
+[registration failures](../lean/Core/ContactControl.lean),
+[mobile names](../lean/Core/MovingName.lean).
+
+### 4.73. Every fixed finite list of positive launches can pass
+
+**Uniform obstruction. Physical supply OPEN.** In §4.72 the old dark
+unary measurements do essential work. Fix any finite family S of
+coherent test phases, with no restriction on their support. Prescribe
+any old prime cutoff W and any ordinary cutoff B. There is one real
+ordinary prime n>B with composite n+2, and one origin y such that
+
+* the phase at n on y is compatible on both ports, with forward
+  reading zero at every cutoff,
+* y is exactly zero on the whole components at every prime ≤W+2,
+  and the registered unary label two is genuinely lit,
+* at every positive M and each specified phase in S, each native
+  port lit on the ordinary input remains lit after the common y launch.
+  In particular every specified coherent joint survivor keeps its
+  full joint light on every conductor above four in divisibility order,
+* at a prime p>W+2 the initial register on the actual p-square
+  sounds.
+
+**Construction.** Append the names zero and n to the finite list.
+The ordinary one-port progression from §4.61 can place n at the backward
+unit on all old components through one requested depth and make n+2
+physically dark. Set the coherent origin exactly to zero on all components
+away from the prime contacts of n+2. At each such contact the prime
+can be made larger than twice the enlarged list size. Choose one
+digit displacement so that neither translated row of any probe pays
+that prime. Freeze this displacement through every power and assemble
+the origin once. At all charged components both moved rows are units.
+Elsewhere every reading is copied from the old source. Label two
+survives on this same registration. An ordinary representative of
+the candidate would have to be n by the full binary history and is
+excluded by the true upper word.
+
+This concerns a finite list **chosen before n**, each with all of
+its refinements. Arbitrary old silent square readings can be retained
+up to the requested old cutoff. Requiring every newly charged cold
+reading in §4.72 excludes the false launch by an actual measurement.
+
+[Coherent launch](../lean/Core/LaunchCollection.lean),
+[positive ports](../lean/Core/PositiveLaunch.lean),
+[uniform control](../lean/Core/FiniteLights.lean).
+
+### 4.74. Replay the full root through the finite-launch obstruction
+
+**Measured acceptance. Forward existence OPEN.** The cutoff for this
+second snapshot is §4.73. The isolated root has 142 direct imports,
+144 transitive project inputs and one aggregate unit. It includes all
+70 angular sources from this run. Of these, 18 were added since §4.68.
+The inherited 74 have the original pinned source identities. The
+initial project object directory was empty. Rebuilding each local
+unit before admitting it to any child and replaying the aggregate
+under the same pinned local toolchain both passed.
+
+The named dependency sheet through this root asks 2072 distinct
+questions, with 597 from this run. Of the 2072, 81 use no axioms and
+the other 1991 use subsets of the ordinary foundational basis.
+The measurement covers the named list and the replay covers the
+whole import root. The compiler and external dependencies were reused.
+Six other standalone project files are outside this root.
+
+**Independent finite controls.** The §4.68 cyclotomic replay preserves
+the previous tape identity. Further angular readings through clock 196
+compare the finite conductors of §§4.69 and 4.70 to their actual words.
+They check the projected unit probes, actual ordinary prime labels with
+dark translated values, registered and unregistered fixed responses,
+and transporting contacts under one old launch. At the same shared
+turn one, the ordinary name 11 and the specified splice still agree
+on five. On 25 the ordinary input has both ports lit and the splice
+loses the lower. At 47 the ordinary upper 49 is physically dark.
+Changing only the seven component of the origin to four admits a false
+row there while the positive controls at the backward name, 11 and
+the prescribed coherent phase stay bright. The source at time zero
+itself trips the 49-clock.
+
+The second sweep measured 1935 offsets on 38 registers, 736 ordinary
+lower-prime turns with dark physical upper and 434 disappearance
+checks on conductors that also contain four. At common time 19, the
+upper 21 still presents the residue three on nine. It is admitted on
+36 and lost on 108. A proper multiple can copy p on its first square.
+The independent launch alarm also belongs to its own square. The
+alarm that fires on 49 can be masked by two at the zero turn on 196.
+Both controls are retained in the measured script.
+
+**Scope.** These controls check finite implementations and quantifiers.
+The precise unpaid request remains the
+one registered launch of §4.72, with the registration fixed across
+every needed subdivision.
+
+[Registration test](../lean/Core/ContactEcho.lean),
+[phase control](../lean/Core/ContactControl.lean),
+[positive launch obstruction](../lean/Core/FiniteLights.lean).
+
+### 4.75. The second turn that pays its own registration
+
+**Two positive joint measurements. Supply OPEN.** Put the same
+compatible proposed launch x back by the same n on the entire dual,
+and denote this registered origin by y. Keep the beacon e of §4.72.
+Use the original head launched at y. Read its joint product at t=e,
+then again at the forced common time
+\[
+ t'=t+(t+1)y .
+\]
+These are address operations reduced by the physical register.
+Every projection retains the same launch, both offsets, and the carry.
+Each measurement uses one common rotation on every factor, with the
+head's +2 inside. The second timing uses feedback from y. It is an
+additional observation law, not a free test phase.
+
+The second actual upper row equals
+\[
+ y+t'+2=(t+2)(1+y).
+\]
+At \(p^2\) for an odd p this is p times \(1+y\). It cannot avoid p,
+so the upper self must be exactly p there, forcing p to divide y.
+At any higher visible precision the **first** upper p+y must now
+retain p as well. That forces y to vanish on the entire component.
+Parity comes from the native pair. Conversely visible zero restores
+both whole rows. At each positive conductor the two measurements
+therefore have exactly the power of §4.72 including the origin alarms.
+After projection through four, both can be read on the uncorrected
+complex head. The old negative calibration is eliminated by the
+prescribed second common motion.
+
+**The splice.** Register the 11 splice at 11. On 25 the origin is
+13 and e is three. The first printed row reads 16 and 18. The
+second reads 68 and 70. Both original contacts pass, but 70 pays
+five without carrying the self five on 25. The second response dies
+on every refinement of 25. The backward unit fails at each possible
+name. The deep binary alias remains until the historical unary two
+is also charged.
+
+The fixed bright-list obstruction is respected. Its launches were
+chosen before y. This second one is fixed *by* y and the first time,
+then frozen through the entire cofinal test.
+
+For a surviving branch per cutoff, one ordinary n beyond that cutoff
+passing the two readings through cofinal subdivision gives the true joint
+name at n. If the tested branch itself must be the physical one, keep the
+registered unary self two as well. Producing such an n remains open.
+
+[Returns and carry](../lean/Core/ForcedReturn.lean),
+[head, limits and controls](../lean/Core/RegisterPair.lean).
+
+### 4.76. Subtracting at a whole address and reading its cylinders
+
+**Local Lean check. Ordinary supply OPEN.** Take \(X=\widehat{\mathbb Z}\)
+as the character group of the discrete rational angles \(\mathbb Q/\mathbb Z\).
+The same phases restricted from continuous characters of the topological
+circle give the integer windings. An individual branch need not be one
+of those restrictions. Use the actual unary input P, including the
+historical self. On the **whole** group put
+\[
+ J(x)=P(x)P(x+2),\qquad R(x)=-x-2,\qquad D(x)=J(x)-J(Rx).
+\]
+Here the unshifted word tests at each p whether the component is a unit
+or the *exact* self p. The upper port uses the same word at its two-turn.
+At common turn t the reverse word is read at \(R(x)-t\), followed by
+its own two-turn. The carries are quotients of these same rows.
+In particular if \(c_M(x,t)=\lfloor(x_M+t)/M\rfloor\), then
+\(c_M(x,t+2)=c_M(x,t)+c_M(x+t,2)\). For \(M\mid N\), the next
+digit \(\lfloor(x+t)_N/M\rfloor\) plus \((N/M)c_N(x,t)\) equals
+\(\lfloor x_N/M\rfloor+c_M(x,t)\).
+
+**Exact sign.** Each contact on a live branch must be the whole self p.
+Both ports are odd, since the two even components would have to be
+the same self two. Reflection takes p to \(-p\), which already fails
+on its square for odd p. A free component, with both entries units,
+passes both ways. Thus \(D=1\) precisely on the surviving joint
+addresses with at least one contact, and \(D=-1\) on their reflections.
+The two zeros are joint failure in both orientations and mutual survival
+with no contact. The backward unit is fixed by R and advances to +1
+by two. It exhibits the latter cancellation. The ordinary zero is
+an example of joint failure. The raw unary rule admits 1, so use
+\(n\ge2\) for the pointwise arithmetic criterion.
+
+**Projection has three distinct meanings.** At one row r modulo M
+let g be the native joint gate of §4.54, with the binary look-ahead.
+For the set of possible full values over that row there is an exact table
+\[
+ \{D(x):x_M=r\}=\{0\}\cup\{1:g_M(r)\}\cup\{-1:g_M(-r-2)\}.
+\]
+For a surviving projection, put one upper self at a fresh odd prime
+beyond M and preserve all old digits. For the opposite use reflection.
+A zero with both arms dead always extends by placing zero on a new
+prime component. A simultaneous live-live zero exists exactly when
+every prime factor of M misses both marks. Use those unit components
+and the backward unit elsewhere. At \(M=3,r=1\) both projected gates
+light, yet no single lift survives both ways. The first digit knows
+that three divides the upper name. It has yet to choose between the
+two self values at nine. The subtracted projected bit gives zero in
+this row and so does the register at the backward unit.
+
+On one fixed address the finite signed readings eventually equal its D.
+A failed port has a finite witness and keeps failing on refinements.
+A live one projects to every gate. The full set of clocks on the same
+lift therefore retains its sign. No arbitrary choice of a descendant
+can stand for that lift.
+
+**Controls and transfer.** The physical 11 reads +1. So do the
+five splice of §4.2, which fails feedback on 25, and the binary
+control of §4.70. The latter even copies both unsigned products and
+the completed sign at every subsequent common turn. Its registered
+unary self two is missing. The false launch at 47 of §4.74 reads +1
+with binary registration, keeps the listed positive probes and loses
+the second contact on 49. Beyond every cutoff there are fixed false
+addresses with true prime lower names, composite ordinary uppers and
+the entire later completed unary word of §4.59. The lower self pays
+for the positive sign.
+
+Even over a prescribed finite family of primes to all depths one
+can keep a genuine paid p and the full tape there, yet lose all
+forward readings. Include p in the family before making the independent
+escape splice of §4.53. Thus no test preserved under this kind of copying
+can certify forward response at a specific launch. At the physical
+origin a common ordinary name n past the cut, kept on arbitrarily
+fine subdivisions with possible positive sign, would suffice.
+Cofinality forces the pair at n itself. Allowing n to vary within that
+request loses the inference.
+
+[Whole subtraction and lifts](../lean/Core/FullDifference.lean),
+[projection](../lean/Core/SignedCylinder.lean),
+[controls](../lean/Core/TurnControls.lean),
+[carry and escape](../lean/Core/ChargedShadow.lean).
+
+### 4.77. The two signs of a single feedback reading
+
+**Exact local Lean law. Physical supply OPEN.** Start with §4.76
+and the same register as §4.75. Keep one launch x and one name n.
+Rewind once to \(y=x-n\), using the same origin on all components.
+For this subtraction take only one common time \(s=e+(e+1)y\).
+It is a full address, and each clock reads its own representative
+of that single time. A finite physical time must have the same residue
+on that clock. Define
+\[
+ A(y)=y+s,\qquad E_x(n)=D(A(x-n)).
+\]
+The upper component is \(A(y)+2=(e+2)(1+y)\). Transport of the
+rotating register and of the proposed name by the same t preserves
+the response exactly. A common shift of x alone moves its registration.
+There is no motion law here selecting x or n.
+
+**Exact finite cost.** For a whole odd p-component the anchor e has
+upper address p. At depth j the lower stays a unit and the upper
+is divisible by p. Paying its own label means
+\(p(1+y)\equiv p\pmod{p^j}\), precisely \(y=0\bmod p^{j-1}\).
+The reflected lower is its negative. Its self condition reads
+\(y=-2\bmod p^{j-1}\). The other reflected port is a unit.
+Parity is common to both. For any positive M define the ordinary
+name bit \(b_M(x,n)\) by equality at parity when visible and by
+\(x_p\equiv n\bmod p^{j-1}\) for every odd prime power \(p^j\mid M\).
+With the native binary convention the signed measurement at the
+feedback row for \(n+2\) is
+\[
+             b_M(x,n+2)-b_M(x,n).
+\]
+Both requests can pass at shallow depth. A witnessed sign can go dark.
+Each named bit descends exactly. The needed precision costs only one
+more odd digit than the bit being read. For the 5 splice at 11, the
+orientation at the registered 11 can even be negative on 25 and zero
+on 225. At 47 the false launch passes the first contact and gives
+neither signed registration on completion.
+
+**One completed sign.** Three is charged at the feedback row in
+either orientation, excluding live-live cancellation. The same bit
+on the whole group has value one for equality on the complete odd
+components and parity. There is at most one natural label, since all
+powers of three determine it. Therefore \(E_x(n)=1\) exactly for a
+jointly registered name n and \(E_x(n+2)=-1\) exactly for that same
+test. The first of the two joint readings of §4.75 is redundant for
+this particular cofinal test. It still earns its digit at finite M.
+The common joint word cannot see the missing higher binary digits.
+The alias of §4.70 even preserves the entire signed registration word.
+Read the old raw unary two to require the specific physical address.
+For arithmetic supply, a jointly registered name already passes on
+its actual ordinary row by joint transmission.
+
+**Conservation check.** On a block at label separation two the sum
+of the signed echoes is the last name bit minus the first. The result
+holds on every finite clock and directly on the full group. It pays
+nothing for a silent block. Once one ordinary label has been found,
+the two opposite impulses of that registration exactly compensate.
+The total cannot force a next name.
+
+For \(B>0\), one signed registration of either orientation at a prime
+name beyond \(B+2\) on a compatible pair would suffice. If the sign
+is negative, step back by two. If it is positive, keep the name.
+Conversely an actual pair can pay the upper self in that very way.
+The equivalence leaves the occurrence open.
+
+[Digits](../lean/Core/EchoDigits.lean),
+[registration](../lean/Core/SignedEcho.lean),
+[balance](../lean/Core/EchoBalance.lean),
+[aliases](../lean/Core/EchoControls.lean).
+
+### 4.78. Read the sign where the shared contact is due
+
+**Local Lean check. Late physical supply OPEN.** The distinction in
+§4.76 between projecting the completed light and observing its paid
+orientation gives a second use of the anchor e. There is one launch and
+one phase e, followed by its actual common two-turn. No launch-dependent
+feedback time is needed here. One must retain *where* the full positive
+lift has lost every competing negative lift. This is stronger than
+keeping only the sign on the whole output at finitely many phases.
+
+Let \(Q=p^j\), p odd and \(j\ge2\). On that single component a paid
+positive orientation at a row a occurs exactly at the lower self p
+or the upper self p. Indeed an uncharged pass would cancel and an
+exposed p must pay its own name through j. A row with the other
+orientation meets the signed mark at the negatives of those contacts.
+The positive difference of §4.76 on this clock reads +1 at both
+\(a,a+2\) if and only if
+\[
+                        a+2\equiv p\pmod Q.
+\]
+Two outside contacts would imply p divides four. The shared middle
+self makes both outside labels units. This uses one word at a, a+2,
+a+4 and the forced reflected rows. Since \(e+2=p\) here, at a registered
+origin y the pair of bright signs is exactly
+\(y_Q=0\). This holds for every depth at which a self has been resolved.
+Even a single missed digit remains missed farther down that tower.
+The same assertion at an ordinary time means that time really projects
+to e on this clock, with the same quotient carried to the second row.
+
+On a pure binary conductor the joint difference vanishes. For an
+already positive full launch x with proposed n, however, all odd
+self checks on \(y=x-n\) also pay the low binary digit. Some odd charge
+on x permanently records its self p. Full odd agreement makes the
+ordinary label n or n+2 divisible there; the exact self at all
+powers makes it equal to p as an integer. Thus n is odd. The proposed
+pair can be transferred to its ordinary launch. To certify that x
+itself was physically that launch, retain the historical raw contact
+at two as well.
+
+**Controls.** An origin with constant offset two pays the first
+orientation on every odd tower and misses the second. At 47 the false
+origin at seven gives lower names 9 and 11 on the square and both signs
+are zero. On 441 the same rows pass with both signs positive, due
+to three. A silent sign at one isolated component need not remain zero
+after including unrelated primes. The 5 splice loses the test on 25.
+The binary substitution keeps every isolated odd payment and loses
+the historic unary registration. Without parity or a charge one can
+even change only the binary component of the zero origin to the
+backward unit and pass the raw upper check as a binary unit.
+
+**Fixed observations.** Prescribe a finite list of whole phases and any
+previously observed prime range. There are arbitrarily late names with
+genuine ordinary prime lower and composite ordinary upper. A single
+false launch passes both complete orientations separately with their
+exact prior values at every listed phase, including dark and negative
+requests. All digits are intact on the old components, the raw self at
+two passes and the false name itself reads +1. Keep one local failure
+witness per dark orientation. At newly changed components use the
+finite exclusion of §4.73 so that the shifted lower and upper there
+are units. Negation and exchange preserve that fact. The entire
+completed signed bank and all the fixed bright tests still pass.
+At a new charged component of the composite upper the isolated pair
+fails already at its square and on every further power. In particular
+the all-prime condition cannot be discarded, even though only two
+fixed phases are now being used.
+
+[Port identity](../lean/Core/ContactSigns.lean),
+[registration](../lean/Core/RotorChecks.lean),
+[hidden launch](../lean/Core/HiddenContact.lean),
+[signed bank](../lean/Core/SignedPresets.lean),
+[charge and transfer](../lean/Core/PaidParity.lean).
+
+### 4.79. Two ordinary selves can disagree about the physical launch
+
+**Exact scoped obstruction, checked locally in Lean. Late common names
+OPEN.** Ask that a charged row pay *exactly one ordinary self on each
+port*, both beyond any given request and through all powers, with the
+lower prime name earlier than the upper. Even this is compatible with
+escape. In particular the failure in §4.78 need not depend on slipping
+off a genuine upper contact into the unit case.
+
+Fix the completed probe set S in advance, the cutoff and an arbitrary
+old-component range. Expand the old range to include one failure
+witness for every dark arm in both orientations. Prepare more than
+twice as many distinct permitted lower labels as there are probes.
+Suitable ordinary prime lower labels with composite translates exist
+by the fixed-component control in §4.73. Choose a fresh odd prime q after every name and
+its translate. Each probe on q excludes at most two lower names from
+the prepared list. Retain one permitted n. This fixes one physical
+request and one origin. No new label is chosen on subdivision.
+
+Keep n on its entire n-component. At each ordinary unpaid upper prime
+component use the unit-avoidance launch of §4.73 on the original port,
+with the preset list protected. At the new q use the whole input q−2
+there, i.e. a registration displacement q−(n+2). Everywhere else the
+launch reads n. Both contacts of every edited preset at q are units
+by the two exclusions. Unary two and every paid local digit over the
+old prime family remain. Both orientations of every completed
+preselected product, including failed ones, are unchanged. The new
+launch reads +1. The lower alone pays at n and the upper alone pays
+at q. They are payments of actual prime labels, stable at all depths.
+Each upper is the same launch advanced by two. All old common turns
+have identical projected tapes, with arbitrary depth.
+
+The lower label would force the ordinary name to be n. The registered
+upper at q is q, yet n+2 is composite. This address is dark on the
+physical forward line after every cut. In fact every proposed ordinary
+registration misses a contact in §4.78. A concrete address is 7919 on
+the whole dual except on 89 and 7927, where it is 7925. The common edit
+is six through every digit on both changed components. Upper 7921 on
+the real source equals 89 squared. The edited upper at 7927 equals
+its full self, and both registers at 89 now see units. No ordinary
+upper at the proposed name is supplied.
+
+**The one registered obligation.** Let x be a surviving branch with
+an actual lower contact p and an upper contact q, with \(2<p<q\).
+Register once at the lower self name p. At q the branch already has
+\(x_q+2=0\bmod q\). On the single isolated square \(q^2\) read
+the feedback row of §4.75; require its forward native *product*.
+Its precise condition from §4.77 is \(q\mid p+2\). Indeed paying the
+mark at the square costs the first registered digit; all other entries
+of this isolated reading are units. Thus this one contact is equivalent
+to \(p+2=q\) under these fixed labels. The late ordinary physical supply
+would follow from a common actual rotor producing just one such marked
+payment per cutoff. This is an exact reduction of the cost. Obtaining
+the payment remains an arithmetic demand. Both genuine labels and the
+entire fixed signed record above explicitly fail this test.
+
+[Launch and label reservation](../lean/Core/ReservedSeat.lean),
+[splice law](../lean/Core/DoubleAlias.lean),
+[late contact](../lean/Core/LateNames.lean),
+[complete bank](../lean/Core/OrderedCopies.lean),
+[transfer](../lean/Core/SelfRelay.lean),
+[two-component control](../lean/Core/SixEdit.lean).
+
+### 4.80. The paid names can escape on a single orbit
+
+**One fixed profinite address, local Lean derivation. Ordinary supply
+OPEN.** In §4.79 the origin could vary with the cutoff. It can be fixed
+once. For any finite preset bank S of whole addresses and any old prime
+cutoff W there exists one y with the following properties.
+
+* All powers over the old primes stay at zero in y. For each z in S,
+  the completed J, its reversed reading and their difference at y+z are
+  exactly those at z. The bank may include completed dark tests.
+* For **every** B there is a prime n>B with composite n+2 and a prime
+  q>n+2. One turn to x=y+n gives D(x)=1 and D(Rx)=−1. Its n-component
+  is exactly n and its upper q-component is exactly q. All other prime
+  components are units on both ports. Both names and both receipts are
+  fixed before any refinement. Moreover \(x=-1\bmod m\) for **every**
+  \(1\le m\le B\). The signs can therefore recur arbitrarily close
+  to the shared live cancellation at the backward unit. Each requested
+  row already has a coherent bright lift before it is inspected.
+* Every forward winding test on **every** y+t is zero, including the
+  intervening times. At every displayed request even the lower label's
+  second feedback fails on the isolated upper square. No alternative
+  ordinary label pays the contact law there and at the lower together.
+
+Here is the construction. At a stage with bound w keep the full powers
+of every old component. Maintain both units at y−1 and y+1 on every
+prime. At the next lower prime request use the single residue
+\(n=-1-y\bmod (w+2)!\). Its lower and upper ordinary residues are
+units on those primes. A late lower prime with composite translate
+exists by the previously proved unary launch lemma. Its ordinary upper
+divisors are fresh. As in §4.79 choose among several such labels after
+reserving a fresh upper contact. Keep the changed components unmarked
+at the bank, the backward unit and every previous launch. At the new
+launch itself install exactly the two self charges. Above the enlarged
+bound q the current edit is zero. The recorded charge at q belongs
+to this new launch and stays there permanently. Requiring a unit at q
+also on that same launch would invalidate the induction.
+
+Install each whole component at its permanent stage. Every fixed
+conductor now has the prescribed row and carry by compatibility.
+Each old launch keeps its two entire paid components, and every
+later edit leaves its two units at all other new positions. To copy a
+completed dark test retain one witness power of a failure on each dark
+orientation in the initial cutoff. The same bank works for all time.
+
+If y+t were any ordinary m, the unchanged n-component of y through
+all powers would force t=m. The changed q-component then rules out
+that name. Thus the escape precedes the choice of cutoff. This rules
+out transferring cofinal signs even with convergence to the backward
+unit and genuine self labels on both sides. A calibration at the
+selected upper square of §4.79 still distinguishes the common launch.
+The actual ordinary source supplying it remains open.
+
+[Old unit row](../lean/Core/HeldRow.lean),
+[stable extension](../lean/Core/OrbitEdit.lean),
+[launch record](../lean/Core/OrbitLedger.lean),
+[whole input](../lean/Core/SingleOrbit.lean),
+[all forward names](../lean/Core/OrbitFailure.lean),
+[permanent signed appearances](../lean/Core/PersistentSign.lean).
+
+### 4.81. Repeat a common displacement on the full subtraction
+
+**Exact law on the completed dual, locally checked in Lean. Supply
+OPEN.** Put \(C_k(x,y)=x+k y\). The whole displacement is fixed before
+selecting a component. At a row of M the unreduced tape reads
+\(x_M+k y_M\). Reduction projects this sum and the second port adds
+two on that same carry. For a single positive packet the law is
+
+\[
+ \forall k\ge0,\ D(C_k)=1\quad\Longleftrightarrow\quad
+ D(x)=1,\quad y_p=0\bmod p\ \text{for every prime }p,\quad
+ y_p=0\ \text{in every whole marked component of }x.
+\]
+
+At a paid p the turn \(k=p\) keeps the charged residue on the same
+port. To survive, all powers must retain the very same p, forcing
+\(p y=0\) there. Cancelling p costs one extra digit. At an unmarked
+p a nonzero first digit sweeps the lower contact onto the mark during
+the first p repetitions. Repetition p steps later would force the
+whole payment. Conversely the rules retain every charge and leave
+all other contacts as units. Subtraction continues to read +1.
+
+For the whole function the common periods are exactly parity zero and
+every odd component identically zero. It suffices to preserve the
+positive sign at the one fixed beacon under prime counts of the same
+displacement. That beacon has every odd upper contact. Necessity
+uses the previous price on those components and a single odd count
+for parity. Sufficiency preserves both orientations, hence every D.
+
+For an input x with label n at least two use \(y=x-n\) once. The
+positive signs already for \(0\le k<2(n+2)\) suffice to prove the
+two ordinary names prime. In fact only the repeated readings through
+the two required contacts at a divisor of each name enter this proof.
+A divisor forces an ordinary contact using zero first digit, and the
+all-depth payment fixes that ordinary name. This is a finite sufficient
+test for a declared name. A single launch leaves higher digits on
+uncharged rays untested. The common source at two still carries its
+separate historical information.
+
+[Signed translations](../lean/Core/SignedPeriod.lean),
+[one charged return](../lean/Core/ContactRepeat.lean),
+[all repeated turns](../lean/Core/AffineRow.lean),
+[period and name laws](../lean/Core/WholeReturn.lean).
+
+### 4.82. Two ordinary directions can counterfeit every sign symmetry
+
+**Whole-orbit obstruction and exact transfer, locally checked in Lean.
+Arithmetic OPEN.** Define \(D_y(z)=D(y+z)\). The positive and negative
+times here start at the very same y. Their common two-step product
+comes from its own second port. Compare the equation
+\(D_y(Rz)=-D_y(z)\) on the full dual. By cancellation followed by
+reflection it is precisely the assertion that 2y is a period in
+§4.81. Hence every odd component of y vanishes through every power.
+Doubling has already lost the binary parity. One live ordinary
+registration and the historical self at two recover actual zero.
+At a positive cutoff, existence of such whole reflection with a
+positive label beyond the cutoff is equivalent to an ordinary
+late pair even without the unary historical reading.
+
+It is tempting to certify this law from the complete ordinary tape.
+Here is the obstruction. Given an arbitrary old time W keep all
+powers at every prime through W+2. One y copies the true ordinary
+signed word up to W. At *every* t≥0,
+\[
+ D(y+t)=-D(y-t-2).
+\]
+These are two ordinary turns on the same orbit. The second sample is
+taken at y−t−2 itself. Reflecting the first observation would have
+given −y−t−2 and would have proved nothing about this other sample.
+
+On this one orbit there are arbitrarily late positive requests, each
+with a genuine lower n and a later true upper self q as in §4.80 and
+a paid negative reading at ordinary turn −n−2. Every sufficiently
+late positive turn has ordinary prime lower and **composite** ordinary
+translate. Every forward reading of every forward translate fails.
+At each booked time, repeat the origin displacement q times from
+the bright launch. The lower remains paid, forbidding a negative
+sign. The upper residue remains marked and its self is lost, so the
+completed difference is zero. There is a failure of whole reflection
+although the two ordinary half-lines agree forever.
+
+**Construction.** Keep an initial book of protected times. At every
+stage reserve a new lower prime as in §4.80 but use the ordinary
+backward unit residue for n itself on old clocks. Both y−1 and y+1
+are units there. Protect both signs of the new name and both arms
+of every old observation. The forward edit books q. At the opposite
+turn the n self is exact on reversal and the other places are units.
+The new paid name lies more than five past the previous book.
+
+At the stage for any unreserved t beyond the prefix one of t,t+2
+is free of all previously reserved unary names. Otherwise two earlier
+starts exactly four apart would straddle this t. Choose that free
+label s. At two entirely fresh primes set the origin to −s and s
+respectively. A zero on the self square kills each direction,
+including the reverse, at t. Their size protects every earlier receipt,
+the old history and the unit anchor. Freeze those components before
+continuing. The limit installs one whole component at a time.
+This establishes a statement about every ordinary time, including all
+unselected times. No gap in ordinary launch symmetry can be found by
+watching longer.
+
+In the exact finite check n=359, the ordinary upper is \(19^2\) and
+the true upper self is 367. All signs agree under ordinary reflection
+through turn 407. At \(z=359+17y\) the two readings violate whole
+reflection. A power-digit probe also distinguishes the mixed
+11 and fixed 47 after two and three displacement steps respectively.
+The deep binary replacement survives the repeated signs and loses
+the raw historical label two.
+
+[Shared reverse](../lean/Core/CounterTurn.lean),
+[paired booking](../lean/Core/JointBooking.lean),
+[dark rows](../lean/Core/SilentSlot.lean),
+[fresh edits](../lean/Core/FreshSilence.lean),
+[persistent history](../lean/Core/TurnBook.lean),
+[coherent assembly](../lean/Core/OneCenter.lean),
+[the second actual sign](../lean/Core/RepeatTape.lean),
+[old tape](../lean/Core/TapePrefix.lean),
+[ordinary symmetry](../lean/Core/ReflectionTape.lean),
+[whole registration](../lean/Core/WholeMirror.lean),
+[the exposed loss](../lean/Core/UpperReturn.lean).
+
+### 4.83. The upper sets its own common return
+
+**Completed lower and upper, local Lean implication and equivalence.
+Late supply OPEN.** At one completed x and a fixed proposal n form
+\(y=x-n\) on the whole dual. Use the single common return
+\[
+ F_n(x)=x+(x+2)y.
+\]
+Read it from y at common time \(x+(x+1)y\). The factor in parentheses
+is supplied by the input's own two-step. At every clock the same
+product, with its integer carry, projects from this whole row.
+
+Assume n is an ordinary prime and D(x)=1. Also require the actual
+reverse lower P(Rx)=0. This last raw port, already in the subtraction,
+is equivalent under forward survival to the presence of some marked
+upper. An upper with all units can stay quiet in the subtraction
+despite missing this receipt. Suppose now that D at the return is +1.
+On **any** occupied upper q the upper is q through every power before
+the return. Thus the common multiplier there is exactly q. The first
+row keeps that upper marked. Every digit of its self must still be q.
+Consequently \(q y_q=0\) in the whole q-component. Registration then
+gives the ordinary equality \(n+2=q\), including when the claimed q
+was smaller than the proposal. This second full reading examines
+all paid uppers at once. It does not need a known q as part of the
+test. The converse for an actual ordinary twin launch uses zero
+historical displacement. Therefore the requested cofinal arithmetic
+existence is equivalent to cofinal launches of this type.
+
+**Controls.** At ordinary 11 the true upper is 13 and the return
+passes. The 5 edit still has its genuine upper 13 and passes the new
+arithmetic reading at 11. Its history is false, as the original
+registration square at 5 establishes. The fixed false 47 also
+returns bright on the difference alone. Its reflected first port
+returns one. The native absence condition is essential. The binary
+copy at 11 passes the upper and every repeated sign but fails the
+unary self two. Thus a registration used to certify ordinary
+arithmetic still needs the historical raw check if this same
+address must be an ordinary winding.
+
+[Common product time](../lean/Core/WholeReprise.lean),
+[one native cost](../lean/Core/OneExtraLight.lean),
+[missed calibration](../lean/Core/OneShotControls.lean),
+[old aliases](../lean/Core/NativeAbsence.lean).
+
+### 4.84. A false launch with an arbitrary finite run of paid returns
+
+**Exact completed controls. Local Lean proof. Transfer OPEN.**
+Set the number of repeat counts H≥1 before requesting a prime label.
+Also prescribe a finite bank of whole dual probes, a cutoff and an old
+component window. There is one displacement y, a genuine lower prime n
+past the request with composite ordinary translate and a strictly
+increasing sequence of genuine prime upper names \(q_i>n+2\). For each
+\(1\le i\le H\), the same immutable address \(n+i y\) has completed
+sign +1, reversed sign −1, exact ordinary lower self n and upper
+self \(q_i\) through every power. All other arms at every other
+place are units. Every forward winding test on the original shifted
+orbit is dark. All old powers, the historical self two and both old
+orientations on the complete preset bank are preserved. The first
+candidate even has the required dark unary reflection from §4.83.
+Yet its own internal return has **zero** full subtraction. Repeating
+the displacement exactly \(q_1\) times from the candidate is also dark.
+
+Use a large common ordinary residue −1 first for several allowed
+prime lower names with composite translates. Prepare independent
+*labels* \(q_i\) above every candidate, all 1 modulo the same old
+factorial. One label is eventually retained for each tested coefficient
+on the same input. At its component choose
+\(d_i=(q_i-n-2)/i\), an actual nonnegative integer. The finite bank
+forbids at most two lower names per probe per assigned component.
+Reserve more eligible lower choices in advance. Fix n once after
+all exclusions. On a different tested turn j, a contact there would
+force one of \(in=j(n+2)\) or \(i(n+2)=j(n+2)\) by smallness of these
+ordinary representatives. The first is impossible by the prime n.
+The second forces j=i. At the ordinary divisors of n+2 choose a
+small positive displacement above two missing every prior probe.
+On that component each tested nonzero multiple moves both arms to
+units. On remaining components y is zero. The n powers are unedited.
+
+This closes the inference from every *preset* finite repetition test.
+It does not conflict with a label-dependent request such as §4.81,
+or with the one endogenous return of §4.83. The delayed construction
+depends on H. No single false proposal is asserted to pass every H.
+
+[Available prime seats](../lean/Core/CommonTickets.lean),
+[small unit changes](../lean/Core/SmallOffsets.lean),
+[one scalar row](../lean/Core/ResonanceRows.lean),
+[probe response](../lean/Core/TicketCost.lean),
+[permanent self marks](../lean/Core/SeatedWord.lean),
+[all multiplicities](../lean/Core/NameChorus.lean),
+[forced zero](../lean/Core/FinalRegistration.lean).
+
+### 4.85. A silent input and two unsigned receipts can calibrate the source
+
+**Local Lean transfer, signed supply OPEN.** Let the full source
+be y and put \(C_k(x,y)=x+k y\) for ordinary k≥0. Always move
+the same address on the two arms. The blank historical row at −1
+has both products one. Asking that both remain one at every repetition
+of y is exactly asking for \(y_p=0\bmod p\) for every prime. A cancelled
+zero alone includes the two failed arms. It loses this information.
+
+There is a test using the difference alone. For every H allow one
+arbitrary *entire* starting address z, varying between requests, and
+require only \(D(z+k y)\ne0\) for \(0\le k<H\). Even the orientation
+may change. This is equivalent to the same first-digit condition with
+one extra requirement, that some odd component of y vanish through
+every power. A nonzero digit at p forces a zero in the first 3p
+readings of every pilot. Indeed the lower meets the marked row within
+the first p turns there. All three visits at spacing p would pay
+either p or −p. Two must agree, but their first repeated charge
+already contradicts the displaced digit. At two the mark kills the
+pair immediately. Conversely once all first digits are quiet, two
+equal signs among three hits force an entire odd paid component to
+have zero displacement. A pilot with exactly that one self and the
+ordinary backward unit everywhere else then stays positive forever.
+
+**Terminal transfer.** At \(n\ge2\) ask for any nonzero readings,
+without prescribed sign, at *both*
+\(y+n\) and \(y-n-2\). This uses the same center before every motion.
+Reflect the second address for the proof and the two displacement
+terms become opposite. At each divisor of either ordinary name both
+readings owe a self. At every power the two costs, valued at the
+very same contact, must be p or −p. Their sum is twice the ordinary
+name. Two negative payments or one of each are impossible. Thus each
+ordinary name equals its prime. In particular no preservation of the
+ordinary sign law at other times is necessary for transfer.
+
+The cutoff statement is exact. An origin supporting arbitrarily long
+nonzero pilot runs and two occupied ordinary turns as above beyond
+a positive cutoff exists iff a late ordinary pair exists. At all
+cutoffs even a single common origin can be required. Nothing ties
+the old pilot to the new launching time except y itself. The missing
+source step is the late double occurrence on that very calibrated y.
+
+[Two simultaneous quotes](../lean/Core/BothTimestamps.lean),
+[backward row](../lean/Core/SilentReference.lean),
+[unoriented runs](../lean/Core/UnsignedProbe.lean),
+[odd self detection](../lean/Core/OnePaidPilot.lean),
+[transfer quantifiers](../lean/Core/NativeTransfer.lean).
+
+### 4.86. An entire displacement record with one exception
+
+**Whole input, signed survivor theorem. Local Lean. Arithmetic OPEN.**
+Write \(W_n(j)=D(n+j y)\) on the dual. Suppose y passes the blank
+registration in §4.85 and \(n\ge2\). Either there is at most one
+positive integer j with a nonzero sign of either orientation, or
+**every** coefficient including zero reads +1, both ordinary labels
+are prime and all components of y at their contacts vanish through
+every depth. For two nonzero events at positive indices i,j, unsigned
+input data at all other times can be discarded.
+
+At p dividing m, where m is n or n+2, the completed receipts at the
+two positions have costs p times the actual signs. Eliminate the
+one common displacement. At all depths, and hence as integers,
+\[
+ (j-i)m=p(j W_n(i)-i W_n(j)).
+\]
+Use the lower and upper components. A true contact at two is impossible
+so n is odd. If p divides n and q divides n+2, cross multiplication
+gives \(n q=p(n+2)\). Thus n divides \(2p\), whence n=p. Now q=n+2.
+Substitution forces both signs +1 at **distinct positive** i,j.
+Each occupied component has the same receipt through all powers at
+both counts. Cancelling their nonzero ordinary difference on that
+whole component removes the input displacement there. All existing
+positive names on the same row then persist under every scalar.
+
+Zero is a real exception in the two-sign statement. For n=11 take
+the components of the displacement to be −22 at 11, −26 at 13 and
+zero elsewhere. The zero index reads +1, the first reads −1. Both
+true selves are reversed. The two distinct positive echoes in the theorem exclude this reversal at the unshifted zero count.
+
+On an unnamed whole center, the positive sign alone also has this
+at-most-one-or-all law after first-digit calibration, with no counting
+assumption. An unbounded request for uninterrupted bright tests can
+be supplied at changing ordinary times on a common origin exactly
+when ordinary pairs are cofinal. The fixed source must precede *all*
+requests. Section 4.84 verifies what happens if the launch and
+source are selected after the length. No request-dependent latency
+bound appears in the common-source criterion.
+
+[Ordinary scalar law](../lean/Core/SameDisplacement.lean),
+[cutoffs](../lean/Core/MovingRequest.lean),
+[price stability](../lean/Core/RowSurvival.lean),
+[no multiplier torsion](../lean/Core/UniqueScalar.lean),
+[unoriented recurrence](../lean/Core/TapeRepeat.lean),
+[opposite charges](../lean/Core/SignedDebt.lean),
+[signed classification](../lean/Core/UniqueSign.lean).
+
+### 4.87. The scalar can itself be a surviving whole launch
+
+**Native cost and calibrated failure on one whole tape. Lean local.
+Transfer OPEN.** Put \(x=y+n\), assume D(x)=1 and calibrate y by
+the unit test of §4.85. At any complete scalar u make just one common
+motion by uy. One coherent multiplication fixes every carry and
+both orientations at every subdivision. The new sign is +1 iff
+uy vanishes at every whole paid component of x. If u itself is
+compatible, then the product vanishes there precisely when y vanishes
+there. At a unit cancel conventionally on every power. At a paid
+lower of u the entire component of u is p, costing one additional
+digit. Therefore **every** surviving scalar gives exactly the same
+positive-return answer. This applies to x itself and its own internal
+upper return. Dropping the scalar survival hypothesis admits a whole
+phase zero on the fresh paid component. Nonzero somewhere else gives
+no registration there.
+
+Even simpler, use \(y^2\) from the initial launch itself. The first
+two digits of this displacement vanish everywhere. The opposite sign
+cannot appear since it would have to replace an odd paid digit by
+its negative already on its own square. If either sign survives, y
+vanishes on every touched component by inspection through doubled
+depth. Thus the nonzero reading at this one time is equivalent to
+every positive scalar receipt. One calibrated false proposal with
+a genuine lower name is forced to zero here.
+
+**Controls preserving very different supplies.** On the calibrated
+source from §4.63 one may have every old sign for every repeated
+coefficient through a preset prefix, even a permanent pilot at 11.
+All old turns remain dark to every physical cutoff. Arbitrarily late
+genuine prime lower names with composite ordinary upper have exactly
+one completed signed reading, at index one. Their opposite ordinary
+reading and their internal square are zero. Every compatible multiplier
+misses the positive transfer. This is a single source after the old
+request and before all late turns. In the other direction §4.82 supplies
+permanent opposite readings and all old signs but some one obstruction
+prime forces a signed zero before 3p on **every** pilot. Section 4.84
+keeps arbitrarily many repetitions only under a changed origin. In
+both earlier odd controls the missing calibration is detected as a
+uniform signed pause (before 15 or 21). The deep binary replacement
+passes the entire signed repetition, both returns and whole
+reflection. Only the raw history fixes its actual registered branch.
+The missing step is the late registered reading in the actual tape.
+
+[Book and digit test](../lean/Core/SparseCalibration.lean),
+[price records](../lean/Core/EchoCostLedger.lean),
+[displacement law](../lean/Core/SelfSquareEcho.lean),
+[completed multiplier](../lean/Core/FaithfulPhase.lean),
+[arithmetic and alias](../lean/Core/SignedReturnCost.lean),
+[controls](../lean/Core/PilotControls.lean).
+
+### 4.88. The paid correction at 47 has a single surviving copy
+
+**Signed completed control, Lean verified locally.** The old fixed
+47 used a unit replacement on seven. Now record 5 there through every
+power, starting from 47 on every other prime component. The history
+y registered to the proposed name is −42 at seven and zero elsewhere.
+At this same 47 the lower 47 pays in full, the upper seven pays in
+full, and \(D=1\). The reverse first is dark. All prime first digits
+of y vanish, a nonzero signed pilot runs indefinitely and the literal
+unary history at two passes. Both native signs at the squared feedback
+are extinguished. The ordinary upper 49 remains composite.
+
+For every nonnegative j the completed subtraction at \(47+j y\)
+is +1 exactly at j=1 and zero everywhere else, including j=0.
+On a requested old list of all positive moduli through H take
+the single coefficient \(j=1+(L+1)H!\) for any desired old count L.
+This is the same turn on both ports. It agrees with the bright
+coefficient 1 on every requested row and exceeds L. Its completed
+sign is zero. A row map of any fixed collection of common further
+turns cannot repair the missing component.
+
+For the control \(j=1+7^d\) the true upper at seven changes by
+\(-6\cdot7^{d+1}\). The first incompatible upper invoice is exactly on
+\(7^{d+2}\). The attached integer checks went through d=80. This
+exhibits which carry a projected ordinary probe can fail to see.
+
+[One installed correction and the completed echo law](../lean/Core/PaidFortySeven.lean).
+
+### 4.89. A full difference return preserves the two products separately
+
+**Local Lean calculation. Ordinary supply OPEN.** Use the original
+whole-address subtraction of §4.76. Start at a bright x with \(D(x)=1\).
+Fix one displacement y with zero first digit at every prime, for
+example by the signed pilot of §4.85. For completed scalar time u write
+\(A(u)=x+u y\). This uses the same displacement on every component
+throughout the word. Its upper is \(A(u)+2\) and reflection moves
+back by exactly \(u y\).
+
+Call a prime charged when it touches either port of x. Write
+\(E=\{p:p\text{ charged and }y_p\ne0\text{ in }\mathbb Z_p\}\).
+Here the subscript means the **entire** component. Then
+\[
+ D(A(u))=1
+ \iff u_p=0\ \text{for every }p\in E
+ \iff \forall v,\quad (J, J\circ R)(A(v+u))=(J,J\circ R)(A(v)).
+\]
+Indeed one positive return needs \(u_p y_p=0\) at each charge.
+If a factor first differs from zero by depth h, reading at k+h
+forces the other to vanish through k. Where the first digit of x
+is uncharged both products pass the local unit tests at every scalar
+phase. At a charge the complete displacement of the return vanishes.
+Both products are therefore conserved on the entire scalar orbit,
+including at the cancelled and reflected readings. Reading at v=0
+gives the converse.
+
+This yields actual periods, including periods moving the address.
+If x is \(y+n\) with a prime name n above two, every compatible launch
+has y zero on that entire lower component. The reversed arm cannot
+light at any scalar time. Thus even one nonzero sign now detects
+exactly a period of the two products. Any compatible scalar pays
+precisely when *every* scalar pays. At any unpaid component a nonzero
+ordinary scalar fails. So does every compatible scalar.
+
+[Whole components](../lean/Core/ReceiptKernel.lean),
+[actual return](../lean/Core/UnexportedPulse.lean),
+[cutoff](../lean/Core/ClockKernel.lean),
+[both products](../lean/Core/ScalarSymmetry.lean),
+[full signed orbit](../lean/Core/CommonAlias.lean).
+
+### 4.90. Eight possible exceptional turns for one changed component
+
+**Local Lean implication.** Two addresses agree away from p and
+agree on the first digit at p. Observe both under common ordinary
+turn n. The two forward joint words can differ on at most four n.
+The two reversed words can differ on at most four n. This includes
+every dark time and uses the full charged words, without a conductor
+or a stopping depth.
+
+For a difference on an arm, one launch on that arm must be compatible
+and the component p must touch a port. Otherwise both launches have
+two local units and every other component agrees. For each launch
+and each port such a payment fixes every p-power reading to the self p.
+Two corresponding turns must agree through every power of p.
+Ordinary turns separate there, also after the involution, so each
+choice of launch, orientation and port allows only one exceptional
+label. This counts opportunities, with no assumption that all eight
+can occur.
+
+Take u equal to 1 on one whole component and zero on every other.
+For calibrated y this shift preserves the first digit. For each
+**fixed** scalar v the shifted reading of both products at
+\(y+n+v y\) and \(y+n+(v+u)y\) therefore agrees outside at most
+eight ordinary n. The exceptions may depend on v. If an old live
+name pays p with a nonzero correction there, that same component
+cannot be charged again by a live name beyond the old upper.
+Consequently u preserves both products for **every** v simultaneously
+at every such later positive name. Since y really moves there, this
+is an actual displacement throughout.
+
+[One paid time](../lean/Core/EightExceptions.lean),
+[history comparison](../lean/Core/HistoryInvariance.lean),
+[separated labels](../lean/Core/FreeReading.lean).
+
+### 4.91. An entire period group can match any prescribed old clock
+
+**Quantifier obstruction verified in Lean. Physical supply OPEN.** For
+\(H\ge0\) define \(e_H(v)\) to keep **all** powers of v at primes
+through H and put zero on the other components. First choose the
+whole operand v. Stitch the clock once and use it at every depth.
+The word at the exact time \(e_H(-1)\) from the launch \(x=y+n\)
+has lower registration n on every clock through H. This follows
+from \(y+n+(-1)y=n\) on all those components. Both arms and every
+further common turn use those same copied rows and their carries.
+
+On every calibrated source y, at all but at most \(2H\) ordinary
+labels with a positive whole launch, **every** \(e_H(v)\) is a period
+of the two products for the full scalar record at that label.
+Indeed each old prime can be touched at a compatible forward launch
+on at most two labels by §4.90. Beyond those exceptional labels no
+old component has any payment due. Outside the bank each scalar is
+zero at the entire component. This finite accounting is automatic
+even for arbitrarily many silent stages.
+
+On one source chosen after an initial tape request, the entire old
+repetition test of §4.87 passes. Fix that source once. For every
+subsequent H and cutoff B, a false prime lower n beyond B has a
+positive whole launch, no ordinary reflection, **all** these two-arm
+periods, and a whole completed positive echo registered exactly to n
+on every clock through H. The true forward reading is zero at every
+ordinary time at every depth. Every positive ordinary displacement
+coefficient from these launches is dark. Even every compatible completed
+scalar gives zero there. One other time, supported at a single fresh
+prime and hidden from the original old clocks, genuinely moves every
+address and preserves the complete two-product record at all these
+selected late launches. Its ordinary comparisons for each fixed scalar
+use §4.90. The exceptional labels may depend on that fixed scalar.
+
+**The failed implication.** A growing supply of periods, even projecting
+onto every old scalar value, need not give a positive integer period
+at even one of the proposed false launches. The prime where the bill
+is due can vary with the launch. Holding the launch while increasing
+H exposes the debt. All values here were already whole signed readings
+before a single old registration was requested.
+
+[Scalar banks](../lean/Core/AllOldPeriods.lean),
+[fixed and changing labels](../lean/Core/FixedOrChanging.lean),
+[one moving time](../lean/Core/PaidCoverage.lean).
+
+### 4.92. The one return that would pay a fixed name
+
+**Exact local equivalence. Existence OPEN.** For a specified calibrated
+y and an ordinary \(n\ge2\) with \(D(y+n)=1\), instrument one actual
+turn by \(e_H(-1)\). It stays positive exactly when every charged
+component through H is zero on y. In particular put \(H=n+2\).
+Those arms already cover every possible charge, since the first
+digits at the launch are n and n+2. Thus this one period at the
+same launch is equivalent to the ordinary pair. H bounds only
+which components this internal probe acts on. One still reads
+the two products at **full depth**.
+
+For each B the existence of a signed pilot as in §4.85 and one
+positive launch at \(n>B,\ n\ge2\), retained under each
+\(e_H(-1)\) on that same y and n, is equivalent to the requested
+ordinary supply. A return at a single compatible scalar, for instance
+the backward unit, also suffices by §4.89. Reverse necessity uses the
+ordinary zero source. There is no requirement on the time to find a
+label and no relation between pilots for distinct requests.
+
+At the paid 47, H below seven can miss the debt. At seven the upper
+has to surrender its paid component and the exposed 49 fails.
+The older §4.73 phase already fails first-digit calibration.
+The binary edit at 11 has genuine ordinary names and keeps the
+signed comparisons. The raw historical label two still fails on
+that branch. These are different losses. The first unsupplied
+step is to produce the paid return at a registered late center
+before the label changes.
+
+[Fixed-cutoff equivalence](../lean/Core/FixedOrChanging.lean),
+[exact probe and full control](../lean/Core/PaidCoverage.lean).
+
+### 4.93. The entire ordinary tape of the paid correction at 47
+
+**Local Lean check for every label. Supply OPEN.** Use §4.88 with
+exact displacement −42 on seven and zero on all other components.
+At every ordinary turn \(n\ge2\) one port at label s, equal to n or
+n+2 as prescribed by the single translation, passes exactly when
+\[
+ s=49\quad\text{or}\quad (s\text{ is prime and }s\ne7).
+\]
+At seven any marked payment fixes s by the entire component. The
+known paid label is 49. If seven misses and s pays, a prime dividing
+s on an untouched component must literally equal s. Conversely an
+ordinary prime away from seven still pays. The label 49 cannot start
+a bright pair since 51 fails. A genuine lower 7 would fail at 9
+even on the ordinary source.
+
+The reverse product stays dark in both histories. At least one of n
+and n+2 has a prime divisor away from seven. Use any prime divisor
+of n when seven misses n, and one of n+2 otherwise. On that untouched
+component a reflected payment requires the corresponding ordinary
+positive name plus the prime to vanish through every power. That
+contradicts a single sufficiently deep reading.
+
+Hence both whole products and the signed tape agree with the physical
+record except for the genuine loss at 5 and the false gain at 47.
+The paid correction retains the true positive sign at any completed
+scalar displacement from a bright label if that label differs from 47.
+At 47 the scalar must have the entire seven component zero.
+Every positive ordinary repeat fails there. The source has late
+registered positives exactly when the true tape does. Counting later
+positives on this test source therefore asks the outstanding question.
+
+[Port word](../lean/Core/ExactUpper.lean),
+[entire signed history](../lean/Core/TwoScars.lean),
+[exceptions and periods](../lean/Core/SevenLedger.lean).
+
+### 4.94. The same return may miss a fixed finite set of components
+
+**Conditional Lean implication with a quantifier control. Supply OPEN.**
+Keep y and one whole scalar u fixed. Say that u misses an active
+component when u vanishes on that component through all powers but
+y does not. Suppose each such prime is at most H. The scalar can
+be nonintegral, incompatible and blind on other components where
+the displacement is already zero. At most \(2H\) labels need be
+excepted. At every other registered positive launch on a calibrated
+y, a positive return at u forces both ordinary names. Indeed every
+unpaid contact has to be in the missed family by §4.89. Each such
+prime can touch at most two successful labels by §4.90.
+
+Thus one pilot-calibrated y and one such time u giving simultaneous
+two-product periods at positive ordinary launches beyond every request
+suffice. The arithmetic pairs give the converse with zero displacement.
+The first untouched late label may be arbitrarily delayed. The new
+hypothesis is a restriction on the whole components **missed** by
+the chosen time. Its support can be tested independently of a proposed
+launch. The missing step is still to supply paid labels for one such
+time. In particular simply fixing the same moving time forever leaves
+a gap.
+
+One false source from §4.91 has periods at cofinally many launches
+for every fixed time supported on any given old bank. Every time
+that preserves all sufficiently late bright labels on this source
+must miss active components beyond every bound. This is the opposite
+order of payment. A late compatible ordinary label for the original
+line, kept throughout refinement, remains the open input.
+
+[Finite omitted components](../lean/Core/FiniteBlindness.lean),
+[one history for all the old periods](../lean/Core/SevenLedger.lean).
 
 ## 5. Finite falsification and scope
 
