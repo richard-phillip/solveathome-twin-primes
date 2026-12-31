@@ -4138,6 +4138,23 @@ exact coverage theorem, `prime_step_lift_counts`, `naturalState_conservation`,
 and the exact period/`openCount` recurrences. A prime-pair argument
 requires a sufficient arithmetic witness bound on the advancing head.
 
+#### Upper-beat rotation and cycle carry
+
+**Question:** Q-upper-beat-rotation.
+**Grade:** Derived change of variables. The moving-window estimate is OPEN.
+**Established:** Translating the two divisibility tests and the certified
+window by the same amount preserves the decoded witness set at each
+primorial. The upper beat is one-based and the cycle includes the carry.
+**Failed step:** A freely chosen rotation of the mask alone can map the
+survivor 13 onto 25 at cutoff 5. The integer 25 fails the sieve.
+At period 30, the same beat 1 represents both 31 and 91.
+**Evidence:** [derivation and controls](upper-beat-rotation.md),
+[Lean rotation and cofinality](../lean/UpperBeat.lean),
+[finite tests](../view-primes/src/beats.rs).
+**Reuse/revisit:** Keep the absolute lift with the beat. Revisit with
+an independent bound in the physical window on unbounded stages, or
+a construction whose returned integers satisfy both size and survival.
+
 #### Fold-arithmetic-bridge — Aggregate sieve input and certified failure of two tests
 
 **Grade:** DERIVED and independently reviewed identities and bounds;
