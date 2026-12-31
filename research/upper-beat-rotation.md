@@ -169,3 +169,29 @@ absolute q, sieve cutoff and actual divisor of any failed flank.
 The arithmetic input to revisit is an independent bound for the
 unrotated window or a construction of unbounded certified returns.
 The graph's diffusion signal has no role in the certificate.
+
+## Centered subdivision and exhaustion
+
+[BriseSoleil](../lean/BriseSoleil/BriseSoleil.lean) uses the local two-bit
+[Beat](../lean/BriseSoleil/Beat.lean). [MoireRotate](../lean/BriseSoleil/MoireRotate.lean)
+combines the open bits of the two flanks at center $t$ and upper beat $q=t+1$.
+For a fixed bound $T$, the wheel scans
+one period starting at $\max(T+1,p+1)$ before folding in prime $p$.
+Each child adds a multiple of the old period. The rule chooses the least
+surviving integer across all children, rotates it to residue zero and
+decodes it with the carry. `finite_gap`, `leftmost_exists` and
+`visit_gives_twin` check independently of the two placeholders.
+
+For input width $L$ and displacement $d$, the valid scan reads $L-d$
+addresses with natural subtraction. Padding the input to $L+d$ restores
+all $L$ outputs. At $d=2$ the upper addresses of the first period of
+width $L$ run from $3$ through $L+2$. The one-based address $q$ reads
+array index $q-1$. The cyclic operator uses the shift modulo its period.
+
+The proposed branch inequalities in `supply_inequalities` await their
+formulas. The certification step `finite_lookahead` still needs a fold
+where the selected $t$ satisfies $t+1<r^2$ for the next prime $r>p$.
+In `lean/BriseSoleil/`, set `LEAN_PATH` to `.` and build the beat with
+`lean -o Beat.olean Beat.lean`. Build [MoireRotate](../lean/BriseSoleil/MoireRotate.lean)
+with `lean -o MoireRotate.olean MoireRotate.lean`. Run `lean BriseSoleil.lean`
+for the wheel checks and axiom audit. The final declaration depends on `sorryAx`.

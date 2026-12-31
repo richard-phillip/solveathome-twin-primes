@@ -4148,6 +4148,14 @@ primorial. The upper beat is one-based and the cycle includes the carry.
 **Failed step:** A freely chosen rotation of the mask alone can map the
 survivor 13 onto 25 at cutoff 5. The integer 25 fails the sieve.
 At period 30, the same beat 1 represents both 31 and 91.
+**Centered subdivision (Lean skeleton, OPEN).** Each finite period has
+a gap and a prime fold admits a leftmost surviving lift. Lean checks
+the padded scan against all children and certification in the decoded
+window. The two branch inequalities remain
+unspecified and the finite lookahead lacks a bound placing the selected
+upper flank below the next prime's square for arbitrary starting bounds.
+The [axiom audit](../lean/BriseSoleil/BriseSoleil.lean) reports `sorryAx`
+for the final declaration. [Scope and replay](upper-beat-rotation.md#centered-subdivision-and-exhaustion).
 **Evidence:** [derivation and controls](upper-beat-rotation.md),
 [Lean rotation and cofinality](../lean/UpperBeat.lean),
 [finite tests](../view-primes/src/beats.rs).
