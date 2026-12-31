@@ -1,0 +1,16 @@
+[package]
+name = "view-primes"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+gr-ir = { path = "../../gelly-rock/crates/gr-ir" }
+petgraph = "0.6.5"
+graphalgs = "0.2.0"
+eframe = { version = "0.33.3", default-features = false, features = ["default_fonts", "glow"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.dev]
+debug = 0

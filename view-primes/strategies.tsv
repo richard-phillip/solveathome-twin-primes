@@ -1,0 +1,21 @@
+# Working strategy | Record key
+Window occupancy | Q-upper-beat-rotation
+Window occupancy | Q-zonegap-reduction
+Window occupancy | Q-zonegap-Z2
+Window occupancy | Plan Z2
+Window occupancy | Q-natural-line-sweep
+Window occupancy | Route 2494
+Width and depth | Plan SHT
+Width and depth | Q-prime-power-subdivision
+Width and depth | Q-chiral-boundary-depth
+Width and depth | Q-natural-line-sweep
+Width and depth | Q-upper-beat-rotation
+Advancing cutoff | Q-natural-line-sweep
+Advancing cutoff | Q-natural-line-periodic-variance
+Advancing cutoff | Q-upper-beat-rotation
+Advancing cutoff | Q-moving-cutoff-parity
+Advancing cutoff | Q-twin-reduction
+Advancing cutoff | Plan C
+Window quantifiers | Zeta mechanics
+Window quantifiers | Q-upper-beat-rotation
+Window quantifiers | Q-prime-power-subdivision

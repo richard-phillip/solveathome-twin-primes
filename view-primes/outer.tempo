@@ -1,0 +1,233 @@
+🎼 Late windows and twin primes
+* Lean calls are read aloud. The theorem names are in outer.md.
+use lean/rh/main.
+use lean/rh/deduction.
+use lean/core/natural-line.
+use lean/core/prime-power-subdivision.
+use lean/upper-beat.
+
+* 1 / RH     Suppose a zero lies right of one half.
+function exclude-zero
+  from rho, zero
+  of psi, primitive-character
+-> contradiction
+{
+  🎶 Choose the exponent before asking for a window.
+  store real-part of rho into beta.
+  require half < beta and beta < 1.
+  store midpoint of half and beta into theta.
+  store theta - half into gap.
+  store smaller of gap / 18 and admissible-step / 2 into epsilon.
+  upper-window for psi with epsilon into estimate.
+  zero-free from estimate at theta into exclusion.
+  contradict from exclusion at psi and rho
+}
+
+* Reflect a left zero into the conjugate character.
+* Lean Main.lean exports riemannHypothesis.
+
+* 2 / RH     Give each zero a positive weight.
+
+function weighted-sum
+  from family, characters
+  at y, real
+-> real
+{
+  🎶 Weight each prime power by y over n minus one, clipped at zero.
+  deduction.gm from family at y
+}
+
+function pole-at
+  from rho, zero
+  in family, characters
+-> pole
+{
+  🎶 Conjugate multiplicities add. Their weights are positive.
+  mean-multiplicity of rho in family into mass.
+  require 0 < real-part of rho and real-part of rho < 1.
+  require mass > 0.
+  store -mass / (rho * (rho - 1)) into residue.
+  mellin-pole at rho with residue
+}
+
+function zero-free
+  from estimate, window-bound
+  at theta, real
+-> exclusion
+{
+  🎶 One constant works on a whole window beyond any cutoff.
+  require estimate.exponent <= theta and theta < 1.
+  store estimate.family into family.
+  raise-exponent from estimate to theta above 1 into late.
+  require late.power > 1.
+  deduction.zero-free-of-rpow-window
+    for family at theta with late
+}
+
+* Lean Deduction.Gm and Deduction.zeroFree_of_rpow_window
+* A pole forces a violation in every sufficiently late window.
+* One whole late window with the bound rules that pole out.
+
+* 3 / RH     Produce the window after any cutoff.
+
+function upper-window
+  for psi, primitive-character
+  with epsilon, real
+-> window-bound
+{
+  🎶 Epsilon is positive and below the arithmetic threshold.
+  character-box from psi into box.
+  cyclic-weights from box with 4 and 3 into weights.
+  primitive-powers of psi with weights into family.
+  require family.contains psi.
+  require family.least-weight > 0.
+  store half + 9 * epsilon into exponent.
+  window-rule for family at exponent by supply-window
+}
+
+function supply-window
+  for family, characters
+  with epsilon, real
+  above cutoff, real
+-> estimate
+{
+  🎶 The family and epsilon stay fixed as the cutoff moves.
+  * Every y in the shorter window must obey the same bound.
+  compatible-hosts for family above cutoff into hosts.
+  cohomology-window from hosts into span.
+  require span.stop >= span.start ^ 2.
+  theta-lifts on span into chain.
+  slope-comparison from chain into budget.
+  average-twists with budget for family into data.
+  weighted-comparison from data with epsilon into bound.
+  require bound.start >= cutoff.
+  require bound.stop >= bound.start ^ 1.5.
+  require bound.exponent <= half + 9 * epsilon.
+  bound
+}
+
+* Lean core_gm uses the sum of two, zero and seven as the factor.
+* Lean level_of_tiedWin applies the estimate with room to spare.
+* Reflect the remaining zeros. Take conductor one for zeta.
+
+* 4 / TWINS     Read the second prime of each pair.
+
+plex slot {
+  🎵 Cycles start at zero. Beats start at one.
+  cycle, integer
+  beat, natural
+}
+
+function locate
+  from q, natural
+  on m, natural
+  with d, integer
+-> slot
+{
+  🎶 Lean UpperBeat.address uses Euclidean division.
+  require m > 0.
+  upper-beat.address from m and d and q
+}
+
+function read-back
+  from a, slot
+  on m, natural
+  with d, integer
+-> natural
+{
+  🎶 Lean UpperBeat.recover subtracts the signed turn.
+  upper-beat.recover from m and d and a
+}
+
+* Turn by one minus q to put the upper prime on beat one.
+
+* The upper member is q. Its partner is q minus two.
+* Decode before checking the size of either member.
+* At period thirty the pair twenty-nine and thirty-one wraps.
+* Thirty is the middle. It closes the first cycle.
+* The lower beat is twenty-nine in cycle zero.
+* The upper beat is one in cycle one.
+* Beat one returns at sixty-one, then at seven times thirteen.
+* Lean UpperBeat.recover_address restores q after every turn.
+* Lean UpperBeat.valid_beat bounds each beat by the period.
+
+* 5 / TWINS     Test the decoded integer at its own cutoff.
+
+function certify
+  from q, natural
+  at t, natural
+  with m, natural
+  and d, integer
+-> twin
+{
+  🎶 Read the physical integer before testing either flank.
+  locate from q on m with d into a.
+  read-back from a on m with d into upper.
+  require upper == q and q >= 5.
+  require t * t <= q and q < (t + 1) * (t + 1).
+  natural-line.open-at from q through t into survives.
+  require survives.
+  * Any composite member has a prime divisor at most t.
+  twin-from-square-band from q and t and survives
+}
+
+function certify-at-depth
+  from q, natural
+  at t, natural
+  with k, natural
+-> twin
+{
+  🎶 Width adds primes. Depth reads k plus one digits.
+  store floor-root of q into root.
+  require q >= 5 and root <= t.
+  store 2 ^ (k + 1) into precision.
+  require q < precision.
+  prime-power-subdivision.rectangle-open from t and k and q into hit.
+  require hit.
+  twin-from-rectangle from t and k and q
+}
+
+* Lean naturalState_square_band_rest_iff_twin_prime
+* Lean rectangleOpen_iff_twin_of_height
+* At cutoff five, thirty-one lies between twenty-five and thirty-six.
+* At cutoff nine the next square is one hundred.
+* The band from eighty-one through ninety-nine is empty.
+
+* 6 / TWINS     Ask for a hit beyond any bound.
+
+plex visit {
+  cutoff, natural
+  cycle, integer
+  beat, natural
+}
+
+function beyond
+  from limit, natural
+  with visit-after, witness-rule
+  and period, wheel-rule
+  and turn, shift-rule
+-> twin
+{
+  🎶 OPEN. Supply an occupied band above the given limit.
+  visit-after limit into v.
+  store v.cutoff into t.
+  require t > limit.
+  period at t into m.
+  turn at t into d.
+  require m > 0 and 1 <= v.beat and v.beat <= m.
+  slot from v.cycle and v.beat into a.
+  read-back from a on m with d into q.
+  certify from q at t with m and d into pair.
+  require pair.upper > limit.
+  pair
+}
+
+* Lean UpperBeat.occupied_iff reads a band hit as a twin pair.
+* Lean UpperBeat.turn_invariant lets every band turn separately.
+* Lean UpperBeat.cofinal_iff identifies the remaining claim.
+* For every bound we still need a hit in a later band.
+* The rule may skip empty bands. It must keep returning.
+* A shift of twelve sends thirteen to twenty-five on the dial.
+* The shifted mask passes there. Five divides the physical number.
+
+End outer.tempo 𝄂
