@@ -18,8 +18,8 @@ The wheel is the strict periodic test. Shadow uses proper multiples beginning
 at twice the prime. They agree on the tail used by the scan (gap_iff_no_shadow).
 
 The physical center is t, the upper address is q = t+1, and the cyclic array
-uses zero-based indices. Part II.4 leaves the proposed inequalities open.
-Part II.5 leaves the finite-lookahead bound open. See the axiom audit below.
+uses zero-based indices. Part II.4 rules out a cover of the full period.
+Part II.5 leaves window_child open. See the axiom audit below.
 -/
 
 namespace BriseSoleil
@@ -392,41 +392,49 @@ def Incomplete (T n : ℕ) : Prop :=
   ∃ b : Branch n, Gap n (center T n b)
 
 /--
-Sanity check independent of the proposed branch argument. Every full period
-contains a multiple of the period, whose upper beat is one.
+Every full period has a slot whose physical center is a multiple of the period.
 -/
-theorem finite_gap (T n : ℕ) :
-    Incomplete T n := by
+theorem period_center (T n : ℕ) :
+    ∃ b : Branch n, period n ∣ center T n b := by
   let m := period n
   let a := origin T n - 1
   have ha : origin T n = a + 1 := by unfold a origin; omega
   have hm : 0 < m := period_pos n
   have hmod := Nat.mod_lt a hm
   let b : Branch n := ⟨m - 1 - a % m, by change m - 1 - a % m < m; omega⟩
-  refine ⟨b, ?_⟩
-  have he : center T n b + 1 = 1 + (a / m + 1) * m := by
-    have h := Nat.mod_add_div a m
-    rw [Nat.mul_comm m] at h
-    rw [Nat.add_mul, Nat.one_mul]
-    change origin T n + (m - 1 - a % m) + 1 = _
-    omega
-  apply (gap_iff_no_shadow _ _ (center_bounds T n b).2.1).mpr
-  rintro ⟨p, hp, hle, s, hit⟩
-  have hm : p ∣ m := period_contains n p hp hle
-  have div := Nat.dvd_mul_left_of_dvd hm (a / m + 1)
-  have eq : center T n b = (a / m + 1) * m := by omega
+  refine ⟨b, a / m + 1, ?_⟩
+  have h := Nat.mod_add_div a m
+  change origin T n + (m - 1 - a % m) = m * (a / m + 1)
+  rw [Nat.mul_add, Nat.mul_one]
+  omega
+
+/--
+A processed prime divides the period. A strike on either flank of a
+period multiple would therefore make that prime divide one.
+-/
+theorem strike_bound {T n p : ℕ} {b : Branch n} {s : Side}
+    (multiple : period n ∣ center T n b) (hp : Prime p) (hle : p ≤ n + 1)
+    (hit : Casts p (center T n b) s) :
+    p ≤ 1 := by
+  have div := Nat.dvd_trans (period_contains n p hp hle) multiple
   have big := (center_bounds T n b).2.1
   have one : p ∣ 1 := by
     cases s with
     | plus =>
       have strike : p ∣ center T n b + 1 := hit.1
-      rw [eq] at strike
       exact (Nat.dvd_add_right div).mp strike
     | minus =>
       have strike : p ∣ center T n b - 1 := hit.1
-      have := Nat.dvd_sub (show p ∣ center T n b by rw [eq]; exact div) strike
+      have := Nat.dvd_sub div strike
       rwa [show center T n b - (center T n b - 1) = 1 by omega] at this
-  have := Nat.eq_one_of_dvd_one one
+  exact Nat.le_of_dvd (by decide) one
+
+theorem finite_gap (T n : ℕ) :
+    Incomplete T n := by
+  obtain ⟨b, multiple⟩ := period_center T n
+  refine ⟨b, (gap_iff_no_shadow _ _ (center_bounds T n b).2.1).mpr ?_⟩
+  rintro ⟨p, hp, hle, s, hit⟩
+  have := strike_bound multiple hp hle hit
   have := hp.two_le
   omega
 
@@ -454,24 +462,24 @@ structure CoverBranch (T n : ℕ) where
   hit : ∀ b, Casts (factor b) (center T n b) (side b)
 
 /--
-The expressions for the two inequalities are still to be supplied.
-Both must apply to the same logical branch and contradict each other there.
+Both inequalities refer to the very same slot and assigned factor in a cover.
+The slot is chosen before inspecting any assignment.
 -/
 structure BranchInequalities (T n : ℕ) where
-  first : CoverBranch T n → Prop
-  second : CoverBranch T n → Prop
-  first_holds : ∀ branch, first branch
-  second_holds : ∀ branch, second branch
-  clash : ∀ branch, first branch → second branch → False
+  slot : Branch n
+  multiple : period n ∣ center T n slot
+  first_holds : ∀ branch : CoverBranch T n, 2 ≤ branch.factor slot
+  second_holds : ∀ branch : CoverBranch T n, branch.factor slot ≤ 1
 
-theorem supply_inequalities (T n : ℕ) (exhaust : Exhausted T) :
+theorem supply_inequalities (T n : ℕ) :
     Nonempty (BranchInequalities T n) := by
-  -- OPEN: give both inequalities, prove them on the branches and show the clash.
-  sorry
+  obtain ⟨b, multiple⟩ := period_center T n
+  exact ⟨⟨b, multiple, fun branch => (branch.prime b).two_le,
+    fun branch => strike_bound multiple (branch.prime b) (branch.processed b) (branch.hit b)⟩⟩
 
-theorem incomplete_shadow (T n : ℕ) (exhaust : Exhausted T) :
+theorem incomplete_shadow (T n : ℕ) :
     Incomplete T n := by
-  obtain ⟨bounds⟩ := supply_inequalities T n exhaust
+  obtain ⟨bounds⟩ := supply_inequalities T n
   apply Classical.byContradiction
   intro full
   have hit (b : Branch n) : Shadow (n + 1) (center T n b) := by
@@ -483,7 +491,9 @@ theorem incomplete_shadow (T n : ℕ) (exhaust : Exhausted T) :
   let side := fun b => (spec b).2.2.choose
   let branch : CoverBranch T n :=
     ⟨p, side, fun b => (spec b).1, fun b => (spec b).2.1, fun b => (spec b).2.2.choose_spec⟩
-  exact bounds.clash branch (bounds.first_holds branch) (bounds.second_holds branch)
+  have lower := bounds.first_holds branch
+  have upper := bounds.second_holds branch
+  omega
 
 /-!
 ## Part II.5. Finish the period, fold the next prime, rotate and certify
@@ -725,21 +735,41 @@ def Visit (T : ℕ) : Prop :=
     Window (n + 2) (recover (period (n + 1)) (align (period (n + 1)) t))
 
 /--
-OPEN: use the sequence of finite sweeps to select a stage whose leftmost
-surviving lift lies in the physical window. The lookahead may depend on T.
-The lower edge follows from the origin. The upper edge needs a size bound.
+At one prime fold, some child survives below the square of the next prime.
+The child need not minimize the center. The origin supplies the lower edge.
 -/
-theorem finite_lookahead (T : ℕ) (exhaust : Exhausted T)
+def WindowChild (T : ℕ) : Prop :=
+  ∃ n : ℕ, Prime (n + 2) ∧ ∃ c : Child n,
+    Gap (n + 1) (physical T n c) ∧
+    ∀ r : ℕ, Prime r → n + 2 < r → physical T n c + 1 < r * r
+
+/--
+OPEN: under the exhaustion assumption, find a surviving child inside the
+physical window for the given T. The fold may depend on T.
+-/
+theorem window_child (T : ℕ) (exhaust : Exhausted T) :
+    WindowChild T := by
+  sorry
+
+/--
+The minimum in the same fold inherits the upper bound of any surviving child.
+-/
+theorem finite_lookahead (T : ℕ) (found : WindowChild T)
     (sweep : ∀ n : ℕ, Prime (n + 2) → ∃ t : ℕ, Leftmost T n t) :
     ∃ n : ℕ, Prime (n + 2) ∧ ∃ t : ℕ, Leftmost T n t ∧
       ∀ r : ℕ, Prime r → n + 2 < r → t + 1 < r * r := by
-  sorry
+  obtain ⟨n, hp, c, live, bound⟩ := found
+  obtain ⟨t, chosen⟩ := sweep n hp
+  have least := chosen.2.2 c live
+  refine ⟨n, hp, t, chosen, ?_⟩
+  intro r hr above
+  exact Nat.lt_of_le_of_lt (Nat.succ_le_succ least) (bound r hr above)
 
-theorem rotate_into_window (T : ℕ) (exhaust : Exhausted T)
+theorem rotate_into_window (T : ℕ) (found : WindowChild T)
     (gaps : ∀ n : ℕ, ∃ b : Branch n, signal T n b dc ≠ 0) : Visit T := by
   have sweep (n : ℕ) (hp : Prime (n + 2)) : ∃ t : ℕ, Leftmost T n t :=
     leftmost_exists T n hp ((spectral_remainder T n).mpr (gaps n))
-  obtain ⟨n, hp, t, chosen, inRange⟩ := finite_lookahead T exhaust sweep
+  obtain ⟨n, hp, t, chosen, inRange⟩ := finite_lookahead T found sweep
   refine ⟨n, hp, t, chosen, ?_⟩
   rw [recover_align]
   exact ⟨(leftmost_above chosen).2, inRange⟩
@@ -751,16 +781,16 @@ theorem visit_gives_twin (T : ℕ) (visit : Visit T) :
   exact ⟨t, (leftmost_above chosen).1, certify hp.two_le window chosen.2.1⟩
 
 /--
-Conditional on the two open steps flagged above.
+Conditional on window_child, the one open step.
 -/
-theorem twin_primes : ∀ T :
-    ℕ, ∃ t > T, TwinCenter t := by
+theorem twin_primes :
+    ∀ T : ℕ, ∃ t > T, TwinCenter t := by
   intro T
   apply Classical.byContradiction
   intro noHit
   have exhaust := exhausted_of_no_hit T noHit
-  have gaps := fun n => (spectral_remainder T n).mp (incomplete_shadow T n exhaust)
-  exact noHit (visit_gives_twin T (rotate_into_window T exhaust gaps))
+  have gaps := fun n => (spectral_remainder T n).mp (incomplete_shadow T n)
+  exact noHit (visit_gives_twin T (rotate_into_window T (window_child T exhaust) gaps))
 
 /-!
 ## Finite lookahead check
@@ -769,10 +799,38 @@ theorem twin_primes : ∀ T :
 example : lookahead 89 3 3 = [(5,90), (7,102)] := by
   decide
 
+-- The first lookahead row survives but is already beyond the next square.
+example : Leftmost 89 3 90 ∧ ¬ Window 5 90 := by
+  constructor
+  · exact (leftmost_iff _ _ _).mp (by decide)
+  · intro claim
+    have := claim.2 7 ((isPrime_iff _).mp (by decide)) (by decide)
+    omega
+
+-- The following prime fold has an actual gap below the next square.
+example : Leftmost 89 5 102 ∧ Window 7 102 := by
+  constructor
+  · exact (leftmost_iff _ _ _).mp (by decide)
+  · refine ⟨by decide, ?_⟩
+    intro r hr h
+    have next : 11 ≤ r := by
+      by_cases hr' : r < 11
+      · have cases' : r = 8 ∨ r = 9 ∨ r = 10 := by omega
+        rcases cases' with rfl | rfl | rfl <;>
+          rw [← isPrime_iff] at hr <;> contradiction
+      · omega
+    have := Nat.mul_le_mul next next
+    omega
+
 end BriseSoleil
 
+#print axioms BriseSoleil.supply_inequalities
+#print axioms BriseSoleil.incomplete_shadow
 #print axioms BriseSoleil.finite_gap
 #print axioms BriseSoleil.leftmost_exists
 #print axioms BriseSoleil.lookahead_iff
+#print axioms BriseSoleil.finite_lookahead
+#print axioms BriseSoleil.rotate_into_window
 #print axioms BriseSoleil.visit_gives_twin
+#print axioms BriseSoleil.window_child
 #print axioms BriseSoleil.twin_primes

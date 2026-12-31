@@ -4148,12 +4148,14 @@ primorial. The upper beat is one-based and the cycle includes the carry.
 **Failed step:** A freely chosen rotation of the mask alone can map the
 survivor 13 onto 25 at cutoff 5. The integer 25 fails the sieve.
 At period 30, the same beat 1 represents both 31 and 91.
-**Centered subdivision (Lean skeleton, OPEN).** Each finite period has
-a gap and a prime fold admits a leftmost surviving lift. Lean checks
-the padded scan against all children and certification in the decoded
-window. The two branch inequalities remain
-unspecified and the finite lookahead lacks a bound placing the selected
-upper flank below the next prime's square for arbitrary starting bounds.
+**Centered subdivision (Lean-checked finite argument, return OPEN).**
+At a period multiple a covering factor would satisfy both $2\le p$ and
+$p\le 1$. The contradiction gives a full-period gap independently of
+exhaustion. A surviving child in the physical window suffices for the
+leftmost choice in that fold by minimality. The missing step is
+`window_child`, which requires such a child for arbitrary starting
+bounds under the exhaustion assumption. Revisit with a bound on an
+actual surviving lift below the next prime's square.
 The [axiom audit](../lean/BriseSoleil/BriseSoleil.lean) reports `sorryAx`
 for the final declaration. [Scope and replay](upper-beat-rotation.md#centered-subdivision-and-exhaustion).
 **Evidence:** [derivation and controls](upper-beat-rotation.md),

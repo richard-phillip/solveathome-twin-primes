@@ -6,7 +6,7 @@ status: PARTIAL
 todo: none
 parity: residue-only
 question: Can a rotation per primorial move a periodic upper twin slot into the certified front while keeping the same integer witness?
-verdict: A simultaneous rotation preserves the exact certified set after decoding. A free relative shift can put any slot under a cursor. At period 30 beat 1 contains upper twins 31 and 61 but also composite 91. The zero-shift front count on unbounded stages remains OPEN.
+verdict: A simultaneous rotation preserves the exact certified set after decoding. A free relative shift can put any slot under a cursor. At period 30 beat 1 contains upper twins 31 and 61 but also composite 91. Lean checks the full-period gap and the transfer from any certified child to the least survivor. The zero-shift front count on unbounded stages remains OPEN.
 -->
 
 A stage can show a full wheel of candidates and miss the interval
@@ -179,8 +179,15 @@ For a fixed bound $T$, the wheel scans
 one period starting at $\max(T+1,p+1)$ before folding in prime $p$.
 Each child adds a multiple of the old period. The rule chooses the least
 surviving integer across all children, rotates it to residue zero and
-decodes it with the carry. `finite_gap`, `leftmost_exists` and
-`visit_gives_twin` check independently of the two placeholders.
+decodes it with the carry.
+
+**Lean-checked for a complete period.** Choose a slot whose center is a
+multiple of the old period. Every processed prime divides the center.
+If a cover assigns a strike on either flank there, the assigned prime
+divides one. Thus `supply_inequalities` gives $2\le p\le 1$ for that
+same assignment. This rules out a full cover for every $T,n$ without
+assuming exhaustion. The argument gives no upper bound on the location
+of the gap relative to the next prime's square.
 
 For input width $L$ and displacement $d$, the valid scan reads $L-d$
 addresses with natural subtraction. Padding the input to $L+d$ restores
@@ -188,9 +195,18 @@ all $L$ outputs. At $d=2$ the upper addresses of the first period of
 width $L$ run from $3$ through $L+2$. The one-based address $q$ reads
 array index $q-1$. The cyclic operator uses the shift modulo its period.
 
-The proposed branch inequalities in `supply_inequalities` await their
-formulas. The certification step `finite_lookahead` still needs a fold
-where the selected $t$ satisfies $t+1<r^2$ for the next prime $r>p$.
+**Lean-checked implication.** If a live child has physical center $u$, the
+least live center $t$ of that fold satisfies $t\le u$. Thus $u+1<r^2$
+implies $t+1<r^2$ for every prime $r>p$. The lemma `leftmost_above`
+supplies the lower edge. The two control examples after `twin_primes`
+check a miss at cutoff 5 and a hit at cutoff 7 for the same starting bound.
+
+**OPEN.** The sole `sorry` is in `window_child`. For arbitrary $T$, under
+the assumption that all centers above $T$ are eventually struck, it asks
+for some prime fold with a surviving child whose upper flank lies below
+the next prime's square. `finite_lookahead` takes that witness as input.
+A full-period gap alone gives no such size bound.
+
 In `lean/BriseSoleil/`, set `LEAN_PATH` to `.` and build the beat with
 `lean -o Beat.olean Beat.lean`. Build [MoireRotate](../lean/BriseSoleil/MoireRotate.lean)
 with `lean -o MoireRotate.olean MoireRotate.lean`. Run `lean BriseSoleil.lean`
