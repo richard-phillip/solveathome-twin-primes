@@ -2,7 +2,8 @@ name = "leaner-and-meaner"
 version = "0.1.0"
 keywords = ["math"]
 # The literal Elements IX.20 remains a separate target: lake build Euclid.
-defaultTargets = ["Core"]
+# Check the beat by default. Use lake build Core for the entire campaign.
+defaultTargets = ["Diet"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -18,3 +19,9 @@ name = "Euclid"
 
 [[lean_lib]]
 name = "Core"
+
+[[lean_lib]]
+name = "Diet"
+
+[[lean_lib]]
+name = "UpperBeat"
