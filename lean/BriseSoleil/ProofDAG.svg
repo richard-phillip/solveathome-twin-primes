@@ -1,187 +1,265 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1580" viewBox="0 0 1500 1580" role="img" aria-labelledby="title desc">
-<title id="title">BriseSoleil · Can the best turn score zero?</title>
-<desc id="desc">Slots are rotated and certified, then Locksmith takes the first maximum. The seam lets every in-range twin be reached. Assuming no turn succeeds excludes all twin centers in the window. Deriving False from that exclusion and consecutive primes remains open.</desc>
-<defs>
-<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#65778B"/></marker>
-</defs>
-<rect width="1500" height="1580" fill="#FDFCFA"/>
-<style>
-text{font-family:"Segoe UI","DejaVu Sans",sans-serif;text-anchor:middle;fill:#182538}
-.mono{font-family:Consolas,"DejaVu Sans Mono",monospace}
-.math{font-family:"Cambria Math","DejaVu Sans",serif}
-</style>
-<text x="45" y="43" class="mono" style="font-size:20px;font-weight:700;fill:#B90A72;text-anchor:start;letter-spacing:1.4px">BRISESOLEIL    /    each_primorial</text>
-<text x="43" y="103" class="" style="font-size:50px;font-weight:700;fill:#182538;text-anchor:start;letter-spacing:-1.1px">Can the best turn score zero?</text>
-<circle cx="66" cy="152" r="15" fill="#B90A72"/>
-<text x="96" y="159" class="" style="font-size:21px;font-weight:600;fill:#182538;text-anchor:start">Assertion or observation</text>
-<rect x="419" y="138.5" width="42" height="27" rx="8" fill="#FFE4C6" stroke="#E4A461" stroke-width="1.9"/>
-<text x="477" y="159" class="" style="font-size:21px;font-weight:600;fill:#182538;text-anchor:start">Operator</text>
-<rect x="656" y="138.5" width="42" height="27" rx="8" fill="#DDF0FF" stroke="#87B6DB" stroke-width="1.9"/>
-<text x="715" y="159" class="" style="font-size:21px;font-weight:600;fill:#182538;text-anchor:start">Data</text>
-<path d="M877 135 L905 152 L877 169 L849 152 Z" stroke="#B90A72" fill="white" stroke-width="2.4" stroke-dasharray="6 4"/>
-<text x="918" y="159" class="" style="font-size:21px;font-weight:600;fill:#182538;text-anchor:start">Missing proof</text>
-<path d="M45 193 H1455" stroke="#CDD4DD" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-<text x="254" y="235" class="" style="font-size:18px;font-weight:700;fill:#485A70;letter-spacing:2.4px">FINITE SEARCH</text>
-<text x="746" y="235" class="" style="font-size:18px;font-weight:700;fill:#485A70;letter-spacing:2.4px">PROVED LINKS</text>
-<text x="1224" y="235" class="" style="font-size:18px;font-weight:700;fill:#485A70;letter-spacing:2.4px">CONTRADICTION</text>
-<path d="M254 382 V416" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M254 509 V543" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M254 636 V670" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M254 763 V797" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M254 890 V924" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M254 1017 V1051" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M254 1144 V1178" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M254 1271 V1305" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M254 1398 V1432" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M1110 337 H468" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<text x="781" y="323" class="" style="font-size:20px;font-weight:500;fill:#485A70;">fix the endpoints</text>
-<path d="M463 591 H614" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M463 718 H530 Q544 718 544 704 V646 Q544 628 561 628 H636" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M746 677 V767" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M463 972 H622" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M463 1480 H520 Q534 1480 534 1466 V1434 Q534 1420 549 1420 H603" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M1340 389 H1427 Q1449 389 1449 411 V1162 Q1449 1180 1431 1180 H1406" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M1224 768 V801" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M884 909 H1087" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M1224 1079 V1094" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M1224 1266 V1286" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M463 1353 H520 Q534 1353 534 1339 V1174 Q534 1160 548 1160 H642" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M746 1261 V1277" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M886 1420 H1089" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<g id="wnc" data-slug="wnc">
-<rect x="45" y="292" width="418" height="90" rx="20" fill="#DDF0FF" stroke="#87B6DB" stroke-width="1.9"/>
-<text x="254" y="314" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#315D84">wnc</text>
-<text x="254" y="341" class="mono" style="font-size:24px;font-weight:700;fill:#182538;">p, r</text>
-<text x="254" y="371" class="" style="font-size:21px;font-weight:400;fill:#485A70;">Sieve prime and next prime</text>
-</g>
-<g id="ep3" data-slug="ep3">
-<rect x="45" y="419" width="418" height="90" rx="20" fill="#FFE4C6" stroke="#E4A461" stroke-width="1.9"/>
-<text x="254" y="441" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#904617">ep3</text>
-<text x="254" y="468" class="mono" style="font-size:24px;font-weight:700;fill:#182538;">primorial · Window.front</text>
-<text x="254" y="498" class="" style="font-size:21px;font-weight:400;fill:#485A70;">Set period and center window</text>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="2728" viewBox="0 0 1500 2728" role="img" aria-labelledby="title desc">
+<title id="title">BriseSoleil · whr · Subdivide at the physical address</title>
+<desc id="desc">The turned center and the period carry fix each child. A survivor stays open at phase zero and closes at either adjacent phase. Coverage would require a least strike for every center. The universal contradiction remains open.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#62788D"/></marker>
+<style>text{font-family:"Segoe UI","DejaVu Sans",sans-serif;fill:#182538;text-anchor:middle}.id{font-family:Consolas,"DejaVu Sans Mono",monospace;letter-spacing:1.4px}.math{font-family:"Cambria Math","DejaVu Sans",serif}</style></defs>
+<rect width="1500" height="2728" fill="#FDFCFA"/>
+<text x="43" y="45" class="id" style="font-size:21px;font-weight:700;fill:#116848;text-anchor:start">BRISESOLEIL   /   whr    ·    SUBDIVISION    /    PROPOSED</text>
+<text x="41" y="105" class="" style="font-size:47px;font-weight:700;fill:#182538;text-anchor:start;letter-spacing:-0.9px">Follow the same center through every fold</text>
+<rect x="44" y="144" width="40" height="26" rx="20" fill="#DDF0FF" stroke="#87B6DB" stroke-width="2.3"/>
+<text x="100" y="164" class="" style="font-size:21px;font-weight:600;fill:#405973;text-anchor:start">Data</text>
+<rect x="215" y="144" width="40" height="26" rx="20" fill="#FFE4C6" stroke="#E4A461" stroke-width="2.3"/>
+<text x="271" y="164" class="" style="font-size:21px;font-weight:600;fill:#405973;text-anchor:start">Operator</text>
+<rect x="436" y="144" width="40" height="26" rx="20" fill="#D8F5E4" stroke="#4CA77D" stroke-width="2.3"/>
+<text x="492" y="164" class="" style="font-size:21px;font-weight:600;fill:#405973;text-anchor:start">Subdivision</text>
+<circle cx="711" cy="157" r="15" fill="#B90A72"/>
+<text x="747" y="164" class="" style="font-size:21px;font-weight:600;fill:#405973;text-anchor:start">Assertion</text>
+<path d="M936 157 l24 -15 24 15 -24 15 Z" fill="#FFF3F9" stroke="#B90A72" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="996" y="164" class="" style="font-size:21px;font-weight:600;fill:#405973;text-anchor:start">Missing proof</text>
+<path d="M42 197 H1458" stroke="#C6D3DC" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M472 309 H531" stroke="#62788D" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M1028 309 H969" stroke="#62788D" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M642 383 V398 Q642 410 630 410 H269 Q257 410 257 422 V440" stroke="#62788D" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M750 383 V440" stroke="#62788D" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M1243 383 V440" stroke="#62788D" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M472 518 H531" stroke="#62788D" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M965 518 H1024" stroke="#62788D" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M1243 592 V733 Q1243 748 1228 748 H969" stroke="#62788D" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M750 831 V854 H257 V899" stroke="#62788D" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M750 854 V899" stroke="#62788D" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M750 854 H1243 V899" stroke="#62788D" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M257 1165 V1271 Q257 1288 274 1288 H531" stroke="#62788D" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M750 1166 V1202" stroke="#62788D" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M1243 1166 V1202" stroke="#62788D" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M1236 1374 V1412" stroke="#62788D" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M750 1373 V1468" stroke="#62788D" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M750 1645 V1690" stroke="#62788D" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M750 1690 H460 Q440 1690 440 1710 V1780" stroke="#62788D" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M750 1690 V1704" stroke="#62788D" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M472 1858 H593" stroke="#62788D" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M750 2009 V2050" stroke="#62788D" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M1243 1704 V1838 Q1243 1858 1223 1858 H915" stroke="#62788D" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M257 1692 V1781" stroke="#62788D" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
 <g id="c2g" data-slug="c2g">
-<rect x="45" y="546" width="418" height="90" rx="20" fill="#DDF0FF" stroke="#87B6DB" stroke-width="1.9"/>
-<text x="254" y="568" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#315D84">c2g</text>
-<text x="254" y="595" class="mono" style="font-size:24px;font-weight:700;fill:#182538;">m = p#</text>
-<text x="254" y="625" class="" style="font-size:21px;font-weight:400;fill:#485A70;">W = [p + 2, r² − 1)</text>
+<rect x="42" y="235" width="430" height="148" rx="20" fill="#DDF0FF" stroke="#87B6DB" stroke-width="2.3"/>
+<text x="257" y="263" class="id" style="font-size:20px;font-weight:700;fill:#315D84;">c2g</text>
+<text x="257" y="294" class="" style="font-size:25px;font-weight:700;fill:#182538;">Physical window</text>
+<text x="257" y="327" class="math" style="font-size:24px;font-weight:500;fill:#182538;">W = [p + 2, r² − 1)</text>
+<text x="257" y="357" class="" style="font-size:21px;font-weight:500;fill:#405973;">p, r consecutive primes.</text>
 </g>
-<g id="dhr" data-slug="dhr">
-<rect x="45" y="673" width="418" height="90" rx="20" fill="#FFE4C6" stroke="#E4A461" stroke-width="1.9"/>
-<text x="254" y="695" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#904617">dhr</text>
-<text x="254" y="722" class="mono" style="font-size:24px;font-weight:700;fill:#182538;">slots · turns</text>
-<text x="254" y="752" class="" style="font-size:21px;font-weight:400;fill:#485A70;">List open slots and allowed shifts</text>
+<g id="bfj" data-slug="bfj">
+<rect x="535" y="235" width="430" height="148" rx="20" fill="#FFE4C6" stroke="#E4A461" stroke-width="2.3"/>
+<text x="750" y="263" class="id" style="font-size:20px;font-weight:700;fill:#904617;">bfj</text>
+<text x="750" y="294" class="" style="font-size:25px;font-weight:700;fill:#182538;">Turn before testing</text>
+<text x="750" y="327" class="math" style="font-size:24px;font-weight:500;fill:#182538;">c = t + d  ∈  W</text>
+<text x="750" y="357" class="" style="font-size:21px;font-weight:500;fill:#405973;">The same c enters every fold.</text>
 </g>
-<g id="t4k" data-slug="t4k">
-<rect x="45" y="800" width="418" height="90" rx="20" fill="#DDF0FF" stroke="#87B6DB" stroke-width="1.9"/>
-<text x="254" y="822" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#315D84">t4k</text>
-<text x="254" y="849" class="mono" style="font-size:24px;font-weight:700;fill:#182538;">t, d</text>
-<text x="254" y="879" class="" style="font-size:21px;font-weight:400;fill:#485A70;">Source slot and signed shift</text>
+<g id="kj1" data-slug="kj1">
+<rect x="1028" y="235" width="430" height="148" rx="20" fill="#DDF0FF" stroke="#87B6DB" stroke-width="2.3"/>
+<text x="1243" y="263" class="id" style="font-size:20px;font-weight:700;fill:#315D84;">kj1</text>
+<text x="1243" y="294" class="" style="font-size:25px;font-weight:700;fill:#182538;">Period before q</text>
+<text x="1243" y="327" class="math" style="font-size:24px;font-weight:500;fill:#182538;">M = product of primes &lt; q</text>
+<text x="1243" y="357" class="" style="font-size:21px;font-weight:500;fill:#405973;">Visit primes q from 2 through p.</text>
 </g>
-<g id="h1a" data-slug="h1a">
-<rect x="45" y="927" width="418" height="90" rx="20" fill="#FFE4C6" stroke="#E4A461" stroke-width="1.9"/>
-<text x="254" y="949" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#904617">h1a</text>
-<text x="254" y="976" class="mono" style="font-size:24px;font-weight:700;fill:#182538;">turned · land</text>
-<text x="254" y="1006" class="" style="font-size:21px;font-weight:400;fill:#485A70;">Read both flanks after c = t + d</text>
+<g id="xg6" data-slug="xg6">
+<rect x="42" y="444" width="430" height="148" rx="20" fill="#D8F5E4" stroke="#4CA77D" stroke-width="2.3"/>
+<text x="257" y="472" class="id" style="font-size:20px;font-weight:700;fill:#116848;">xg6</text>
+<text x="257" y="503" class="" style="font-size:25px;font-weight:700;fill:#182538;">Start at the identity</text>
+<text x="257" y="536" class="math" style="font-size:24px;font-weight:500;fill:#182538;">M = 1,   u = 0,   j = c</text>
+<text x="257" y="566" class="" style="font-size:21px;font-weight:500;fill:#405973;">Write c = u + jM with 0 ≤ u &lt; M.</text>
 </g>
-<g id="ktw" data-slug="ktw">
-<rect x="45" y="1054" width="418" height="90" rx="20" fill="#FFE4C6" stroke="#E4A461" stroke-width="1.9"/>
-<text x="254" y="1076" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#904617">ktw</text>
-<text x="254" y="1103" class="mono" style="font-size:24px;font-weight:700;fill:#182538;">twins · count</text>
-<text x="254" y="1133" class="" style="font-size:21px;font-weight:400;fill:#485A70;">Count distinct certified centers</text>
+<g id="j5y" data-slug="j5y">
+<rect x="535" y="444" width="430" height="148" rx="20" fill="#D8F5E4" stroke="#4CA77D" stroke-width="2.3"/>
+<text x="750" y="472" class="id" style="font-size:20px;font-weight:700;fill:#116848;">j5y</text>
+<text x="750" y="503" class="" style="font-size:25px;font-weight:700;fill:#182538;">Read the child index</text>
+<text x="750" y="536" class="math" style="font-size:24px;font-weight:500;fill:#182538;">j = qh + k,   0 ≤ k &lt; q</text>
+<text x="750" y="566" class="math" style="font-size:24px;font-weight:500;fill:#182538;">k = j mod q   ·   h = ⌊j / q⌋</text>
 </g>
-<g id="ct5" data-slug="ct5">
-<rect x="45" y="1181" width="418" height="90" rx="20" fill="#DDF0FF" stroke="#87B6DB" stroke-width="1.9"/>
-<text x="254" y="1203" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#315D84">ct5</text>
-<text x="254" y="1230" class="mono" style="font-size:24px;font-weight:700;fill:#182538;">N(d)</text>
-<text x="254" y="1260" class="" style="font-size:21px;font-weight:400;fill:#485A70;">Number of hits for turn d</text>
+<g id="ceg" data-slug="ceg">
+<rect x="1028" y="444" width="430" height="148" rx="20" fill="#D8F5E4" stroke="#4CA77D" stroke-width="2.3"/>
+<text x="1243" y="472" class="id" style="font-size:20px;font-weight:700;fill:#116848;">ceg</text>
+<text x="1243" y="503" class="" style="font-size:25px;font-weight:700;fill:#182538;">Carry the period</text>
+<text x="1243" y="536" class="math" style="font-size:24px;font-weight:500;fill:#182538;">u′ = u + kM,   M′ = qM</text>
+<text x="1243" y="566" class="math" style="font-size:24px;font-weight:500;fill:#182538;">c = u′ + hM′</text>
 </g>
-<g id="gkx" data-slug="gkx">
-<rect x="45" y="1308" width="418" height="90" rx="20" fill="#FFE4C6" stroke="#E4A461" stroke-width="1.9"/>
-<text x="254" y="1330" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#904617">gkx</text>
-<text x="254" y="1357" class="mono" style="font-size:24px;font-weight:700;fill:#182538;">Locksmith · pick</text>
-<text x="254" y="1387" class="" style="font-size:21px;font-weight:400;fill:#485A70;">Take the first maximum</text>
+<g id="kdv" data-slug="kdv">
+<rect x="535" y="666" width="430" height="164" rx="20" fill="#D8F5E4" stroke="#4CA77D" stroke-width="2.3"/>
+<text x="750" y="702" class="id" style="font-size:20px;font-weight:700;fill:#116848;">kdv</text>
+<text x="750" y="733" class="" style="font-size:25px;font-weight:700;fill:#182538;">Read the phase at q</text>
+<text x="750" y="766" class="math" style="font-size:24px;font-weight:500;fill:#182538;">φ = (u′ mod q) / q</text>
+<text x="750" y="796" class="" style="font-size:21px;font-weight:500;fill:#405973;">Adding kM keeps every earlier phase.</text>
 </g>
-<g id="vad" data-slug="vad">
-<rect x="45" y="1435" width="418" height="90" rx="20" fill="#DDF0FF" stroke="#87B6DB" stroke-width="1.9"/>
-<text x="254" y="1457" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#315D84">vad</text>
-<text x="254" y="1484" class="mono" style="font-size:24px;font-weight:700;fill:#182538;">d*</text>
-<text x="254" y="1514" class="" style="font-size:21px;font-weight:400;fill:#485A70;">Chosen turn if the list is nonempty</text>
+<g id="t4e" data-slug="t4e">
+<circle cx="257" cy="1033" r="132" fill="#B90A72"/>
+<text x="257" y="940" class="id" style="font-size:20px;font-weight:700;fill:#FFE0F4;">t4e</text>
+<text x="257" y="973" class="" style="font-size:24px;font-weight:700;fill:#fff;">At identity</text>
+<text x="257" y="1009" class="math" style="font-size:24px;font-weight:500;fill:#fff;">φ = 0</text>
+<text x="257" y="1037" class="" style="font-size:21px;font-weight:500;fill:#fff;">q divides c. It cannot</text>
+<text x="257" y="1065" class="" style="font-size:21px;font-weight:500;fill:#fff;">divide either neighbor.</text>
+<text x="257" y="1093" class="" style="font-size:21px;font-weight:500;fill:#fff;">Keep this child.</text>
 </g>
-<g id="h59" data-slug="h59">
-<circle cx="746" cy="537" r="140" fill="#B90A72"/>
-<text x="746" y="446" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#FFE0F4">h59</text>
-<text x="746" y="481" class="mono" style="font-size:23px;font-weight:700;fill:#FFFFFF;">seam + turn_mem</text>
-<text x="746" y="520" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">Slot m is open.</text>
-<text x="746" y="549" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">Every c in W is</text>
-<text x="746" y="578" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">reachable with</text>
-<text x="746" y="618" class="math" style="font-size:26px;font-weight:600;fill:#FFFFFF;">d = c − m</text>
+<g id="afm" data-slug="afm">
+<circle cx="750" cy="1033" r="132" fill="#B90A72"/>
+<text x="750" y="954" class="id" style="font-size:20px;font-weight:700;fill:#FFE0F4;">afm</text>
+<text x="750" y="987" class="" style="font-size:24px;font-weight:700;fill:#fff;">Between strikes</text>
+<text x="750" y="1023" class="math" style="font-size:24px;font-weight:500;fill:#fff;">1/q &lt; φ &lt; 1 − 1/q</text>
+<text x="750" y="1051" class="" style="font-size:21px;font-weight:500;fill:#fff;">Both flanks miss q.</text>
+<text x="750" y="1079" class="" style="font-size:21px;font-weight:500;fill:#fff;">Keep this child.</text>
 </g>
-<g id="fqj" data-slug="fqj">
-<circle cx="746" cy="909" r="138" fill="#B90A72"/>
-<text x="746" y="823" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#FFE0F4">fqj</text>
-<text x="746" y="858" class="mono" style="font-size:23px;font-weight:700;fill:#FFFFFF;">rotation_iff</text>
-<text x="746" y="897" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">Some turn hits</text>
-<text x="746" y="926" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">if and only if</text>
-<text x="746" y="955" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">W contains a</text>
-<text x="746" y="984" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">twin center.</text>
+<g id="s4p" data-slug="s4p">
+<circle cx="1243" cy="1033" r="132" fill="#B90A72"/>
+<text x="1243" y="940" class="id" style="font-size:20px;font-weight:700;fill:#FFE0F4;">s4p</text>
+<text x="1243" y="973" class="" style="font-size:24px;font-weight:700;fill:#fff;">Strike</text>
+<text x="1243" y="1009" class="math" style="font-size:24px;font-weight:500;fill:#fff;">φ = ±1/q  (mod 1)</text>
+<text x="1243" y="1037" class="" style="font-size:21px;font-weight:500;fill:#fff;">A flank is a multiple</text>
+<text x="1243" y="1065" class="" style="font-size:21px;font-weight:500;fill:#fff;">of q. Remove this</text>
+<text x="1243" y="1093" class="" style="font-size:21px;font-weight:500;fill:#fff;">child once.</text>
 </g>
-<g id="cgy" data-slug="cgy">
-<circle cx="746" cy="1160" r="101" fill="#B90A72"/>
-<text x="746" y="1100" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#FFE0F4">cgy</text>
-<text x="746" y="1133" class="mono" style="font-size:23px;font-weight:700;fill:#FFFFFF;">optimal</text>
-<text x="746" y="1166" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">No allowed</text>
-<text x="746" y="1193" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">turn scores</text>
-<text x="746" y="1220" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">higher.</text>
+<g id="gxq" data-slug="gxq">
+<rect x="535" y="1203" width="430" height="170" rx="20" fill="#D8F5E4" stroke="#4CA77D" stroke-width="2.3"/>
+<text x="750" y="1242" class="id" style="font-size:20px;font-weight:700;fill:#116848;">gxq</text>
+<text x="750" y="1273" class="" style="font-size:25px;font-weight:700;fill:#182538;">Reassert the survivor</text>
+<text x="750" y="1306" class="math" style="font-size:24px;font-weight:500;fill:#182538;">gcd(c² − 1, M′) = 1</text>
+<text x="750" y="1336" class="" style="font-size:21px;font-weight:500;fill:#405973;">Next q reads (u′, h, M′).</text>
 </g>
-<g id="c1y" data-slug="c1y">
-<circle cx="746" cy="1420" r="140" fill="#B90A72"/>
-<text x="746" y="1329" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#FFE0F4">c1y</text>
-<text x="746" y="1364" class="mono" style="font-size:23px;font-weight:700;fill:#FFFFFF;">success_iff</text>
-<text x="746" y="1403" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">The chosen turn hits</text>
-<text x="746" y="1432" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">if and only if</text>
-<text x="746" y="1461" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">some turn hits.</text>
-</g>
-<g id="g7q" data-slug="g7q">
-<circle cx="1224" cy="371" r="117" fill="#B90A72"/>
-<text x="1224" y="300" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#FFE0F4">g7q</text>
-<text x="1224" y="334" class="mono" style="font-size:23px;font-weight:700;fill:#FFFFFF;">stage</text>
-<text x="1224" y="371" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">Assume p and r</text>
-<text x="1224" y="399" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">are consecutive</text>
-<text x="1224" y="427" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">primes.</text>
-</g>
-<g id="b68" data-slug="b68">
-<circle cx="1224" cy="643" r="125" fill="#B90A72"/>
-<text x="1224" y="558" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#FFE0F4">b68</text>
-<text x="1224" y="591" class="mono" style="font-size:23px;font-weight:700;fill:#FFFFFF;">blocked</text>
-<text x="1224" y="627" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">Assume every</text>
-<text x="1224" y="655" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">permitted turn</text>
-<text x="1224" y="683" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">scores zero.</text>
-<text x="1224" y="719" class="math" style="font-size:26px;font-weight:600;fill:#FFFFFF;">¬ Rotation p r</text>
+<g id="c2v" data-slug="c2v">
+<rect x="1028" y="1203" width="430" height="170" rx="20" fill="#D8F5E4" stroke="#4CA77D" stroke-width="2.3"/>
+<text x="1243" y="1242" class="id" style="font-size:20px;font-weight:700;fill:#116848;">c2v</text>
+<text x="1243" y="1273" class="" style="font-size:25px;font-weight:700;fill:#182538;">Record the first strike</text>
+<text x="1243" y="1306" class="math" style="font-size:24px;font-weight:500;fill:#182538;">c − 1 = qn  or  c + 1 = qn</text>
+<text x="1243" y="1336" class="" style="font-size:21px;font-weight:500;fill:#405973;">If 1 &lt; n &lt; q, an earlier prime hit.</text>
 </g>
 <g id="r03" data-slug="r03">
-<circle cx="1224" cy="942" r="137" fill="#B90A72"/>
-<text x="1224" y="853" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#FFE0F4">r03</text>
-<text x="1224" y="888" class="mono" style="font-size:23px;font-weight:700;fill:#FFFFFF;">covered</text>
-<text x="1224" y="927" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">Every c in W has</text>
-<text x="1224" y="956" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">at least one</text>
-<text x="1224" y="985" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">nonprime flank.</text>
-<text x="1224" y="1025" class="math" style="font-size:26px;font-weight:600;fill:#FFFFFF;">¬ TwinCenter c</text>
+<circle cx="257" cy="1558" r="133" fill="#B90A72"/>
+<text x="257" y="1465" class="id" style="font-size:20px;font-weight:700;fill:#FFE0F4;">r03</text>
+<text x="257" y="1498" class="" style="font-size:24px;font-weight:700;fill:#fff;">Assume covered</text>
+<text x="257" y="1534" class="" style="font-size:21px;font-weight:500;fill:#fff;">Every center in W</text>
+<text x="257" y="1562" class="" style="font-size:21px;font-weight:500;fill:#fff;">has a composite flank.</text>
+<text x="257" y="1590" class="" style="font-size:21px;font-weight:500;fill:#fff;">Its least prime factor</text>
+<text x="257" y="1618" class="" style="font-size:21px;font-weight:500;fill:#fff;">is at most p.</text>
+</g>
+<g id="v18" data-slug="v18">
+<circle cx="1243" cy="1558" r="145" fill="#B90A72"/>
+<text x="1243" y="1465" class="id" style="font-size:20px;font-weight:700;fill:#FFE0F4;">v18</text>
+<text x="1243" y="1498" class="" style="font-size:24px;font-weight:700;fill:#fff;">Protected range</text>
+<text x="1243" y="1534" class="" style="font-size:21px;font-weight:500;fill:#fff;">A first strike needs</text>
+<text x="1243" y="1562" class="" style="font-size:21px;font-weight:500;fill:#fff;">n ≥ q, so c ≥ q² − 1.</text>
+<text x="1243" y="1590" class="" style="font-size:21px;font-weight:500;fill:#fff;">A survivor below that</text>
+<text x="1243" y="1618" class="" style="font-size:21px;font-weight:500;fill:#fff;">passes every later fold.</text>
+</g>
+<g id="a7d" data-slug="a7d">
+<rect x="499" y="1471" width="502" height="174" rx="20" fill="#DDF0FF" stroke="#87B6DB" stroke-width="2.3"/>
+<text x="750" y="1512" class="id" style="font-size:20px;font-weight:700;fill:#315D84;">a7d</text>
+<text x="750" y="1543" class="" style="font-size:25px;font-weight:700;fill:#182538;">Survivors through q</text>
+<text x="750" y="1576" class="math" style="font-size:24px;font-weight:500;fill:#182538;">S(q) = {c ∈ W : gcd(c² − 1, q#) = 1}</text>
+<text x="750" y="1606" class="" style="font-size:21px;font-weight:500;fill:#405973;">S(p) consists of the twin centers in W.</text>
+</g>
+<g id="p3k" data-slug="p3k">
+<rect x="42" y="1784" width="430" height="148" rx="20" fill="#D8F5E4" stroke="#4CA77D" stroke-width="2.3"/>
+<text x="257" y="1812" class="id" style="font-size:20px;font-weight:700;fill:#116848;">p3k</text>
+<text x="257" y="1843" class="" style="font-size:25px;font-weight:700;fill:#182538;">Locate the first empty fold</text>
+<text x="257" y="1876" class="math" style="font-size:24px;font-weight:500;fill:#182538;">q = least prime with S(q) = ∅</text>
+<text x="257" y="1906" class="" style="font-size:21px;font-weight:500;fill:#405973;">At entry, at least one row is open.</text>
+</g>
+<g id="rzy" data-slug="rzy">
+<circle cx="750" cy="1858" r="151" fill="#B90A72"/>
+<text x="750" y="1765" class="id" style="font-size:20px;font-weight:700;fill:#FFE0F4;">rzy</text>
+<text x="750" y="1798" class="" style="font-size:24px;font-weight:700;fill:#fff;">Forced at q</text>
+<text x="750" y="1834" class="" style="font-size:21px;font-weight:500;fill:#fff;">Every entering center</text>
+<text x="750" y="1862" class="" style="font-size:21px;font-weight:500;fill:#fff;">must have c ≥ q² − 1</text>
+<text x="750" y="1890" class="" style="font-size:21px;font-weight:500;fill:#fff;">and phase 1/q or</text>
+<text x="750" y="1918" class="" style="font-size:21px;font-weight:500;fill:#fff;">1 − 1/q at this fold.</text>
 </g>
 <g id="whr" data-slug="whr">
-<path d="M1224 1097 L1403 1180 L1224 1263 L1045 1180 Z" stroke="#B90A72" stroke-width="3.5" stroke-dasharray="11 7" fill="#FFF3F9"/>
-<text x="1224" y="1145" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#9D075F">whr</text>
-<text x="1224" y="1169" class="" style="font-size:15px;font-weight:700;fill:#B90A72;letter-spacing:2.6px">OPEN</text>
-<text x="1224" y="1196" class="" style="font-size:26px;font-weight:700;fill:#182538;">Derive False</text>
-<text x="1224" y="1218" class="" style="font-size:17px;font-weight:500;fill:#182538;">from stage + covered</text>
+<path d="M750 2054 L1024 2157 L750 2260 L476 2157 Z" fill="#FFF3F9" stroke="#B90A72" stroke-width="3.5" stroke-dasharray="11 7"/>
+<text x="750" y="2111" class="id" style="font-size:20px;font-weight:700;fill:#B90A72;">whr</text>
+<text x="750" y="2141" class="id" style="font-size:17px;font-weight:700;fill:#B90A72;">OPEN</text>
+<text x="750" y="2173" class="" style="font-size:24px;font-weight:700;fill:#182538;">Rule out that fold</text>
+<text x="750" y="2199" class="" style="font-size:20px;font-weight:500;fill:#405973;">at every stage</text>
 </g>
-<g id="wne" data-slug="wne">
-<circle cx="1224" cy="1420" r="131" fill="#B90A72"/>
-<text x="1224" y="1329" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#FFE0F4">wne</text>
-<text x="1224" y="1364" class="mono" style="font-size:23px;font-weight:700;fill:#FFFFFF;">Goal: Success</text>
-<text x="1224" y="1403" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">Discharge blocked.</text>
-<text x="1224" y="1432" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">The best turn has</text>
-<text x="1224" y="1461" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">at least one hit.</text>
-<text x="1224" y="1501" class="math" style="font-size:26px;font-weight:600;fill:#FFFFFF;">N(d*) ≥ 1</text>
+<path d="M42 2288 H1458" stroke="#C6D3DC" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<text x="42" y="2340" class="" style="font-size:33px;font-weight:700;fill:#182538;text-anchor:start">One child per row</text>
+<text x="1458" y="2338" class="math" style="font-size:22px;font-weight:600;fill:#405973;text-anchor:end">p = q = 19     ·     r = 23     ·     M = 17# = 510510</text>
+<text x="42" y="2384" class="" style="font-size:23px;font-weight:500;fill:#405973;text-anchor:start">W = [21, 528) is shorter than one old period. All three rows passed through 17. Each has only k = 0 in W.</text>
+<g id="e7x" data-slug="e7x">
+<rect x="42" y="2417" width="430" height="266" rx="20" fill="#DDF0FF" stroke="#87B6DB" stroke-width="2.3"/>
+<text x="257" y="2449" class="id" style="font-size:20px;font-weight:700;fill:#315D84;">e7x</text>
+<text x="257" y="2486" class="" style="font-size:26px;font-weight:700;fill:#182538;">Identity   ·   c = 228</text>
+<circle cx="86" cy="2536" r="7" fill="#116848"/>
+<circle cx="86" cy="2536" r="11" fill="none" stroke="#182538" stroke-width="2.5"/>
+<circle cx="105" cy="2536" r="5" fill="#B90A72"/>
+<circle cx="124" cy="2536" r="5" fill="#116848"/>
+<circle cx="143" cy="2536" r="5" fill="#116848"/>
+<circle cx="162" cy="2536" r="5" fill="#116848"/>
+<circle cx="181" cy="2536" r="5" fill="#116848"/>
+<circle cx="200" cy="2536" r="5" fill="#116848"/>
+<circle cx="219" cy="2536" r="5" fill="#116848"/>
+<circle cx="238" cy="2536" r="5" fill="#116848"/>
+<circle cx="257" cy="2536" r="5" fill="#116848"/>
+<circle cx="276" cy="2536" r="5" fill="#116848"/>
+<circle cx="295" cy="2536" r="5" fill="#116848"/>
+<circle cx="314" cy="2536" r="5" fill="#116848"/>
+<circle cx="333" cy="2536" r="5" fill="#116848"/>
+<circle cx="352" cy="2536" r="5" fill="#116848"/>
+<circle cx="371" cy="2536" r="5" fill="#116848"/>
+<circle cx="390" cy="2536" r="5" fill="#116848"/>
+<circle cx="409" cy="2536" r="5" fill="#116848"/>
+<circle cx="428" cy="2536" r="5" fill="#B90A72"/>
+<text x="257" y="2594" class="math" style="font-size:25px;font-weight:600;fill:#182538;">φ = 0/19</text>
+<text x="257" y="2638" class="" style="font-size:22px;font-weight:500;fill:#405973;">227 and 229 are prime.</text>
+</g>
+<g id="zs3" data-slug="zs3">
+<rect x="535" y="2417" width="430" height="266" rx="20" fill="#DDF0FF" stroke="#87B6DB" stroke-width="2.3"/>
+<text x="750" y="2449" class="id" style="font-size:20px;font-weight:700;fill:#315D84;">zs3</text>
+<text x="750" y="2486" class="" style="font-size:26px;font-weight:700;fill:#182538;">Interior   ·   c = 30</text>
+<circle cx="579" cy="2536" r="5" fill="#116848"/>
+<circle cx="598" cy="2536" r="5" fill="#B90A72"/>
+<circle cx="617" cy="2536" r="5" fill="#116848"/>
+<circle cx="636" cy="2536" r="5" fill="#116848"/>
+<circle cx="655" cy="2536" r="5" fill="#116848"/>
+<circle cx="674" cy="2536" r="5" fill="#116848"/>
+<circle cx="693" cy="2536" r="5" fill="#116848"/>
+<circle cx="712" cy="2536" r="5" fill="#116848"/>
+<circle cx="731" cy="2536" r="5" fill="#116848"/>
+<circle cx="750" cy="2536" r="5" fill="#116848"/>
+<circle cx="769" cy="2536" r="5" fill="#116848"/>
+<circle cx="788" cy="2536" r="7" fill="#116848"/>
+<circle cx="788" cy="2536" r="11" fill="none" stroke="#182538" stroke-width="2.5"/>
+<circle cx="807" cy="2536" r="5" fill="#116848"/>
+<circle cx="826" cy="2536" r="5" fill="#116848"/>
+<circle cx="845" cy="2536" r="5" fill="#116848"/>
+<circle cx="864" cy="2536" r="5" fill="#116848"/>
+<circle cx="883" cy="2536" r="5" fill="#116848"/>
+<circle cx="902" cy="2536" r="5" fill="#116848"/>
+<circle cx="921" cy="2536" r="5" fill="#B90A72"/>
+<text x="750" y="2594" class="math" style="font-size:25px;font-weight:600;fill:#182538;">φ = 11/19</text>
+<text x="750" y="2638" class="" style="font-size:22px;font-weight:500;fill:#405973;">29 and 31 are prime.</text>
+</g>
+<g id="cee" data-slug="cee">
+<rect x="1028" y="2417" width="430" height="266" rx="20" fill="#DDF0FF" stroke="#87B6DB" stroke-width="2.3"/>
+<text x="1243" y="2449" class="id" style="font-size:20px;font-weight:700;fill:#315D84;">cee</text>
+<text x="1243" y="2486" class="" style="font-size:26px;font-weight:700;fill:#182538;">Strike   ·   c = 360</text>
+<circle cx="1072" cy="2536" r="5" fill="#116848"/>
+<circle cx="1091" cy="2536" r="5" fill="#B90A72"/>
+<circle cx="1110" cy="2536" r="5" fill="#116848"/>
+<circle cx="1129" cy="2536" r="5" fill="#116848"/>
+<circle cx="1148" cy="2536" r="5" fill="#116848"/>
+<circle cx="1167" cy="2536" r="5" fill="#116848"/>
+<circle cx="1186" cy="2536" r="5" fill="#116848"/>
+<circle cx="1205" cy="2536" r="5" fill="#116848"/>
+<circle cx="1224" cy="2536" r="5" fill="#116848"/>
+<circle cx="1243" cy="2536" r="5" fill="#116848"/>
+<circle cx="1262" cy="2536" r="5" fill="#116848"/>
+<circle cx="1281" cy="2536" r="5" fill="#116848"/>
+<circle cx="1300" cy="2536" r="5" fill="#116848"/>
+<circle cx="1319" cy="2536" r="5" fill="#116848"/>
+<circle cx="1338" cy="2536" r="5" fill="#116848"/>
+<circle cx="1357" cy="2536" r="5" fill="#116848"/>
+<circle cx="1376" cy="2536" r="5" fill="#116848"/>
+<circle cx="1395" cy="2536" r="5" fill="#116848"/>
+<circle cx="1414" cy="2536" r="7" fill="#B90A72"/>
+<circle cx="1414" cy="2536" r="11" fill="none" stroke="#182538" stroke-width="2.5"/>
+<text x="1243" y="2594" class="math" style="font-size:25px;font-weight:600;fill:#182538;">φ = 18/19</text>
+<text x="1243" y="2638" class="" style="font-size:22px;font-weight:500;fill:#405973;">361 = 19 × 19.</text>
 </g>
 </svg>
