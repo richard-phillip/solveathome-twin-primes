@@ -1,0 +1,9 @@
+name = "brise-soleil"
+defaultTargets = ["BriseSoleil"]
+
+[[lean_lib]]
+name = "BriseSoleil"
+roots = [
+  "Beat", "MoireRotate", "Shadow",
+  "Locksmith", "Primorial", "BriseSoleil"
+]

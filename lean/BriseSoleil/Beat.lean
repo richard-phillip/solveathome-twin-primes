@@ -1,8 +1,7 @@
 /-!
 # BriseSoleil beat
 
-The wheel stores one two-bit observation per position. The low bit records
-whether the position is open. The high bit records certification.
+Each beat encodes openness in its low bit and certification in its high bit.
 -/
 
 namespace BriseSoleil

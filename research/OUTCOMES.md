@@ -4148,16 +4148,17 @@ primorial. The upper beat is one-based and the cycle includes the carry.
 **Failed step:** A freely chosen rotation of the mask alone can map the
 survivor 13 onto 25 at cutoff 5. The integer 25 fails the sieve.
 At period 30, the same beat 1 represents both 31 and 91.
-**Centered subdivision (Lean-checked finite argument, return OPEN).**
-At a period multiple a covering factor would satisfy both $2\le p$ and
-$p\le 1$. The contradiction gives a full-period gap independently of
-exhaustion. A surviving child in the physical window suffices for the
-leftmost choice in that fold by minimality. The missing step is
-`window_child`, which requires such a child for arbitrary starting
-bounds under the exhaustion assumption. Revisit with a bound on an
-actual surviving lift below the next prime's square.
-The [axiom audit](../lean/BriseSoleil/BriseSoleil.lean) reports `sorryAx`
-for the final declaration. [Scope and replay](upper-beat-rotation.md#centered-subdivision-and-exhaustion).
+**BriseSoleil I.3 (definition and Lean-checked range).** A signed turn
+selects the physical center before either flank is read. A strike on a
+flank requires a proper multiple of the prime supplied at index $n$
+and a flank strictly above $2n$. For turns of magnitude at most $D$,
+`flanks_fit` verifies a common margin of $D+1$ on both ends. The table
+supplies the indexing convention.
+[Shadow and margin](../lean/BriseSoleil/BriseSoleil.lean).
+**Finite selection (Lean-checked).** For supplied slots and a finite list of
+signed turns, [Locksmith](../lean/BriseSoleil/Locksmith.lean) maximizes the
+number of distinct twin centers in the window after rotation. A positive
+maximum at unbounded stages remains OPEN.
 **Evidence:** [derivation and controls](upper-beat-rotation.md),
 [Lean rotation and cofinality](../lean/UpperBeat.lean),
 [finite tests](../view-primes/src/beats.rs).

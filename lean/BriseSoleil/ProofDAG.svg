@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1580" viewBox="0 0 1500 1580" role="img" aria-labelledby="title desc">
+<title id="title">BriseSoleil · Can the best turn score zero?</title>
+<desc id="desc">Slots are rotated and certified, then Locksmith takes the first maximum. The seam lets every in-range twin be reached. Assuming no turn succeeds excludes all twin centers in the window. Deriving False from that exclusion and consecutive primes remains open.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#65778B"/></marker>
+</defs>
+<rect width="1500" height="1580" fill="#FDFCFA"/>
+<style>
+text{font-family:"Segoe UI","DejaVu Sans",sans-serif;text-anchor:middle;fill:#182538}
+.mono{font-family:Consolas,"DejaVu Sans Mono",monospace}
+.math{font-family:"Cambria Math","DejaVu Sans",serif}
+</style>
+<text x="45" y="43" class="mono" style="font-size:20px;font-weight:700;fill:#B90A72;text-anchor:start;letter-spacing:1.4px">BRISESOLEIL    /    each_primorial</text>
+<text x="43" y="103" class="" style="font-size:50px;font-weight:700;fill:#182538;text-anchor:start;letter-spacing:-1.1px">Can the best turn score zero?</text>
+<circle cx="66" cy="152" r="15" fill="#B90A72"/>
+<text x="96" y="159" class="" style="font-size:21px;font-weight:600;fill:#182538;text-anchor:start">Assertion or observation</text>
+<rect x="419" y="138.5" width="42" height="27" rx="8" fill="#FFE4C6" stroke="#E4A461" stroke-width="1.9"/>
+<text x="477" y="159" class="" style="font-size:21px;font-weight:600;fill:#182538;text-anchor:start">Operator</text>
+<rect x="656" y="138.5" width="42" height="27" rx="8" fill="#DDF0FF" stroke="#87B6DB" stroke-width="1.9"/>
+<text x="715" y="159" class="" style="font-size:21px;font-weight:600;fill:#182538;text-anchor:start">Data</text>
+<path d="M877 135 L905 152 L877 169 L849 152 Z" stroke="#B90A72" fill="white" stroke-width="2.4" stroke-dasharray="6 4"/>
+<text x="918" y="159" class="" style="font-size:21px;font-weight:600;fill:#182538;text-anchor:start">Missing proof</text>
+<path d="M45 193 H1455" stroke="#CDD4DD" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="254" y="235" class="" style="font-size:18px;font-weight:700;fill:#485A70;letter-spacing:2.4px">FINITE SEARCH</text>
+<text x="746" y="235" class="" style="font-size:18px;font-weight:700;fill:#485A70;letter-spacing:2.4px">PROVED LINKS</text>
+<text x="1224" y="235" class="" style="font-size:18px;font-weight:700;fill:#485A70;letter-spacing:2.4px">CONTRADICTION</text>
+<path d="M254 382 V416" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M254 509 V543" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M254 636 V670" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M254 763 V797" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M254 890 V924" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M254 1017 V1051" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M254 1144 V1178" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M254 1271 V1305" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M254 1398 V1432" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1110 337 H468" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="781" y="323" class="" style="font-size:20px;font-weight:500;fill:#485A70;">fix the endpoints</text>
+<path d="M463 591 H614" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M463 718 H530 Q544 718 544 704 V646 Q544 628 561 628 H636" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M746 677 V767" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M463 972 H622" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M463 1480 H520 Q534 1480 534 1466 V1434 Q534 1420 549 1420 H603" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1340 389 H1427 Q1449 389 1449 411 V1162 Q1449 1180 1431 1180 H1406" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1224 768 V801" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M884 909 H1087" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1224 1079 V1094" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1224 1266 V1286" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M463 1353 H520 Q534 1353 534 1339 V1174 Q534 1160 548 1160 H642" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M746 1261 V1277" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M886 1420 H1089" stroke="#65778B" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<g id="wnc" data-slug="wnc">
+<rect x="45" y="292" width="418" height="90" rx="20" fill="#DDF0FF" stroke="#87B6DB" stroke-width="1.9"/>
+<text x="254" y="314" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#315D84">wnc</text>
+<text x="254" y="341" class="mono" style="font-size:24px;font-weight:700;fill:#182538;">p, r</text>
+<text x="254" y="371" class="" style="font-size:21px;font-weight:400;fill:#485A70;">Sieve prime and next prime</text>
+</g>
+<g id="ep3" data-slug="ep3">
+<rect x="45" y="419" width="418" height="90" rx="20" fill="#FFE4C6" stroke="#E4A461" stroke-width="1.9"/>
+<text x="254" y="441" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#904617">ep3</text>
+<text x="254" y="468" class="mono" style="font-size:24px;font-weight:700;fill:#182538;">primorial · Window.front</text>
+<text x="254" y="498" class="" style="font-size:21px;font-weight:400;fill:#485A70;">Set period and center window</text>
+</g>
+<g id="c2g" data-slug="c2g">
+<rect x="45" y="546" width="418" height="90" rx="20" fill="#DDF0FF" stroke="#87B6DB" stroke-width="1.9"/>
+<text x="254" y="568" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#315D84">c2g</text>
+<text x="254" y="595" class="mono" style="font-size:24px;font-weight:700;fill:#182538;">m = p#</text>
+<text x="254" y="625" class="" style="font-size:21px;font-weight:400;fill:#485A70;">W = [p + 2, r² − 1)</text>
+</g>
+<g id="dhr" data-slug="dhr">
+<rect x="45" y="673" width="418" height="90" rx="20" fill="#FFE4C6" stroke="#E4A461" stroke-width="1.9"/>
+<text x="254" y="695" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#904617">dhr</text>
+<text x="254" y="722" class="mono" style="font-size:24px;font-weight:700;fill:#182538;">slots · turns</text>
+<text x="254" y="752" class="" style="font-size:21px;font-weight:400;fill:#485A70;">List open slots and allowed shifts</text>
+</g>
+<g id="t4k" data-slug="t4k">
+<rect x="45" y="800" width="418" height="90" rx="20" fill="#DDF0FF" stroke="#87B6DB" stroke-width="1.9"/>
+<text x="254" y="822" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#315D84">t4k</text>
+<text x="254" y="849" class="mono" style="font-size:24px;font-weight:700;fill:#182538;">t, d</text>
+<text x="254" y="879" class="" style="font-size:21px;font-weight:400;fill:#485A70;">Source slot and signed shift</text>
+</g>
+<g id="h1a" data-slug="h1a">
+<rect x="45" y="927" width="418" height="90" rx="20" fill="#FFE4C6" stroke="#E4A461" stroke-width="1.9"/>
+<text x="254" y="949" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#904617">h1a</text>
+<text x="254" y="976" class="mono" style="font-size:24px;font-weight:700;fill:#182538;">turned · land</text>
+<text x="254" y="1006" class="" style="font-size:21px;font-weight:400;fill:#485A70;">Read both flanks after c = t + d</text>
+</g>
+<g id="ktw" data-slug="ktw">
+<rect x="45" y="1054" width="418" height="90" rx="20" fill="#FFE4C6" stroke="#E4A461" stroke-width="1.9"/>
+<text x="254" y="1076" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#904617">ktw</text>
+<text x="254" y="1103" class="mono" style="font-size:24px;font-weight:700;fill:#182538;">twins · count</text>
+<text x="254" y="1133" class="" style="font-size:21px;font-weight:400;fill:#485A70;">Count distinct certified centers</text>
+</g>
+<g id="ct5" data-slug="ct5">
+<rect x="45" y="1181" width="418" height="90" rx="20" fill="#DDF0FF" stroke="#87B6DB" stroke-width="1.9"/>
+<text x="254" y="1203" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#315D84">ct5</text>
+<text x="254" y="1230" class="mono" style="font-size:24px;font-weight:700;fill:#182538;">N(d)</text>
+<text x="254" y="1260" class="" style="font-size:21px;font-weight:400;fill:#485A70;">Number of hits for turn d</text>
+</g>
+<g id="gkx" data-slug="gkx">
+<rect x="45" y="1308" width="418" height="90" rx="20" fill="#FFE4C6" stroke="#E4A461" stroke-width="1.9"/>
+<text x="254" y="1330" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#904617">gkx</text>
+<text x="254" y="1357" class="mono" style="font-size:24px;font-weight:700;fill:#182538;">Locksmith · pick</text>
+<text x="254" y="1387" class="" style="font-size:21px;font-weight:400;fill:#485A70;">Take the first maximum</text>
+</g>
+<g id="vad" data-slug="vad">
+<rect x="45" y="1435" width="418" height="90" rx="20" fill="#DDF0FF" stroke="#87B6DB" stroke-width="1.9"/>
+<text x="254" y="1457" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#315D84">vad</text>
+<text x="254" y="1484" class="mono" style="font-size:24px;font-weight:700;fill:#182538;">d*</text>
+<text x="254" y="1514" class="" style="font-size:21px;font-weight:400;fill:#485A70;">Chosen turn if the list is nonempty</text>
+</g>
+<g id="h59" data-slug="h59">
+<circle cx="746" cy="537" r="140" fill="#B90A72"/>
+<text x="746" y="446" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#FFE0F4">h59</text>
+<text x="746" y="481" class="mono" style="font-size:23px;font-weight:700;fill:#FFFFFF;">seam + turn_mem</text>
+<text x="746" y="520" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">Slot m is open.</text>
+<text x="746" y="549" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">Every c in W is</text>
+<text x="746" y="578" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">reachable with</text>
+<text x="746" y="618" class="math" style="font-size:26px;font-weight:600;fill:#FFFFFF;">d = c − m</text>
+</g>
+<g id="fqj" data-slug="fqj">
+<circle cx="746" cy="909" r="138" fill="#B90A72"/>
+<text x="746" y="823" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#FFE0F4">fqj</text>
+<text x="746" y="858" class="mono" style="font-size:23px;font-weight:700;fill:#FFFFFF;">rotation_iff</text>
+<text x="746" y="897" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">Some turn hits</text>
+<text x="746" y="926" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">if and only if</text>
+<text x="746" y="955" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">W contains a</text>
+<text x="746" y="984" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">twin center.</text>
+</g>
+<g id="cgy" data-slug="cgy">
+<circle cx="746" cy="1160" r="101" fill="#B90A72"/>
+<text x="746" y="1100" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#FFE0F4">cgy</text>
+<text x="746" y="1133" class="mono" style="font-size:23px;font-weight:700;fill:#FFFFFF;">optimal</text>
+<text x="746" y="1166" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">No allowed</text>
+<text x="746" y="1193" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">turn scores</text>
+<text x="746" y="1220" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">higher.</text>
+</g>
+<g id="c1y" data-slug="c1y">
+<circle cx="746" cy="1420" r="140" fill="#B90A72"/>
+<text x="746" y="1329" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#FFE0F4">c1y</text>
+<text x="746" y="1364" class="mono" style="font-size:23px;font-weight:700;fill:#FFFFFF;">success_iff</text>
+<text x="746" y="1403" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">The chosen turn hits</text>
+<text x="746" y="1432" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">if and only if</text>
+<text x="746" y="1461" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">some turn hits.</text>
+</g>
+<g id="g7q" data-slug="g7q">
+<circle cx="1224" cy="371" r="117" fill="#B90A72"/>
+<text x="1224" y="300" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#FFE0F4">g7q</text>
+<text x="1224" y="334" class="mono" style="font-size:23px;font-weight:700;fill:#FFFFFF;">stage</text>
+<text x="1224" y="371" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">Assume p and r</text>
+<text x="1224" y="399" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">are consecutive</text>
+<text x="1224" y="427" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">primes.</text>
+</g>
+<g id="b68" data-slug="b68">
+<circle cx="1224" cy="643" r="125" fill="#B90A72"/>
+<text x="1224" y="558" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#FFE0F4">b68</text>
+<text x="1224" y="591" class="mono" style="font-size:23px;font-weight:700;fill:#FFFFFF;">blocked</text>
+<text x="1224" y="627" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">Assume every</text>
+<text x="1224" y="655" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">permitted turn</text>
+<text x="1224" y="683" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">scores zero.</text>
+<text x="1224" y="719" class="math" style="font-size:26px;font-weight:600;fill:#FFFFFF;">¬ Rotation p r</text>
+</g>
+<g id="r03" data-slug="r03">
+<circle cx="1224" cy="942" r="137" fill="#B90A72"/>
+<text x="1224" y="853" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#FFE0F4">r03</text>
+<text x="1224" y="888" class="mono" style="font-size:23px;font-weight:700;fill:#FFFFFF;">covered</text>
+<text x="1224" y="927" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">Every c in W has</text>
+<text x="1224" y="956" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">at least one</text>
+<text x="1224" y="985" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">nonprime flank.</text>
+<text x="1224" y="1025" class="math" style="font-size:26px;font-weight:600;fill:#FFFFFF;">¬ TwinCenter c</text>
+</g>
+<g id="whr" data-slug="whr">
+<path d="M1224 1097 L1403 1180 L1224 1263 L1045 1180 Z" stroke="#B90A72" stroke-width="3.5" stroke-dasharray="11 7" fill="#FFF3F9"/>
+<text x="1224" y="1145" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#9D075F">whr</text>
+<text x="1224" y="1169" class="" style="font-size:15px;font-weight:700;fill:#B90A72;letter-spacing:2.6px">OPEN</text>
+<text x="1224" y="1196" class="" style="font-size:26px;font-weight:700;fill:#182538;">Derive False</text>
+<text x="1224" y="1218" class="" style="font-size:17px;font-weight:500;fill:#182538;">from stage + covered</text>
+</g>
+<g id="wne" data-slug="wne">
+<circle cx="1224" cy="1420" r="131" fill="#B90A72"/>
+<text x="1224" y="1329" class="mono slug3" style="font-size:20px;font-weight:700;letter-spacing:1.7px;fill:#FFE0F4">wne</text>
+<text x="1224" y="1364" class="mono" style="font-size:23px;font-weight:700;fill:#FFFFFF;">Goal: Success</text>
+<text x="1224" y="1403" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">Discharge blocked.</text>
+<text x="1224" y="1432" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">The best turn has</text>
+<text x="1224" y="1461" class="" style="font-size:22px;font-weight:500;fill:#FFFFFF;">at least one hit.</text>
+<text x="1224" y="1501" class="math" style="font-size:26px;font-weight:600;fill:#FFFFFF;">N(d*) ≥ 1</text>
+</g>
+</svg>

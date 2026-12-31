@@ -6,7 +6,7 @@ status: PARTIAL
 todo: none
 parity: residue-only
 question: Can a rotation per primorial move a periodic upper twin slot into the certified front while keeping the same integer witness?
-verdict: A simultaneous rotation preserves the exact certified set after decoding. A free relative shift can put any slot under a cursor. At period 30 beat 1 contains upper twins 31 and 61 but also composite 91. Lean checks the full-period gap and the transfer from any certified child to the least survivor. The zero-shift front count on unbounded stages remains OPEN.
+verdict: A simultaneous rotation preserves the exact certified set after decoding. A free relative shift can put any slot under a cursor. At period 30 beat 1 contains upper twins 31 and 61 but also composite 91. The zero-shift front count on unbounded stages remains OPEN.
 -->
 
 A stage can show a full wheel of candidates and miss the interval
@@ -98,6 +98,15 @@ picture is real: for \(M=30\), the first return \(M+1=31\) lies
 below \(7^2\). At \(M=210\) that return is already beyond \(11^2\),
 and \(211-2=209=11\cdot19\).
 
+**Finite selection (Lean-checked).** Given center slots \(S\) and a finite
+list of allowed shifts, [Locksmith](../lean/BriseSoleil/Locksmith.lean)
+forms each signed destination \(c=t+d\) for \(t\in S\). It counts distinct
+natural centers with \(c+1\in H_p\) and both \(c-1,c+1\) prime by trial
+division. `mem_twins` characterizes the destinations. `optimal` proves that
+the returned shift is allowed and maximizes this count. The first maximum
+wins a tie. An empty list of shifts gives no choice. The maximum can be
+zero, so a positive score at unbounded stages remains open.
+
 ## What a rotation must preserve
 
 On the integer line let \(R_d f(x)=f(x-d)\). Write
@@ -169,45 +178,3 @@ absolute q, sieve cutoff and actual divisor of any failed flank.
 The arithmetic input to revisit is an independent bound for the
 unrotated window or a construction of unbounded certified returns.
 The graph's diffusion signal has no role in the certificate.
-
-## Centered subdivision and exhaustion
-
-[BriseSoleil](../lean/BriseSoleil/BriseSoleil.lean) uses the local two-bit
-[Beat](../lean/BriseSoleil/Beat.lean). [MoireRotate](../lean/BriseSoleil/MoireRotate.lean)
-combines the open bits of the two flanks at center $t$ and upper beat $q=t+1$.
-For a fixed bound $T$, the wheel scans
-one period starting at $\max(T+1,p+1)$ before folding in prime $p$.
-Each child adds a multiple of the old period. The rule chooses the least
-surviving integer across all children, rotates it to residue zero and
-decodes it with the carry.
-
-**Lean-checked for a complete period.** Choose a slot whose center is a
-multiple of the old period. Every processed prime divides the center.
-If a cover assigns a strike on either flank there, the assigned prime
-divides one. Thus `supply_inequalities` gives $2\le p\le 1$ for that
-same assignment. This rules out a full cover for every $T,n$ without
-assuming exhaustion. The argument gives no upper bound on the location
-of the gap relative to the next prime's square.
-
-For input width $L$ and displacement $d$, the valid scan reads $L-d$
-addresses with natural subtraction. Padding the input to $L+d$ restores
-all $L$ outputs. At $d=2$ the upper addresses of the first period of
-width $L$ run from $3$ through $L+2$. The one-based address $q$ reads
-array index $q-1$. The cyclic operator uses the shift modulo its period.
-
-**Lean-checked implication.** If a live child has physical center $u$, the
-least live center $t$ of that fold satisfies $t\le u$. Thus $u+1<r^2$
-implies $t+1<r^2$ for every prime $r>p$. The lemma `leftmost_above`
-supplies the lower edge. The two control examples after `twin_primes`
-check a miss at cutoff 5 and a hit at cutoff 7 for the same starting bound.
-
-**OPEN.** The sole `sorry` is in `window_child`. For arbitrary $T$, under
-the assumption that all centers above $T$ are eventually struck, it asks
-for some prime fold with a surviving child whose upper flank lies below
-the next prime's square. `finite_lookahead` takes that witness as input.
-A full-period gap alone gives no such size bound.
-
-In `lean/BriseSoleil/`, set `LEAN_PATH` to `.` and build the beat with
-`lean -o Beat.olean Beat.lean`. Build [MoireRotate](../lean/BriseSoleil/MoireRotate.lean)
-with `lean -o MoireRotate.olean MoireRotate.lean`. Run `lean BriseSoleil.lean`
-for the wheel checks and axiom audit. The final declaration depends on `sorryAx`.
